@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN環境構築シミュレーター（ONU・ルーター・スイッチングハブ・無線アクセスポイント）｜joholab（情報ラボ）</title>
+<meta name="description" content="家庭のLANを組み立てる無料シミュレーター。ONU、ルーター、スイッチングハブ、無線アクセスポイント、端末を正しい場所に置いて、それぞれの役割と有線・無線の使い分けを確かめます。高校の情報Iに対応。">
+<link rel="canonical" href="https://joholab.net/lan/">
+<meta property="og:title" content="LAN環境構築シミュレーター｜joholab（情報ラボ）">
+<meta property="og:description" content="機器を正しい場所に置いて、家庭のLANを組み立てる無料教材。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/lan/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+
+  .tabs{display:flex; gap:6px; margin-bottom:18px; border-bottom:2px solid var(--line); flex-wrap:wrap;}
+  .tab{border:none; background:none; padding:11px 16px; font-family:inherit; font-size:14.5px;
+    font-weight:700; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px;}
+  .tab[aria-selected=true]{color:var(--navy); border-bottom-color:var(--navy);}
+  .tool{display:none;} .tool.show{display:block;}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px;}
+  .panel h2{font-size:15px; margin:0 0 12px; color:var(--ink);}
+  .panel .hint{font-size:13px; color:var(--muted); margin:10px 0 0;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:760px){ .two{grid-template-columns:1fr;} }
+
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  button.chip{border:1px solid var(--line); background:#fff; color:var(--ink);
+    padding:8px 14px; border-radius:999px; font-size:13.5px; cursor:pointer; font-family:inherit;}
+  button.chip:hover{background:var(--panel2);}
+  button.chip[aria-pressed=true]{background:var(--navy); color:#fff; border-color:var(--navy);}
+  button.chip:disabled{opacity:.45; cursor:not-allowed;}
+  button.primary{background:var(--navy); color:#fff; border:none; padding:11px 22px;
+    border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit;}
+  button.primary:hover{background:#3a63ad;}
+  button.primary:disabled{background:#9AA6BC; cursor:not-allowed;}
+
+  .sl{margin-top:12px;}
+  .sl .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .sl label{font-weight:700; font-size:14px; color:var(--ink);}
+  .sl .val{font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:700; color:var(--navy);}
+  .sl input[type=range]{width:100%; accent-color:var(--navy); height:26px;}
+
+  .stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+  .stt{flex:1 1 120px; background:#fff; border:1px solid var(--line); border-radius:9px; padding:10px 14px; text-align:center;}
+  .stt .k{font-size:11.5px; color:var(--muted);}
+  .stt .v{font-size:19px; font-weight:700; font-family:ui-monospace,Consolas,monospace; color:var(--ink);}
+  .stt .v.ok{color:var(--ok);} .stt .v.ng{color:var(--ng);}
+
+  .msg{border-radius:12px; padding:16px 20px; margin-top:16px; font-size:15px; color:#fff;
+    background:linear-gradient(180deg,#22345a,#1b2c4d);}
+  .msg b{color:#ffd97a;}
+  .msg .t{font-size:17px; font-weight:700; margin-bottom:6px;}
+  .msg.ok{background:linear-gradient(180deg,#2E6B4A,#22513a);}
+  .msg.ng{background:linear-gradient(180deg,#8E2B22,#6d1f18);}
+
+  /* レジ */
+  .lane{background:#fff; border:2px solid var(--line); border-radius:12px; padding:14px;}
+  .lane h3{margin:0 0 4px; font-size:15px; color:var(--ink);}
+  .lane .sub{font-size:12.5px; color:var(--muted); margin:0 0 10px;}
+  .items{display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:8px;}
+  .item{border:2px solid var(--line); border-radius:10px; padding:6px 4px; text-align:center; background:#fff; position:relative; transition:border-color .2s, background .2s;}
+  .item .e{font-size:26px; line-height:1.2;}
+  .item .n{font-size:11.5px; color:var(--muted);}
+  .item .s{font-size:12px; font-weight:700; min-height:1.3em;}
+  .item.now{border-color:var(--gold); background:#FFF3D6;}
+  .item.done{border-color:var(--ok); background:#EAF5EE;}
+  .item.done .s{color:var(--ok);}
+  .item.fail{border-color:var(--ng); background:#FBEDEC;}
+  .item.fail .s{color:var(--ng);}
+  .clock{font-family:ui-monospace,Consolas,monospace; font-size:24px; font-weight:700; color:var(--ink); margin-top:10px;}
+  .clock small{font-size:12px; color:var(--muted); font-weight:400; margin-left:6px;}
+  .wave{height:8px; border-radius:999px; margin-top:10px; background:var(--panel2); overflow:hidden;}
+  .wave i{display:block; height:100%; width:0; background:var(--gold); transition:width .15s linear;}
+
+  /* 衝突防止 */
+  .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tg{font-family:ui-monospace,Consolas,monospace; font-size:12px; font-weight:700; padding:4px 7px; border-radius:7px;
+    border:2px solid var(--line); background:#fff; color:var(--muted); min-width:3.6em; text-align:center;}
+  .tg.read{border-color:var(--ok); background:#EAF5EE; color:var(--ok);}
+  .tg.talk{border-color:var(--gold); background:#FFF3D6; color:#7A5A12;}
+  .tg.clash{border-color:var(--ng); background:#FBEDEC; color:var(--ng);}
+  .slots{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;}
+  .slot{width:44px; border:2px solid var(--line); border-radius:8px; background:#fff; text-align:center; padding:3px 0;}
+  .slot .i{font-size:10.5px; color:var(--muted); font-family:ui-monospace,Consolas,monospace;}
+  .slot .c{font-size:14px; font-weight:700; font-family:ui-monospace,Consolas,monospace; color:var(--ink); min-height:1.3em;}
+  .slot.cur{box-shadow:0 0 0 3px var(--gold);}
+  .slot.empty{background:#F1F3F6; border-color:#D5DAE3;}
+  .slot.empty .c{color:#9AA3B0;}
+  .slot.ok{background:#EAF5EE; border-color:var(--ok);}
+  .slot.ok .c{color:var(--ok);}
+  .slot.clash{background:#FBEDEC; border-color:var(--ng);}
+  .slot.clash .c{color:var(--ng);}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:8px;}
+  .legend span::before{content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:2px solid var(--line);}
+  .legend .lo::before{background:#EAF5EE; border-color:var(--ok);}
+  .legend .lc::before{background:#FBEDEC; border-color:var(--ng);}
+  .legend .le::before{background:#F1F3F6; border-color:#D5DAE3;}
+  .chartbox{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 6px 4px; margin-top:12px;}
+  .chartbox svg{display:block; width:100%; height:auto;}
+  .chartbox h3{font-size:13.5px; color:var(--ink); margin:2px 8px 0;}
+  label.ck{display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--ink); cursor:pointer;}
+  label.ck input{width:18px; height:18px; accent-color:var(--navy);}
+
+  /* 距離 */
+  .meter{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .tagicon{width:64px; height:64px; border-radius:14px; border:3px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-size:30px; background:#fff; transition:all .2s;}
+  .tagicon.on{border-color:var(--ok); background:#EAF5EE; box-shadow:0 0 0 6px rgba(46,125,79,.15);}
+  .tagicon.off{border-color:var(--ng); background:#FBEDEC; opacity:.75;}
+
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article table{border-collapse:collapse; margin:0 0 16px; font-size:14px;}
+  .article th,.article td{border:1px solid var(--line); padding:6px 14px; text-align:left;}
+  .article th{background:var(--panel); color:var(--ink);}
+  .formula{background:var(--panel); border-left:4px solid var(--navy); padding:12px 16px; margin:0 0 14px; font-size:15px;}
+  .src{font-size:13px; color:var(--muted); line-height:1.8;}
+  .src li{margin-bottom:2px;}
+
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px;}
+  .sitefoot a{color:var(--muted);}
+  :focus-visible{outline:3px solid #7FA3E0; outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+  .simbox{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0f172a;}
+  .simbox iframe{display:block; width:100%; height:720px; border:0;}
+  @media (max-width:760px){ .simbox iframe{height:640px;} }
+  .simbar{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 2px 0; font-size:13px; color:var(--muted);}
+  .simbar a{color:var(--navy); font-weight:700;}
+  .flowlist li{margin-bottom:4px;}
+  .src li{overflow-wrap:anywhere;}
+  .article table{max-width:100%;}
+  @media (max-width:560px){ .article th,.article td{padding:6px 8px;} }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ LAN環境構築シミュレーター</p>
+    <h1>LAN環境構築シミュレーター</h1>
+    <p class="lead">家庭のネットワークは、どの機器がどこにつながっているのでしょうか。機器を正しい場所に置いて、LANを組み立てます。</p>
+  </header>
+
+  <div class="simbox">
+    <iframe src="simulator.html" title="LAN環境構築シミュレーター" loading="lazy"></iframe>
+  </div>
+  <div class="simbar">
+    <span>左の機器を、役割に合う場所へドラッグします。タップで選んでから、置く場所をタップしても置けます。</span>
+    <a href="simulator.html" target="_blank" rel="noopener">全画面で開く ↗</a>
+  </div>
+
+  <section class="article">
+    <h2>家の中のネットワーク（LAN）</h2>
+    <p>家庭や学校の中にある、限られた範囲のネットワークをLAN（Local Area Network）といいます。これに対して、LANどうしを結ぶ広い範囲のネットワークをWAN（Wide Area Network）といい、インターネットはその代表です。</p>
+    <p>家庭のLANは、おおまかに次の順でつながっています。上のシミュレーターも、この順に並んでいます。</p>
+    <div class="formula">光回線 → ONU → ルーター → スイッチングハブ（有線）／無線アクセスポイント（無線） → パソコンやスマートフォン</div>
+
+    <h2>それぞれの機器の役割</h2>
+    <table>
+      <tr><th>機器</th><th>役割</th></tr>
+      <tr><td>ONU（光回線終端装置）</td><td>光ファイバーで届く光の信号と、機器があつかう電気の信号を変換する</td></tr>
+      <tr><td>ルーター</td><td>家の中のLANとインターネットをつなぎ、宛先のIPアドレスを見てデータの行き先（経路）を決める</td></tr>
+      <tr><td>スイッチングハブ</td><td>LANケーブルの差し込み口を増やし、宛先の機器がつながった差し込み口にだけデータを送る</td></tr>
+      <tr><td>無線アクセスポイント</td><td>有線の信号と無線（Wi-Fi）の電波を変換し、無線の端末をLANに参加させる</td></tr>
+    </table>
+
+    <h3>ルーター ― LANとインターネットの境目</h3>
+    <p>ルーターは、データの宛先が家の中の機器か、外のインターネットかを判断して、送り先を振り分けます。宛先を見て経路を選ぶことをルーティングといいます。家庭用のルーターは、家の中の機器にIPアドレスを自動で割り当てる役目も持っています。IPアドレスのしくみや、同じネットワークかどうかの判定は、<a href="/network/">ネットワークのしくみ</a>で確かめられます。</p>
+
+    <h3>スイッチングハブ ― 必要な相手にだけ届ける</h3>
+    <p>スイッチングハブは、データに書かれた宛先のMACアドレスを見て、その機器がつながっている差し込み口にだけデータを送ります。関係のない機器にはデータが流れないので、LAN全体がむだに混み合いません。MACアドレスは、ネットワークにつながる機器ごとに割り当てられた識別番号です。</p>
+
+    <h3>無線アクセスポイント ― 電波で参加させる</h3>
+    <p>スマートフォンのようにLANケーブルの差し込み口がない端末は、無線アクセスポイントを通してLANに参加します。電波は壁を越えて届くので、無線LANでは通信の暗号化を設定し、知らない人に接続されたり、通信の内容をのぞかれたりしないようにすることが大切です。</p>
+
+    <h2>有線と無線の使い分け</h2>
+    <table>
+      <tr><th></th><th>有線LAN</th><th>無線LAN（Wi-Fi）</th></tr>
+      <tr><td>つなぎ方</td><td>LANケーブルでつなぐ</td><td>電波でつなぐ</td></tr>
+      <tr><td>通信の安定</td><td>周りの影響を受けにくく、安定しやすい</td><td>距離や壁、ほかの電波の影響を受けやすい</td></tr>
+      <tr><td>使う場所</td><td>ケーブルが届く場所に限られる</td><td>電波の届く範囲で、持ち運んで使える</td></tr>
+      <tr><td>向いている機器</td><td>デスクトップパソコン、プリンタなど、置き場所が決まっている機器</td><td>ノートパソコン、スマートフォン、タブレットなど、持ち運ぶ機器</td></tr>
+    </table>
+    <p>シミュレーターで、デスクトップパソコンとプリンタを有線、ノートパソコンとスマートフォンを無線のエリアに置くのは、この違いによるものです。</p>
+
+    <h3>家庭のルーターは「1台で何役も」</h3>
+    <p>実際の家庭では、ルーター・スイッチングハブ・無線アクセスポイントの機能が1台にまとまった機器（いわゆる無線LANルーター）がよく使われます。ONUとルーターが一体になっていることもあります。このシミュレーターでは、それぞれの役割がわかるように、機能ごとに別の機器として置いています。</p>
+
+    <h2>シミュレーターの使い方</h2>
+    <ul>
+      <li>置き場所には、機器の名前ではなく役割のヒントが書かれています。ヒントを読んで、左の機器リストから合う機器を選びます。</li>
+      <li>正しく置くと得点が入り、ネットワーク機器は15点、端末は10点です。違う場所に置こうとすると、1回につき5点引かれます。</li>
+      <li>機器の右上の「i」を押すと、その機器の解説が出ます。</li>
+      <li>8台すべて置くと「通信テスト」が押せるようになります。「リセット」で最初からやり直せます。機器リストの並び順は、そのたびに入れ替わります。</li>
+    </ul>
+
+    <h2>授業での使い方</h2>
+    <ul class="flowlist">
+      <li><strong>導入（5分）</strong>：「家のWi-Fiからインターネットまで、どんな機器を通っているだろう」と問い、知っている機器の名前を挙げさせます。</li>
+      <li><strong>1回目の挑戦（10分）</strong>：解説（i）を見ずに挑戦させ、得点とミスの回数を記録させます。</li>
+      <li><strong>確認（10分）</strong>：まちがえた機器の解説を読み、なぜその場所なのかを隣の人に説明させます。</li>
+      <li><strong>2回目の挑戦（5分）</strong>：リセットして、100点をめざします。</li>
+    </ul>
+    <h3>よくある間違い</h3>
+    <ul>
+      <li>ONUとルーターの取り違え：光の信号を変換するのはONU、LANとインターネットをつなぐのはルーターです。</li>
+      <li>スイッチングハブと無線アクセスポイントの取り違え：どちらも差し込み口や接続先を増やす機器ですが、有線の機器をつなぐのがスイッチングハブ、無線の端末をつなぐのが無線アクセスポイントです。</li>
+      <li>ノートパソコンを有線のエリアに置く：有線でもつなげますが、ここでは「持ち運んで使う」というヒントから無線を選びます。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>ルーターの電源が切れると、家の中のパソコンどうしの通信と、インターネットへの通信は、それぞれどうなるだろう。</li>
+      <li>家の無線LANの暗号化を設定しないままにすると、どんな危険があるだろう。</li>
+    </ul>
+
+    <!-- lessons:start -->
+    <h2>この教材を使う授業</h2>
+    <p><a href="/lessons/">情報Ⅰ 授業の進め方ガイド</a>では、この教材を次の授業で使います。ねらい・導入の問い・50分の流れ・確認問題をまとめています。</p>
+    <ul>
+      <li><a href="/lessons/#L34">34. ネットワークとIPアドレス</a></li>
+    </ul>
+    <!-- lessons:end -->
+
+    <h3>制作</h3>
+    <p>シミュレーター制作：joholab（情報ラボ）</p>
+
+    <h3>出典</h3>
+    <ul class="src">
+      <li>文部科学省「高等学校情報科『情報Ⅰ』教員研修用教材」https://www.mext.go.jp/a_menu/shotou/zyouhou/detail/1416756.htm</li>
+    </ul>
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データはすべて0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+</body>
+</html>

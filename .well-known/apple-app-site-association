@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["GQ6ZYYX23V.com.ryotabani.PhysLog"],
+        "components": [
+          { "/": "/physlog/join*", "comment": "PhysLog の招待（?c=コード）だけをアプリで開く" }
+        ]
+      }
+    ]
+  }
+}

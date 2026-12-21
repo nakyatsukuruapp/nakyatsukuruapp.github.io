@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>PhysLog への招待</title>
+<!-- 招待の URL（https://joholab.net/physlog/join?c=<コード>）を、アプリがない端末で開いたときのページ。
+     アプリが入っている iPhone では、このページは出ずにアプリが開く（Universal Links）。
+     外部のファイル・解析は読まない。コードはこの端末の中でだけ扱う。 -->
+<style>
+  :root { color-scheme: light dark; --bg: #f2f3f7; --card: #fff; --text: #111; --sub: #5b616e; --blue: #0a84ff; --line: #e3e5ea; --pink: #e5484d }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e0f12; --card: #1b1d22; --text: #f2f3f5; --sub: #a0a6b2; --line: #2a2d35 } }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7 }
+  main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px }
+  h1 { font-size: 22px; margin: 0 0 4px } .sub { color: var(--sub); font-size: 14px }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin: 14px 0 }
+  .code { font-size: 30px; font-weight: 800; letter-spacing: 3px; text-align: center; margin: 6px 0 }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 13px; border-radius: 12px; margin-top: 10px; border: 0; width: 100%; font-size: 16px; cursor: pointer; background: var(--line); color: var(--text) }
+  .primary { background: var(--blue); color: #fff }
+  ol { padding-left: 1.3em; margin: 6px 0 0 } li { margin: 4px 0 } .err { color: var(--pink); font-weight: 700 }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<main>
+  <h1>PhysLog への招待</h1>
+  <div class="sub">トレーニングと体の記録を、指導者と共有するアプリです。</div>
+
+  <div class="card" id="ok" hidden>
+    <div class="sub">あなたの招待コード</div>
+    <div class="code" id="code"></div>
+    <div class="sub">1回だけ使えます。期限が切れたら、指導者に出し直してもらってください。</div>
+    <button class="btn" id="copy" type="button">コードをコピー</button>
+  </div>
+  <div class="card" id="bad" hidden>
+    <div class="err" id="why"></div>
+    <div class="sub">招待の URL が途中で切れているかもしれません。QR コードを読み直すか、指導者にもう一度送ってもらってください。</div>
+  </div>
+
+  <div class="card">
+    <b>1. アプリを入れる</b>
+    <a class="btn primary" id="ios" href="https://apps.apple.com/app/id6808434321">App Store で PhysLog を入れる（iPhone）</a>
+    <a class="btn" id="android" hidden href="#">Android のアプリで開く</a>
+    <!-- ブラウザ版は未公開のため非表示。公開したら hidden を外す --><a class="btn" id="web" href="https://joholab.net/PhysLog/app/" hidden>ブラウザ版で参加する</a>
+    <div class="sub" style="margin-top:8px">iPhone は、アプリを入れたあとで、もう一度 QR コードを読むか招待の URL を開くと、コードが入った状態で参加画面が開きます。</div>
+  </div>
+
+  <div class="card">
+    <b>2. コードを手で入れるとき</b>
+    <ol class="sub">
+      <li>PhysLog を開き、右上の ⚙️（設定）を押す</li>
+      <li>「同期」でログインする（初めての人は「はじめて使う（登録）」でアカウントを作る）</li>
+      <li>「招待コードで参加する」に上のコードを入れて「確かめる」を押す</li>
+      <li>グループ名と自分の名前を確かめて「参加する」を押す</li>
+    </ol>
+  </div>
+</main>
+<script>
+  // サーバーの create_invite と同じ32文字・10文字（0・1・I・O は使わない）
+  var ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
+  var raw = new URLSearchParams(location.search).get('c')
+  var code = (raw || '').normalize('NFKC').toUpperCase().replace(/[^0-9A-Z]/g, '')
+  var valid = code.length === 10 && code.split('').every(function (ch) { return ALPHABET.indexOf(ch) >= 0 })
+  var $ = function (id) { return document.getElementById(id) }
+  if (valid) {
+    $('ok').hidden = false
+    $('code').textContent = code.slice(0, 5) + '-' + code.slice(5)
+    $('web').href = 'https://joholab.net/PhysLog/app/?join=' + code
+    $('copy').onclick = function () {
+      navigator.clipboard.writeText(code).then(function () { $('copy').textContent = 'コピーしました' }, function () { $('copy').textContent = 'コピーできませんでした' })
+    }
+    if (/Android/i.test(navigator.userAgent)) {
+      // 入っていれば Android のアプリ（com.ryotabani.physlog.app）で開き、なければ Google Play へ
+      var a = $('android')
+      a.hidden = false
+      a.href = 'intent://joholab.net/physlog/join?c=' + code + '#Intent;scheme=https;package=com.ryotabani.physlog.app;end'
+    }
+  } else {
+    $('bad').hidden = false
+    $('why').textContent = raw ? '招待コードの形が正しくありません（10文字の英数字です）' : '招待コードが入っていません'
+  }
+</script>
+</body>
+</html>

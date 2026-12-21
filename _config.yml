@@ -17,3 +17,7 @@ exclude:
   - vendor/ruby/
   - .sass-cache
   - .jekyll-cache
+
+# PhysLog の Universal Links 用（apple-app-site-association）。「.」始まりのフォルダは既定で公開されないため明示する
+include:
+  - .well-known

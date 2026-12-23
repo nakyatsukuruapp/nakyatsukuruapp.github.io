@@ -219,6 +219,7 @@
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/network/">ネットワークのしくみ</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/mail/">電子メールのしくみ</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
@@ -550,6 +551,7 @@ const L=[
  flow:[[15,'IPアドレスのネットワーク部とホスト部、同じネットワークかどうかの判定を確かめる。',['network','IPアドレス']],
   [15,'データがパケットに分かれて、別々の道を通って届くことを確かめる。',['network','パケット通信']],
   [15,'プロトコルの4つの階層と、データが包まれていくようすを確かめる。',['network','プロトコル']]],
+ rel:['lan'],
  sum:'インターネットは、IPアドレスで相手を示し、パケットに分けて送り、階層ごとの約束（プロトコル）でやり取りする。',
  q:[['IPv4アドレスは何ビットか。','32ビット。'],
     ['192.168.1.10/24 と 192.168.2.20/24 は同じネットワークか。','同じではない（ネットワーク部の上位24ビット＝192.168.1 と 192.168.2 が違う）。']]},
@@ -628,10 +630,10 @@ const NAMES={bits:'データはすべて0と1',datasize:'データ量の計算',
   password:'パスワードの強さ',hash:'ハッシュと電子署名',phishing:'あやしいメールを見分ける',crypto:'暗号のしくみ',sound:'音のデジタル化',binary:'2進数・16進数',
   charcode:'文字コード',image:'画像のデジタル化',color:'色の表し方',vector:'ラスタとベクタ',compress:'データ圧縮',jpeg:'JPEGのくり返し保存',design:'情報デザイン',
   dataviz:'データの分析',html:'HTMLとCSS',mail:'電子メールのしくみ',computer:'コンピュータのしくみ',logic:'論理回路',numerr:'数の表し方と計算の誤差',
-  sensor:'計測と制御',algorithm:'アルゴリズム',program:'プログラム表記を動かす',simulation:'シミュレーション',network:'ネットワークのしくみ',web:'Webページが表示されるまで',
+  sensor:'計測と制御',algorithm:'アルゴリズム',program:'プログラム表記を動かす',simulation:'シミュレーション',network:'ネットワークのしくみ',lan:'LAN環境構築シミュレーター',web:'Webページが表示されるまで',
   sysflow:'情報システムとデータの流れ',rfid:'RFID（電子タグ）',sql:'データベースとSQL',sheet:'表計算のしくみ',textmining:'テキストマイニング',parity:'パリティマジック'};
 L.forEach((l,i)=>{ l.no=i+1; l.id='L'+String(i+1).padStart(2,'0');
-  l.tools=[...new Set(l.flow.filter(f=>f[2]).map(f=>f[2][0]))];
+  l.tools=[...new Set([...l.flow.filter(f=>f[2]).map(f=>f[2][0]),...(l.rel||[])])]; // rel: 時間配分に入れない関連教材
   l.text=[l.t,l.go,l.hook,l.sum,...l.flow.map(f=>f[1]+(f[2]?NAMES[f[2][0]]+(f[2][1]||''):'')),...l.q.flat()].join(' ').toLowerCase(); });
 
 /* ===== タブ ===== */

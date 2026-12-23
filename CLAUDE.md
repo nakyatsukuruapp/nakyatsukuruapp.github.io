@@ -50,6 +50,7 @@ GitHub Pages で公開。`main` に push すると自動デプロイされる（
 ├── charref/index.html  文字参照を変換しよう（変換／表示の比較／1文字ずつ調べる）
 ├── webapi/index.html   WebAPIを体験しよう（郵便番号検索 zipcloud／気象庁の天気予報。外部と通信する）
 ├── apps/index.html     サンプルアプリ集（12本。データは同ファイル内の APPS 配列。天気予報アプリは気象庁と通信する）
+├── server/index.html   負荷分散と冗長化（負荷分散を試す／1台止まったら／稼働率を計算する）。シミュレーションは同ファイル内の simulate()
 └── sensor/index.html   計測と制御（センサーの値を読む／条件で制御する／プログラムで制御する／身の回りの計測と制御）
 ```
 

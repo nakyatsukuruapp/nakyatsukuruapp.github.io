@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アクセスが集中しても止まらないしくみ（負荷分散・冗長化・稼働率）｜joholab（情報ラボ）</title>
+<meta name="description" content="サーバの台数と振り分け方を変えて、アクセスが集中したときの待ち時間とエラー、1台が故障したときの動き、稼働率の計算を体験できる無料ツール。負荷分散・冗長化・可用性を学べます。高校の情報Iに対応。">
+<link rel="canonical" href="https://joholab.net/server/">
+<meta property="og:title" content="アクセスが集中しても止まらないしくみ｜joholab（情報ラボ）">
+<meta property="og:description" content="サーバの負荷分散と冗長化を、台数を変えて確かめる無料教材。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/server/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+
+  .tabs{display:flex; gap:6px; margin-bottom:18px; border-bottom:2px solid var(--line); flex-wrap:wrap;}
+  .tab{border:none; background:none; padding:11px 16px; font-family:inherit; font-size:14.5px;
+    font-weight:700; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px;}
+  .tab[aria-selected=true]{color:var(--navy); border-bottom-color:var(--navy);}
+  .tool{display:none;} .tool.show{display:block;}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px;}
+  .panel h2{font-size:15px; margin:0 0 12px; color:var(--ink);}
+  .panel .hint{font-size:13px; color:var(--muted); margin:10px 0 0;}
+
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  button.chip{border:1px solid var(--line); background:#fff; color:var(--ink);
+    padding:8px 14px; border-radius:999px; font-size:13.5px; cursor:pointer; font-family:inherit;}
+  button.chip:hover{background:var(--panel2);}
+  button.chip[aria-pressed=true]{background:var(--navy); color:#fff; border-color:var(--navy);}
+  button.primary{background:var(--navy); color:#fff; border:none; padding:11px 22px;
+    border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit;}
+  button.primary:hover{background:#3a63ad;}
+  button.primary:disabled{background:#9AA6BC; cursor:not-allowed;}
+
+  .sl .top{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .sl label{font-weight:700; font-size:14px; color:var(--ink);}
+  .sl .val{font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:700; color:var(--navy);}
+  .sl input[type=range]{width:100%; accent-color:var(--navy); height:26px;}
+
+  .stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+  .stt{flex:1 1 130px; background:#fff; border:1px solid var(--line); border-radius:9px;
+    padding:10px 14px; text-align:center;}
+  .stt .k{font-size:11px; color:var(--muted);}
+  .stt .v{font-size:20px; font-weight:700; font-family:ui-monospace,Consolas,monospace; color:var(--ink);}
+  .stt .v.gold{color:var(--gold);}
+
+  .msg{border-radius:12px; padding:16px 20px; margin-top:16px; font-size:15px; color:#fff;
+    background:linear-gradient(180deg,#22345a,#1b2c4d);}
+  .msg b{color:#ffd97a;}
+  .msg .t{font-size:17px; font-weight:700; margin-bottom:6px;}
+  .msg.ok{background:linear-gradient(180deg,#2E6B4A,#22513a);}
+  .msg.ng{background:linear-gradient(180deg,#8E2B22,#6d1f18);}
+
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:0 0 10px;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article table{border-collapse:collapse; margin:0 0 16px; font-size:14px;}
+  .article th,.article td{border:1px solid var(--line); padding:6px 14px; text-align:left;}
+  .article th{background:var(--panel); color:var(--ink);}
+  .article td.mono{font-family:ui-monospace,Consolas,monospace;}
+  .formula{background:var(--panel); border-left:4px solid var(--navy);
+    padding:12px 16px; margin:0 0 14px; font-size:15px;}
+
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px;}
+  .sitefoot a{color:var(--muted);}
+  .row .sl{flex:1 1 260px;}
+  .row:has(.sl){gap:6px 28px;}
+  #toolRate .row .sl{flex-basis:40%;}
+  .row+.row{margin-top:12px;}
+  h1{word-break:auto-phrase; text-wrap:balance;}
+  .gl{font-weight:700; font-size:14px; color:var(--ink);}
+  button.chip,button.primary{min-height:44px;}
+  .sl input[type=range]{height:36px;}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .tab,button.chip,button.primary,input[type=range]{touch-action:manipulation;}
+
+  /* 模式図 */
+  .stage{border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff;}
+  .clock{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:12px;}
+  .clock b{font-family:ui-monospace,Consolas,monospace; font-size:16px; color:var(--ink); min-width:5.2em;}
+  .clock .tr{flex:1; height:8px; border-radius:4px; background:var(--panel2); position:relative; overflow:hidden;}
+  .clock .tr i{position:absolute; left:0; top:0; bottom:0; background:var(--navy);}
+  .flow{display:flex; justify-content:center; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--ink);}
+  .flow span{border:2px solid var(--navy); border-radius:10px; padding:7px 14px; background:var(--panel);}
+  .flow span.off{border-style:dashed; border-color:#9AA6BC; color:var(--muted); background:#fff; font-weight:400;}
+  .wires{display:block; width:100%; height:40px;}
+  .svs{display:grid; gap:10px;}
+  .sv{border:2px solid var(--line); border-radius:10px; padding:10px; background:var(--panel); min-width:0;}
+  .sv .h{display:flex; justify-content:space-between; gap:6px; font-size:13.5px; font-weight:700; color:var(--ink); flex-wrap:wrap;}
+  .sv .st{font-size:12px; color:var(--muted); font-weight:400;}
+  .sv .dots{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:2px; margin:8px 0 6px; max-width:150px;}
+  .sv .dots i{aspect-ratio:1; border-radius:50%; background:#DDE3EE; max-width:12px; width:100%;}
+  .sv .dots i.on{background:var(--navy);}
+  .sv .n{font-size:12.5px; color:var(--muted);}
+  .sv .n b{font-family:ui-monospace,Consolas,monospace; color:var(--ink); font-size:14px;}
+  .sv .vb{display:none; height:70px; width:16px; margin:6px auto; border-radius:4px; background:#DDE3EE; position:relative; overflow:hidden;}
+  .sv .vb i{position:absolute; left:0; right:0; bottom:0; background:var(--navy);}
+  .tl{display:none; font-size:12px; color:var(--muted);}
+  .tight .tl{display:block; margin:8px 0 0;} .tight .svs{gap:5px;}
+  .tight .sv{padding:6px 2px; text-align:center;} .tight .sv .h{justify-content:center;}
+  .tight .sv .dots,.tight .sv .gou{display:none;} .tight .sv .vb{display:block;} .tight .sv .st{font-size:11px;}
+  .stage{scroll-margin-top:10px;}
+  .sv.full{border-color:var(--ng);} .sv.full .st{color:var(--ng); font-weight:700;}
+  .sv.down{border-color:var(--ng); border-style:dashed; background:#FBEFEE;} .sv.down .st{color:var(--ng); font-weight:700;}
+  .cht{margin-top:14px;}
+  .cht .cap{font-size:13px; color:var(--ink); font-weight:700; margin:0 0 4px;}
+  .cht .cap span{font-weight:400; color:var(--muted); margin-left:8px;}
+  .cht svg{display:block; width:100%; height:150px; touch-action:pan-y;}
+  .stt .v.bad{color:var(--ng);}
+  .rec{margin-top:16px;}
+  .scroll{overflow-x:auto;}
+  .rec table{border-collapse:collapse; width:100%; font-size:13.5px; background:#fff; margin-bottom:12px;}
+  .rec th,.rec td{border:1px solid var(--line); padding:6px 10px; text-align:right; white-space:nowrap;}
+  .rec th{background:var(--panel2); color:var(--ink);}
+  .rec th:first-child,.rec td:first-child,.rec .l{text-align:left;}
+  .rec td.bad{color:var(--ng); font-weight:700;}
+
+  /* 稼働率 */
+  .chain{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; padding:18px;}
+  .grpbox{border:2px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--panel); text-align:center;}
+  .grpbox.weak{border-color:var(--ng);}
+  .grpbox .t{font-size:13px; font-weight:700; color:var(--ink);}
+  .grpbox .us{display:flex; flex-direction:column; gap:5px; margin:8px 0;}
+  .grpbox .us i{font-style:normal; font-size:12.5px; background:#fff; border:1px solid var(--navy); border-radius:6px; padding:4px 14px;}
+  .grpbox .r{font-family:ui-monospace,Consolas,monospace; font-weight:700; color:var(--navy);}
+  .grpbox .w{font-size:12px; color:var(--ng); font-weight:700; min-height:1.6em;}
+  .chain .ar{font-size:22px; color:var(--muted);}
+  .calc{background:#fff; border:2px solid var(--gold); border-radius:12px; padding:12px 16px; margin-top:14px; font-size:14.5px; overflow-wrap:anywhere;}
+  .calc code{font-family:ui-monospace,Consolas,monospace;}
+  .note{color:var(--muted); font-size:14px !important;}
+  .src a{overflow-wrap:anywhere;}
+  .article a{color:var(--navy);}
+  @media(max-width:600px){#toolRate .row .sl{flex-basis:100%;} .chain{flex-direction:column; gap:6px;} .chain .ar{transform:rotate(90deg); line-height:1;} .grpbox .w:empty{display:none;} .article th,.article td{padding:6px 8px;} .tab{padding:11px 10px; font-size:14px;} .stage{padding:12px;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ サーバの負荷分散と冗長化</p>
+    <h1>アクセスが集中しても止まらないしくみ</h1>
+    <p class="lead">サーバの台数と振り分け方を変えて、待ち時間・エラー・故障への強さを確かめます。</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabLoad" aria-selected="true" aria-controls="toolLoad">負荷分散を試す</button>
+    <button class="tab" role="tab" id="tabFail" aria-selected="false" aria-controls="toolFail">1台止まったら</button>
+    <button class="tab" role="tab" id="tabRate" aria-selected="false" aria-controls="toolRate">稼働率を計算する</button>
+  </div>
+
+  <!-- ===== 負荷分散 ===== -->
+  <section class="tool show" id="toolLoad" role="tabpanel" aria-labelledby="tabLoad">
+    <div class="panel">
+      <h2>文化祭の整理券サイトに、申込開始と同時にアクセスが集まります。サーバを何台用意しますか</h2>
+      <div class="row">
+        <div class="sl">
+          <div class="top"><label for="aLam">1秒あたりのアクセス</label><span class="val" id="aLamV"></span></div>
+          <input type="range" id="aLam" min="5" max="60" step="1" value="18">
+        </div>
+        <div class="sl">
+          <div class="top"><label for="aC">サーバの台数</label><span class="val" id="aCV"></span></div>
+          <input type="range" id="aC" min="1" max="6" step="1" value="1">
+        </div>
+      </div>
+      <div class="row grp" role="group" aria-label="振り分け方">
+        <span class="gl">振り分け方</span>
+        <button class="chip" id="aOne" aria-pressed="true">なし（全員が1号機へ）</button>
+        <button class="chip" id="aRr" aria-pressed="false">順番に振り分ける</button>
+      </div>
+      <div class="row">
+        <button class="primary" id="aRun">60秒ぶんを試す</button>
+        <button class="chip" id="aSkip" hidden>結果まで進める</button>
+      </div>
+      <p class="hint">サーバ1台は、平均0.1秒で1件（1秒に約10件）を処理します。待てるのは1台につき50件までで、それを超えたアクセスには「混雑しています」というエラーを返します。</p>
+    </div>
+    <div class="stage" id="aStage"></div>
+    <div class="stats" id="aStats"></div>
+    <div class="msg" id="aMsg" aria-live="polite"></div>
+    <div class="panel rec">
+      <h2>記録（条件を変えて比べましょう）</h2>
+      <div class="scroll"><table id="aRec"></table></div>
+      <button class="chip" id="aClear">記録を消す</button>
+    </div>
+  </section>
+
+  <!-- ===== 故障 ===== -->
+  <section class="tool" id="toolFail" role="tabpanel" aria-labelledby="tabFail">
+    <div class="panel">
+      <h2>60秒のうち、20秒から40秒まで1号機が止まります。サイトは使い続けられるでしょうか</h2>
+      <div class="row">
+        <div class="sl">
+          <div class="top"><label for="bLam">1秒あたりのアクセス</label><span class="val" id="bLamV"></span></div>
+          <input type="range" id="bLam" min="5" max="35" step="1" value="8">
+        </div>
+        <div class="sl">
+          <div class="top"><label for="bC">サーバの台数</label><span class="val" id="bCV"></span></div>
+          <input type="range" id="bC" min="1" max="4" step="1" value="2">
+        </div>
+      </div>
+      <div class="row grp" role="group" aria-label="サーバの見張り">
+        <span class="gl">サーバの見張り</span>
+        <button class="chip" id="bNo" aria-pressed="true">なし</button>
+        <button class="chip" id="bYes" aria-pressed="false">あり（2秒ごとに確認）</button>
+      </div>
+      <div class="row">
+        <button class="primary" id="bRun">60秒ぶんを試す</button>
+        <button class="chip" id="bSkip" hidden>結果まで進める</button>
+      </div>
+      <p class="hint">アクセスは順番に振り分けます。見張りがあると、2回続けて返事がないサーバを振り分け先から外し、2回続けて返事が戻ったら元に戻します。</p>
+    </div>
+    <div class="stage" id="bStage"></div>
+    <div class="stats" id="bStats"></div>
+    <div class="msg" id="bMsg" aria-live="polite"></div>
+    <div class="panel rec">
+      <h2>記録（条件を変えて比べましょう）</h2>
+      <div class="scroll"><table id="bRec"></table></div>
+      <button class="chip" id="bClear">記録を消す</button>
+    </div>
+  </section>
+
+  <!-- ===== 稼働率 ===== -->
+  <section class="tool" id="toolRate" role="tabpanel" aria-labelledby="tabRate">
+    <div class="panel">
+      <h2>サーバとデータベースを何台にすると、1年に何時間止まるでしょうか</h2>
+      <div class="row">
+        <div class="sl">
+          <div class="top"><label for="cA">サーバ1台の稼働率</label><span class="val" id="cAV"></span></div>
+          <input type="range" id="cA" min="0" max="4" step="1" value="2">
+        </div>
+        <div class="sl">
+          <div class="top"><label for="cN">サーバの台数</label><span class="val" id="cNV"></span></div>
+          <input type="range" id="cN" min="1" max="4" step="1" value="1">
+        </div>
+        <div class="sl">
+          <div class="top"><label for="cB">データベース1台の稼働率</label><span class="val" id="cBV"></span></div>
+          <input type="range" id="cB" min="0" max="4" step="1" value="2">
+        </div>
+        <div class="sl">
+          <div class="top"><label for="cM">データベースの台数</label><span class="val" id="cMV"></span></div>
+          <input type="range" id="cM" min="1" max="3" step="1" value="1">
+        </div>
+      </div>
+      <p class="hint">サーバは1台でも動いていれば使えます。データベースも同じです。ただし、サーバとデータベースの両方がそろわないと、サイトは使えません。</p>
+    </div>
+    <div class="chain" id="cChain"></div>
+    <div class="calc" id="cCalc"></div>
+    <div class="stats" id="cStats"></div>
+    <div class="msg" id="cMsg" aria-live="polite"></div>
+  </section>
+
+  <!-- ===== 解説 ===== -->
+  <section class="article">
+    <h2>サーバにも「さばける量」がある</h2>
+    <p>Webページを見たり申し込みをしたりすると、手元の端末（クライアント）がサーバに処理を頼み、サーバが結果を返します。このように、頼む側と応える側に分かれた形を<strong>クライアント・サーバ方式</strong>といいます。</p>
+    <p>サーバも1台のコンピュータなので、一定の時間に処理できる量には限りがあります。限りを超えるアクセスが来ると、処理を待つ列が伸び、やがて受け付けられなくなります。発売開始や申込開始のように、全員が同じ時刻に動く場面で起こりやすい現象です。このとき、サーバは「一時的に処理できない」ことを表すHTTPのステータスコード <strong>503</strong>（Service Unavailable）を返すことがあります。</p>
+
+    <h2>混み具合と待ち時間</h2>
+    <p>サーバの混み具合は、<strong>使用率</strong>で表せます。</p>
+    <div class="formula">使用率 ＝ 1秒あたりに来る件数 ÷ 1秒あたりに処理できる件数</div>
+    <p>使用率が100%より低ければ列はできない、と思うかもしれません。しかし実際には、アクセスは等間隔では来ません。たまたま続けて来たときに列ができ、使用率が高いほど、その列がなくなる前に次の波が来ます。1台のサーバに不規則にアクセスが来る場合を計算すると、待ち時間は次のようになります。</p>
+    <table>
+      <tr><th>使用率</th><th>平均の待ち時間（処理1件ぶんの時間の何倍か）</th><th>1件0.1秒のとき</th></tr>
+      <tr><td>50%</td><td>1倍</td><td>0.1秒</td></tr>
+      <tr><td>80%</td><td>4倍</td><td>0.4秒</td></tr>
+      <tr><td>90%</td><td>9倍</td><td>0.9秒</td></tr>
+      <tr><td>95%</td><td>19倍</td><td>1.9秒</td></tr>
+    </table>
+    <p>使用率が50%から80%に上がると待ち時間は4倍、80%から95%に上がるとさらに5倍近くになります。待ち時間は、限界に近づくほど急に長くなるのです。だから、使用率が100%になる前に余裕を持たせておく必要があります。</p>
+    <p class="note">この表は、アクセスの間隔と1件の処理時間がどちらも不規則にばらつき、サーバが1台で、長い時間がたったあとの平均を「使用率 ÷（1 − 使用率）」で計算したものです。複数のサーバや複数のコアで1つの列を分け合う場合は、同じ使用率でも待ち時間は短くなります。上のツールは60秒だけのシミュレーションなので、結果は毎回少しずつ変わります。</p>
+
+    <h2>処理能力を増やす2つの方法</h2>
+    <table>
+      <tr><th>方法</th><th>内容</th><th>特徴</th></tr>
+      <tr><td>スケールアップ</td><td>1台を性能の高いものに替える</td><td>しくみは簡単だが、1台の性能には上限があり、その1台が止まると全体が止まる</td></tr>
+      <tr><td>スケールアウト</td><td>台数を増やす</td><td>必要に応じて増やせて故障にも強いが、振り分けるしくみが必要になる</td></tr>
+    </table>
+    <h3>台数を増やすだけでは速くならない</h3>
+    <p>「負荷分散を試す」で、振り分けを「なし」にしたまま台数を増やしてみてください。2号機以降は使われず、1号機の列は短くなりません。利用者が知っている行き先が1号機だけだからです。</p>
+    <p>そこで、入口に<strong>ロードバランサ</strong>（負荷分散装置）を置きます。利用者はロードバランサにアクセスし、ロードバランサが後ろのサーバへ仕事を振り分けます。1号機、2号機、3号機と順番に回す方法を<strong>ラウンドロビン</strong>といいます。このほか、処理中の件数が少ないサーバを選ぶ方法などもあります。このように仕事を複数のサーバに分けることを<strong>負荷分散</strong>といいます。</p>
+
+    <h2>故障しても使い続けられるようにする</h2>
+    <p>情報セキュリティの3要素の1つに<strong>可用性</strong>があります。許可された人が、必要なときにいつでも情報を使える状態を保つことです。情報を守るというと、盗まれないことや書きかえられないことを思い浮かべがちですが、使いたいときに使えることも同じように大切です。</p>
+    <p>機械はいつか故障します。そこで、同じ役割の機器を余分に用意しておくことを<strong>冗長化</strong>といいます。ただし、2台あるだけでは十分ではありません。「1台止まったら」で確かめられるように、必要なことは3つあります。</p>
+    <ul>
+      <li><strong>代わりがあること：</strong>1台しかなければ、止まっている間は全員が使えません。</li>
+      <li><strong>故障に気づくこと：</strong>気づかなければ、止まったサーバへ振り分け続け、その分がすべてエラーになります。サーバが動いているかを定期的に確かめるしくみを<strong>ヘルスチェック</strong>といいます。</li>
+      <li><strong>残りの台数で足りること：</strong>1台が止まると、その分の仕事が残りのサーバにかかります。2台とも使用率75%で動いていたら、1台になったとき150%になり、残った方もさばききれなくなります。</li>
+    </ul>
+    <p>3つ目は見落としやすい点です。ふだんの使用率が低いサーバは「むだ」に見えますが、その余裕が故障のときに役立ちます。</p>
+    <h3>確認の間隔はどう決めるか</h3>
+    <p>確認の間隔を短くすれば、早く故障に気づけます。しかし、通信の一時的な乱れを故障とまちがえて、正常なサーバを外してしまうかもしれません。そのため、1回の失敗では外さず、続けて失敗したときに外すのが一般的です。このページでは変化を見やすくするために2秒ごとにしていますが、実際のサービスでは、たとえば「30秒ごとに確認し、2回続けて失敗したら外し、5回続けて成功したら戻す」という初期設定のものがあります。</p>
+
+    <h2>稼働率の計算</h2>
+    <p>システムが使える時間の割合を<strong>稼働率</strong>といいます。稼働率99%は高く見えますが、1年は8,760時間なので、止まる時間は約88時間、つまり3日半以上になります。</p>
+    <p>どれか1台が動いていればよい並べ方（並列）では、「全部が同時に止まる確率」を1から引きます。すべてがそろわないと使えない並べ方（直列）では、稼働率をかけ合わせます。</p>
+    <div class="formula">並列（2台）＝ 1 −（1 − 稼働率）×（1 − 稼働率）<br>直列 ＝ 稼働率 × 稼働率</div>
+    <p>稼働率99%のサーバを2台並べると、1 − 0.01 × 0.01 ＝ 99.99% になります。ところが、その後ろのデータベースが稼働率99%の1台だけなら、全体は 0.9999 × 0.99 ＝ 約98.99% で、データベース1台ぶんより良くなりません。このように、そこが止まると全体が止まる場所を<strong>単一障害点</strong>といいます。冗長化は、いちばん弱いところから考えます。</p>
+    <p>この計算には、「それぞれが別々に故障する」という前提があります。同じ電源につながっていたり、同じ建物にあったりすると、停電や災害で同時に止まるので、実際の稼働率は計算より低くなります。重要なシステムで離れた場所にも機器を置くのは、このためです。</p>
+
+    <h2>負荷を減らすほかの工夫</h2>
+    <p>台数を増やすほかに、サーバに届く仕事を減らす工夫もあります。</p>
+    <ul>
+      <li><strong>キャッシュ：</strong>一度調べた結果を手元に残し、同じ問い合わせにはそれを使います。DNSのキャッシュは「<a href="/web/">Webページが表示されるまで</a>」で体験できます。</li>
+      <li><strong>CDN：</strong>画像や動画の写しを各地のサーバに置き、利用者に近い場所から届けます。</li>
+      <li><strong>順番待ち・抽選：</strong>受付時刻を分けたり、抽選にしたりして、アクセスの山そのものを低くします。技術だけでなく、受付のしかたの工夫でも負荷は減らせます。</li>
+    </ul>
+    <p>また、大量のアクセスを意図的に送りつけてサービスを使えなくする攻撃（DoS攻撃・DDoS攻撃）もあります。これも可用性をおびやかすもので、台数を増やすだけでは防ぎきれず、不正な通信を手前で止める対策が必要です。</p>
+
+    <h2>使い方</h2>
+    <ul>
+      <li><strong>負荷分散を試す：</strong>アクセスの量、サーバの台数、振り分け方を変えて「60秒ぶんを試す」を押します。結果は記録の表に残るので、条件を1つずつ変えて比べられます。</li>
+      <li><strong>1台止まったら：</strong>途中で1号機が止まる60秒間を試します。見張りの有無と、残りのサーバの余裕に注目してください。</li>
+      <li><strong>稼働率を計算する：</strong>サーバとデータベースの台数を変えて、全体の稼働率と1年に止まる時間を計算します。</li>
+    </ul>
+
+  <!-- teach:start -->
+    <h2>授業で使うときのポイント</h2>
+    <h3>ねらい</h3>
+    <p>情報システムがサービスを提供し続けるために、負荷分散と冗長化がどのように働くかを理解します。使用率と待ち時間の関係を数値で確かめ、可用性を高める方法を、費用や余裕とのかね合いも含めて説明できることを目指します。</p>
+    <h3>進め方の例（50分）</h3>
+    <ul>
+      <li>導入（5分）：「申込開始の時刻にサイトがつながらなかった経験はあるか。そのときサーバでは何が起きていたのだろう」と問いかけます。</li>
+      <li>展開1（15分）：「負荷分散を試す」で、アクセスを18件に固定し、台数だけを増やした場合と、順番に振り分けた場合を比べます。</li>
+      <li>展開2（15分）：「1台止まったら」で、アクセス8件・2台のまま見張りの有無を比べます。次にアクセスを15件に増やし、2台では足りなくなる理由を考えます。</li>
+      <li>展開3（10分）：「稼働率を計算する」でサーバだけを増やし、全体の稼働率が頭打ちになる理由を説明します。</li>
+      <li>まとめ（5分）：可用性・負荷分散・冗長化という言葉を使って、学んだことを2文でまとめます。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li><strong>使用率100%までは待たされないと考える。</strong>アクセスは等間隔に来ないので、100%より低くても列ができます。</li>
+      <li><strong>台数を増やせば自動的に速くなると考える。</strong>振り分けるしくみがなければ、増やしたサーバは使われません。</li>
+      <li><strong>冗長化とバックアップの混同。</strong>冗長化は動き続けるための備えです。まちがって消したデータを元に戻すには、別に取っておいた複製（バックアップ）が必要です。</li>
+      <li><strong>結果が毎回ちがうことへの戸惑い。</strong>乱数を使うシミュレーションなので、同じ条件でも値がばらつきます。何回か試して傾向を見ます。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>1秒に35件のアクセスが来るサイトで、1台が止まっても使い続けるには、最低何台のサーバが必要ですか。理由も説明しましょう。（1台は1秒に約10件を処理できます）</li>
+      <li>サーバを4台に増やしても、全体の稼働率がほとんど上がらないのはどんなときですか。</li>
+      <li>学校や地域のサービスで、止まると困る情報システムを1つ挙げ、どんな備えが必要か考えましょう。</li>
+    </ul>
+    <!-- teach:end -->
+  <!-- lessons:start -->
+    <h2>この教材を使う授業</h2>
+    <p><a href="/lessons/">情報Ⅰ 授業の進め方ガイド</a>では、この教材を次の授業で使います。ねらい・導入の問い・50分の流れ・確認問題をまとめています。</p>
+    <ul>
+      <li><a href="/lessons/#L36">36. 情報システムと電子タグ</a></li>
+    </ul>
+    <!-- lessons:end -->
+    <h3>出典</h3>
+    <ul class="src">
+      <li>文部科学省「高等学校学習指導要領（平成30年告示）解説 情報編」<a href="https://www.mext.go.jp/content/1407073_11_1_2.pdf">https://www.mext.go.jp/content/1407073_11_1_2.pdf</a></li>
+      <li>MDN Web Docs「503 Service Unavailable」<a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status/503">https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status/503</a></li>
+      <li>Amazon Web Services「How Elastic Load Balancing works」（ラウンドロビンと、異常なサーバの切り離し）<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html</a></li>
+      <li>Amazon Web Services「Health checks for Application Load Balancer target groups」（確認の間隔と回数の初期設定）<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html">https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html</a></li>
+      <li>Amazon Web Services「冗長性を実装した可用性」（並列の稼働率の計算）<a href="https://docs.aws.amazon.com/ja_jp/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html">https://docs.aws.amazon.com/ja_jp/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html</a></li>
+    </ul>
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データはすべて0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+/* sim:start 60秒ぶんのアクセスを1件ずつ再現する（画面には触れない） */
+const MU = 10, CAP = 50, T = 60, STEP = 0.5, CHECK = 2;   // 1台の処理能力[件/秒]、待てる件数、試す時間[秒]、記録の間隔[秒]、見張りの間隔[秒]
+const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/* o: lam=1秒あたりの件数 c=台数 rr=順番に振り分けるか fail=[止まる時刻,戻る時刻] hc=見張り seed=乱数の種 */
+function simulate(o) {
+  const r = rng(o.seed), exp = m => -Math.log(1 - r()) / m, end = o.T || T;
+  const sv = Array.from({length: o.c}, () => ({q: [], cur: null, fin: Infinity, up: true, use: true, bad: 0, good: 0, busy: 0, got: 0}));
+  const R = {came: 0, done: 0, busyErr: 0, downErr: 0, waits: 0, waitN: 0, snaps: [], out: null, back: null};
+  let next = exp(o.lam), turn = 0, snap = 0, check = CHECK / 2, fails = o.fail ? [...o.fail] : [], cap = o.cap || CAP;
+  const start = (s, t) => { if (s.cur === null && s.q.length) { s.cur = s.q.shift(); R.waits += t - s.cur; R.waitN++; s.from = t; s.fin = t + exp(MU); } };
+  for (;;) {
+    let t = next, k = 'come', w = null;
+    for (const s of sv) if (s.fin < t) { t = s.fin; k = 'fin'; w = s; }
+    if (fails.length && fails[0] < t) { t = fails[0]; k = 'fail'; }
+    if (o.hc && check < t) { t = check; k = 'check'; }
+    if (snap < t && snap <= end) { t = snap; k = 'snap'; }
+    if (t > end) break;
+    if (k === 'snap') { R.snaps.push({t: snap, q: sv.map(s => s.q.length), up: sv.map(s => s.up), use: sv.map(s => s.use), err: R.busyErr + R.downErr, done: R.done}); snap += STEP; }
+    else if (k === 'fin') { R.done++; w.busy += t - w.from; w.cur = null; w.fin = Infinity; start(w, t); }
+    else if (k === 'fail') {
+      const s = sv[0]; fails.shift();
+      if (s.up) { s.up = false; R.downErr += s.q.length + (s.cur !== null ? 1 : 0); if (s.cur !== null) s.busy += t - s.from; s.q = []; s.cur = null; s.fin = Infinity; }
+      else s.up = true;
+    }
+    else if (k === 'check') {
+      for (const s of sv) { if (s.up) { s.good++; s.bad = 0; } else { s.bad++; s.good = 0; }
+        if (s.use && s.bad >= 2) { s.use = false; R.out = t; } else if (!s.use && s.good >= 2) { s.use = true; R.back = t; } }
+      check += CHECK;
+    }
+    else {
+      R.came++; next = t + exp(o.lam); let s = null;
+      if (!o.rr) s = sv[0]; else for (let i = 0; i < o.c; i++) { const x = sv[turn]; turn = (turn + 1) % o.c; if (x.use) { s = x; break; } }
+      if (!s || !s.up) R.downErr++;
+      else if (s.cur !== null && s.q.length >= cap) R.busyErr++;
+      else { s.got++; s.q.push(t); start(s, t); }
+    }
+  }
+  for (const s of sv) if (s.cur !== null) s.busy += end - s.from;
+  R.left = sv.reduce((a, s) => a + s.q.length + (s.cur !== null ? 1 : 0), 0);
+  R.use = sv.map(s => s.busy / end); R.got = sv.map(s => s.got);
+  R.wait = R.waitN ? R.waits / R.waitN : 0; R.err = R.busyErr + R.downErr; R.errRate = R.came ? R.err / R.came : 0;
+  return R;
+}
+/* sim:end */
+
+const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const newSeed = () => Math.random() * 2 ** 31 | 0;
+
+/* ===== タブ ===== */
+const TABS = [['tabLoad', 'toolLoad'], ['tabFail', 'toolFail'], ['tabRate', 'toolRate']];
+const openTab = (tid, focus) => { TABS.forEach(([t, p]) => { const on = t === tid; $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; $(p).classList.toggle('show', on); }); if (focus) $(tid).focus(); views.forEach(v => v.draw()); };
+TABS.forEach(([t], i) => {
+  $(t).addEventListener('click', () => openTab(t));
+  $(t).addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); openTab(TABS[(i + d + TABS.length) % TABS.length][0], true); } });
+});
+
+/* ===== 模式図とグラフ（2つのタブで共通） ===== */
+function makeView(p, conf) {
+  const st = $(p + 'Stage'), v = {i: 0, R: null, raf: 0};
+  let O = null;
+  v.build = o => {
+    O = o;
+    st.innerHTML = `<div class="clock"><b></b><div class="tr"><i style="width:0"></i></div></div>
+      <div class="flow"><span>利用者（1秒に${o.lam}件）</span></div>
+      <svg class="wires" style="height:22px" aria-hidden="true"><line x1="50%" y1="0" x2="50%" y2="22" stroke="#2F5496" stroke-width="4"/></svg>
+      <div class="flow">${o.rr ? '<span>ロードバランサ（振り分け）</span>' : '<span class="off">振り分けなし</span>'}</div>
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="svs" style="grid-template-columns:repeat(${o.c},minmax(0,1fr))">${Array.from({length: o.c}, (_, i) => `<div class="sv"><div class="h"><span>${i + 1}<span class="gou">号機</span></span><span class="st"></span></div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(CAP)}</div><div class="vb" aria-hidden="true"><i></i></div><div class="n"><span class="gou">待ち </span><b>0</b><span class="gou">件</span></div></div>`).join('')}</div>
+      <p class="tl">上の数字は何号機か、下の数字は待っている件数です。</p>
+      <div class="cht"><p class="cap">待っている件数の合計<span></span></p><svg role="img" aria-label="待っている件数の合計の変化"></svg></div>`;
+    v.i = 0; v.R = null; v.draw();
+  };
+  const wires = () => {   // 入口から各サーバへの線。太い線ほど多く流れる
+    const s = st.querySelectorAll('.wires')[1], w = s.clientWidth; if (!w) return;
+    const sn = v.R && v.R.snaps[v.i], on = i => O.rr ? (!sn || sn.use[i]) : i === 0;
+    s.innerHTML = Array.from({length: O.c}, (_, i) => { const x = w * (i + .5) / O.c, dead = sn && !sn.up[i]; return `<line x1="${w / 2}" y1="0" x2="${x}" y2="40" stroke="${on(i) ? dead ? '#C00000' : '#2F5496' : '#C9D2E0'}" stroke-width="${on(i) ? O.rr ? 3 : 5 : 1.5}" ${on(i) ? '' : 'stroke-dasharray="4 4"'}/>`; }).join('');
+  };
+  const chart = hover => {
+    const s = st.querySelector('.cht svg'), w = s.clientWidth, h = 150; if (!w) return;
+    const L = 36, B = 22, tp = O.fail ? 24 : 10, X = t => L + (w - L - 10) * t / T, sn = v.R ? v.R.snaps : [], tot = sn.map(a => a.q.reduce((x, y) => x + y, 0));
+    const top = Math.max(10, ...tot), mx = [10, 20, 50, 100, 150, 200, 300].find(a => a >= top), Y = n => h - B - (h - B - tp) * n / mx;
+    s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const tx = (x, y, t, a = 'middle', c = '#5B6472') => `<text x="${x}" y="${y}" font-size="12" fill="${c}" text-anchor="${a}">${t}</text>`;
+    let g = O.fail ? `<rect x="${X(O.fail[0])}" y="${tp}" width="${X(O.fail[1]) - X(O.fail[0])}" height="${h - B - tp}" fill="#FBEFEE"/>${tx((X(O.fail[0]) + X(O.fail[1])) / 2, tp - 7, '1号機が停止中', 'middle', '#C00000')}` : '';
+    for (const n of [0, mx / 2, mx]) g += `<line x1="${L}" x2="${w - 10}" y1="${Y(n)}" y2="${Y(n)}" stroke="${n ? '#E7ECF5' : '#9AA6BC'}"/>${tx(L - 6, Y(n) + 4, n, 'end')}`;
+    for (const t of [0, 20, 40, 60]) g += tx(X(t), h - 5, t + '秒', t === 60 ? 'end' : 'middle');
+    if (v.R) {
+      const n = v.i + 1; g += `<polyline fill="none" stroke="#2F5496" stroke-width="2" stroke-linejoin="round" points="${tot.slice(0, n).map((q, i) => X(sn[i].t).toFixed(1) + ',' + Y(q).toFixed(1)).join(' ')}"/>`;
+      const j = hover == null ? v.i : Math.min(v.i, hover); g += `<circle cx="${X(sn[j].t)}" cy="${Y(tot[j])}" r="4.5" fill="#2F5496" stroke="#fff" stroke-width="2"/>`;
+      if (hover != null) g += `<line x1="${X(sn[j].t)}" x2="${X(sn[j].t)}" y1="${tp}" y2="${h - B}" stroke="#9AA6BC" stroke-dasharray="3 3"/>`;
+      st.querySelector('.cht .cap span').textContent = `${sn[j].t.toFixed(1)}秒の時点で ${tot[j]}件`;
+    } else st.querySelector('.cht .cap span').textContent = '';
+    s.innerHTML = g;
+    s.onpointermove = s.onpointerdown = e => { if (!v.R) return; const b = s.getBoundingClientRect(); chart(Math.max(0, Math.min(sn.length - 1, Math.round((e.clientX - b.left - L) / (w - L - 10) * T / STEP)))); };
+    s.onpointerleave = () => v.R && chart();
+  };
+  v.draw = () => {
+    if (!O || !st.clientWidth) return;
+    st.classList.toggle('tight', st.clientWidth / O.c < 105);
+    const sn = v.R && v.R.snaps[v.i], t = sn ? sn.t : 0;
+    st.querySelector('.clock b').textContent = t.toFixed(1) + '秒'; st.querySelector('.clock i').style.width = t / T * 100 + '%';
+    st.querySelectorAll('.sv').forEach((e, i) => {
+      const q = sn ? sn.q[i] : 0, up = !sn || sn.up[i], use = !sn || sn.use[i];
+      e.classList.toggle('down', !up); e.classList.toggle('full', up && q >= CAP * .9);
+      e.querySelector('.st').textContent = !up ? use ? '停止' : st.classList.contains('tight') ? '切り離し' : '停止（切り離し済み）' : !use ? st.classList.contains('tight') ? '確認中' : '復帰の確認中' : q >= CAP * .9 ? '満員' : '';
+      e.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', j < q)); e.querySelector('.n b').textContent = q; e.querySelector('.vb i').style.height = q / CAP * 100 + '%';
+    });
+    wires(); chart();
+  };
+  v.play = (R, done) => {
+    cancelAnimationFrame(v.raf); v.R = R; const last = R.snaps.length - 1, run = $(p + 'Run'), skip = $(p + 'Skip');
+    const end = () => { cancelAnimationFrame(v.raf); v.i = last; v.draw(); run.disabled = false; skip.hidden = true; done(); };
+    if (still) return end();
+    if (st.getBoundingClientRect().top > innerHeight * .45) st.scrollIntoView({behavior: 'smooth', block: 'start'});
+    run.disabled = true; skip.hidden = false; skip.onclick = end; let t0 = null;
+    const f = now => { t0 ??= now; const i = Math.floor((now - t0) / 1000 * 10 / STEP); if (i >= last) return end(); if (i !== v.i) { v.i = i; v.draw(); } v.raf = requestAnimationFrame(f); };
+    v.i = 0; v.draw(); v.raf = requestAnimationFrame(f);
+  };
+  v.stop = () => { cancelAnimationFrame(v.raf); $(p + 'Run').disabled = false; $(p + 'Skip').hidden = true; };
+  return v;
+}
+const views = [makeView('a'), makeView('b')], [VA, VB] = views;
+new ResizeObserver(() => views.forEach(v => v.draw())).observe(document.querySelector('.wrap'));
+
+const stat = (id, L) => $(id).innerHTML = L.map(([k, v, c]) => `<div class="stt"><div class="k">${k}</div><div class="v ${c || ''}">${v}</div></div>`).join('');
+const say = (id, cls, t, b) => { $(id).className = 'msg ' + cls; $(id).innerHTML = `<div class="t">${t}</div>${b}`; };
+const EMPTY = [['来たアクセス', '–'], ['平均の待ち時間', '–'], ['エラーの割合', '–'], ['いちばん忙しいサーバの使用率', '–']];
+const table = (id, head, rows) => $(id).innerHTML = `<tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>` + (rows.length ? rows.map(r => `<tr>${r.map(([t, c]) => `<td class="${c || ''}">${t}</td>`).join('')}</tr>`).join('') : `<tr><td class="l" colspan="${head.length}">まだ記録がありません。</td></tr>`);
+
+/* ===== 負荷分散を試す ===== */
+let aRR = false, aRows = [];
+const aHead = ['回', 'アクセス', '台数', '振り分け', '平均の待ち', 'エラー', '最大の使用率'];
+const aOpt = () => ({lam: +$('aLam').value, c: +$('aC').value, rr: aRR});
+function aReset() {
+  const o = aOpt(); VA.stop(); $('aLamV').textContent = o.lam + ' 件'; $('aCV').textContent = o.c + ' 台';
+  $('aOne').setAttribute('aria-pressed', String(!aRR)); $('aRr').setAttribute('aria-pressed', String(aRR));
+  VA.build(o); stat('aStats', EMPTY);
+  const u = o.lam / (MU * (o.rr ? o.c : 1));
+  say('aMsg', '', '予想してみましょう', `${o.rr ? `${o.c}台で分けるので、1台に来るのは1秒に約${(o.lam / o.c).toFixed(1)}件です。` : `1号機に、1秒に${o.lam}件が来ます。`}1台が処理できるのは1秒に約10件なので、計算上の使用率は <b>${pct(u)}</b> です。待ち時間はどうなるでしょうか。`);
+}
+function aDone(o, R) {
+  const mu = Math.max(...R.use), u = o.lam / (MU * (o.rr ? o.c : 1)), bad = R.errRate >= .01;
+  stat('aStats', [['来たアクセス', R.came + '件'], ['平均の待ち時間', R.wait.toFixed(2) + '秒', 'gold'], ['エラーの割合', pct(R.errRate, 1), bad ? 'bad' : ''], ['いちばん忙しいサーバの使用率', pct(mu)]]);
+  aRows.push([[aRows.length + 1], [o.lam + '件/秒'], [o.c + '台'], [o.rr ? '順番に' : 'なし', 'l'], [R.wait.toFixed(2) + '秒'], [pct(R.errRate, 1), bad ? 'bad' : ''], [pct(mu)]]); table('aRec', aHead, aRows);
+  if (!o.rr && o.c > 1) say('aMsg', u >= .8 ? 'ng' : '', '増やしたサーバが使われていません', `全員が1号機に並んだままで、2号機から${o.c}号機は仕事をしていません。台数を増やすだけでなく、<b>振り分けるしくみ</b>が必要です。`);
+  else if (u >= 1) say('aMsg', 'ng', bad ? '処理が追いつかず、エラーになりました' : '処理が追いついていません', `計算上の使用率は ${pct(u)} です。処理できる量いっぱい、またはそれ以上に来るので、列が伸びていきます。${bad ? `${R.busyErr}件が「混雑しています」で断られました。` : '時間がたつと、エラーが出はじめます。'}`);
+  else if (u >= .8) say('aMsg', '', '処理は追いついていますが、余裕がありません', `計算上の使用率は ${pct(u)} です。100%より低くても、アクセスがたまたま続くと列ができ、待ち時間が長くなります。<b>もう一度試すと、結果が変わる</b>ことも確かめましょう。`);
+  else say('aMsg', 'ok', '余裕を持って処理できています', `計算上の使用率は ${pct(u)} です。待ち時間は平均 ${R.wait.toFixed(2)}秒でした。${o.c > 1 ? 'では、台数をどこまで減らせるでしょうか。' : 'アクセスを増やすと、どこから急に長くなるでしょうか。'}`);
+}
+$('aLam').oninput = $('aC').oninput = aReset;
+$('aOne').onclick = () => { aRR = false; aReset(); }; $('aRr').onclick = () => { aRR = true; aReset(); };
+$('aRun').onclick = () => { const o = aOpt(); VA.build(o); const R = simulate({...o, seed: newSeed()}); VA.play(R, () => aDone(o, R)); };
+$('aClear').onclick = () => { aRows = []; table('aRec', aHead, aRows); };
+
+/* ===== 1台止まったら ===== */
+let bHC = false, bRows = [];
+const bHead = ['回', 'アクセス', '台数', '見張り', '平均の待ち', '停止によるエラー', '混雑によるエラー'];
+const bOpt = () => ({lam: +$('bLam').value, c: +$('bC').value, rr: true, hc: bHC, fail: [20, 40]});
+function bReset() {
+  const o = bOpt(); VB.stop(); $('bLamV').textContent = o.lam + ' 件'; $('bCV').textContent = o.c + ' 台';
+  $('bNo').setAttribute('aria-pressed', String(!bHC)); $('bYes').setAttribute('aria-pressed', String(bHC));
+  VB.build(o); stat('bStats', [['来たアクセス', '–'], ['停止によるエラー', '–'], ['混雑によるエラー', '–'], ['平均の待ち時間', '–']]);
+  say('bMsg', '', '予想してみましょう', `ふだんの使用率は、1台あたり <b>${pct(o.lam / (MU * o.c))}</b> です。${o.c > 1 ? `1台が止まり、残り${o.c - 1}台で全部を受け持つと <b>${pct(o.lam / (MU * (o.c - 1)))}</b> になります。` : '代わりのサーバはありません。'}`);
+}
+function bDone(o, R) {
+  const rest = o.c > 1 ? o.lam / (MU * (o.c - 1)) : Infinity, all = o.lam / (MU * o.c);
+  stat('bStats', [['来たアクセス', R.came + '件'], ['停止によるエラー', R.downErr + '件', R.downErr ? 'bad' : ''], ['混雑によるエラー', R.busyErr + '件', R.busyErr ? 'bad' : ''], ['平均の待ち時間', R.wait.toFixed(2) + '秒', 'gold']]);
+  bRows.push([[bRows.length + 1], [o.lam + '件/秒'], [o.c + '台'], [o.hc ? 'あり' : 'なし', 'l'], [R.wait.toFixed(2) + '秒'], [R.downErr + '件', R.downErr ? 'bad' : ''], [R.busyErr + '件', R.busyErr ? 'bad' : '']]); table('bRec', bHead, bRows);
+  if (o.c === 1) say('bMsg', 'ng', '止まっている間、だれも使えませんでした', `サーバが1台しかないので、故障がそのままサービスの停止になります。${o.hc ? '見張りがあっても、代わりがなければ助かりません。' : ''}台数を2台にして、もう一度試しましょう。`);
+  else if (all >= 1) say('bMsg', 'ng', '故障の前から、処理が追いついていません', `ふだんの使用率が ${pct(all)} です。まず、ふだんのアクセスを処理できる台数にしましょう。`);
+  else if (!o.hc) say('bMsg', 'ng', '止まったサーバへ、振り分け続けています', `故障に気づくしくみがないので、停止中の20秒間は、アクセスの${o.c}件に1件がエラーになります。<b>見張りを「あり」にする</b>と、どうなるでしょうか。`);
+  else if (rest >= 1) say('bMsg', 'ng', '残りのサーバの処理が追いつきませんでした', `止まったサーバは ${R.out}秒の時点で切り離せました。しかし、残りの${o.c - 1}台の使用率が <b>${pct(rest)}</b> になり、列が伸びました。冗長化には、<b>1台減っても足りる余裕</b>が必要です。`);
+  else say('bMsg', 'ok', '1台が止まっても、使い続けられました', `${R.out}秒の時点で1号機を切り離し、残りの${o.c - 1}台（使用率 ${pct(rest)}）で処理を続けました。エラーは、故障に気づくまでの数秒間に来た分などの${R.downErr}件です。${R.back ? `直ったあと、${R.back}秒の時点で元に戻しています。` : ''}`);
+}
+$('bLam').oninput = $('bC').oninput = bReset;
+$('bNo').onclick = () => { bHC = false; bReset(); }; $('bYes').onclick = () => { bHC = true; bReset(); };
+$('bRun').onclick = () => { const o = bOpt(); VB.build(o); const R = simulate({...o, seed: newSeed()}); VB.play(R, () => bDone(o, R)); };
+$('bClear').onclick = () => { bRows = []; table('bRec', bHead, bRows); };
+
+/* ===== 稼働率 ===== */
+const RATE = [.9, .95, .99, .995, .999], rate = v => +(v * 100).toFixed(1) + '%', fine = v => { const s = (v * 100).toFixed(6).replace(/0+$/, '').replace(/\.$/, ''); return s + '%'; };
+const down = a => { const h = (1 - a) * 8760; return h >= 48 ? `約${(h / 24).toFixed(1)}日` : h >= 1 ? `約${h.toFixed(1)}時間` : h * 60 >= 1 ? `約${(h * 60).toFixed(1)}分` : `約${(h * 3600).toFixed(1)}秒`; };
+function cDraw() {
+  const a = RATE[+$('cA').value], n = +$('cN').value, b = RATE[+$('cB').value], m = +$('cM').value, A = 1 - (1 - a) ** n, B = 1 - (1 - b) ** m, S = A * B;
+  $('cAV').textContent = rate(a); $('cNV').textContent = n + ' 台'; $('cBV').textContent = rate(b); $('cMV').textContent = m + ' 台';
+  const box = (t, k, r, w) => `<div class="grpbox ${w ? 'weak' : ''}"><div class="t">${t}</div><div class="us">${`<i>${t}</i>`.repeat(k)}</div><div class="r">${fine(r)}</div><div class="w">${w ? '止まると全体が止まる' : ''}</div></div>`;
+  $('cChain').innerHTML = `<b>利用者</b><span class="ar">→</span>${box('サーバ', n, A, n === 1)}<span class="ar">→</span>${box('データベース', m, B, m === 1)}`;
+  const par = (x, k, r) => k === 1 ? `<code>${x}</code>` : `<code>1 −（1 − ${x}）<sup>${k}</sup> ＝ ${+r.toFixed(12)}</code>`;
+  $('cCalc').innerHTML = `サーバ全体：${par(a, n, A)}<br>データベース全体：${par(b, m, B)}<br>システム全体：<code>${+A.toFixed(12)} × ${+B.toFixed(12)} ＝ ${+S.toFixed(8)}</code>`;
+  stat('cStats', [['全体の稼働率', fine(+S.toFixed(8)), 'gold'], ['1年に止まる時間', down(S)], ['サーバが原因の分', down(A)], ['データベースが原因の分', down(B)]]);
+  const dA = 1 - A, dB = 1 - B;
+  if (n === 1 && m === 1) say('cMsg', '', 'どちらも1台だけです', `どちらか一方が止まると、サイトは使えません。サーバだけを増やすと、全体の稼働率はどこまで上がるでしょうか。`);
+  else if (n > 1 && m === 1) say('cMsg', 'ng', 'データベースが単一障害点です', `サーバを${n}台にしても、全体の稼働率はデータベースの ${rate(b)} を超えられません。<b>いちばん弱いところ</b>から増やす必要があります。`);
+  else if (n === 1) say('cMsg', 'ng', 'サーバが単一障害点です', `データベースを${m}台にしても、全体の稼働率はサーバの ${rate(a)} を超えられません。`);
+  else say('cMsg', 'ok', '1台ずつ止まっても、使い続けられます', `1年に止まる時間は ${down(S)} です。${dA > dB * 1.01 ? 'サーバが原因の分の方が大きいので、次に増やすならサーバです。' : dB > dA * 1.01 ? 'データベースが原因の分の方が大きいので、次に増やすならデータベースです。' : 'サーバが原因の分とデータベースが原因の分は、同じくらいです。'}これは、別々に故障すると考えたときの計算です。`);
+}
+['cA', 'cN', 'cB', 'cM'].forEach(i => $(i).oninput = cDraw);
+
+table('aRec', aHead, aRows); table('bRec', bHead, bRows); aReset(); bReset(); cDraw(); openTab('tabLoad');
+}
+</script>
+</body>
+</html>

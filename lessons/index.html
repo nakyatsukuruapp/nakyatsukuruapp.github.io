@@ -227,6 +227,7 @@
     <a href="/webapi/">WebAPIを体験しよう</a>
     <a href="/mail/">電子メールのしくみ</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/server/">負荷分散と冗長化</a>
     <a href="/sheet/">表計算のしくみ</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
@@ -575,6 +576,7 @@ const L=[
  flow:[[15,'紙のやり取りと電子的なやり取りを比べ、データベースでつながる情報システムの利点を確かめる。',['sysflow','電子的なやり取り']],
   [15,'バーコードとRFIDで読み取りを比べる。',['rfid','バーコードとくらべる']],
   [15,'たくさんのタグを読み分けるしくみを確かめる。',['rfid','読み分けのしくみ']]],
+ rel:['server'],
  sum:'情報システムは、データを集め、蓄え、つなげて活用するしくみ。データの入り口（バーコード・RFIDなど）も進化している。',
  q:[['RFIDがバーコードより一度にたくさん読める理由は何か。','光ではなく電波で読むので、見えない位置にあっても、複数のタグを順番を分けて読み取れるから。'],
     ['POSシステムで集めたデータは、どのように活用されるか。','売れた商品・時間・数を記録し、在庫管理や仕入れ、売れ筋の分析に使われる。']]},
@@ -639,7 +641,7 @@ const NAMES={bits:'データはすべて0と1',datasize:'データ量の計算',
   charcode:'文字コード',image:'画像のデジタル化',color:'色の表し方',vector:'ラスタとベクタ',compress:'データ圧縮',jpeg:'JPEGのくり返し保存',design:'情報デザイン',
   dataviz:'データの分析',html:'HTMLとCSS',mail:'電子メールのしくみ',computer:'コンピュータのしくみ',logic:'論理回路',numerr:'数の表し方と計算の誤差',
   sensor:'計測と制御',algorithm:'アルゴリズム',program:'プログラム表記を動かす',simulation:'シミュレーション',network:'ネットワークのしくみ',lan:'LAN環境構築シミュレーター',web:'Webページが表示されるまで',
-  sysflow:'情報システムとデータの流れ',rfid:'RFID（電子タグ）',sql:'データベースとSQL',sheet:'表計算のしくみ',textmining:'テキストマイニング',parity:'パリティマジック',qr:'QRコードとバーコード',charref:'文字参照を変換しよう',webapi:'WebAPIを体験しよう',apps:'サンプルアプリ集'};
+  sysflow:'情報システムとデータの流れ',server:'アクセスが集中しても止まらないしくみ',rfid:'RFID（電子タグ）',sql:'データベースとSQL',sheet:'表計算のしくみ',textmining:'テキストマイニング',parity:'パリティマジック',qr:'QRコードとバーコード',charref:'文字参照を変換しよう',webapi:'WebAPIを体験しよう',apps:'サンプルアプリ集'};
 L.forEach((l,i)=>{ l.no=i+1; l.id='L'+String(i+1).padStart(2,'0');
   l.tools=[...new Set([...l.flow.filter(f=>f[2]).map(f=>f[2][0]),...(l.rel||[])])]; // rel: 時間配分に入れない関連教材
   l.text=[l.t,l.go,l.hook,l.sum,...l.flow.map(f=>f[1]+(f[2]?NAMES[f[2][0]]+(f[2][1]||''):'')),...l.q.flat()].join(' ').toLowerCase(); });

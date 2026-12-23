@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>アクセスが集中しても止まらないしくみ（負荷分散・冗長化・稼働率）｜joholab（情報ラボ）</title>
+<title>アクセスが集中しても止まらない仕組み（負荷分散・冗長化・稼働率）｜joholab（情報ラボ）</title>
 <meta name="description" content="サーバの台数と振り分け方を変えて、アクセスが集中したときの待ち時間とエラー、1台が故障したときの動き、稼働率の計算を体験できる無料ツール。負荷分散・冗長化・可用性を学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/server/">
-<meta property="og:title" content="アクセスが集中しても止まらないしくみ｜joholab（情報ラボ）">
+<meta property="og:title" content="アクセスが集中しても止まらない仕組み｜joholab（情報ラボ）">
 <meta property="og:description" content="サーバの負荷分散と冗長化を、台数を変えて確かめる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/server/">
@@ -139,9 +139,6 @@
 
   /* 3Dの図 */
   .seg{display:flex; gap:8px; margin-bottom:10px;}
-  .d3 canvas{display:block; width:100%; height:430px; border-radius:10px; background:linear-gradient(#EAF0FA,#D3DEF0); touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
-  .d3 canvas:active{cursor:grabbing;}
-  .d3b{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;} .d3b .chip{min-width:44px; padding-left:10px; padding-right:10px;}
   .info{margin:10px 0 0; font-size:14.5px; min-height:4.8em;} .info p{margin:0;} .info b{color:var(--ink);} .info .good{color:#2E7D32;} .info .bad{color:var(--ng);}
   .tapb{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px;} .tapb .gl{flex-basis:100%; font-size:13px;} .tapb .chip.off{background:#FBEFEE; color:var(--ng); border:1px dashed var(--ng);}
   [hidden]{display:none !important;}
@@ -162,7 +159,26 @@
   .src a{overflow-wrap:anywhere;}
   .article a{color:var(--navy);}
   .d2 .chain{border:0; padding:4px;}
-  @media(max-width:600px){.d3 canvas{height:330px;} #toolRate .row .sl{flex-basis:100%;} .chain{flex-direction:column; gap:6px;} .chain .ar{transform:rotate(90deg); line-height:1;} .grpbox .w:empty{display:none;} .article th,.article td{padding:6px 8px;} .tab{padding:11px 10px; font-size:14px;} .stage{padding:12px;}}
+  @media(max-width:600px){#toolRate .row .sl{flex-basis:100%;} .chain{flex-direction:column; gap:6px;} .chain .ar{transform:rotate(90deg); line-height:1;} .grpbox .w:empty{display:none;} .article th,.article td{padding:6px 8px;} .tab{padding:11px 10px; font-size:14px;} .stage{padding:12px;}}
+  /* 触れる3Dの図鑑 */
+  .zk{display:grid; grid-template-columns:minmax(0,1fr) 320px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin:16px 0 26px;}
+  .zkv{position:relative; background:#DAD8D4; height:600px; overflow:hidden;}
+  .zkv canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;} .zkv canvas:active{cursor:grabbing;}
+  .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
+  .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
+  .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
+  .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
+  .zkp{padding:14px 16px; font-size:14.5px; line-height:1.75; max-height:600px; overflow-y:auto;} .zkp p{margin:0 0 10px;} .zkp ul{list-style:none; margin:0; padding:0;} .zkp li{margin:0;}
+  .zks{display:block; width:100%; min-height:46px; border:0; border-radius:10px; background:#17181C; color:#fff; font-size:15px; font-weight:700; cursor:pointer; margin:0 0 12px;} .zkc{font-size:12.5px; color:var(--muted); font-weight:700;}
+  .zki{display:flex; align-items:center; gap:8px; width:100%; min-height:50px; border:0; border-bottom:1px solid var(--line); background:none; text-align:left; cursor:pointer; color:var(--ink); padding:7px 2px; font:inherit;} .zki:hover{background:var(--panel);} .zki i{flex:none; width:24px; height:24px; font-size:13px; margin:0;} .zki span{flex:1; min-width:0;} .zki b{display:block; line-height:1.4;} .zki small{display:block; color:var(--muted); font-size:12.5px; line-height:1.45;} .zki em{color:var(--muted); font-style:normal;}
+  .zkl{border:0; background:none; color:var(--navy); font:700 14px/1 inherit; font-family:inherit; min-height:40px; padding:0; cursor:pointer;} .zkd{display:flex; align-items:center; gap:6px; font-size:19px; color:var(--ink);} .zkd i{width:28px; height:28px; font-size:15px;} .zk1{font-weight:700; color:var(--navy);}
+  .zkm{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;} .zkq{font-size:17px; font-weight:800; color:var(--ink); line-height:1.5;} .zko{display:grid; gap:8px;} .zko .chip{border-radius:10px; text-align:left; white-space:normal;} .zko .hit{background:#E6F4EA; border-color:#2E7D32; color:#1B5E20; opacity:1;} .zkr{margin-top:12px;} .zkr.ok b{color:#2E7D32;} .zkr.ng b{color:var(--ng,#C00000);} .zkn{padding:120px 20px 20px;}
+  @media(max-width:860px){.zk{grid-template-columns:minmax(0,1fr);} .zkv{height:480px;} .zkp{max-height:none;} .zkh{left:14px; top:10px;}}
+  @media(max-width:480px){.zkh p:not(.zkt){display:none;} .zkb{gap:5px;} .zkb button{padding:0 10px;} .zkv{height:500px;} .tg{font-size:11px; padding:3px 7px 3px 4px;} .tg i{width:16px; height:16px; font-size:10px;}}
+  .d3 .zkv{height:470px; border-radius:12px;} .d3 .tg i{width:auto; min-width:18px; padding:0 3px; border-radius:9px;}
+  @media(max-width:600px){.d3 .zkv{height:400px;} .d3 .zkb{gap:4px; left:8px; bottom:8px; flex-wrap:nowrap;} .d3 .zkb button{min-width:36px; padding:0 8px; font-size:13px;}}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;}}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
 </head>
@@ -170,9 +186,11 @@
 <div class="wrap">
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ サーバの負荷分散と冗長化</p>
-    <h1>アクセスが集中しても止まらないしくみ</h1>
+    <h1>アクセスが集中しても止まらない仕組み</h1>
     <p class="lead">3Dの図を回しながら、サーバの台数と振り分け方を変えて、待ち時間・エラー・故障への強さを確かめます。</p>
   </header>
+
+  <section class="zk" id="zk" aria-label="3D図鑑"></section>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabLoad" aria-selected="true" aria-controls="toolLoad">負荷分散を試す</button>
@@ -200,7 +218,7 @@
         <button class="chip" id="aRr" aria-pressed="false">順番に振り分ける</button>
       </div>
       <div class="row">
-        <button class="primary" id="aRun">60秒ぶんを試す</button>
+        <button class="primary" id="aRun">60秒分を試す</button>
         <button class="chip" id="aSkip" hidden>結果まで進める</button>
       </div>
       <p class="hint">サーバ1台は、平均0.1秒で1件（1秒に約10件）を処理します。待てるのは1台につき50件までで、それを超えたアクセスには「混雑しています」というエラーを返します。</p>
@@ -235,7 +253,7 @@
         <button class="chip" id="bYes" aria-pressed="false">あり（2秒ごとに確認）</button>
       </div>
       <div class="row">
-        <button class="primary" id="bRun">60秒ぶんを試す</button>
+        <button class="primary" id="bRun">60秒分を試す</button>
         <button class="chip" id="bSkip" hidden>結果まで進める</button>
       </div>
       <p class="hint">アクセスは順番に振り分けます。見張りがあると、2回続けて返事がないサーバを振り分け先から外し、2回続けて返事が戻ったら元に戻します。</p>
@@ -296,56 +314,56 @@
     <div class="formula">使用率 ＝ 1秒あたりに来る件数 ÷ 1秒あたりに処理できる件数</div>
     <p>使用率が100%より低ければ列はできない、と思うかもしれません。しかし実際には、アクセスは等間隔では来ません。たまたま続けて来たときに列ができ、使用率が高いほど、その列がなくなる前に次の波が来ます。1台のサーバに不規則にアクセスが来る場合を計算すると、待ち時間は次のようになります。</p>
     <table>
-      <tr><th>使用率</th><th>平均の待ち時間（処理1件ぶんの時間の何倍か）</th><th>1件0.1秒のとき</th></tr>
+      <tr><th>使用率</th><th>平均の待ち時間（処理1件分の時間の何倍か）</th><th>1件0.1秒のとき</th></tr>
       <tr><td>50%</td><td>1倍</td><td>0.1秒</td></tr>
       <tr><td>80%</td><td>4倍</td><td>0.4秒</td></tr>
       <tr><td>90%</td><td>9倍</td><td>0.9秒</td></tr>
       <tr><td>95%</td><td>19倍</td><td>1.9秒</td></tr>
     </table>
-    <p>使用率が50%から80%に上がると待ち時間は4倍、80%から95%に上がるとさらに5倍近くになります。待ち時間は、限界に近づくほど急に長くなるのです。だから、使用率が100%になる前に余裕を持たせておく必要があります。</p>
+    <p>使用率が50%から80%に上がると待ち時間は4倍、80%から95%に上がると更に5倍近くになります。待ち時間は、限界に近付くほど急に長くなるのです。だから、使用率が100%になる前に余裕を持たせておく必要があります。</p>
     <p class="note">この表は、アクセスの間隔と1件の処理時間がどちらも不規則にばらつき、サーバが1台で、長い時間がたったあとの平均を「使用率 ÷（1 − 使用率）」で計算したものです。複数のサーバや複数のコアで1つの列を分け合う場合は、同じ使用率でも待ち時間は短くなります。上のツールは60秒だけのシミュレーションなので、結果は毎回少しずつ変わります。</p>
 
     <h2>処理能力を増やす2つの方法</h2>
     <table>
       <tr><th>方法</th><th>内容</th><th>特徴</th></tr>
-      <tr><td>スケールアップ</td><td>1台を性能の高いものに替える</td><td>しくみは簡単だが、1台の性能には上限があり、その1台が止まると全体が止まる</td></tr>
-      <tr><td>スケールアウト</td><td>台数を増やす</td><td>必要に応じて増やせて故障にも強いが、振り分けるしくみが必要になる</td></tr>
+      <tr><td>スケールアップ</td><td>1台を性能の高いものに替える</td><td>仕組みは簡単だが、1台の性能には上限があり、その1台が止まると全体が止まる</td></tr>
+      <tr><td>スケールアウト</td><td>台数を増やす</td><td>必要に応じて増やせて故障にも強いが、振り分ける仕組みが必要になる</td></tr>
     </table>
     <h3>台数を増やすだけでは速くならない</h3>
     <p>「負荷分散を試す」で、振り分けを「なし」にしたまま台数を増やしてみてください。2号機以降は使われず、1号機の列は短くなりません。利用者が知っている行き先が1号機だけだからです。</p>
-    <p>そこで、入口に<strong>ロードバランサ</strong>（負荷分散装置）を置きます。利用者はロードバランサにアクセスし、ロードバランサが後ろのサーバへ仕事を振り分けます。1号機、2号機、3号機と順番に回す方法を<strong>ラウンドロビン</strong>といいます。このほか、処理中の件数が少ないサーバを選ぶ方法などもあります。このように仕事を複数のサーバに分けることを<strong>負荷分散</strong>といいます。</p>
+    <p>そこで、入口に<strong>ロードバランサ</strong>（負荷分散装置）を置きます。利用者はロードバランサにアクセスし、ロードバランサが後ろのサーバへ仕事を振り分けます。1号機、2号機、3号機と順番に回す方法を<strong>ラウンドロビン</strong>といいます。この他、処理中の件数が少ないサーバを選ぶ方法などもあります。このように仕事を複数のサーバに分けることを<strong>負荷分散</strong>といいます。</p>
 
     <h2>故障しても使い続けられるようにする</h2>
-    <p>情報セキュリティの3要素の1つに<strong>可用性</strong>があります。許可された人が、必要なときにいつでも情報を使える状態を保つことです。情報を守るというと、盗まれないことや書きかえられないことを思い浮かべがちですが、使いたいときに使えることも同じように大切です。</p>
+    <p>情報セキュリティの3要素の1つに<strong>可用性</strong>があります。許可された人が、必要なときにいつでも情報を使える状態を保つことです。情報を守るというと、盗まれないことや書き換えられないことを思い浮かべがちですが、使いたいときに使えることも同じように大切です。</p>
     <p>機械はいつか故障します。そこで、同じ役割の機器を余分に用意しておくことを<strong>冗長化</strong>といいます。ただし、2台あるだけでは十分ではありません。「1台止まったら」で確かめられるように、必要なことは3つあります。</p>
     <ul>
       <li><strong>代わりがあること：</strong>1台しかなければ、止まっている間は全員が使えません。</li>
-      <li><strong>故障に気づくこと：</strong>気づかなければ、止まったサーバへ振り分け続け、その分がすべてエラーになります。サーバが動いているかを定期的に確かめるしくみを<strong>ヘルスチェック</strong>といいます。</li>
+      <li><strong>故障に気付くこと：</strong>気付かなければ、止まったサーバへ振り分け続け、その分が全てエラーになります。サーバが動いているかを定期的に確かめる仕組みを<strong>ヘルスチェック</strong>といいます。</li>
       <li><strong>残りの台数で足りること：</strong>1台が止まると、その分の仕事が残りのサーバにかかります。2台とも使用率75%で動いていたら、1台になったとき150%になり、残った方もさばききれなくなります。</li>
     </ul>
-    <p>3つ目は見落としやすい点です。ふだんの使用率が低いサーバは「むだ」に見えますが、その余裕が故障のときに役立ちます。</p>
+    <p>3つ目は見落としやすい点です。普段の使用率が低いサーバは「無駄」に見えますが、その余裕が故障のときに役立ちます。</p>
     <h3>確認の間隔はどう決めるか</h3>
-    <p>確認の間隔を短くすれば、早く故障に気づけます。しかし、通信の一時的な乱れを故障とまちがえて、正常なサーバを外してしまうかもしれません。そのため、1回の失敗では外さず、続けて失敗したときに外すのが一般的です。このページでは変化を見やすくするために2秒ごとにしていますが、実際のサービスでは、たとえば「30秒ごとに確認し、2回続けて失敗したら外し、5回続けて成功したら戻す」という初期設定のものがあります。</p>
+    <p>確認の間隔を短くすれば、早く故障に気付けます。しかし、通信の一時的な乱れを故障と間違えて、正常なサーバを外してしまうかもしれません。そのため、1回の失敗では外さず、続けて失敗したときに外すのが一般的です。このページでは変化を見やすくするために2秒ごとにしていますが、実際のサービスでは、例えば「30秒ごとに確認し、2回続けて失敗したら外し、5回続けて成功したら戻す」という初期設定のものがあります。</p>
 
     <h2>稼働率の計算</h2>
     <p>システムが使える時間の割合を<strong>稼働率</strong>といいます。稼働率99%は高く見えますが、1年は8,760時間なので、止まる時間は約88時間、つまり3日半以上になります。</p>
-    <p>どれか1台が動いていればよい並べ方（並列）では、「全部が同時に止まる確率」を1から引きます。すべてがそろわないと使えない並べ方（直列）では、稼働率をかけ合わせます。</p>
+    <p>どれか1台が動いていればよい並べ方（並列）では、「全部が同時に止まる確率」を1から引きます。全てがそろわないと使えない並べ方（直列）では、稼働率をかけ合わせます。</p>
     <div class="formula">並列（2台）＝ 1 −（1 − 稼働率）×（1 − 稼働率）<br>直列 ＝ 稼働率 × 稼働率</div>
-    <p>稼働率99%のサーバを2台並べると、1 − 0.01 × 0.01 ＝ 99.99% になります。ところが、その後ろのデータベースが稼働率99%の1台だけなら、全体は 0.9999 × 0.99 ＝ 約98.99% で、データベース1台ぶんより良くなりません。このように、そこが止まると全体が止まる場所を<strong>単一障害点</strong>といいます。冗長化は、いちばん弱いところから考えます。</p>
+    <p>稼働率99%のサーバを2台並べると、1 − 0.01 × 0.01 ＝ 99.99% になります。ところが、その後ろのデータベースが稼働率99%の1台だけなら、全体は 0.9999 × 0.99 ＝ 約98.99% で、データベース1台分より良くなりません。このように、そこが止まると全体が止まる場所を<strong>単一障害点</strong>といいます。冗長化は、一番弱いところから考えます。</p>
     <p>この計算には、「それぞれが別々に故障する」という前提があります。同じ電源につながっていたり、同じ建物にあったりすると、停電や災害で同時に止まるので、実際の稼働率は計算より低くなります。重要なシステムで離れた場所にも機器を置くのは、このためです。</p>
 
-    <h2>負荷を減らすほかの工夫</h2>
-    <p>台数を増やすほかに、サーバに届く仕事を減らす工夫もあります。</p>
+    <h2>負荷を減らす他の工夫</h2>
+    <p>台数を増やす他に、サーバに届く仕事を減らす工夫もあります。</p>
     <ul>
       <li><strong>キャッシュ：</strong>一度調べた結果を手元に残し、同じ問い合わせにはそれを使います。DNSのキャッシュは「<a href="/web/">Webページが表示されるまで</a>」で体験できます。</li>
       <li><strong>CDN：</strong>画像や動画の写しを各地のサーバに置き、利用者に近い場所から届けます。</li>
-      <li><strong>順番待ち・抽選：</strong>受付時刻を分けたり、抽選にしたりして、アクセスの山そのものを低くします。技術だけでなく、受付のしかたの工夫でも負荷は減らせます。</li>
+      <li><strong>順番待ち・抽選：</strong>受付時刻を分けたり、抽選にしたりして、アクセスの山そのものを低くします。技術だけでなく、受付の仕方の工夫でも負荷は減らせます。</li>
     </ul>
     <p>また、大量のアクセスを意図的に送りつけてサービスを使えなくする攻撃（DoS攻撃・DDoS攻撃）もあります。これも可用性をおびやかすもので、台数を増やすだけでは防ぎきれず、不正な通信を手前で止める対策が必要です。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>負荷分散を試す：</strong>アクセスの量、サーバの台数、振り分け方を変えて「60秒ぶんを試す」を押します。結果は記録の表に残るので、条件を1つずつ変えて比べられます。</li>
+      <li><strong>負荷分散を試す：</strong>アクセスの量、サーバの台数、振り分け方を変えて「60秒分を試す」を押します。結果は記録の表に残るので、条件を1つずつ変えて比べられます。</li>
       <li><strong>1台止まったら：</strong>途中で1号機が止まる60秒間を試します。見張りの有無と、残りのサーバの余裕に注目してください。試したあとに時刻のつまみを動かすと、止まった瞬間などを見直せます。</li>
       <li><strong>稼働率を計算する：</strong>サーバとデータベースの台数を変えて、全体の稼働率と1年に止まる時間を計算します。3Dの図のサーバやデータベースを押すと止まり、サイトが使えるかどうかを試せます。</li>
       <li><strong>3Dの図：</strong>横になぞる（パソコンではドラッグする）と回り、サーバなどを押すと説明が出ます。2本の指か「＋」「－」で大きさを変えられます。「平面の図」に切り替えると、同じ内容を数字で読めます。</li>
@@ -366,9 +384,9 @@
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>使用率100%までは待たされないと考える。</strong>アクセスは等間隔に来ないので、100%より低くても列ができます。</li>
-      <li><strong>台数を増やせば自動的に速くなると考える。</strong>振り分けるしくみがなければ、増やしたサーバは使われません。</li>
-      <li><strong>冗長化とバックアップの混同。</strong>冗長化は動き続けるための備えです。まちがって消したデータを元に戻すには、別に取っておいた複製（バックアップ）が必要です。</li>
-      <li><strong>結果が毎回ちがうことへの戸惑い。</strong>乱数を使うシミュレーションなので、同じ条件でも値がばらつきます。何回か試して傾向を見ます。</li>
+      <li><strong>台数を増やせば自動的に速くなると考える。</strong>振り分ける仕組みがなければ、増やしたサーバは使われません。</li>
+      <li><strong>冗長化とバックアップの混同。</strong>冗長化は動き続けるための備えです。間違って消したデータを元に戻すには、別に取っておいた複製（バックアップ）が必要です。</li>
+      <li><strong>結果が毎回違うことへの戸惑い。</strong>乱数を使うシミュレーションなので、同じ条件でも値がばらつきます。何回か試して傾向を見ます。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -411,24 +429,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -441,12 +459,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -457,7 +475,7 @@
 <script>
 {
 const $ = id => document.getElementById(id);
-/* sim:start 60秒ぶんのアクセスを1件ずつ再現する（画面には触れない） */
+/* sim:start 60秒分のアクセスを1件ずつ再現する（画面には触れない） */
 const MU = 10, CAP = 50, T = 60, STEP = 0.5, CHECK = 2;   // 1台の処理能力[件/秒]、待てる件数、試す時間[秒]、記録の間隔[秒]、見張りの間隔[秒]
 const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 /* o: lam=1秒あたりの件数 c=台数 rr=順番に振り分けるか fail=[止まる時刻,戻る時刻] hc=見張り seed=乱数の種 */
@@ -514,108 +532,198 @@ TABS.forEach(([t], i) => {
   $(t).addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); openTab(TABS[(i + d + TABS.length) % TABS.length][0], true); } });
 });
 
-/* ===== 3Dの図（外部の部品なし。箱・円柱・玉の位置を計算し、奥から順に塗る） ===== */
-const ink = (c, k) => `rgb(${[1, 3, 5].map(i => { const v = parseInt(c.slice(i, i + 2), 16); return Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1)); }).join()})`;
-/* conf: name=図の説明 yaw,pitch=最初の向き box=[x0,x1,h,z0,z1]を返す関数 scene=部品を置く関数 live=動き続けるか tap=部品が押されたとき */
-function make3D(host, conf) {
-  host.innerHTML = `<canvas tabindex="0" role="img" aria-label="${conf.name}"></canvas>
-    <div class="d3b" role="group" aria-label="3Dの図の向き"><button class="chip" data-k="l" aria-label="左へ回す">←</button><button class="chip" data-k="r" aria-label="右へ回す">→</button><button class="chip" data-k="+" aria-label="大きくする">＋</button><button class="chip" data-k="-" aria-label="小さくする">－</button><button class="chip" data-k="t">上から見る</button></div>`;
-  const cv = host.querySelector('canvas'), cx = cv.getContext('2d'), topB = host.querySelector('[data-k=t]');
-  const home = () => cv.clientWidth < 480 ? conf.yaw * .35 : conf.yaw;
-  const cam = {yaw: null, pitch: conf.pitch, zoom: 1}, goal = {yaw: 0, pitch: conf.pitch, zoom: 1};
-  let W = 0, H = 0, raf = 0, seen = true, objs = [], flat = [], tags = [], S = 1, ox = 0, oy = 0, sy = 0, cyw = 1, sp = 0, cp = 1, D = 40;
-  const view = (x, y, z) => { const a = x * cyw - z * sy, b = x * sy + z * cyw, d = y * sp + b * cp, k = D / (D - d); return [a * k, -(y * cp - b * sp) * k, d, k]; };
-  const P = (x, y, z) => { const v = view(x, y, z); return [ox + v[0] * S, oy + v[1] * S, v[2], v[3] * S]; };
-  const path = L => { const p = new Path2D(); L.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
-  const facing = L => { let a = 0; for (let i = 0; i < L.length; i++) { const p = L[i], q = L[(i + 1) % L.length]; a += p[0] * q[1] - q[0] * p[1]; } return a > 0; };
-  const fill = (L, c, line) => { const p = path(L); cx.fillStyle = c; cx.fill(p); if (line) { cx.strokeStyle = line; cx.lineWidth = 1; cx.stroke(p); } return p; };
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直すときは全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round) {
+  const K = 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) return null;
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
   const g = {
-    P, sel: null,
-    /* 床の上の四角。x,zは中心 */
-    pad(x, z, w, d, c, line, id) { flat.push(() => { const p = fill([P(x - w / 2, 0, z - d / 2), P(x + w / 2, 0, z - d / 2), P(x + w / 2, 0, z + d / 2), P(x - w / 2, 0, z + d / 2)], c, line); if (id) objs.push({d: -1e9, id, hits: [p], draw() {}}); }); },
-    ring(x, z, r, c, w = 3) { flat.push(() => { cx.beginPath(); for (let i = 0; i <= 36; i++) { const a = i / 18 * Math.PI, q = P(x + r * Math.cos(a), 0, z + r * Math.sin(a)); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); } cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); }); },
-    strip(x1, z1, x2, z2, w, c, dash) { flat.push(() => { const n = dash ? Math.max(2, Math.round(Math.hypot(x2 - x1, z2 - z1) / .5)) : 1, l = Math.hypot(x2 - x1, z2 - z1) || 1, nx = -(z2 - z1) / l * w / 2, nz = (x2 - x1) / l * w / 2;
-      for (let i = 0; i < n; i++) { const a = i / n, b = dash ? a + .55 / n : 1, X = t => x1 + (x2 - x1) * t, Z = t => z1 + (z2 - z1) * t; fill([P(X(a) + nx, 0, Z(a) + nz), P(X(b) + nx, 0, Z(b) + nz), P(X(b) - nx, 0, Z(b) - nz), P(X(a) - nx, 0, Z(a) - nz)], c); } }); },
-    /* 箱。face は正面（手前）に模様を描く関数 */
-    box(x, z, w, d, h, c, id, face) {
-      g.pad(x + .12, z - .1, w + .3, d + .3, 'rgba(31,45,77,.13)');
-      const a = x - w / 2, b = x + w / 2, e = z - d / 2, f = z + d / 2, v = (i, j, k) => P(i, j, k);
-      objs.push({d: view(x, h / 2, z)[2], id, hits: [], draw() {
-        const F = [[[v(a, h, f), v(b, h, f), v(b, 0, f), v(a, 0, f)], 1, 1], [[v(b, h, e), v(a, h, e), v(a, 0, e), v(b, 0, e)], .7], [[v(b, h, f), v(b, h, e), v(b, 0, e), v(b, 0, f)], .78], [[v(a, h, e), v(a, h, f), v(a, 0, f), v(a, 0, e)], .86], [[v(a, h, e), v(b, h, e), v(b, h, f), v(a, h, f)], 1.28]];
-        for (const [L, k, front] of F) if (facing(L)) { this.hits.push(fill(L, ink(c, k), ink(c, k * .82))); if (front && face) face((u, t) => P(a + (b - a) * u, h * (1 - t), f)); }
-        if (g.sel === id && id) { cx.strokeStyle = '#C49A2B'; cx.lineWidth = 3; for (const [L] of F) if (facing(L)) cx.stroke(path(L)); }
-      }});
-    },
-    cyl(x, z, r, h, c, id, bands) {
-      g.pad(x + .12, z - .1, r * 1.9, r * 1.9, 'rgba(31,45,77,.13)');
-      const N = 28, q = (i, y) => P(x + r * Math.cos(i / N * 2 * Math.PI), y, z + r * Math.sin(i / N * 2 * Math.PI)), rim = y => Array.from({length: N}, (_, i) => q(i, y));
-      objs.push({d: view(x, h / 2, z)[2], id, hits: [], draw() {
-        for (let i = 0; i < N; i++) { const L = [q(i + 1, h), q(i, h), q(i, 0), q(i + 1, 0)]; if (!facing(L)) continue; const k = .8 + .28 * Math.sin((i + .5) / N * 2 * Math.PI + .5), s = ink(c, k); this.hits.push(fill(L, s, s));
-          for (let b = 1; b < bands; b++) { const y = h * b / bands, m = q(i + 1, y), n = q(i, y); cx.beginPath(); cx.moveTo(m[0], m[1]); cx.lineTo(n[0], n[1]); cx.strokeStyle = 'rgba(255,255,255,.65)'; cx.lineWidth = 2; cx.stroke(); } }
-        this.hits.push(fill(rim(h), ink(c, 1.35), ink(c, .9)));
-        if (g.sel === id && id) { cx.strokeStyle = '#C49A2B'; cx.lineWidth = 3; cx.stroke(path(rim(h))); cx.stroke(path(rim(0))); }
-      }});
-    },
-    ball(x, y, z, r, c) { const p = P(x, y, z), R = Math.max(1.6, r * p[3]); objs.push({d: p[2], draw() { cx.beginPath(); cx.arc(p[0], p[1], R, 0, 7); cx.fillStyle = c; cx.fill(); if (R > 2.4) { cx.beginPath(); cx.arc(p[0] - R * .3, p[1] - R * .35, R * .32, 0, 7); cx.fillStyle = 'rgba(255,255,255,.6)'; cx.fill(); } }}); },
-    puff(x, y, z, r, a) { const p = P(x, y, z); objs.push({d: p[2] + 1, draw() { cx.beginPath(); cx.arc(p[0], p[1], r * p[3], 0, 7); cx.fillStyle = `rgba(110,114,124,${a})`; cx.fill(); }}); },
-    /* 人の駒 */
-    pawn(x, z, c, id) { const b = P(x, 0, z), n = P(x, .62, z), h = P(x, .78, z), u = b[3]; objs.push({d: b[2], id, hits: [], draw() {
-      const p = new Path2D(); p.moveTo(b[0] - .24 * u, b[1]); p.quadraticCurveTo(b[0] - .16 * u, n[1], n[0], n[1]); p.quadraticCurveTo(b[0] + .16 * u, n[1], b[0] + .24 * u, b[1]); p.ellipse(b[0], b[1], .24 * u, Math.max(.05, .24 * sp) * u, 0, 0, Math.PI); cx.fillStyle = c; cx.fill(p); this.hits.push(p);
-      const q = new Path2D(); q.arc(h[0], h[1], .19 * u, 0, 7); cx.fillStyle = ink(c, 1.25); cx.fill(q); this.hits.push(q); }}); },
-    tag(x, y, z, t, c = '#1F2D4D', bg = 'rgba(255,255,255,.92)', id) { tags.push({p: P(x, y, z), t, c, bg, id}); },
-    line(L, c, w = 1.5) { cx.beginPath(); L.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); },
-    quad(L, c) { fill(L, c); }
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    ball: (x, y, z, R, c, e) => put(0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
   };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
   const paint = now => {
-    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w) return;
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-    W = w; H = h; cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
-    sy = Math.sin(cam.yaw); cyw = Math.cos(cam.yaw); sp = Math.sin(cam.pitch); cp = Math.cos(cam.pitch);
-    const [x0, x1, hh, z0, z1] = conf.box(), M = .3; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;   // どの向きでも全体が入る大きさにする
-    for (const x of [x0 - M, x1 + M]) for (const y of [0, hh]) for (const z of [z0 - M, z1 + M]) { const v = view(x, y, z); a = Math.min(a, v[0]); b = Math.max(b, v[0]); c = Math.min(c, v[1]); d = Math.max(d, v[1]); }
-    S = Math.min((w - 16) / (b - a), (h - 34) / (d - c)) * cam.zoom; ox = w / 2 - (a + b) / 2 * S; oy = h / 2 + 8 - (c + d) / 2 * S;
-    objs = []; flat = []; tags = []; conf.scene(g, now, w);
-    fill([P(x0 - M, 0, z0 - M), P(x1 + M, 0, z0 - M), P(x1 + M, 0, z1 + M), P(x0 - M, 0, z1 + M)], '#FBFCFE', '#C3CEE2');
-    flat.forEach(f => f()); objs.sort((p, q) => p.d - q.d); objs.forEach(o => o.draw());
-    cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    for (const t of tags) { const L = t.t.split('\n'); cx.font = `700 ${w < 480 ? 11.5 : 13}px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif`; const m = Math.max(...L.map(s => cx.measureText(s).width)) + 10, q = L.length * 15 + 4, X = Math.max(m / 2 + 1, Math.min(w - m / 2 - 1, t.p[0])), Y = Math.max(q / 2 + 1, Math.min(h - q / 2 - 1, t.p[1] - q / 2)); const p = new Path2D(); p.roundRect ? p.roundRect(X - m / 2, Y - q / 2, m, q, 6) : p.rect(X - m / 2, Y - q / 2, m, q); cx.fillStyle = t.bg; cx.fill(p); cx.fillStyle = t.c; L.forEach((s, i) => cx.fillText(s, X, Y + (i - (L.length - 1) / 2) * 15)); if (t.id) objs.push({id: t.id, hits: [p]}); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label();
   };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = []; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls; if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; let x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - h; for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      y = Math.max(2, y); done.push([x, y, w, h]); e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
   const loop = now => {
-    raf = 0; if (!seen || !cv.clientWidth) return;
-    if (cam.yaw === null) { goal.yaw = home(); cam.yaw = goal.yaw + (still ? 0 : .7); }
-    let move = false; for (const k of ['yaw', 'pitch', 'zoom']) { const e = goal[k] - cam[k]; if (still || Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * .16; move = true; } }
-    paint(now); if (move || (!still && conf.live())) kick();
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
   };
   const kick = () => { raf ||= requestAnimationFrame(loop); };
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv);
-  const lim = () => { goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch)); goal.zoom = Math.max(.6, Math.min(3, goal.zoom)); topB.textContent = goal.pitch > 1.2 ? '元の向き' : '上から見る'; kick(); };
-  const act = { l: () => goal.yaw += .5, r: () => goal.yaw -= .5, '+': () => goal.zoom *= 1.3, '-': () => goal.zoom /= 1.3, t: () => { if (goal.pitch > 1.2) { goal.pitch = conf.pitch; goal.yaw = home(); goal.zoom = 1; } else { goal.pitch = 1.45; goal.yaw = 0; } } };
-  host.querySelectorAll('.d3b button').forEach(b => b.onclick = () => { act[b.dataset.k](); lim(); });
-  cv.onkeydown = e => { const k = {ArrowLeft: 'l', ArrowRight: 'r', '+': '+', '-': '-'}[e.key]; if (k) act[k](); else if (e.key === 'ArrowUp') goal.pitch += .15; else if (e.key === 'ArrowDown') goal.pitch -= .15; else return; e.preventDefault(); lim(); };
-  /* 横になぞると回る。スマホでは縦のスクロールを残す。2本指で大きさを変える */
-  const pts = new Map(); let far = 0, pinch = 0;
-  cv.onpointerdown = e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pinch = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); };
-  cv.onpointermove = e => {
-    const o = pts.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size > 1) { const [p, q] = [...pts.values()], n = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) goal.zoom = cam.zoom = Math.max(.6, Math.min(3, goal.zoom * n / pinch)); pinch = n; far = 99; }
-    else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { goal.yaw = cam.yaw = cam.yaw - dx * .009; if (e.pointerType === 'mouse') { goal.pitch = cam.pitch = Math.max(.12, Math.min(1.5, cam.pitch + dy * .006)); } } }
-    lim();
-  };
-  const up = e => { pts.delete(e.pointerId); pinch = 0; };
-  cv.onpointercancel = cv.onlostpointercapture = up;
-  cv.onpointerup = e => {
-    const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap) return;
-    const b = cv.getBoundingClientRect(), r = cv.width / b.width, X = (e.clientX - b.left) * r, Y = (e.clientY - b.top) * r; cx.save(); cx.lineWidth = 12;
-    const hit = [...objs].reverse().find(o => o.id && o.hits.some(p => cx.isPointInPath(p, X, Y))) || [...objs].reverse().find(o => o.id && o.hits.some(p => cx.isPointInStroke(p, X, Y))); cx.restore();
-    g.sel = hit ? hit.id : null; conf.tap(g.sel); kick();
-  };
-  return {kick, g};
-}
-/* サーバの箱の正面。段と、動作中を表すランプ */
-const rack = (g, on, busy, now) => m => {
-  for (let i = 0; i < 6; i++) { const a = .07 + i * .15; g.quad([m(.1, a), m(.9, a), m(.9, a + .1), m(.1, a + .1)], on ? '#1D2A47' : '#6A6F7A'); const lit = !on ? '#C00000' : busy > i / 6 ? (Math.floor(now / 160 + i * 1.7) % 3 ? '#8BE08F' : '#3F8F4A') : '#4B7F55'; g.quad([m(.16, a + .035), m(.26, a + .035), m(.26, a + .07), m(.16, a + .07)], lit); g.quad([m(.36, a + .045), m(.82, a + .045), m(.82, a + .06), m(.36, a + .06)], on ? '#4A5F8E' : '#858A94'); }
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* ----- 模型の部品。g.in(...) の中で使う。o は「開き具合」0〜1、t は時刻[ミリ秒] ----- */
+const INK = '#23283A', WHT = '#F4F2EE', GRY = '#C9C7C3', DRK = '#4A5063';
+const toy = {
+  tile(g, w, d, c, r = .38) { const h = .16, e = {r: .05}; g.box(0, 0, 0, w - 2 * r, h, d, c, e); g.box(0, 0, 0, w, h, d - 2 * r, c, e); for (const x of [-1, 1]) for (const z of [-1, 1]) g.cyl(x * (w / 2 - r), 0, z * (d / 2 - r), r, h, c, e); },
+  road(g, a, b, w = .95) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), y = Math.atan2(b[0] - a[0], b[1] - a[1]); g.in((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, () => { g.box(0, 0, 0, w, .06, l + w * .5, '#6B6F7B', {r: .03}); const n = Math.max(1, Math.floor(l / .8)); for (let i = 0; i < n; i++) g.box(0, .06, (i - (n - 1) / 2) * .8, .07, .012, .36, '#F1EFEA', {r: .005}); }, {ry: y}); },
+  man(g, x, z, c, s = 1, e = {}) { g.in(x, e.y || 0, z, () => { g.cyl(0, 0, 0, .25, .62, c, {r: .12, t: .62}); g.ball(0, .8, 0, .2, '#F3C9A5'); g.cyl(0, .85, 0, .208, .19, e.hair || '#3A2E2A', {r: .1}); }, {s, ry: e.ry}); },
+  phone(g, x, z, c, e = {}) { g.in(x, e.y || 0, z, () => { g.box(0, 0, 0, .56, 1.04, .1, INK, {r: .05}); g.box(0, .08, .045, .48, .88, .03, WHT, {r: .01, g: .25}); g.box(0, .74, .062, .4, .14, .02, c, {r: .01, g: .3}); g.box(-.06, .56, .062, .28, .06, .02, GRY, {r: .01}); g.box(-.02, .44, .062, .36, .06, .02, GRY, {r: .01}); g.box(0, .17, .062, .34, .15, .02, c, {r: .01, g: .3}); }, {rx: e.rx ?? -.18, ry: e.ry, s: e.s}); },
+  pc(g, x, z, c, e = {}) { g.in(x, e.y || 0, z, () => { g.cyl(0, 0, 0, .36, .06, GRY); g.box(0, .04, -.03, .12, .36, .08, GRY); g.box(0, .32, 0, 1.3, .84, .1, INK, {r: .05}); g.box(0, .38, .045, 1.18, .72, .03, e.screen || '#EAF1FF', {r: .01, g: .3}); g.box(-.2, .84, .062, .6, .1, .02, c, {r: .01, g: .3}); for (let i = 0; i < 3; i++) g.box(-.1, .68 - i * .12, .062, .8 - i * .15, .05, .02, '#B9C3D6', {r: .01}); g.box(0, 0, .62, 1.05, .07, .36, WHT, {r: .03}); for (let i = 0; i < 3; i++) g.box(0, .07, .52 + i * .1, .92, .02, .07, GRY, {r: .01}); }, {ry: e.ry, s: e.s}); },
+  /* 棚型のサーバ。o で扉が開き、中の板が出る */
+  rack(g, o, t, e = {}) { const w = 1.35, h = 2.3, d = 1.15, B = e.off ? '#A9A8A6' : WHT, k = .09; g.box(0, 0, -d / 2 + k / 2, w, h, k, B); g.box(-w / 2 + k / 2, 0, 0, k, h, d, B); g.box(w / 2 - k / 2, 0, 0, k, h, d, B); g.box(0, 0, 0, w, k * 1.6, d, B); g.box(0, h - k * 1.6, 0, w, k * 1.6, d, B);
+    for (let i = 0; i < 5; i++) { const y = .24 + i * .385, u = Math.max(0, Math.min(1, o * 1.6 - i * .12)), c = e.off ? '#6E6F75' : '#343B55'; g.in(0, y, u * (.62 - i * .1), () => { g.box(0, 0, 0, w - .24, .27, d - .22, c, {r: .03}); const on = !e.off && (Math.floor(t / 180 + i * 1.7) % 3 || !t); g.box(-.42, .1, d / 2 - .1, .1, .08, .04, e.off ? '#D8352A' : on ? '#59E38A' : '#2E7A4C', {r: .02, g: .9}); for (let j = 0; j < 5; j++) g.box(-.14 + j * .13, .08, d / 2 - .1, .07, .12, .03, '#7C86A6', {r: .01}); if (o > .3) { g.box(-.25, .27, .1, .34, .05, .34, '#2FA36B', {r: .01}); g.box(-.25, .3, .1, .18, .05, .18, '#C9CDD8', {r: .01}); for (let j = 0; j < 3; j++) g.box(.1 + j * .13, .27, .1, .05, .1, .5, '#E9B53A', {r: .01}); } }); }
+    if (o > .01) g.in(-w / 2, 0, d / 2, () => g.box(w / 2, .02, .03, w, h - .04, .06, e.c || '#3E7BFA', {r: .03}), {ry: -o * 1.95}); },
+  /* 円柱を重ねたデータベース。o でふたが上がり、中の表が見える */
+  db(g, o, c, e = {}) { for (let i = 0; i < 3; i++) { const y = i * .52 + (i === 2 ? o * .75 : 0); g.cyl(0, y, 0, .82, .44, e.off ? '#A9A8A6' : WHT, {r: .07}); g.cyl(0, y + .4, 0, .78, .13, e.off ? '#85868C' : c, {r: .04}); } if (o > .05) for (let i = 0; i < 4; i++) g.in(-.33 + i * .22, 1.02, 0, () => { g.box(0, 0, 0, .05, .62 * o, .8, '#FFFDF6', {r: .01}); g.box(.03, .42 * o, 0, .02, .1 * o, .8, c, {r: .005}); }); },
+  /* 振り分け装置。a は針の向き */
+  lb(g, a, o = 0) { g.cyl(0, 0, 0, .95, .34, WHT, {r: .1}); g.cyl(0, .3, 0, .78, .1, '#5B3FA8', {r: .04}); g.in(0, .4, 0, () => { g.box(.32, .05, 0, 1.1, .16, .26, '#F5B82E', {r: .05}); for (const s of [1, -1]) g.box(.86, .05, .13 * s, .42, .16, .2, '#F5B82E', {r: .05, ry: .8 * s}); g.cyl(0, 0, 0, .26, .5 + o * .35, INK, {r: .1}); g.ball(0, .56 + o * .35, 0, .14, '#59E38A', {g: .7}); }, {ry: a}); },
+  smoke(g, x, y, z, t) { for (let i = 0; i < 4; i++) { const p = (t / 2400 + i / 4) % 1; g.ball(x + Math.sin(p * 5 + i) * .2, y + p * 1.3, z, (.1 + p * .26) * (1 - p * .5), '#8D8C8B'); } },
+  /* 道にそって動く玉。L は [x,y,z] の並び、p は 0〜1 */
+  along(L, p) { const d = L.slice(1).map((q, i) => Math.hypot(...q.map((v, j) => v - L[i][j]))), s = d.reduce((a, b) => a + b, 0); let r = Math.max(0, Math.min(1, p)) * s, i = 0; while (i < d.length - 1 && r > d[i]) r -= d[i++]; return L[i].map((v, j) => v + (L[i + 1][j] - v) * r / (d[i] || 1)); },
+  flow(g, L, t, n, c, sp = 4200, r = .15) { if (t) for (let i = 0; i < n; i++) { const p = (t / sp + i / n) % 1, q = toy.along(L, p); g.ball(q[0], q[1] + .2 + Math.abs(Math.sin(p * 26)) * .05, q[2], r, c); } }
 };
-const smoke = (g, x, z, h, now) => { for (let i = 0; i < 4; i++) { const p = (now / 2200 + i / 4) % 1; g.puff(x + Math.sin(p * 5 + i) * .18, h + p * 1.1, z, .14 + p * .3, .42 * (1 - p)); } };
+/* ----- 図鑑の画面。host に3Dの地図と一覧を作る -----
+   conf: title sub name yaw yawS pitch items[{id,name,one,text,c,x,z,w,d,h,draw(g,o,t),link}] back(g,t,see) story{btn,steps} */
+function zukan(host, conf) {
+  const I = conf.items, esc = s => s; let sel = null, story = null, pop = {}, op = {}; I.forEach(i => { pop[i.id] = 1; op[i.id] = 0; });
+  host.innerHTML = `<div class="zkv"><canvas tabindex="0" role="img" aria-label="${conf.name}。同じ説明は一覧のボタンから読めます"></canvas><div class="tags"></div><div class="zkh"><p class="zkt">${conf.title}</p><p>${conf.sub || '模型を押すと、近付いて中が見えます。横になぞると回ります。'}</p></div>
+    <div class="zkb" role="group" aria-label="3Dの図の向き"><button type="button" aria-label="左へ回す">←</button><button type="button" aria-label="右へ回す">→</button><button type="button" aria-label="大きくする">＋</button><button type="button" aria-label="小さくする">－</button><button type="button">上から</button><button type="button">戻す</button></div></div><div class="zkp" aria-live="polite"></div>`;
+  const pn = host.querySelector('.zkp'), vis = i => !story || story.see.includes(i.id);
+  let last = 0;
+  const box = i => [i.x - (i.w || 2.6) / 2, i.x + (i.w || 2.6) / 2, i.h || 2.2, i.z - (i.d || 2.6) / 2, i.z + (i.d || 2.6) / 2];
+  const all = () => I.filter(vis).map(box);
+  const E = J3D(host.querySelector('canvas'), {bg: conf.bg, yaw: conf.yaw ?? .55, yawS: conf.yawS, pitch: conf.pitch ?? .72, tags: host.querySelector('.tags'), box: all, pad: s => s ? [.17, .03, .14, .03] : [.15, .03, .1, .03], live: () => !E.still, tap: id => pick(id),
+    scene(g, now) {
+      const dt = Math.min(60, now - last), s = E && E.still; last = now; const t = s ? 0 : now, go = (v, to, k) => s ? to : Math.abs(to - v) < .004 ? to : v + (to - v) * Math.min(1, dt / k);
+      conf.back && conf.back(g, t, id => pop[id] > .6);
+      I.forEach((i, n) => { pop[i.id] = go(pop[i.id], vis(i) ? 1 : 0, 170); op[i.id] = go(op[i.id], sel === i.id ? 1 : 0, 260); const p = pop[i.id]; if (p < .02) return;
+        g.in(i.x, 0, i.z, () => { toy.tile(g, i.w || 2.6, i.d || 2.6, i.c); g.in(0, .16, 0, () => i.draw(g, op[i.id], t)); g.hit(i.id, 0, 0, 0, i.w || 2.6, (i.h || 2.2), i.d || 2.6); if (!sel) g.tag(i.id, i.tx || 0, (i.h || 2.2) + .12, i.tz || 0, `<i style="background:${i.c}">${n + 1}</i>${i.name}`); }, {s: p}); });
+    }});
+  if (!E) { host.querySelector('.zkv').innerHTML = '<p class="zkn">このブラウザでは3Dの図を表示できません。説明は、一覧から読めます。</p>'; }
+  const eng = E || {aim() {}, reset() {}, kick() {}, turn() {}, size() {}, top() {}};
+  const row = (i, n) => `<li><button type="button" class="zki" data-id="${i.id}"><i style="background:${i.c}">${n + 1}</i><span><b>${i.name}</b><small>${i.one}</small></span><em aria-hidden="true">›</em></button></li>`;
+  const list = () => { pn.innerHTML = (conf.story ? `<button type="button" class="zks">▶ ${conf.story.btn}</button>` : '') + `<p class="zkc">押して開く模型</p><ul>${I.map(row).join('')}</ul>`; if (conf.story) pn.querySelector('.zks').onclick = begin; pn.querySelectorAll('.zki').forEach(b => b.onclick = () => pick(b.dataset.id)); };
+  const pick = id => { if (story) return; const i = I.find(x => x.id === id); if (!i) return; if (sel === id) return show(null); show(i); };
+  const show = i => { sel = i ? i.id : null; host.classList.toggle('near', !!i); if (!i) { list(); eng.reset(); return; } const n = I.indexOf(i), L = I.length; eng.reset(); const b = box(i); eng.aim([b[0] - .2, b[1] + .2, b[2] + (i.up || .5), b[3], b[4] + (i.out || .4)], {yaw: i.yaw ?? .5, pitch: i.pitch ?? .42});
+    pn.innerHTML = `<button type="button" class="zkl">‹ 一覧へ</button><p class="zkd"><i style="background:${i.c}">${n + 1}</i><b>${i.name}</b></p><p class="zk1">${i.one}</p>${i.text}${i.link ? `<p><button type="button" class="chip zkg">${i.link[0]}</button></p>` : ''}<div class="zkm"><button type="button" class="chip">‹ ${I[(n + L - 1) % L].name}</button><button type="button" class="chip">${I[(n + 1) % L].name} ›</button></div>`;
+    pn.querySelector('.zkl').onclick = () => show(null); const m = pn.querySelectorAll('.zkm button'); m[0].onclick = () => show(I[(n + L - 1) % L]); m[1].onclick = () => show(I[(n + 1) % L]); if (i.link) pn.querySelector('.zkg').onclick = i.link[1]; };
+  /* 物語：困りごとに合う対策を選ぶと、模型が増える */
+  const begin = () => { sel = null; host.classList.remove('near'); story = {n: 0, see: [...conf.story.start]}; step(); }, quit = () => { story = null; list(); eng.reset(); };
+  const step = () => { const S = conf.story.steps, s = S[story.n]; eng.reset(); if (!s) { pn.innerHTML = `<p class="zkc">最後まで進みました</p>${conf.story.end}<button type="button" class="zks">一覧へ戻る</button>`; pn.querySelector('.zks').onclick = quit; return; }
+    pn.innerHTML = `<button type="button" class="zkl">‹ やめる</button><p class="zkc">場面 ${story.n + 1} / ${S.length}</p><p class="zkq">${s.q}</p>${s.text}<div class="zko">${s.opts.map((o, k) => `<button type="button" class="chip" data-k="${k}">${o[0]}</button>`).join('')}</div><div class="zkr"></div>`; pn.querySelector('.zkl').onclick = quit;
+    pn.querySelectorAll('.zko button').forEach(b => b.onclick = () => { const o = s.opts[b.dataset.k], r = pn.querySelector('.zkr'); r.className = 'zkr ' + (o[1] ? 'ok' : 'ng'); r.innerHTML = `<p><b>${o[1] ? '正解です。' : 'もう一度考えましょう。'}</b>${o[2]}</p>`; if (o[1]) { pn.querySelectorAll('.zko button').forEach(x => x.disabled = true); b.classList.add('hit'); story.see.push(...s.add); eng.reset(); const n = document.createElement('button'); n.type = 'button'; n.className = 'zks'; n.textContent = story.n + 1 < S.length ? '次の場面へ' : 'まとめを見る'; n.onclick = () => { story.n++; step(); }; r.append(n); } }); };
+  const act = [() => eng.turn(-.45), () => eng.turn(.45), () => eng.size(1.25), () => eng.size(.8), () => eng.top(), () => show(sel && !story ? I.find(i => i.id === sel) : null)]; host.querySelectorAll('.zkb button').forEach((b, k) => b.onclick = () => k === 5 && story ? eng.reset() : act[k]());
+  list(); return {show: id => show(I.find(i => i.id === id)), eng};
+}
+/* ===== j3d:end ===== */
+/* 3つのタブの3Dの図。J3D を枠とボタンに入れる */
+function make3D(host, conf) {
+  host.innerHTML = `<div class="zkv"><canvas tabindex="0" role="img" aria-label="${conf.name}"></canvas><div class="tags"></div><div class="zkb" role="group" aria-label="3Dの図の向き"><button type="button" aria-label="左へ回す">←</button><button type="button" aria-label="右へ回す">→</button><button type="button" aria-label="大きくする">＋</button><button type="button" aria-label="小さくする">－</button><button type="button">上から</button><button type="button">戻す</button></div></div>`;
+  const E = J3D(host.querySelector('canvas'), {...conf, yawS: conf.yaw * .35, tags: host.querySelector('.tags'), pad: s => s ? [.06, .03, .17, .03] : [.05, .03, .1, .03], live: () => conf.live() && !E.still, scene: (g, now, w) => conf.scene(g, E && E.still ? 0 : now, w)});
+  if (!E) { host.innerHTML = '<p>このブラウザでは3Dの図を表示できません。「平面の図」を使ってください。</p>'; return {kick() {}, fit() {}}; }
+  const act = [() => E.turn(-.45), () => E.turn(.45), () => E.size(1.25), () => E.size(.8), () => E.top(), () => E.reset()]; host.querySelectorAll('.zkb button').forEach((b, i) => b.onclick = act[i]);
+  return {kick: E.kick, fit: E.reset};
+}
+const strip = (g, a, b, w, c, dash) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(b[0] - a[0], b[1] - a[1]), n = dash ? Math.max(2, Math.round(l / .5)) : 1; for (let i = 0; i < n; i++) { const u = (i + .5) / n; g.box(a[0] + (b[0] - a[0]) * u, 0, a[1] + (b[1] - a[1]) * u, w, .05, l / n * (dash ? .55 : 1), c, {r: .02, ry}); } };
+const CROWD = ['#3E7BFA', '#EC5E95', '#23A6A0', '#8A5BD1', '#F0604D', '#35A060'], HAIR = ['#3A2E2A', '#6B4A2F', '#23283A'];
 /* 3Dの図と平面の図の切り替え */
 const SEG = '<div class="seg" role="group" aria-label="図の見え方"><button class="chip" aria-pressed="true">3Dの図</button><button class="chip" aria-pressed="false">平面の図</button></div>';
 const seg = (st, redraw) => { const [a, b] = st.querySelectorAll('.seg button'), f = d => { a.setAttribute('aria-pressed', String(d)); b.setAttribute('aria-pressed', String(!d)); st.querySelector('.d3').hidden = st.querySelector('.info').hidden = !d; st.querySelector('.d2').hidden = d; redraw(); }; a.onclick = () => f(true); b.onclick = () => f(false); };
@@ -636,41 +744,38 @@ function makeView(p, conf) {
       <svg class="wires" aria-hidden="true"></svg>
       <div class="svs" style="grid-template-columns:repeat(${o.c},minmax(0,1fr))">${Array.from({length: o.c}, (_, i) => `<div class="sv"><div class="h"><span>${i + 1}<span class="gou">号機</span></span><span class="st"></span></div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(CAP)}</div><div class="vb" aria-hidden="true"><i></i></div><div class="n"><span class="gou">待ち </span><b>0</b><span class="gou">件</span></div></div>`).join('')}</div>
       <p class="tl">上の数字は何号機か、下の数字は待っている件数です。</p>`;
-    v.i = 0; v.R = null; v.on = false; seek.disabled = true; if (sel && +sel.slice(1) >= o.c) sel = d3.g.sel = null; v.draw();
+    v.i = 0; v.R = null; v.on = false; seek.disabled = true; if (sel && +sel.slice(1) >= o.c) sel = null; v.draw(); d3.fit();
   };
   /* ----- 3Dの図：手前から 利用者 → ロードバランサ → 列 → サーバ ----- */
   const X = i => (i - (O.c - 1) / 2) * 2.1, NAVY = '#2F5496', RED = '#C00000';
   const now2 = () => { const sn = v.R && v.R.snaps[v.i]; return {sn, t: sn ? sn.t : 0, q: i => sn ? sn.q[i] : 0, up: i => !sn || sn.up[i], use: i => O.rr ? !sn || sn.use[i] : i === 0}; };
   const scene = (g, now, w) => {
-    const s = now2(), run = s.sn && s.t > 0 && s.t < T, act = [...Array(O.c).keys()].filter(s.use), each = act.length ? O.lam / act.length : 0, small = w < 480 && O.c > 3;
+    const s = now2(), run = s.sn && s.t > 0 && s.t < T, act = [...Array(O.c).keys()].filter(s.use), each = act.length ? O.lam / act.length : 0, small = w < 480 && O.c > 3, t = run ? now || 1 : 0;
     const nU = Math.min(20, Math.max(2, Math.round(O.lam / 3)));
-    for (let i = 0; i < nU; i++) { const row = Math.floor(i / 7), n = Math.min(7, nU - row * 7); g.pawn((i - row * 7 - (n - 1) / 2) * .62 + (row % 2) * .2, 6.1 + row * .6, ['#5B7DB8', '#7A6BA8', '#3F8C8C'][i % 3], 'u'); }
-    g.tag(0, 0, 8, `利用者 1秒に${O.lam}件`, undefined, undefined, 'u');
-    if (O.rr) { g.strip(0, 5.8, 0, 4.4, .5, '#AFC0E0'); g.box(0, 3.9, 2.3, .8, .75, '#C49A2B', 'l', m => { for (const [a, b] of [[.5, .18], [.5, .5], [.5, .82]]) g.line([m(a, .85), m(b, .22)], '#fff', 2.5); }); g.tag(0, .95, 3.9, 'ロードバランサ', undefined, undefined, 'l'); }
+    g.in(0, 0, 7, () => { toy.tile(g, 5, 2.5, '#F5B82E'); g.hit('u', 0, 0, 0, 5, 1.2, 2.5); for (let i = 0; i < nU; i++) { const row = Math.floor(i / 7), n = Math.min(7, nU - row * 7); toy.man(g, (i - row * 7 - (n - 1) / 2) * .62 + (row % 2) * .2, -.75 + row * .72, CROWD[i % 6], .92, {y: .16 + (t ? Math.max(0, Math.sin(t / 300 + i * 1.7)) * .1 : 0), hair: HAIR[i % 3]}); } });
+    g.tag('u', 0, .2, 8.4, `利用者 1秒に${O.lam}件`);
+    if (O.rr) { strip(g, [0, 5.8], [0, 4], .55, '#8E939F'); const k = act.length ? act[t ? Math.floor(t / 420) % act.length : 0] : 0; g.in(0, 0, 3.7, () => { toy.lb(g, Math.atan2(2.4, X(k)), sel === 'l' ? .6 : 0); g.hit('l', 0, 0, 0, 2, 1.2, 2); }, {s: .85}); g.tag('l', 0, 1.15, 3.7, 'ロードバランサ'); }
     for (let i = 0; i < O.c; i++) {
-      const x = X(i), q = s.q(i), up = s.up(i), use = s.use(i), full = up && q >= CAP * .9, id = 's' + i, zE = -1.95 + Math.ceil(q / 5) * .3;
-      g.strip(0, O.rr ? 3.5 : 5.8, x, 1.25, use ? .34 : .16, use ? up ? '#AFC0E0' : '#EBB5B1' : '#CBD3E1', !use);
-      g.pad(x, -.4, 1.5, 3.2, full ? '#F6D5D2' : up ? '#D9E2F1' : '#E4E5E9', full ? RED : '#B9C5DA', id);
-      for (let j = 0; j < q; j++) g.ball(x + (j % 5 - 2) * .28, .13, -1.8 + Math.floor(j / 5) * .3, .13, full ? RED : NAVY);
-      const busy = !up ? 0 : s.sn && s.t > 0 ? use ? Math.min(1, each / MU) : 0 : 0;
-      g.box(x, -2.8, 1.35, 1.1, 2.3, up ? use ? '#3F5788' : '#94A3C0' : '#9A9DA5', id, rack(g, up, busy, run ? now : 0));
-      if (!up) smoke(g, x, -2.8, 2.3, now);
-      const st = !up ? s.use(i) ? '停止' : '切り離し' : O.rr && !use ? '確認中' : full ? '満員' : '';
-      g.tag(x, 2.45, -2.8, `${i + 1}${small ? '' : '号機'}\n${st && !full ? st : small ? q : O.c > 3 ? q + '件' : `待ち ${q}件`}`, !up || full ? RED : undefined, undefined, id);
-      if (O.hc) for (let k = 1; k < 12; k++) { const a = k / 12; g.ball(x * a, .8 + (1.4) * a + Math.sin(a * Math.PI) * 1.3, 3.9 - 6.7 * a, .055, up ? '#2E7D32' : RED); }
-      if (run && use) { const n = Math.min(5, Math.max(1, Math.round(each / 3))), z0 = O.rr ? 3.5 : 5.8, bad = !up || q >= CAP - 1; for (let j = 0; j < n; j++) { const a = (now / 700 + j / n + i * .13) % 1, e = up ? Math.min(1.1, zE) : -2; const h = a < .7 ? a / .7 : 1, k = a < .7 ? 0 : (a - .7) / .3; g.ball(x * h, .3 + Math.sin(a * Math.PI) * .35, z0 + (1.25 - z0) * h + (e - 1.25) * k, .15, bad ? RED : '#E08A1E'); } }
+      const x = X(i), q = s.q(i), up = s.up(i), use = s.use(i), full = up && q >= CAP * .9, id = 's' + i, zE = -1.95 + Math.ceil(q / 5) * .3, z0 = O.rr ? 3 : 5.7;
+      strip(g, [x * .12, z0], [x, 1.1], use ? .34 : .2, use ? up ? '#8E939F' : '#D8766F' : '#B7B5B1', !use);
+      g.in(x, 0, -1.35, () => { toy.tile(g, 1.8, 5, full ? '#E2483D' : up ? use ? '#3E7BFA' : '#9FB4DC' : '#9C9B99', .3); g.box(0, .16, .95, 1.5, .03, 3.1, full ? '#F7C9C4' : '#DCE7FF', {r: .015}); g.in(0, .16, -1.55, () => { toy.rack(g, sel === id ? 1 : 0, now, {off: !up}); if (!up) toy.smoke(g, 0, 2.3, 0, now || 700); }); g.hit(id, 0, 0, 0, 1.8, 2.5, 5); });
+      for (let j = 0; j < q; j++) g.ball(x + (j % 5 - 2) * .28, .31, -1.75 + Math.floor(j / 5) * .3, .125, full ? '#D8352A' : '#FF8A1F');
+      const lab = !up ? use ? '停止' : '切り離し' : O.rr && !use ? '確認中' : small || O.c > 3 ? q + '件' : `待ち ${q}件`;
+      g.tag(id, x, 2.62, -2.9, `<i style="background:${!up || full ? '#D8352A' : '#3E7BFA'}">${i + 1}</i>${lab}`, !up || full ? 'bad' : '');
+      if (O.hc) { const A = [0, .9, 3.6], B = [x, 2.55, -2.6]; for (let k = 1; k < 14; k++) { const a = k / 14; g.ball(A[0] + (B[0] - A[0]) * a, A[1] + (B[1] - A[1]) * a + Math.sin(a * Math.PI) * 1.2, A[2] + (B[2] - A[2]) * a, .055, up ? '#2FB865' : '#D8352A', {g: .5}); } }
+      if (run && use) { const n = Math.min(5, Math.max(1, Math.round(each / 3))), bad = !up || q >= CAP - 1; for (let j = 0; j < n; j++) { const a = (t / 700 + j / n + i * .13) % 1, h = Math.min(1, a / .7), k = Math.max(0, (a - .7) / .3), e = up ? Math.min(1.1, zE) : -2; g.ball(x * (.12 + .88 * h), .28 + .1 * h + Math.sin(a * Math.PI) * .35, z0 + (1.1 - z0) * h + (e - 1.1) * k, .15, bad ? '#D8352A' : '#FF8A1F'); } }
     }
-    if (run && O.rr) { const n = Math.min(9, Math.max(2, Math.round(O.lam / 5))); for (let j = 0; j < n; j++) { const a = (now / 600 + j / n) % 1; g.ball(((j * 7 % 5) - 2) * .3 * (1 - a), .35, 6 - 1.7 * a, .15, '#E08A1E'); } }
+    if (run && O.rr) { const n = Math.min(9, Math.max(2, Math.round(O.lam / 5))); for (let j = 0; j < n; j++) { const a = (t / 600 + j / n) % 1; g.ball(((j * 7 % 5) - 2) * .3 * (1 - a), .4 + .3 * a, 6 - 2 * a, .15, '#FF8A1F'); } }
   };
   const info = () => {
-    const s = now2(), el = st.querySelector('.info'); let h = '図を横になぞると回ります。サーバなどを押すと、説明が出ます。床に並ぶ玉1つが、待っている1件です。' + (st.clientWidth < 510 && O.c > 3 ? '札の上の数字は何号機か、下の数字は待っている件数です。' : '') + (O.hc ? '緑の点線は見張りです。' : '');
-    if (sel === 'u') h = `<b>利用者</b>　1秒に平均${O.lam}件のアクセスを送ります。間隔は不規則なので、たまたま続けて来ることもあります。人の数は、件数のめやすです。`;
-    else if (sel === 'l') h = `<b>ロードバランサ</b>　アクセスを受け取り、1号機から順番に振り分けます。${O.fail ? O.hc ? '緑の点線は見張りです。返事がないサーバを、振り分け先から外します。' : 'いまは見張りがないので、サーバが止まっても気づかずに送り続けます。' : ''}`;
+    const s = now2(), el = st.querySelector('.info'); let h = '図を横になぞると回ります。サーバなどを押すと、説明が出ます。サーバの前に並ぶ玉一つが、待っている1件です。' + (O.hc ? '緑の点線は見張りです。' : '');
+    if (sel === 'u') h = `<b>利用者</b>　1秒に平均${O.lam}件のアクセスを送ります。間隔は不規則なので、たまたま続けて来ることもあります。人の数は、件数の目安です。`;
+    else if (sel === 'l') h = `<b>ロードバランサ</b>　アクセスを受け取り、1号機から順番に振り分けます。${O.fail ? O.hc ? '緑の点線は見張りです。返事がないサーバを、振り分け先から外します。' : '今は見張りがないので、サーバが止まっても気付かずに送り続けます。' : ''}`;
     else if (sel) { const i = +sel.slice(1), q = s.q(i), up = s.up(i), use = s.use(i); h = `<b>${i + 1}号機</b>　${!up ? use ? '止まっています。それでもアクセスが送られてくるので、エラーになります。' : '止まっています。振り分け先から外れたので、新しいアクセスは来ません。' : !use ? O.rr ? '直りましたが、返事が2回続くのを確かめている間は、アクセスが来ません。' : '動いていますが、振り分けがないので、アクセスが来ません。' : `動いています。待っているのは${q}件です（50件まで）。${q >= CAP * .9 ? '列がほぼいっぱいで、入れないアクセスはエラーになります。' : ''}`}`; }
     if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; }
     el.setAttribute('aria-live', v.on ? 'off' : 'polite');
   };
-  const d3 = make3D(st.querySelector('.d3'), {name: `利用者、${p === 'b' ? 'ロードバランサ、' : ''}サーバの並びを表す3Dの図。同じ内容は「平面の図」でも読めます`, yaw: .82, pitch: .52, box: () => { const h = Math.max(2.4, X(O.c - 1) + .95); return [-h, h, 2.9, -3.5, 7.8]; }, scene, live: () => v.on, tap: id => { sel = id; info(); }});
+  const d3 = make3D(st.querySelector('.d3'), {name: `利用者、${p === 'b' ? 'ロードバランサ、' : ''}サーバの並びを表す3Dの図。同じ内容は「平面の図」でも読めます`, yaw: .82, pitch: .6, box: () => { const h = X(O.c - 1) + .9; return [[-h, h, 2.6, -3.85, 1.2], [-2.5, 2.5, 1, 5.7, 8.3]]; }, scene, live: () => v.on, tap: id => { sel = sel === id ? null : id; info(); d3.kick(); }});
   seg(st, () => v.draw());
   const wires = () => {   // 入口から各サーバへの線。太い線ほど多く流れる
     const s = st.querySelectorAll('.wires')[1], w = s ? s.clientWidth : 0; if (!w) return;
@@ -726,7 +831,7 @@ new ResizeObserver(() => { views.forEach(v => v.draw()); C3.kick(); }).observe(d
 
 const stat = (id, L) => $(id).innerHTML = L.map(([k, v, c]) => `<div class="stt"><div class="k">${k}</div><div class="v ${c || ''}">${v}</div></div>`).join('');
 const say = (id, cls, t, b) => { $(id).className = 'msg ' + cls; $(id).innerHTML = `<div class="t">${t}</div>${b}`; };
-const EMPTY = [['来たアクセス', '–'], ['平均の待ち時間', '–'], ['エラーの割合', '–'], ['いちばん忙しいサーバの使用率', '–']];
+const EMPTY = [['来たアクセス', '–'], ['平均の待ち時間', '–'], ['エラーの割合', '–'], ['一番忙しいサーバの使用率', '–']];
 const table = (id, head, rows) => $(id).innerHTML = `<tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>` + (rows.length ? rows.map(r => `<tr>${r.map(([t, c]) => `<td class="${c || ''}">${t}</td>`).join('')}</tr>`).join('') : `<tr><td class="l" colspan="${head.length}">まだ記録がありません。</td></tr>`);
 
 /* ===== 負荷分散を試す ===== */
@@ -742,10 +847,10 @@ function aReset() {
 }
 function aDone(o, R) {
   const mu = Math.max(...R.use), u = o.lam / (MU * (o.rr ? o.c : 1)), bad = R.errRate >= .01;
-  stat('aStats', [['来たアクセス', R.came + '件'], ['平均の待ち時間', R.wait.toFixed(2) + '秒', 'gold'], ['エラーの割合', pct(R.errRate, 1), bad ? 'bad' : ''], ['いちばん忙しいサーバの使用率', pct(mu)]]);
+  stat('aStats', [['来たアクセス', R.came + '件'], ['平均の待ち時間', R.wait.toFixed(2) + '秒', 'gold'], ['エラーの割合', pct(R.errRate, 1), bad ? 'bad' : ''], ['一番忙しいサーバの使用率', pct(mu)]]);
   aRows.push([[aRows.length + 1], [o.lam + '件/秒'], [o.c + '台'], [o.rr ? '順番に' : 'なし', 'l'], [R.wait.toFixed(2) + '秒'], [pct(R.errRate, 1), bad ? 'bad' : ''], [pct(mu)]]); table('aRec', aHead, aRows);
-  if (!o.rr && o.c > 1) say('aMsg', u >= .8 ? 'ng' : '', '増やしたサーバが使われていません', `全員が1号機に並んだままで、2号機から${o.c}号機は仕事をしていません。台数を増やすだけでなく、<b>振り分けるしくみ</b>が必要です。`);
-  else if (u >= 1) say('aMsg', 'ng', bad ? '処理が追いつかず、エラーになりました' : '処理が追いついていません', `計算上の使用率は ${pct(u)} です。処理できる量いっぱい、またはそれ以上に来るので、列が伸びていきます。${bad ? `${R.busyErr}件が「混雑しています」で断られました。` : '時間がたつと、エラーが出はじめます。'}`);
+  if (!o.rr && o.c > 1) say('aMsg', u >= .8 ? 'ng' : '', '増やしたサーバが使われていません', `全員が1号機に並んだままで、2号機から${o.c}号機は仕事をしていません。台数を増やすだけでなく、<b>振り分ける仕組み</b>が必要です。`);
+  else if (u >= 1) say('aMsg', 'ng', bad ? '処理が追いつかず、エラーになりました' : '処理が追いついていません', `計算上の使用率は ${pct(u)} です。処理できる量いっぱい、またはそれ以上に来るので、列が伸びていきます。${bad ? `${R.busyErr}件が「混雑しています」で断られました。` : '時間がたつと、エラーが出始めます。'}`);
   else if (u >= .8) say('aMsg', '', '処理は追いついていますが、余裕がありません', `計算上の使用率は ${pct(u)} です。100%より低くても、アクセスがたまたま続くと列ができ、待ち時間が長くなります。<b>もう一度試すと、結果が変わる</b>ことも確かめましょう。`);
   else say('aMsg', 'ok', '余裕を持って処理できています', `計算上の使用率は ${pct(u)} です。待ち時間は平均 ${R.wait.toFixed(2)}秒でした。${o.c > 1 ? 'では、台数をどこまで減らせるでしょうか。' : 'アクセスを増やすと、どこから急に長くなるでしょうか。'}`);
 }
@@ -762,17 +867,17 @@ function bReset() {
   const o = bOpt(); VB.stop(); $('bLamV').textContent = o.lam + ' 件'; $('bCV').textContent = o.c + ' 台';
   $('bNo').setAttribute('aria-pressed', String(!bHC)); $('bYes').setAttribute('aria-pressed', String(bHC));
   VB.build(o); stat('bStats', [['来たアクセス', '–'], ['停止によるエラー', '–'], ['混雑によるエラー', '–'], ['平均の待ち時間', '–']]);
-  say('bMsg', '', '予想してみましょう', `ふだんの使用率は、1台あたり <b>${pct(o.lam / (MU * o.c))}</b> です。${o.c > 1 ? `1台が止まり、残り${o.c - 1}台で全部を受け持つと <b>${pct(o.lam / (MU * (o.c - 1)))}</b> になります。` : '代わりのサーバはありません。'}`);
+  say('bMsg', '', '予想してみましょう', `普段の使用率は、1台あたり <b>${pct(o.lam / (MU * o.c))}</b> です。${o.c > 1 ? `1台が止まり、残り${o.c - 1}台で全部を受け持つと <b>${pct(o.lam / (MU * (o.c - 1)))}</b> になります。` : '代わりのサーバはありません。'}`);
 }
 function bDone(o, R) {
   const rest = o.c > 1 ? o.lam / (MU * (o.c - 1)) : Infinity, all = o.lam / (MU * o.c);
   stat('bStats', [['来たアクセス', R.came + '件'], ['停止によるエラー', R.downErr + '件', R.downErr ? 'bad' : ''], ['混雑によるエラー', R.busyErr + '件', R.busyErr ? 'bad' : ''], ['平均の待ち時間', R.wait.toFixed(2) + '秒', 'gold']]);
   bRows.push([[bRows.length + 1], [o.lam + '件/秒'], [o.c + '台'], [o.hc ? 'あり' : 'なし', 'l'], [R.wait.toFixed(2) + '秒'], [R.downErr + '件', R.downErr ? 'bad' : ''], [R.busyErr + '件', R.busyErr ? 'bad' : '']]); table('bRec', bHead, bRows);
-  if (o.c === 1) say('bMsg', 'ng', '止まっている間、だれも使えませんでした', `サーバが1台しかないので、故障がそのままサービスの停止になります。${o.hc ? '見張りがあっても、代わりがなければ助かりません。' : ''}台数を2台にして、もう一度試しましょう。`);
-  else if (all >= 1) say('bMsg', 'ng', '故障の前から、処理が追いついていません', `ふだんの使用率が ${pct(all)} です。まず、ふだんのアクセスを処理できる台数にしましょう。`);
-  else if (!o.hc) say('bMsg', 'ng', '止まったサーバへ、振り分け続けています', `故障に気づくしくみがないので、停止中の20秒間は、アクセスの${o.c}件に1件がエラーになります。<b>見張りを「あり」にする</b>と、どうなるでしょうか。`);
+  if (o.c === 1) say('bMsg', 'ng', '止まっている間、誰も使えませんでした', `サーバが1台しかないので、故障がそのままサービスの停止になります。${o.hc ? '見張りがあっても、代わりがなければ助かりません。' : ''}台数を2台にして、もう一度試しましょう。`);
+  else if (all >= 1) say('bMsg', 'ng', '故障の前から、処理が追いついていません', `普段の使用率が ${pct(all)} です。まず、普段のアクセスを処理できる台数にしましょう。`);
+  else if (!o.hc) say('bMsg', 'ng', '止まったサーバへ、振り分け続けています', `故障に気付く仕組みがないので、停止中の20秒間は、アクセスの${o.c}件に1件がエラーになります。<b>見張りを「あり」にする</b>と、どうなるでしょうか。`);
   else if (rest >= 1) say('bMsg', 'ng', '残りのサーバの処理が追いつきませんでした', `止まったサーバは ${R.out}秒の時点で切り離せました。しかし、残りの${o.c - 1}台の使用率が <b>${pct(rest)}</b> になり、列が伸びました。冗長化には、<b>1台減っても足りる余裕</b>が必要です。`);
-  else say('bMsg', 'ok', '1台が止まっても、使い続けられました', `${R.out}秒の時点で1号機を切り離し、残りの${o.c - 1}台（使用率 ${pct(rest)}）で処理を続けました。エラーは、故障に気づくまでの数秒間に来た分などの${R.downErr}件です。${R.back ? `直ったあと、${R.back}秒の時点で元に戻しています。` : ''}`);
+  else say('bMsg', 'ok', '1台が止まっても、使い続けられました', `${R.out}秒の時点で1号機を切り離し、残りの${o.c - 1}台（使用率 ${pct(rest)}）で処理を続けました。エラーは、故障に気付くまでの数秒間に来た分などの${R.downErr}件です。${R.back ? `直ったあと、${R.back}秒の時点で元に戻しています。` : ''}`);
 }
 $('bLam').oninput = $('bC').oninput = bReset;
 $('bNo').onclick = () => { bHC = false; bReset(); }; $('bYes').onclick = () => { bHC = true; bReset(); };
@@ -786,27 +891,27 @@ const cGap = i => 2.2 * i, cx0 = (i, n) => cGap(i - (n - 1) / 2);
 const cTog = (L, i) => { L[i] = !L[i]; cState(); };
 function cState() {
   const [n, a, m, b] = cw, S = cs.filter(Boolean).length, B = cd.filter(Boolean).length, ok = S && B;
-  $('cTap').innerHTML = '<span class="gl">押すと止まります</span>' + cs.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-s="${i}" aria-pressed="${!u}">サーバ${i + 1}${u ? '' : '：停止'}</button>`).join('') + cd.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-d="${i}" aria-pressed="${!u}">データベース${i + 1}${u ? '' : '：停止'}</button>`).join('') + (S < n || B < m ? '<button class="chip" data-all="1">すべて動かす</button>' : '');
+  $('cTap').innerHTML = '<span class="gl">押すと止まります</span>' + cs.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-s="${i}" aria-pressed="${!u}">サーバ${i + 1}${u ? '' : '：停止'}</button>`).join('') + cd.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-d="${i}" aria-pressed="${!u}">データベース${i + 1}${u ? '' : '：停止'}</button>`).join('') + (S < n || B < m ? '<button class="chip" data-all="1">全て動かす</button>' : '');
   const all = (k, r) => k === 1 ? `1台が止まっている確率は ${+(1 - r).toFixed(3)} です。` : `${k}台が同時に止まる確率は ${Array(k).fill(+(1 - r).toFixed(3)).join('×')} ＝ ${+((1 - r) ** k).toFixed(12)} です。`;
-  $('cInfo').innerHTML = `<b class="${ok ? 'good' : 'bad'}">サイトは${ok ? '使えます' : '使えません'}</b>　` + (ok ? S === n && B === m ? 'サーバやデータベースを押すと止まります。何台止まると、サイトが使えなくなるでしょうか。' + (n === 1 || m === 1 ? '赤い輪は、代わりがないことを表します。' : '') : `サーバが${S}台、データベースが${B}台動いているので、アクセスを処理できます。` : `${!S ? `サーバがすべて止まりました。${all(n, a)}` : ''}${!B ? `データベースがすべて止まりました。${all(m, b)}` : ''}`);
+  $('cInfo').innerHTML = `<b class="${ok ? 'good' : 'bad'}">サイトは${ok ? '使えます' : '使えません'}</b>　` + (ok ? S === n && B === m ? 'サーバやデータベースを押すと止まります。何台止まると、サイトが使えなくなるでしょうか。' + (n === 1 || m === 1 ? '赤い輪は、代わりがないことを表します。' : '') : `サーバが${S}台、データベースが${B}台動いているので、アクセスを処理できます。` : `${!S ? `サーバが全て止まりました。${all(n, a)}` : ''}${!B ? `データベースが全て止まりました。${all(m, b)}` : ''}`);
   C3.kick();
 }
-const C3 = make3D(document.querySelector('#cStage .d3'), {name: '利用者、サーバ、データベースの並びを表す3Dの図。下のボタンでも止めたり動かしたりできます', yaw: .82, pitch: .52,
-  box: () => { const h = Math.max(2.6, cx0(Math.max(cw[0], cw[2]) - 1, Math.max(cw[0], cw[2])) + 1.1); return [-h, h, 2.9, -4.6, 6.2]; },
+const C3 = make3D(document.querySelector('#cStage .d3'), {name: '利用者、サーバ、データベースの並びを表す3Dの図。下のボタンでも止めたり動かしたりできます', yaw: .82, pitch: .6,
+  box: () => { const f = (n, a, b, h) => [cx0(0, n) - 1.1, cx0(n - 1, n) + 1.1, h, a, b]; return [f(cw[0] || 1, -.5, 1.7, 2.6), f(cw[2] || 1, -4.7, -2.3, 2.1), [-2.1, 2.1, 1, 4.6, 6.5]]; },
   live: () => true,
-  tap: id => { if (!id || id === 'u') return; C3.g.sel = null; cTog(id[0] === 's' ? cs : cd, +id.slice(1)); },
+  tap: id => { if (!id || id === 'u') return; cTog(id[0] === 's' ? cs : cd, +id.slice(1)); },
   scene: (g, now, w) => {
     const [n, , m] = cw, S = cs.flatMap((u, i) => u ? [i] : []), B = cd.flatMap((u, i) => u ? [i] : []);
-    for (let i = 0; i < 6; i++) g.pawn((i - 2.5) * .62, 5.1 + (i % 2) * .35, ['#5B7DB8', '#7A6BA8', '#3F8C8C'][i % 3], 'u');
-    g.tag(0, 0, 6.3, '利用者');
-    cs.forEach((u, i) => { const x = cx0(i, n); g.strip(0, 4.7, x, 1.3, u ? .3 : .16, u ? '#AFC0E0' : '#CBD3E1', !u); cd.forEach((e, j) => g.strip(x, -.1, cx0(j, m), -2.7, u && e ? .22 : .12, u && e ? '#AFC0E0' : '#CBD3E1', !(u && e)));
-      g.box(x, .6, 1.35, 1.1, 2.1, u ? '#3F5788' : '#9A9DA5', 's' + i, rack(g, u, S.length ? 1 : 0, B.length ? now : 0)); if (!u) smoke(g, x, .6, 2.1, now);
-      if (n === 1) g.ring(x, .6, 1.25, '#C00000'); g.tag(x, 2.25, .6, u ? w < 480 && n > 3 ? '' + (i + 1) : `サーバ${i + 1}` : '停止', u ? undefined : '#C00000', undefined, 's' + i); });
-    cd.forEach((u, j) => { const x = cx0(j, m); g.cyl(x, -3.4, .72, 1.6, u ? '#2F8A86' : '#9A9DA5', 'd' + j, 3); if (!u) smoke(g, x, -3.4, 1.6, now); if (m === 1) g.ring(x, -3.4, 1.15, '#C00000'); g.tag(x, 1.8, -3.4, u ? w < 480 && m > 1 ? 'データ\nベース' + (j + 1) : `データベース${m > 1 ? j + 1 : ''}` : '停止', u ? undefined : '#C00000', undefined, 'd' + j); });
-    for (let k = 0; k < 9; k++) { const p = now / 2400 + k / 9, a = p % 1, r = Math.floor(p) + k, i = S.length ? S[r % S.length] : r % n, x = cx0(i, n), y = B.length ? cx0(B[(r * 2 + k) % B.length], m) : 0;
-      if (a < .5) { const e = a * 2, bad = !S.length; g.ball(x * e, .3 + Math.sin(e * Math.PI) * .3, 4.8 - 3.5 * e, .16, bad && e > .5 ? '#C00000' : '#E08A1E'); }
-      else if (S.length && B.length) { const e = a * 2 - 1; g.ball(x + (y - x) * e, .3 + Math.sin(e * Math.PI) * .3, -.1 - 2.5 * e, .16, '#E08A1E'); }
-      else if (S.length) { const e = a * 2 - 1; g.ball(x, .3 + e * .6, -.1 - .7 * e, .16 * (1 - e * .5), '#C00000'); } }
+    g.in(0, 0, 5.5, () => { toy.tile(g, 4.2, 1.8, '#F5B82E'); for (let i = 0; i < 6; i++) toy.man(g, (i - 2.5) * .62, (i % 2) * .4 - .2, CROWD[i], .95, {y: .16, hair: HAIR[i % 3]}); }); g.tag('u', 0, .2, 6.5, '利用者');
+    cs.forEach((u, i) => { const x = cx0(i, n), id = 's' + i; strip(g, [x * .15, 4.6], [x, 1.7], u ? .32 : .2, u ? '#8E939F' : '#B7B5B1', !u); cd.forEach((e, j) => strip(g, [x, -.4], [cx0(j, m), -2.4], u && e ? .26 : .14, u && e ? '#8E939F' : '#B7B5B1', !(u && e)));
+      g.in(x, 0, .6, () => { toy.tile(g, 1.9, 2, u ? '#3E7BFA' : '#9C9B99', .3); g.in(0, .16, 0, () => { toy.rack(g, 0, B.length ? now : 0, {off: !u}); if (!u) toy.smoke(g, 0, 2.3, 0, now || 700); }); g.hit(id, 0, 0, 0, 1.9, 2.5, 2); }); if (n === 1) g.ring(x, .06, .6, 1.5, .1, '#D8352A', {g: .3});
+      g.tag(id, x, 2.62, .6, u ? `<i style="background:#3E7BFA">${i + 1}</i>サーバ` : `<i style="background:#D8352A">${i + 1}</i>停止`, u ? '' : 'bad'); });
+    cd.forEach((u, j) => { const x = cx0(j, m), id = 'd' + j; g.in(x, 0, -3.5, () => { toy.tile(g, 2, 2.1, u ? '#23A6A0' : '#9C9B99', .3); g.in(0, .16, 0, () => { toy.db(g, 0, '#23A6A0', {off: !u}); if (!u) toy.smoke(g, 0, 1.6, 0, now || 700); }); g.hit(id, 0, 0, 0, 2, 1.9, 2.1); }); if (m === 1) g.ring(x, .06, -3.5, 1.55, .1, '#D8352A', {g: .3});
+      g.tag(id, x, 1.95, -3.5, u ? `<i style="background:#23A6A0">${j + 1}</i>データベース` : `<i style="background:#D8352A">${j + 1}</i>停止`, u ? '' : 'bad'); });
+    for (let k = 0; k < 9; k++) { const p = (now || 0) / 2400 + k / 9, a = p % 1, r = Math.floor(p) + k, i = S.length ? S[r % S.length] : r % n, x = cx0(i, n), y = B.length ? cx0(B[(r * 2 + k) % B.length], m) : 0;
+      if (a < .5) { const e = a * 2; g.ball(x * (.15 + .85 * e), .28 + Math.sin(e * Math.PI) * .3, 4.7 - 3.1 * e, .16, !S.length && e > .5 ? '#D8352A' : '#FF8A1F'); }
+      else if (S.length && B.length) { const e = a * 2 - 1; g.ball(x + (y - x) * e, .28 + Math.sin(e * Math.PI) * .3, -.4 - 2 * e, .16, '#FF8A1F'); }
+      else if (S.length) { const e = a * 2 - 1; g.ball(x, .3 + e * .6, -.4 - .7 * e, .16 * (1 - e * .5), '#D8352A'); } }
   }});
 $('cTap').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.all) { cs = cs.map(() => true); cd = cd.map(() => true); cState(); } else cTog(d.s ? cs : cd, +(d.s || d.d)); const q = $('cTap').querySelector(d.s ? `[data-s="${d.s}"]` : d.d ? `[data-d="${d.d}"]` : 'button'); if (q) q.focus({preventScroll: true}); };
 seg($('cStage'), () => C3.kick());
@@ -815,7 +920,7 @@ const down = a => { const h = (1 - a) * 8760; return h >= 48 ? `約${(h / 24).to
 function cDraw() {
   const a = RATE[+$('cA').value], n = +$('cN').value, b = RATE[+$('cB').value], m = +$('cM').value, A = 1 - (1 - a) ** n, B = 1 - (1 - b) ** m, S = A * B;
   $('cAV').textContent = rate(a); $('cNV').textContent = n + ' 台'; $('cBV').textContent = rate(b); $('cMV').textContent = m + ' 台';
-  if (cw[0] !== n || cw[2] !== m) { cs = Array(n).fill(true); cd = Array(m).fill(true); } cw = [n, a, m, b]; cState();
+  if (cw[0] !== n || cw[2] !== m) { cs = Array(n).fill(true); cd = Array(m).fill(true); } const re = cw[0] !== n || cw[2] !== m; cw = [n, a, m, b]; cState(); if (re) C3.fit();
   const box = (t, k, r, w) => `<div class="grpbox ${w ? 'weak' : ''}"><div class="t">${t}</div><div class="us">${`<i>${t}</i>`.repeat(k)}</div><div class="r">${fine(r)}</div><div class="w">${w ? '止まると全体が止まる' : ''}</div></div>`;
   $('cChain').innerHTML = `<b>利用者</b><span class="ar">→</span>${box('サーバ', n, A, n === 1)}<span class="ar">→</span>${box('データベース', m, B, m === 1)}`;
   const par = (x, k, r) => k === 1 ? `<code>${x}</code>` : `<code>1 −（1 − ${x}）<sup>${k}</sup> ＝ ${+r.toFixed(12)}</code>`;
@@ -823,12 +928,51 @@ function cDraw() {
   stat('cStats', [['全体の稼働率', fine(+S.toFixed(8)), 'gold'], ['1年に止まる時間', down(S)], ['サーバが原因の分', down(A)], ['データベースが原因の分', down(B)]]);
   const dA = 1 - A, dB = 1 - B;
   if (n === 1 && m === 1) say('cMsg', '', 'どちらも1台だけです', `どちらか一方が止まると、サイトは使えません。サーバだけを増やすと、全体の稼働率はどこまで上がるでしょうか。`);
-  else if (n > 1 && m === 1) say('cMsg', 'ng', 'データベースが単一障害点です', `サーバを${n}台にしても、全体の稼働率はデータベースの ${rate(b)} を超えられません。<b>いちばん弱いところ</b>から増やす必要があります。`);
+  else if (n > 1 && m === 1) say('cMsg', 'ng', 'データベースが単一障害点です', `サーバを${n}台にしても、全体の稼働率はデータベースの ${rate(b)} を超えられません。<b>一番弱いところ</b>から増やす必要があります。`);
   else if (n === 1) say('cMsg', 'ng', 'サーバが単一障害点です', `データベースを${m}台にしても、全体の稼働率はサーバの ${rate(a)} を超えられません。`);
   else say('cMsg', 'ok', '1台ずつ止まっても、使い続けられます', `1年に止まる時間は ${down(S)} です。${dA > dB * 1.01 ? 'サーバが原因の分の方が大きいので、次に増やすならサーバです。' : dB > dA * 1.01 ? 'データベースが原因の分の方が大きいので、次に増やすならデータベースです。' : 'サーバが原因の分とデータベースが原因の分は、同じくらいです。'}これは、別々に故障すると考えたときの計算です。`);
 }
 ['cA', 'cN', 'cB', 'cM'].forEach(i => $(i).oninput = cDraw);
 
+/* ===== 3D図鑑 ===== */
+const goTab = (t, id) => () => { openTab(t); $(id).scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'}); };
+zukan($('zk'), {
+  name: '文化祭の整理券サイトを支える機械を並べた3Dの図', title: '申込が殺到しても、<br>止まらないサイト', yaw: .5, yawS: 1.12, pitch: .74,
+  back(g, t, on) {
+    const R = [-6.4, 0], L = [0, 0], S = [4, 0], D = [8.2, -.4];
+    toy.road(g, [-5.4, 0], [-1, 0]); toy.road(g, [1, 0], [2.9, 0]); toy.road(g, [2.6, -3], [2.6, 3]); if (on('db')) toy.road(g, [5.2, 0], [7, 0]); if (on('cache')) toy.road(g, [5.2, 3], [6.6, 3]); if (on('cdn')) toy.road(g, [-6.4, -1.2], [-6.4, -3.4]); if (on('back') && on('db')) toy.road(g, [9.6, 0], [11, 0]);
+    toy.flow(g, [[-5.6, 0, .18], [-1.1, 0, .18]], t, on('queue') ? 4 : 7, '#FF8A1F'); toy.flow(g, [[-1.1, 0, -.22], [-5.6, 0, -.22]], t, 4, '#3E7BFA');
+    const L3 = on('lb') ? [-3, 0, 3] : [0]; L3.forEach((z, i) => toy.flow(g, [[1, 0, 0], [2.6, 0, 0], [2.6, 0, z], [3.4, 0, z]], t && t + i * 700, 2, '#FF8A1F', 2600)); if (on('db')) toy.flow(g, [[5.2, 0, 0], [7.2, 0, 0]], t, 2, '#23A6A0', 2600); if (on('cache')) toy.flow(g, [[5, 0, 3], [6.8, 0, 3], [5, 0, 3]], t, 2, '#F0604D', 1800); if (on('cdn')) toy.flow(g, [[-6.4, 0, -3.2], [-6.4, 0, -1]], t, 3, '#8A5BD1', 2000); if (on('back')) toy.flow(g, [[9.4, 0, 0], [11.2, 0, 0]], t, 1, '#23A6A0', 5200);
+  },
+  items: [
+    {id: 'user', name: '利用者', c: '#F5B82E', x: -6.8, z: 0, w: 3, d: 2.8, h: 1.5, one: '申込の開始と同時に、全員が押す', text: '<p>スマートフォンなどの端末は、サーバに処理を頼む側です。<b>クライアント</b>と呼びます。</p><p>一人が送るのは小さな依頼ですが、全員が同じ時刻に送ると、サーバには一度に届きます。画面を何度も読み込み直すと、依頼は更に増えます。</p>', link: ['混み具合を試す', goTab('tabLoad', 'toolLoad')],
+      draw(g, o, t) { [[-.95, -.6, '#3E7BFA'], [0, -.75, '#EC5E95'], [.95, -.6, '#23A6A0'], [-.5, .3, '#8A5BD1'], [.55, .3, '#F0604D']].forEach(([x, z, c], i) => { const j = t ? Math.max(0, Math.sin(t / 420 + i * 1.9)) * .12 : 0; toy.man(g, x, z, c, 1, {y: j, hair: ['#3A2E2A', '#6B4A2F', '#23283A'][i % 3]}); toy.phone(g, x + .16, z + .42, c, {s: .36 + o * .22, y: .28 + o * .1 + j, ry: .1}); }); if (o > .5) { g.tag('user/1', 0, 1.35, -.75, '同じ時刻に「申し込む」', 'p'); } }},
+    {id: 'queue', name: '順番待ち', c: '#EC5E95', x: -3.2, z: 2.9, w: 2.6, d: 2.4, h: 2.1, one: '受付の時刻をずらして、山を低くする', text: '<p>機械を増やすだけでなく、<b>受け方</b>を変えても負荷は減ります。</p><p>整理券を配って順番に案内する、学年ごとに受付時刻を分ける、期間を決めて抽選にする、などの方法があります。先着順をやめると、開始直後に集中する理由がなくなります。</p>',
+      draw(g, o, t) { g.box(-.35, 0, -.35, .95, 1.55, .75, WHT, {r: .1}); g.box(-.35, .95, .02, .7, .42, .06, '#EAF1FF', {r: .02, g: .3}); g.box(-.35, 1.1, .06, .34, .12, .02, '#EC5E95', {r: .01, g: .4}); g.box(-.35, .6, .02, .5, .08, .06, INK, {r: .02}); g.in(-.35, .62, .06, () => g.box(0, -.1 - o * .28, .06, .4, .2 + o * .32, .02, '#FFFDF6', {r: .01}), {rx: -.35}); for (let i = 0; i < 3; i++) { g.cyl(-.75 + i * .75, 0, .8, .1, .06, INK); g.cyl(-.75 + i * .75, 0, .8, .035, .62, '#D9A93A'); } g.bar([-.75, .55, .8], [.75, .55, .8], .06, '#C0392B'); [[.55, -.5, '#3E7BFA'], [.8, .15, '#23A6A0']].forEach(([x, z, c]) => toy.man(g, x, z, c, .85)); if (o > .5) g.tag('queue/1', -.35, 1.65, -.3, '整理券を発行', 'p'); }},
+    {id: 'lb', name: 'ロードバランサ', c: '#8A5BD1', x: 0, z: 0, w: 2.5, d: 2.5, h: 1.8, one: '届いた依頼を、サーバへ順番に振り分ける', text: '<p>利用者は、サーバの台数を知りません。入口に立つ<b>ロードバランサ</b>（負荷分散装置）が依頼を受け取り、後ろのサーバへ分けます。</p><p>1号機、2号機、3号機と順に回す方法を<b>ラウンドロビン</b>と言います。このように仕事を分けることを<b>負荷分散</b>と呼びます。</p>', link: ['振り分け方を比べる', goTab('tabLoad', 'toolLoad')],
+      draw(g, o, t) { const k = t ? Math.floor(t / 900) % 3 : 1, f = t ? Math.min(1, t % 900 / 260) : 1, A = [-.95, 0, .95], a = A[(k + 2) % 3] + (A[k] - A[(k + 2) % 3]) * f; toy.lb(g, -a, o); ['1', '2', '3'].forEach((n, i) => { if (o > .5) g.tag('lb/' + n, Math.cos(-A[i]) * 1.25, .3, Math.sin(A[i]) * 1.25, n + '号機へ', 'p'); }); }},
+    {id: 'web', name: 'Webサーバ', c: '#3E7BFA', x: 4, z: 0, w: 2.5, d: 8.6, h: 2.6, tz: 0, yaw: .75, pitch: .3, out: 0, one: '申込を処理して、結果を返す', text: '<p>依頼を受けて、結果のページを作って返すコンピュータです。1台が1秒に処理できる件数には限りがあり、超えた分は列になります。</p><p>1台を高性能な物に替える方法を<b>スケールアップ</b>、台数を増やす方法を<b>スケールアウト</b>と言います。同じ役割の機械を余分に置いておくことが<b>冗長化</b>です。</p>', link: ['1台を止めてみる', goTab('tabFail', 'toolFail')],
+      draw(g, o, t) { [-3, 0, 3].forEach((z, i) => g.in(0, 0, z, () => { toy.rack(g, i === 2 || i === 1 ? o : 0, t && t + i * 300); if (o > .5) g.tag('web/' + i, 0, 2.4, 0, `${3 - i === 3 ? 1 : i + 1}号機`, 'p'); if (o > .5 && i === 2) g.tag('web/b', .1, .9, 1.25, '処理をする基板', 'p'); })); }},
+    {id: 'watch', name: '見張り', c: '#35A060', x: .2, z: -3.7, w: 2.6, d: 2.4, h: 2, one: '止まったサーバを見付けて、外す', text: '<p>サーバに短い間隔で「動いていますか」と尋ね、返事が続けて来なければ、振り分け先から外します。これを<b>ヘルスチェック</b>と言います。</p><p>代わりの機械があっても、故障に気付けなければ、止まったサーバへ依頼を送り続けてしまいます。</p>', link: ['見張りの有無を比べる', goTab('tabFail', 'toolFail')],
+      draw(g, o, t) { g.box(0, 0, 0, 1.9, .62, .9, WHT, {r: .08}); g.box(0, .62, -.1, 1.7, 1.05, .14, INK, {r: .06}); g.box(0, .7, -.02, 1.56, .89, .03, '#12331F', {r: .02}); { const f = u => u > .4 && u < .46 ? (u - .4) * 5 : u >= .46 && u < .54 ? .3 - (u - .46) * 6.5 : u >= .54 && u < .6 ? -.22 + (u - .54) * 3.7 : 0; let q = null; for (let i = 0; i <= 44; i++) { const p = [-.72 + i * .0327, 1.14 + f((i / 22 + (t ? t / 1600 : 0)) % 1), .01]; if (q) g.bar(q, p, .035, '#59E38A', {g: 1}); q = p; } } for (let i = 0; i < 3; i++) g.cyl(-.5 + i * .5, .62, .28, .11, .08, ['#59E38A', '#59E38A', '#F5B82E'][i], {r: .03, g: .5}); g.in(1.02, 0, -.65, () => { g.cyl(0, 0, 0, .06, 1.5 + o * .4, DRK); g.box(0, 1.5 + o * .4, .12, .26, .24, .5, WHT, {r: .06, ry: t ? Math.sin(t / 900) * .7 : .3}); g.ball(0, 1.62 + o * .4, .38, .08, '#D8352A', {g: .8}); }); if (o > .5) g.tag('watch/1', 0, 1.72, 0, '返事が続けば正常', 'p'); }},
+    {id: 'cache', name: 'キャッシュ', c: '#F0604D', x: 7.7, z: 3.2, w: 2.6, d: 2.4, h: 2, one: 'よく使う答えを、手元に控えておく', text: '<p>同じ問い合わせが何度も来るなら、一度調べた結果を手元に残し、次からはそれを返します。データベースまで取りに行く回数が減ります。</p><p>元のデータが変わると、控えは古くなります。残り枚数のように刻々と変わる値は、控える時間を短くします。</p>',
+      draw(g, o, t) { g.box(-.75, 0, -.3, .09, 1.75, .09, '#8B5A34'); g.box(.75, 0, -.3, .09, 1.75, .09, '#8B5A34'); g.box(0, .45, -.3, 1.75, 1.25, .1, '#C98F57', {r: .04}); const C = ['#FFE28A', '#FFB3A7', '#BFE3FF', '#C9F0D0', '#FFE28A', '#E4CCFF']; for (let i = 0; i < 6; i++) { const x = -.52 + i % 3 * .52, y = 1.13 - Math.floor(i / 3) * .56, u = Math.max(0, o * 1.5 - i * .1); g.box(x, y, -.22 + Math.min(1, u) * .32, .42, .42, .03, C[i], {r: .015, rz: (i % 2 ? 1 : -1) * .05}); g.ball(x, y + .38, -.2 + Math.min(1, u) * .32, .035, '#D8352A'); } toy.man(g, .1, .6, '#F0604D', .8, {ry: 3.1}); if (o > .5) g.tag('cache/1', 0, 1.8, 0, '調べた結果の控え', 'p'); }},
+    {id: 'db', name: 'データベース', c: '#23A6A0', x: 8.3, z: -.4, w: 2.7, d: 4.2, h: 2.3, yaw: .7, one: '申込の記録を、一か所で正しく持つ', text: '<p>誰がどの券を取ったかを記録する場所です。Webサーバを増やしても、記録がここに1台しかなければ、止まった時に全体が止まります。このような場所を<b>単一障害点</b>と言います。</p><p>そこで、同じ内容を写し続ける<b>複製</b>を用意します。主が止まったら、複製に役割を引き継ぎます。</p>', link: ['稼働率を計算する', goTab('tabRate', 'toolRate')],
+      draw(g, o, t) { g.in(0, 0, .95, () => { toy.db(g, o, '#23A6A0'); if (o > .5) g.tag('db/1', 0, 2.45, 0, '主', 'p'); }); g.in(0, 0, -1.05, () => { toy.db(g, 0, '#7FCBC7'); if (o > .5) g.tag('db/2', 0, 1.75, 0, '複製', 'p'); }); if (t) for (let i = 0; i < 3; i++) { const p = (t / 1500 + i / 3) % 1; g.ball(.95, .3 + Math.sin(p * Math.PI) * .35, .95 - 2 * p, .08, '#23A6A0'); } }},
+    {id: 'back', name: 'バックアップ', c: '#F08A2C', x: 12.1, z: 0, w: 2.4, d: 2.4, h: 1.9, one: '消してしまった時に、元に戻すための写し', text: '<p>複製は常に同じ内容になるので、間違って消すと、複製からも消えます。別の時点の写しを、別の場所に取っておくのが<b>バックアップ</b>です。</p><p>冗長化は「動き続けるため」、バックアップは「元に戻すため」の備えで、役割が違います。</p>',
+      draw(g, o, t) { g.box(0, 0, -.65, 1.6, 1.6, .12, DRK, {r: .05}); g.box(-.76, 0, -.1, .1, 1.6, 1.2, DRK, {r: .04}); g.box(.76, 0, -.1, .1, 1.6, 1.2, DRK, {r: .04}); g.box(0, 0, -.1, 1.6, .12, 1.2, DRK, {r: .04}); g.box(0, 1.48, -.1, 1.6, .12, 1.2, DRK, {r: .04}); g.box(0, .78, -.15, 1.45, .06, 1, GRY, {r: .02}); for (let i = 0; i < 3; i++) { g.cyl(-.42 + i * .42, .12, 0, .17, .5, WHT, {r: .04}); g.cyl(-.42 + i * .42, .84, 0, .17, .5, i === 2 ? '#F08A2C' : WHT, {r: .04}); } g.in(-.8, 0, .5, () => { g.box(.8, 0, .06, 1.6, 1.6, .14, '#5D647B', {r: .05}); g.in(.95, .8, .14, () => { g.cyl(0, -.05, 0, .24, .1, '#D9A93A', {r: .03}); for (let i = 0; i < 3; i++) g.box(0, .02, 0, .56, .05, .06, '#D9A93A', {r: .02, ry: i * 1.047}); }, {rx: Math.PI / 2, ry: 0}); }, {ry: -o * 2}); if (o > .5) g.tag('back/1', 0, 1.7, 0, '昨日・先週の写し', 'p'); }},
+    {id: 'cdn', name: 'CDN', c: '#3AA0E8', x: -6.8, z: -4.2, w: 3, d: 2.4, h: 1.9, one: '画像の写しを、利用者の近くに置く', text: '<p>ポスターの画像のように、誰が見ても同じ物は、遠くのサーバまで取りに行く必要がありません。各地に写しを置き、近い所から届ける仕組みが<b>CDN</b>（Content Delivery Network）です。</p><p>待つ時間が短くなり、元のサーバに届く依頼も減ります。</p>',
+      draw(g, o, t) { [[-.95, 0, .9], [0, -.25, 1.15], [.95, 0, .9]].forEach(([x, z, h], i) => { g.cyl(x, 0, z, .3, .1, DRK); g.cyl(x, 0, z, .05, h, DRK); g.in(x, h - .1 + o * .12, z, () => { g.box(0, 0, 0, .74, .62, .08, WHT, {r: .03}); g.box(0, .06, .045, .62, .5, .02, '#BFE3FF', {r: .01}); g.box(-.12, .06, .06, .3, .2, .02, '#35A060', {r: .01}); g.ball(.16, .42, .06, .07, '#F5B82E'); }, {ry: (i - 1) * -.35}); }); if (o > .5) { g.tag('cdn/1', 0, 1.85, -.2, '同じ画像の写し', 'p'); } }}
+  ],
+  story: {btn: '申込開始を体験する', start: ['user', 'web'], end: '<p>順番に対策を足すと、一つの部品が止まっても、全体は止まらない形になりました。</p><p>大切なのは、<b>どこが一番弱いか</b>を探してから足すことです。どの対策にも費用と手間が掛かるので、必要な分だけを選びます。</p>', steps: [
+    {q: '受付開始。1号機の前に長い列ができました', text: '<p>サーバは3台ありますが、全員が1号機に並んでいます。何を足しますか。</p>', add: ['lb'], opts: [['依頼を振り分ける装置', 1, '入口で順番に分けると、3台とも働けます。'], ['4台目のサーバ', 0, '台数を増やしても、行き先が1号機のままなら使われません。'], ['記録を写しておく金庫', 0, '元に戻すための備えです。列は短くなりません。']]},
+    {q: '1号機が故障。3回に1回エラーが出ます', text: '<p>残りの2台は元気です。それでもエラーが続くのは、なぜでしょうか。</p>', add: ['watch'], opts: [['サーバの返事を確かめる見張り', 1, '返事がないサーバを外すので、残りの2台だけに届きます。'], ['画像の写しの置き場', 0, '画像は速く届きますが、故障したサーバへの依頼は止まりません。'], ['もっと速い1号機', 0, '速い機械も、いつか故障します。気付く仕組みが必要です。']]},
+    {q: 'ポスターの画像が重くて、なかなか開きません', text: '<p>全員が同じ画像を見ています。何を足しますか。</p>', add: ['cdn'], opts: [['見張りをもう一つ', 0, '故障には早く気付けますが、画像の重さは変わりません。'], ['利用者の近くに置く画像の写し', 1, '近い所から届くので速くなり、サーバの仕事も減ります。'], ['データベースの複製', 0, '記録を守る備えです。画像の配信には使いません。']]},
+    {q: '記録の置き場が必要になりました', text: '<p>誰が申し込んだかを残します。止まると受付全体が止まる場所です。どう置きますか。</p>', add: ['db', 'cache'], opts: [['1台だけ置く', 0, 'その1台が止まると、全体が止まります。単一障害点になります。'], ['主と複製の2台を置く', 1, '主が止まっても引き継げます。よく見られる残り枚数は、キャッシュに控えて負担を減らします。'], ['3台のWebサーバに別々に置く', 0, 'サーバごとに残り枚数が食い違い、同じ券を二重に配ってしまいます。']]},
+    {q: '係の人が、申込の記録を間違って消しました', text: '<p>複製を見ると、そちらからも消えています。何があれば戻せましたか。</p>', add: ['back'], opts: [['複製をもう1台', 0, '複製は消した操作もそのまま写します。'], ['昨日の時点の写し', 1, '別の時点の写しがあれば、そこから戻せます。昨日より後の分は失われるので、取る間隔も大切です。'], ['ロードバランサ', 0, '依頼を分ける装置です。記録は戻せません。']]},
+    {q: '来年は、申込が10倍になりそうです', text: '<p>10倍の台数を、開始直後の数分のためだけに用意するのは大変です。機械以外の方法はありますか。</p>', add: ['queue'], opts: [['受付時刻を学年ごとに分ける', 1, '集中する山が低くなります。抽選にする方法も同じ効果があります。'], ['何度も読み込み直すように案内する', 0, '依頼が更に増えて、混雑がひどくなります。'], ['見張りの間隔を短くする', 0, '故障には早く気付けますが、処理できる量は増えません。']]}
+  ]}
+});
 table('aRec', aHead, aRows); table('bRec', bHead, bRows); aReset(); bReset(); cDraw(); openTab('tabLoad');
 }
 </script>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>コンピュータの数の表し方と計算の誤差（2の補数・浮動小数点・桁あふれ）｜joholab（情報ラボ）</title>
-<meta name="description" content="コンピュータが負の数や小数をどう表しているかを、ビットを動かして確かめられる無料ツール。2の補数、浮動小数点数（IEEE 754）のしくみと、0.1を足し続けたときの誤差、桁あふれ、情報落ち、桁落ちを体験できます。高校の情報Iに対応。">
+<meta name="description" content="コンピュータが負の数や小数をどう表しているかを、ビットを動かして確かめられる無料ツール。2の補数、浮動小数点数（IEEE 754）の仕組みと、0.1を足し続けたときの誤差、桁あふれ、情報落ち、桁落ちを体験できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/numerr/">
 <meta property="og:title" content="コンピュータの数の表し方と計算の誤差｜joholab（情報ラボ）">
-<meta property="og:description" content="2の補数、浮動小数点数、0.1の誤差、桁あふれ。コンピュータの計算のしくみを体験できる無料教材。">
+<meta property="og:description" content="2の補数、浮動小数点数、0.1の誤差、桁あふれ。コンピュータの計算の仕組みを体験できる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/numerr/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -168,7 +168,7 @@
         <button class="chip" id="nZero">0にする</button>
       </div>
       <div class="bits" id="nBits" style="margin-top:12px;"></div>
-      <p class="hint">左はしのビット（赤い枠）は、2の補数では「符号ビット」になります。1なら負の数です。</p>
+      <p class="hint">左端のビット（赤い枠）は、2の補数では「符号ビット」になります。1なら負の数です。</p>
     </div>
     <div class="two">
       <div>
@@ -213,7 +213,7 @@
     <div class="fbits" id="fBits"></div>
     <div class="legend"><span class="ls">符号部</span><span class="le" id="fLe">指数部（8ビット）</span><span class="lm" id="fLm">仮数部（23ビット）</span></div>
     <div class="calc" id="fCalc"></div>
-    <div style="margin-top:12px;font-size:14px;font-weight:700;color:var(--ink);">実際に記録される値（10進数で、すべての桁）</div>
+    <div style="margin-top:12px;font-size:14px;font-weight:700;color:var(--ink);">実際に記録される値（10進数で、全ての桁）</div>
     <pre class="exact" id="fExact"></pre>
     <div class="stats">
       <div class="stt"><div class="k">入れた数</div><div class="v" id="fV">–</div></div>
@@ -227,22 +227,22 @@
   <section class="tool" id="toolErr" role="tabpanel" aria-labelledby="tabErr">
     <div class="exps" id="eList">
       <button class="exp" data-e="sum" aria-pressed="true"><b>0.1 を足し続ける</b><span>丸め誤差がたまっていく</span></button>
-      <button class="exp" data-e="over" aria-pressed="false"><b>桁あふれ</b><span>表せる範囲をこえる</span></button>
+      <button class="exp" data-e="over" aria-pressed="false"><b>桁あふれ</b><span>表せる範囲を超える</span></button>
       <button class="exp" data-e="loss" aria-pressed="false"><b>情報落ち</b><span>大きな数に小さな数を足す</span></button>
-      <button class="exp" data-e="cancel" aria-pressed="false"><b>桁落ち</b><span>近い数どうしを引く</span></button>
+      <button class="exp" data-e="cancel" aria-pressed="false"><b>桁落ち</b><span>近い数同士を引く</span></button>
     </div>
     <div class="panel" style="margin-top:14px;" id="eBody"></div>
   </section>
 
   <section class="article">
     <h2>コンピュータは決まった桁数で数を表す</h2>
-    <p>コンピュータの中では、数はすべて0と1の並び（ビット）で表されます。紙に書く計算なら、桁が足りなくなれば書き足せますが、コンピュータは<strong>あらかじめ決めたビット数</strong>で数を記録します。8ビットなら 2<sup>8</sup> ＝ 256 通り、32ビットなら約43億通りの並びしかありません。そのため、表せる数には範囲があり、また小数の多くは正確には表せません。これが、コンピュータの計算に<strong>誤差</strong>が生まれる理由です。</p>
+    <p>コンピュータの中では、数は全て0と1の並び（ビット）で表されます。紙に書く計算なら、桁が足りなくなれば書き足せますが、コンピュータは<strong>あらかじめ決めたビット数</strong>で数を記録します。8ビットなら 2<sup>8</sup> ＝ 256 通り、32ビットなら約43億通りの並びしかありません。そのため、表せる数には範囲があり、また小数の多くは正確には表せません。これが、コンピュータの計算に<strong>誤差</strong>が生まれる理由です。</p>
 
     <h2>負の数の表し方（2の補数）</h2>
-    <p>負の数を表す方法として、多くのコンピュータで使われているのが<strong>2の補数</strong>です。8ビットの場合、左はしのビットを「−128 の位」とみなして読みます。たとえば 11111010 は、−128＋64＋32＋16＋8＋2 ＝ −6 です。左はしのビットが1なら負の数、0なら0以上の数になるので、このビットを<strong>符号ビット</strong>といいます。8ビットの2の補数で表せるのは −128 から 127 までです。</p>
-    <p>ある数の符号を反転する（−をつける）には、「すべてのビットの0と1を入れかえて、1を足す」という手順を使います。6（00000110）なら、入れかえて 11111001、1を足して 11111010（−6）です。</p>
+    <p>負の数を表す方法として、多くのコンピュータで使われているのが<strong>2の補数</strong>です。8ビットの場合、左端のビットを「−128 の位」とみなして読みます。例えば 11111010 は、−128＋64＋32＋16＋8＋2 ＝ −6 です。左端のビットが1なら負の数、0なら0以上の数になるので、このビットを<strong>符号ビット</strong>といいます。8ビットの2の補数で表せるのは −128 から 127 までです。</p>
+    <p>ある数の符号を反転する（−をつける）には、「全てのビットの0と1を入れ替えて、1を足す」という手順を使います。6（00000110）なら、入れ替えて 11111001、1を足して 11111010（−6）です。</p>
     <h3>2の補数が使われる理由</h3>
-    <p>2の補数のよいところは、<strong>引き算を足し算で計算できる</strong>ことです。100 − 30 は、100 ＋（−30）として、ふつうの2進数の足し算の回路でそのまま計算できます。左はしからあふれたくり上がりを捨てれば、正しい答えになります。足し算の回路だけで引き算もできるので、回路を単純にできます。<a href="/logic/">論理回路</a>で、足し算をする回路のしくみも確かめてみましょう。</p>
+    <p>2の補数のよいところは、<strong>引き算を足し算で計算できる</strong>ことです。100 − 30 は、100 ＋（−30）として、普通の2進数の足し算の回路でそのまま計算できます。左端からあふれた繰り上がりを捨てれば、正しい答えになります。足し算の回路だけで引き算もできるので、回路を単純にできます。<a href="/logic/">論理回路</a>で、足し算をする回路の仕組みも確かめてみましょう。</p>
 
     <h2>小数の表し方（浮動小数点数）</h2>
     <p>小数は、10進数の「6.02 × 10<sup>23</sup>」のような指数を使った書き方を、2進数で行って表します。この表し方を<strong>浮動小数点数</strong>といいます。多くのコンピュータは、IEEE 754 という国際的な規格に従っています。</p>
@@ -252,27 +252,27 @@
       <tr><td>倍精度</td><td>64ビット</td><td>1ビット</td><td>11ビット</td><td>52ビット</td></tr>
     </table>
     <div class="formula">値 ＝ (−1)<sup>符号部</sup> × 1.仮数部<sub>(2)</sub> × 2<sup>指数部 − 127</sup>（単精度の場合。倍精度は 127 のかわりに 1023）</div>
-    <p>たとえば −6.25 は、2進数で −110.01、これを「−1.1001 × 2<sup>2</sup>」と書き直して記録します。仮数部の先頭の「1.」はいつも同じなので記録せず、そのぶん1ビット多く精度を持たせています。</p>
+    <p>例えば −6.25 は、2進数で −110.01、これを「−1.1001 × 2<sup>2</sup>」と書き直して記録します。仮数部の先頭の「1.」はいつも同じなので記録せず、その分1ビット多く精度を持たせています。</p>
     <h3>0.1 は正確に表せない</h3>
-    <p>10進数の 0.1 を2進数にすると、0.000110011001100…と「0011」が永遠にくり返す小数になります。仮数部のビット数は決まっているので、どこかで丸めるしかなく、記録される値は 0.1 からわずかにずれます。単精度では 0.100000001490116…、倍精度でも 0.1000000000000000055511…になります。一方、0.5 や 0.75 のように、2のべき乗の分数（1/2、1/4、1/8…）の和で表せる数は、ぴったり記録できます。</p>
+    <p>10進数の 0.1 を2進数にすると、0.000110011001100…と「0011」が永遠に繰り返す小数になります。仮数部のビット数は決まっているので、どこかで丸めるしかなく、記録される値は 0.1 からわずかにずれます。単精度では 0.100000001490116…、倍精度でも 0.1000000000000000055511…になります。一方、0.5 や 0.75 のように、2のべき乗の分数（1/2、1/4、1/8…）の和で表せる数は、ぴったり記録できます。</p>
 
     <h2>計算で生まれる誤差</h2>
     <h3>丸め誤差</h3>
-    <p>決まった桁数に入りきらない部分を、四捨五入などで丸めるときに生まれる誤差です。1回ごとのずれは小さくても、計算をくり返すとたまっていきます。単精度で 0.1 を1000回足すと、100 にはならず、99.99905 になります。</p>
+    <p>決まった桁数に入りきらない部分を、四捨五入などで丸めるときに生まれる誤差です。1回ごとのずれは小さくても、計算を繰り返すとたまっていきます。単精度で 0.1 を1000回足すと、100 にはならず、99.99905 になります。</p>
     <h3>桁あふれ（オーバーフロー）</h3>
-    <p>計算の結果が、表せる範囲をこえてしまうことです。8ビットの0以上の数では 255 ＋ 1 が 0 に、8ビットの2の補数では 127 ＋ 1 が −128 になってしまいます。ゲームの得点や、日付・時刻の計算などで問題になることがあります。</p>
+    <p>計算の結果が、表せる範囲を超えてしまうことです。8ビットの0以上の数では 255 ＋ 1 が 0 に、8ビットの2の補数では 127 ＋ 1 が −128 になってしまいます。ゲームの得点や、日付・時刻の計算などで問題になることがあります。</p>
     <h3>情報落ち</h3>
     <p>大きな数に、とても小さな数を足したとき、小さな数が結果に反映されずに消えてしまうことです。単精度の有効な桁はおよそ7けたなので、1億に1を足しても1億のままになります。たくさんの数を足すときは、小さい数から順に足すと、情報落ちを減らせます。</p>
     <h3>桁落ち</h3>
-    <p>ほとんど同じ大きさの数どうしを引き算したとき、上の同じ桁が打ち消し合って、信頼できる桁が少なくなってしまうことです。√(x＋1) − √x のような計算では、式を 1 ÷ (√(x＋1) ＋ √x) に変形すると、引き算をせずに計算できるので、桁落ちを防げます。</p>
+    <p>ほとんど同じ大きさの数同士を引き算したとき、上の同じ桁が打ち消し合って、信頼できる桁が少なくなってしまうことです。√(x＋1) − √x のような計算では、式を 1 ÷ (√(x＋1) ＋ √x) に変形すると、引き算をせずに計算できるので、桁落ちを防げます。</p>
 
     <h2>誤差が大きな事故につながった例</h2>
-    <p>1991年2月25日、サウジアラビアのダーランで、迎撃ミサイルのシステムが飛来したミサイルの迎撃に失敗し、兵舎にいた28人のアメリカ兵が亡くなりました。アメリカ会計検査院（GAO）の報告によると、システムは時刻を24ビットのレジスタで実数に変換する際に精度を失っており、100時間以上連続で動かしたことで、そのずれがたまって約0.34秒になっていました。このずれのため、レーダーが目標を探す範囲が約687メートルずれていたとされています。小さな誤差でも、くり返しによって大きな影響を生むことがあるのです。</p>
+    <p>1991年2月25日、サウジアラビアのダーランで、迎撃ミサイルのシステムが飛来したミサイルの迎撃に失敗し、兵舎にいた28人のアメリカ兵が亡くなりました。アメリカ会計検査院（GAO）の報告によると、システムは時刻を24ビットのレジスタで実数に変換する際に精度を失っており、100時間以上連続で動かしたことで、そのずれがたまって約0.34秒になっていました。このずれのため、レーダーが目標を探す範囲が約687メートルずれていたとされています。小さな誤差でも、繰り返しによって大きな影響を生むことがあるのです。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>負の数（2の補数）</strong>：ビットを押して0と1を切りかえます。「符号を反転する」で、入れかえて1を足す手順を確かめられます。下の足し算では、桁あふれが起きる例も試せます。</li>
-      <li><strong>小数の表し方</strong>：10進数を入れると、符号部・指数部・仮数部のビットと、実際に記録される値をすべての桁で表示します。入れた数とちがう桁は赤く表示されます。</li>
+      <li><strong>負の数（2の補数）</strong>：ビットを押して0と1を切り替えます。「符号を反転する」で、入れ替えて1を足す手順を確かめられます。下の足し算では、桁あふれが起きる例も試せます。</li>
+      <li><strong>小数の表し方</strong>：10進数を入れると、符号部・指数部・仮数部のビットと、実際に記録される値を全ての桁で表示します。入れた数と違う桁は赤く表示されます。</li>
       <li><strong>誤差を体験する</strong>：丸め誤差・桁あふれ・情報落ち・桁落ちの4つを、実際に計算して確かめられます。単精度の計算は、JavaScript の Math.fround で32ビットに丸めて再現しています。</li>
     </ul>
     <!-- teach:start -->
@@ -283,7 +283,7 @@
     <ul>
       <li>導入（5分）：プログラムで 0.1 を3回足して 0.3 と比べると、「等しくない」と判定される例を見せます。</li>
       <li>展開1（12分）：「負の数（2の補数）」で、ビットを反転して1を足す手順を確かめます。足し算の例で、引き算が足し算で計算できることを確かめます。</li>
-      <li>展開2（13分）：「小数の表し方」で 0.1 や 0.5 を入れ、記録される値と入れた数のちがい（赤い桁）を比べます。</li>
+      <li>展開2（13分）：「小数の表し方」で 0.1 や 0.5 を入れ、記録される値と入れた数の違い（赤い桁）を比べます。</li>
       <li>展開3（12分）：「誤差を体験する」で4つの誤差を順に試し、それぞれ「どんな計算で起きるか」をまとめます。</li>
       <li>まとめ（8分）：プログラムで小数を比べるとき、どう書けばよいかを話し合います。</li>
     </ul>
@@ -291,14 +291,14 @@
     <ul>
       <li><strong>2の補数の手順。</strong>「ビットを反転して1を足す」と覚えるだけでなく、元の数と足すと桁あふれして0になることを確かめると、意味が理解できます。</li>
       <li><strong>0.5 は正確に表せて 0.1 は表せない理由。</strong>0.5 は2進数で 0.1 とちょうど表せますが、0.1 は2進数では無限に続く小数になるため、途中で丸められます。</li>
-      <li><strong>4つの誤差の区別。</strong>丸め誤差は桁を切るとき、桁あふれは表せる範囲を超えたとき、情報落ちは大きさが大きくちがう数を足すとき、桁落ちは近い値どうしを引くときに起きます。</li>
-      <li><strong>誤差は計算機の故障だと考える。</strong>決まった桁数で表すしくみから必ず生まれるもので、計算のしかたを工夫して小さくします。</li>
+      <li><strong>4つの誤差の区別。</strong>丸め誤差は桁を切るとき、桁あふれは表せる範囲を超えたとき、情報落ちは大きさが大きく違う数を足すとき、桁落ちは近い値同士を引くときに起きます。</li>
+      <li><strong>誤差は計算機の故障だと考える。</strong>決まった桁数で表す仕組みから必ず生まれるもので、計算の仕方を工夫して小さくします。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
       <li>8ビットの2の補数で、−1 はどのように表されますか。</li>
       <li>0.1 を10回足した結果が、ぴったり 1 にならないことがあるのはなぜですか。</li>
-      <li>プログラムで小数どうしが「等しいか」を比べるとき、どんな工夫が必要でしょうか。</li>
+      <li>プログラムで小数同士が「等しいか」を比べるとき、どんな工夫が必要でしょうか。</li>
     </ul>
     <!-- teach:end -->
   <!-- lessons:start -->
@@ -336,24 +336,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -366,12 +366,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -404,7 +404,7 @@ function drawNeg(extra){
     return `<button class="bit${x?' on':''}${i===0?' sign':''}" data-i="${i}" aria-label="${k}桁目のビット">${x}<small>${w}</small></button>`; }).join('');
   $('nU').textContent=uval(bits); $('nS').textContent=minus(sval(bits));
   const terms=bits.map((x,i)=>{ const k=n-1-i; return x? (i===0? `(−${2**k})` : String(2**k)) : null; }).filter(Boolean);
-  let c=`<b>2の補数として読む</b>：左はしのビットの重みだけを負（−${2**(n-1)}）にして足します。<br><code>${terms.length? terms.join(' + ') : '0'} = ${minus(sval(bits))}</code>`;
+  let c=`<b>2の補数として読む</b>：左端のビットの重みだけを負（−${2**(n-1)}）にして足します。<br><code>${terms.length? terms.join(' + ') : '0'} = ${minus(sval(bits))}</code>`;
   if(extra) c+=`<hr style="border:none;border-top:1px dashed var(--line);margin:10px 0;">`+extra;
   $('nCalc').innerHTML=c;
   drawWheel();
@@ -437,8 +437,8 @@ $('nNeg').addEventListener('click',()=>{
   const before=bits.join(''), v=sval(bits);
   const inv=bits.map(x=>1-x); const after=toBits(uval(inv)+1,W);
   bits=after;
-  let extra=`<b>符号を反転する手順</b>（${minus(v)} → ${minus(-v)}）<br><code>${before}</code>　もとの並び<br><code>${inv.join('')}</code>　① 0 と 1 を入れかえる<br><code>${after.join('')}</code>　② 1 を足す → <b>${minus(sval(after))}</b>`;
-  if(v===-(2**(W-1))) extra+=`<br><span style="color:var(--ng);">${minus(v)} を反転した ${2**(W-1)} は${W}ビットの2の補数では表せないので、もとの値にもどってしまいます（桁あふれ）。</span>`;
+  let extra=`<b>符号を反転する手順</b>（${minus(v)} → ${minus(-v)}）<br><code>${before}</code>　元の並び<br><code>${inv.join('')}</code>　① 0 と 1 を入れ替える<br><code>${after.join('')}</code>　② 1 を足す → <b>${minus(sval(after))}</b>`;
+  if(v===-(2**(W-1))) extra+=`<br><span style="color:var(--ng);">${minus(v)} を反転した ${2**(W-1)} は${W}ビットの2の補数では表せないので、元の値に戻ってしまいます（桁あふれ）。</span>`;
   drawNeg(extra);
 });
 
@@ -452,13 +452,13 @@ function drawAdd(){
   const r=sval(S), ov=(a>=0)===(b>=0) && (r>=0)!==(a>=0);
   const cells=(arr,cls='')=>arr.map(x=>`<td class="${cls}">${x}</td>`).join('');
   $('aGrid').innerHTML=`<table>
-    <tr class="carry"><td class="lab">くり上がり</td><td class="${carry[0]?'out':''}">${carry[0]||''}</td>${carry.slice(1).map((x,i)=>i<7?`<td>${carry[i+1]?'1':''}</td>`:'').join('')}<td></td></tr>
+    <tr class="carry"><td class="lab">繰り上がり</td><td class="${carry[0]?'out':''}">${carry[0]||''}</td>${carry.slice(1).map((x,i)=>i<7?`<td>${carry[i+1]?'1':''}</td>`:'').join('')}<td></td></tr>
     <tr><td class="lab">A（${minus(a)}）</td><td></td>${cells(A)}</tr>
     <tr><td class="lab">B（${minus(b)}）</td><td>+</td>${cells(B)}</tr>
     <tr class="sum"><td class="lab">結果</td><td class="${carry[0]?'out':''}">${carry[0]?'1':''}</td>${cells(S)}</tr></table>`;
   const m=$('aMsg');
-  if(ov){ m.className='msg ng'; m.innerHTML=`<div class="t">結果は ${minus(r)}（正しくは ${minus(a+b)}）：桁あふれ（オーバーフロー）</div>${minus(a+b)} は、8ビットの2の補数で表せる範囲（−128〜127）をこえています。${a>=0?'正の数どうしを足したのに負の数':'負の数どうしを足したのに正の数'}になってしまいました。`; }
-  else { m.className='msg ok'; m.innerHTML=`<div class="t">結果は ${minus(r)}</div>2の補数では、負の数も同じ足し算の回路で計算できます。`+(carry[0]?'左はしからあふれたくり上がり（取り消し線の1）は捨てます。それでも正しい答えになるのが、2の補数の便利なところです。':'')+(b<0&&a>=0?` 引き算 ${a} − ${-b} を、${a} ＋ (${minus(b)}) という足し算で計算しています。`:''); }
+  if(ov){ m.className='msg ng'; m.innerHTML=`<div class="t">結果は ${minus(r)}（正しくは ${minus(a+b)}）：桁あふれ（オーバーフロー）</div>${minus(a+b)} は、8ビットの2の補数で表せる範囲（−128〜127）を超えています。${a>=0?'正の数同士を足したのに負の数':'負の数同士を足したのに正の数'}になってしまいました。`; }
+  else { m.className='msg ok'; m.innerHTML=`<div class="t">結果は ${minus(r)}</div>2の補数では、負の数も同じ足し算の回路で計算できます。`+(carry[0]?'左端からあふれた繰り上がり（取り消し線の1）は捨てます。それでも正しい答えになるのが、2の補数の便利なところです。':'')+(b<0&&a>=0?` 引き算 ${a} − ${-b} を、${a} ＋ (${minus(b)}) という足し算で計算しています。`:''); }
 }
 ['aA','aB'].forEach(id=>$(id).addEventListener('input',drawAdd));
 document.querySelectorAll('[data-ab]').forEach(b=>b.addEventListener('click',()=>{ const [x,y]=b.dataset.ab.split(','); $('aA').value=x; $('aB').value=y; drawAdd(); }));
@@ -523,11 +523,11 @@ function drawFp(){
   else { const [m,e]=dn.toExponential(3).split('e'); $('fE').innerHTML=esc(minus(m))+' × 10<sup>'+esc(minus(String(+e)))+'</sup>'; }
   const be=binExpand(d.num,d.k); $('fB').textContent=(d.neg?'−':'')+be.s;
   const expv=f.e-f.bias;
-  $('fCalc').innerHTML= f.e===0? `指数部がすべて0なので、とても小さな数（非正規化数）として扱われます。`
+  $('fCalc').innerHTML= f.e===0? `指数部が全て0なので、とても小さな数（非正規化数）として扱われます。`
     : `<code>(−1)<sup>${f.sign}</sup> × 1.${f.bitsStr.slice(1+f.eb).replace(/0+$/,'')||'0'}<sub>(2)</sub> × 2<sup>${f.e} − ${f.bias}</sup></code> ＝ <code>${f.sign?'−':''}1.${f.bitsStr.slice(1+f.eb).replace(/0+$/,'')||'0'}<sub>(2)</sub> × 2<sup>${minus(expv)}</sup></code><br>
       符号部 ${f.sign}（${f.sign?'負':'正'}）、指数部 ${f.bitsStr.slice(1,1+f.eb)}<sub>(2)</sub> ＝ ${f.e}（${f.bias} を引いて ${minus(expv)}）、仮数部は「1.」の後ろの ${f.fb} 桁です。`;
   if(diff===0n){ msg.className='msg ok'; msg.innerHTML=`<div class="t">${minus(inStr)} は、ぴったり記録できました</div>${be.exact?'2進数で表すと有限の桁で終わるので、誤差なく記録できます。0.5（＝1/2）や 0.75（＝1/2＋1/4）のように、2のべき乗の分数の和で書ける数は、ぴったり表せます。':''}`; }
-  else { msg.className='msg'; msg.innerHTML=`<div class="t">${minus(inStr)} は、ぴったりには記録できません</div>`+(be.exact? `2進数では有限の桁ですが、仮数部の ${f.fb} ビットに入りきらないため、途中で丸められました。` : `${minus(inStr)} を2進数にすると、${be.rep?'（　）の部分が永遠にくり返す':'終わらない'}小数になります。仮数部の ${f.fb} ビットに入りきらない部分は丸められるので、記録される値はわずかにずれます。これを<b>丸め誤差</b>といいます。`)+` 赤い部分が、入れた数とちがうところです。`; }
+  else { msg.className='msg'; msg.innerHTML=`<div class="t">${minus(inStr)} は、ぴったりには記録できません</div>`+(be.exact? `2進数では有限の桁ですが、仮数部の ${f.fb} ビットに入りきらないため、途中で丸められました。` : `${minus(inStr)} を2進数にすると、${be.rep?'（　）の部分が永遠に繰り返す':'終わらない'}小数になります。仮数部の ${f.fb} ビットに入りきらない部分は丸められるので、記録される値はわずかにずれます。これを<b>丸め誤差</b>といいます。`)+` 赤い部分が、入れた数と違うところです。`; }
 }
 $('fIn').addEventListener('input',drawFp);
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{ $('fIn').value=b.dataset.f; drawFp(); }));
@@ -559,7 +559,7 @@ const EXP={
       <div class="stats" id="lStats"></div><div class="msg" id="lMsg"></div>`;
   },
   cancel(){
-    return `<h2>√(x＋1) − √x を計算します。x が大きいと、ほとんど同じ数どうしの引き算になります（単精度で計算）</h2>
+    return `<h2>√(x＋1) − √x を計算します。x が大きいと、ほとんど同じ数同士の引き算になります（単精度で計算）</h2>
       <div class="row"><button class="chip" data-x="100">x = 100</button><button class="chip" data-x="10000">x = 1万</button><button class="chip" data-x="1000000" aria-pressed="true">x = 100万</button><button class="chip" data-x="100000000">x = 1億</button></div>
       <div class="scroll" style="margin-top:12px;"><table class="tb" id="cTable"></table></div><div class="msg" id="cMsg"></div>`;
   },
@@ -579,7 +579,7 @@ function sumRun(n){
   s+=`<text x="${Wd-r}" y="${H-4}" font-size="11.5" fill="#5B6472" text-anchor="end">足した回数（最大 ${n.toLocaleString('ja-JP')}）</text><text x="${l}" y="11" font-size="11.5" fill="#C00000">単精度の誤差（正しい答えとの差）</text>`;
   s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="#C00000" stroke-width="2.2"/>`;
   $('sChart').innerHTML=s;
-  $('sMsg').innerHTML=`<div class="t">${n.toLocaleString('ja-JP')} 回足すと、単精度では ${Math.abs(s32-exact).toPrecision(3)} ずれました</div>0.1 は2進数ではくり返しの小数になるので、記録した時点でわずかにずれています（「小数の表し方」で 0.1 を確かめてみましょう）。足すたびに、その小さなずれと、足した結果の丸めがたまっていきます。倍精度は仮数部が 52 ビットあるので、ずれはずっと小さくなりますが、0 にはなりません。`;
+  $('sMsg').innerHTML=`<div class="t">${n.toLocaleString('ja-JP')} 回足すと、単精度では ${Math.abs(s32-exact).toPrecision(3)} ずれました</div>0.1 は2進数では繰り返しの小数になるので、記録した時点でわずかにずれています（「小数の表し方」で 0.1 を確かめてみましょう）。足す度に、その小さなずれと、足した結果の丸めがたまっていきます。倍精度は仮数部が 52 ビットあるので、ずれはずっと小さくなりますが、0 にはなりません。`;
 }
 function overDraw(){
   const u=EXP._u, s=EXP._s;
@@ -592,7 +592,7 @@ function lossRun(){
   const spacing=(()=>{ const f=floatParts(fr(big),32); return 2**(f.e-127-23); })();
   $('lStats').innerHTML=`<div class="stt"><div class="k">正しい答え</div><div class="v ok">${(big+k).toLocaleString('ja-JP')}</div></div><div class="stt"><div class="k">単精度で計算した結果</div><div class="v ${v===big+k?'ok':'ng'}">${v.toLocaleString('ja-JP')}</div></div><div class="stt"><div class="k">この大きさで表せる数の間隔</div><div class="v">${spacing.toLocaleString('ja-JP')}</div></div>`;
   $('lMsg').innerHTML= v===big+k? `<div class="t">正しく計算できました</div>この大きさなら、単精度でも 1 の差を表せます。`
-    : `<div class="t">1 を ${k} 回足したのに、${(v-big).toLocaleString('ja-JP')} しか増えませんでした：情報落ち</div>単精度の仮数部は 23 ビット（はじめの 1 を入れて 24 ビット）なので、有効な桁はおよそ 7 けたです。${big.toLocaleString('ja-JP')} くらいの大きさでは、表せる数の間隔が ${spacing.toLocaleString('ja-JP')} あるので、小さな 1 を足しても丸められて消えてしまいます。たくさんの数を足すときは、小さい数から順に足すと、情報落ちを減らせます。`;
+    : `<div class="t">1 を ${k} 回足したのに、${(v-big).toLocaleString('ja-JP')} しか増えませんでした：情報落ち</div>単精度の仮数部は 23 ビット（初めの 1 を入れて 24 ビット）なので、有効な桁はおよそ 7 けたです。${big.toLocaleString('ja-JP')} くらいの大きさでは、表せる数の間隔が ${spacing.toLocaleString('ja-JP')} あるので、小さな 1 を足しても丸められて消えてしまいます。たくさんの数を足すときは、小さい数から順に足すと、情報落ちを減らせます。`;
 }
 function cancelRun(){
   const x=EXP._x;
@@ -600,11 +600,11 @@ function cancelRun(){
   const better=fr(1/fr(fr(Math.sqrt(fr(x+1)))+fr(Math.sqrt(fr(x)))));
   const truth=1/(Math.sqrt(x+1)+Math.sqrt(x));
   const rel=v=>Math.abs(v-truth)/truth*100;
-  $('cTable').innerHTML=`<tr><th>計算のしかた</th><th>結果（単精度）</th><th>正しい値とのずれ</th></tr>
+  $('cTable').innerHTML=`<tr><th>計算の仕方</th><th>結果（単精度）</th><th>正しい値とのずれ</th></tr>
     <tr><td>√(x＋1) − √x　をそのまま</td><td class="m">${naive.toPrecision(7)}</td><td class="m" style="color:${rel(naive)>1?'var(--ng)':'inherit'}">${rel(naive).toPrecision(3)} ％</td></tr>
     <tr><td>1 ÷ (√(x＋1) ＋ √x)　に式を変形</td><td class="m">${better.toPrecision(7)}</td><td class="m">${rel(better).toPrecision(3)} ％</td></tr>
     <tr><td>（参考）倍精度で計算した値</td><td class="m">${truth.toPrecision(10)}</td><td class="m">–</td></tr>`;
-  $('cMsg').innerHTML=`<div class="t">そのまま引き算すると ${rel(naive).toPrecision(3)} ％ ずれる</div>√(x＋1) と √x は、上の何けたかが同じ数です。引き算をすると、その同じ部分が打ち消し合って、信頼できる桁がほとんど残りません。これを<b>桁落ち</b>といいます。式を変形して、近い数どうしの引き算をしないようにすると、ずれを小さくできます。`;
+  $('cMsg').innerHTML=`<div class="t">そのまま引き算すると ${rel(naive).toPrecision(3)} ％ ずれる</div>√(x＋1) と √x は、上の何けたかが同じ数です。引き算をすると、その同じ部分が打ち消し合って、信頼できる桁がほとんど残りません。これを<b>桁落ち</b>といいます。式を変形して、近い数同士の引き算をしないようにすると、ずれを小さくできます。`;
 }
 function eDraw(){
   $('eBody').innerHTML=EXP[eCur]();
@@ -613,8 +613,8 @@ function eDraw(){
   if(eCur==='sum'){ pick('data-n',v=>sumRun(+v)); sumRun(1000); }
   if(eCur==='over'){
     EXP._u=250; EXP._s=123; overDraw();
-    $('oMsg').innerHTML='<div class="t">「＋1 する」を何回か押してみましょう</div>上限をこえると、何が起きるでしょうか。';
-    $('oUp').addEventListener('click',()=>{ const was=EXP._u; EXP._u=(EXP._u+1)%256; overDraw(); $('oMsg').className='msg'+(was===255?' ng':''); $('oMsg').innerHTML= was===255? '<div class="t">255 ＋ 1 が 0 になった：桁あふれ</div>11111111 に 1 を足すと 100000000 になりますが、9けためのビットを入れる場所がないので捨てられ、0 にもどってしまいます。':`<div class="t">${was} ＋ 1 ＝ ${EXP._u}</div>`; });
+    $('oMsg').innerHTML='<div class="t">「＋1 する」を何回か押してみましょう</div>上限を超えると、何が起きるでしょうか。';
+    $('oUp').addEventListener('click',()=>{ const was=EXP._u; EXP._u=(EXP._u+1)%256; overDraw(); $('oMsg').className='msg'+(was===255?' ng':''); $('oMsg').innerHTML= was===255? '<div class="t">255 ＋ 1 が 0 になった：桁あふれ</div>11111111 に 1 を足すと 100000000 になりますが、9桁目のビットを入れる場所がないので捨てられ、0 に戻ってしまいます。':`<div class="t">${was} ＋ 1 ＝ ${EXP._u}</div>`; });
     $('oSp').addEventListener('click',()=>{ const was=EXP._s; EXP._s= was===127? -128 : was+1; overDraw(); $('oMsg').className='msg'+(was===127?' ng':''); $('oMsg').innerHTML= was===127? '<div class="t">127 ＋ 1 が −128 になった：桁あふれ</div>01111111 に 1 を足すと 10000000 になり、符号ビットが 1 になるので、2の補数では −128 と読まれます。正の数を足したのに、負の数になってしまいました。':`<div class="t">${minus(was)} ＋ 1 ＝ ${minus(EXP._s)}</div>`; });
   }
   if(eCur==='loss'){ EXP._big=100000000; EXP._k=10; pick('data-big',v=>{ EXP._big=+v; lossRun(); }); pick('data-k',v=>{ EXP._k=+v; lossRun(); }); lossRun(); }

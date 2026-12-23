@@ -7,7 +7,7 @@
 <meta name="description" content="2進数・10進数・16進数の関係を、ビットを押しながら確かめられる無料ツール。変換の練習問題と、制限時間つきのビットゲームで反復練習できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/binary/">
 <meta property="og:title" content="2進数・16進数を体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="ビットを押して2進数のしくみを確かめ、変換練習とゲームで身につける無料教材。">
+<meta property="og:description" content="ビットを押して2進数の仕組みを確かめ、変換練習とゲームで身につける無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/binary/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -180,24 +180,24 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ 2進数・16進数</p>
     <h1>2進数・16進数を体験しよう</h1>
-    <p class="lead">コンピュータは0と1だけで数を表します。ビットを押して、そのしくみを確かめてみましょう。</p>
+    <p class="lead">コンピュータは0と1だけで数を表します。ビットを押して、その仕組みを確かめてみましょう。</p>
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tabPlay" aria-selected="true" aria-controls="toolPlay">しくみを確かめる</button>
+    <button class="tab" role="tab" id="tabPlay" aria-selected="true" aria-controls="toolPlay">仕組みを確かめる</button>
     <button class="tab" role="tab" id="tabQuiz" aria-selected="false" aria-controls="toolQuiz">変換の練習</button>
     <button class="tab" role="tab" id="tabGame" aria-selected="false" aria-controls="toolGame">ビットゲーム</button>
     <button class="tab" role="tab" id="tabHex" aria-selected="false" aria-controls="toolHex">2進⇔16進ゲーム</button>
   </div>
 
-  <!-- ========== しくみ ========== -->
+  <!-- ========== 仕組み ========== -->
   <section class="tool show" id="toolPlay" role="tabpanel" aria-labelledby="tabPlay">
     <div class="panel">
       <h2>ビットを押すと、数が変わります</h2>
       <div class="bits" id="bits"></div>
       <div class="btnrow">
-        <button class="chip" id="bAll">すべて1</button>
-        <button class="chip" id="bClear">すべて0</button>
+        <button class="chip" id="bAll">全て1</button>
+        <button class="chip" id="bClear">全て0</button>
         <button class="chip" id="bRand">ランダム</button>
         <button class="chip" id="b8" aria-pressed="true">8ビット</button>
         <button class="chip" id="b4" aria-pressed="false">4ビット</button>
@@ -236,7 +236,7 @@
       <p class="qsub" id="qSub">2進数で答えてください</p>
       <div class="ansrow">
         <input class="ans" id="qAns" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="答え">
-        <button class="primary" id="qGo">こたえる</button>
+        <button class="primary" id="qGo">答える</button>
       </div>
       <div class="verdict" id="qVerdict"></div>
       <div class="score">
@@ -258,14 +258,14 @@
       <div class="timerbar"><i id="gBar"></i></div>
 
       <div class="target">
-        <div class="k" id="gLabel">この数を2進数でつくろう</div>
+        <div class="k" id="gLabel">この数を2進数で作ろう</div>
         <div class="v" id="gTarget">–</div>
       </div>
 
       <div class="bits" id="gBits"></div>
       <div class="btnrow">
         <button class="primary" id="gSubmit">これで決定</button>
-        <button class="chip" id="gReset">すべて0</button>
+        <button class="chip" id="gReset">全て0</button>
       </div>
       <div class="flash" id="gFlash"></div>
     </div>
@@ -278,7 +278,7 @@
 
     <div class="panel gameover" id="gIntro">
       <h3>ビットゲーム</h3>
-      <p>表示された数を、ビットを押して2進数でつくります。制限時間は1問20秒、ミス3回で終了です。</p>
+      <p>表示された数を、ビットを押して2進数で作ります。制限時間は1問20秒、ミス3回で終了です。</p>
       <button class="primary" id="gStart2">スタート</button>
     </div>
   </section>
@@ -323,7 +323,7 @@
   <!-- ========== 解説記事 ========== -->
   <section class="article">
     <h2>2進数とは</h2>
-    <p>わたしたちがふだん使っているのは10進数です。0から9までの10個の数字を使い、9の次で桁が上がって10になります。これに対してコンピュータが使うのが2進数です。使える数字は0と1の2個だけで、1の次で桁が上がって10（読み方は「イチゼロ」）になります。</p>
+    <p>わたしたちが普段使っているのは10進数です。0から9までの10個の数字を使い、9の次で桁が上がって10になります。これに対してコンピュータが使うのが2進数です。使える数字は0と1の2個だけで、1の次で桁が上がって10（読み方は「イチゼロ」）になります。</p>
     <p>コンピュータが2進数を使うのは、電気が流れているか・いないか、電圧が高いか・低いかという2つの状態が、機械にとって最も確実に区別できるからです。この0か1かの情報1つ分をビット（bit）といい、8ビットをまとめた単位をバイト（byte）といいます。</p>
 
     <h3>桁の重み</h3>
@@ -332,7 +332,7 @@
       <tr><th>桁</th><td>8桁目</td><td>7桁目</td><td>6桁目</td><td>5桁目</td><td>4桁目</td><td>3桁目</td><td>2桁目</td><td>1桁目</td></tr>
       <tr><th>重み</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
     </table>
-    <p>たとえば2進数の「10110100」は、1になっている桁の重みを足すことで10進数に変換できます。128 + 32 + 16 + 4 ＝ 180 です。上のツールでビットを押すと、この計算がその場で確かめられます。</p>
+    <p>例えば2進数の「10110100」は、1になっている桁の重みを足すことで10進数に変換できます。128 + 32 + 16 + 4 ＝ 180 です。上のツールでビットを押すと、この計算がその場で確かめられます。</p>
 
     <h3>何通り表せるか</h3>
     <p>nビットあれば、2のn乗通りの値を表せます。</p>
@@ -366,7 +366,7 @@
     <div class="formula">1011 0100（2進数）→ B 4（16進数）→ B4</div>
     <p>10進数を経由する必要がないので、慣れると暗算でも変換できます。ウェブサイトの色指定に使われる「#FF6600」のような表記も、この16進数です。RGBそれぞれを2桁ずつ、つまり8ビットで表しています。</p>
 
-    <h2>変換のしかた</h2>
+    <h2>変換の仕方</h2>
     <h3>10進数から2進数へ</h3>
     <p>2で割った余りを、下から並べる方法が基本です。ただし8ビット程度であれば、大きい重みから引いていく方が速く求められます。180を例にすると、128が引ける（残り52）、64は引けない、32が引ける（残り20）、16が引ける（残り4）、8は引けない、4が引ける（残り0）、2と1は引けない。順に並べて 10110100 です。</p>
 
@@ -377,27 +377,27 @@
     <p>4桁ずつ区切って、上の対応表に当てはめるだけです。2進数の「11010110」なら、1101 と 0110 に分けると、それぞれ D と 6 なので D6 になります。逆に16進数の「2F」を2進数に直すときは、2 が 0010、F が 1111 なので 00101111 です。左側の桁数が足りないときは0で埋めて4桁にそろえます。</p>
 
     <h2>16進数は身近なところで使われている</h2>
-    <p>16進数は、コンピュータが扱う長い2進数を人間が読み書きするための表記として、いろいろな場面で使われています。</p>
+    <p>16進数は、コンピュータが扱う長い2進数を人間が読み書きするための表記として、色々な場面で使われています。</p>
     <p>ウェブサイトの色指定に使う「#FF6600」は、赤・緑・青の明るさをそれぞれ8ビット（0〜255）で表し、16進数2桁ずつ並べたものです。FF は255で最も明るく、00 は0で最も暗いことを表します。</p>
     <p>文字コードでも使われます。Unicodeでは、ひらがなの「あ」に U+3042 という番号が割り当てられています。この 3042 も16進数の表記です。</p>
     <p>ネットワーク機器を見分けるMACアドレスは、6バイト（48ビット）を16進数2桁ずつ、区切り記号をはさんで並べたものです。</p>
-    <p>ファイルの中身をのぞくときにも16進数が使われます。<a href="/bits/">データはすべて0と1</a>では、実際のファイルの中身を2進数と16進数の両方で見ることができます。</p>
+    <p>ファイルの中身をのぞくときにも16進数が使われます。<a href="/bits/">データは全て0と1</a>では、実際のファイルの中身を2進数と16進数の両方で見ることができます。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>しくみを確かめる</strong>：ビットを押してオン・オフを切り替えると、10進数・2進数・16進数が同時に変わります。どの重みが足されているかも表示されます。</li>
+      <li><strong>仕組みを確かめる</strong>：ビットを押してオン・オフを切り替えると、10進数・2進数・16進数が同時に変わります。どの重みが足されているかも表示されます。</li>
       <li><strong>変換の練習</strong>：出題の種類を選んで、繰り返し練習できます。間違えたときは正解と考え方が表示されます。</li>
-      <li><strong>ビットゲーム</strong>：制限時間内に、指定された数をビットでつくります。反射的に変換できるようになるまで練習しましょう。</li>
+      <li><strong>ビットゲーム</strong>：制限時間内に、指定された数をビットで作ります。反射的に変換できるようになるまで練習しましょう。</li>
     </ul>
   <!-- teach:start -->
     <h2>授業で使うときのポイント</h2>
     <h3>ねらい</h3>
-    <p>2進数の各桁が「重み」を持っていることを理解し、10進数・2進数・16進数を相互に変換できるようにします。nビットで2のn乗通りを表せることや、2進数4桁が16進数1桁にちょうど対応することを、ビットを操作しながら自分で見つけることがねらいです。</p>
+    <p>2進数の各桁が「重み」を持っていることを理解し、10進数・2進数・16進数を相互に変換できるようにします。nビットで2のn乗通りを表せることや、2進数4桁が16進数1桁にちょうど対応することを、ビットを操作しながら自分で見付けることがねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
-      <li>導入（5分）：指を使って、片手で31まで数える方法を考えさせます。指の上げ下げが2進数の0と1にあたることに気づかせます。</li>
-      <li>展開1（12分）：「しくみを確かめる」でビットを1つずつオンにし、どの重みが足されているかを記録します。8ビットすべてをオンにすると255になることを確かめます。</li>
-      <li>展開2（15分）：「変換の練習」で、10進数→2進数、2進数→16進数などを選んで練習します。まちがえたときに表示される考え方を、ノートに書き写します。</li>
+      <li>導入（5分）：指を使って、片手で31まで数える方法を考えさせます。指の上げ下げが2進数の0と1にあたることに気付かせます。</li>
+      <li>展開1（12分）：「仕組みを確かめる」でビットを1つずつオンにし、どの重みが足されているかを記録します。8ビット全てをオンにすると255になることを確かめます。</li>
+      <li>展開2（15分）：「変換の練習」で、10進数→2進数、2進数→16進数などを選んで練習します。間違えたときに表示される考え方を、ノートに書き写します。</li>
       <li>展開3（10分）：「ビットゲーム」で、指定された数を素早くビットで作ります。どの重みから考えると速いかを話し合います。</li>
       <li>まとめ（8分）：2進数と16進数がコンピュータの世界で使われる理由を、自分の言葉で説明します。</li>
     </ul>
@@ -442,24 +442,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -472,12 +472,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -501,7 +501,7 @@
   });
 })();
 
-/* ===== しくみ ===== */
+/* ===== 仕組み ===== */
 const Play = (() => {
   let N=8, bits=[];
   const box=document.getElementById('bits');

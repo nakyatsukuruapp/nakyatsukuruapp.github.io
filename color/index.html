@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>色の表し方を体験しよう（RGB・CMYK・HSV）｜joholab（情報ラボ）</title>
-<meta name="description" content="RGB・CMYK・HSV（HSB）の3つの表し方を同じ画面で連動させて確かめられる無料ツール。光の三原色と色の三原色の違い、色相・彩度・明度、カラーコードのしくみを体験で学べます。高校の情報Iに対応。">
+<meta name="description" content="RGB・CMYK・HSV（HSB）の3つの表し方を同じ画面で連動させて確かめられる無料ツール。光の三原色と色の三原色の違い、色相・彩度・明度、カラーコードの仕組みを体験で学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/color/">
 <meta property="og:title" content="色の表し方を体験しよう（RGB・CMYK・HSV）｜joholab（情報ラボ）">
-<meta property="og:description" content="RGB・CMYK・HSVを連動させて確かめる無料教材。色相・彩度・明度のしくみが分かります。">
+<meta property="og:description" content="RGB・CMYK・HSVを連動させて確かめる無料教材。色相・彩度・明度の仕組みが分かります。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/color/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -197,7 +197,7 @@
     <button class="tab" role="tab" id="tabRgb" aria-selected="true" aria-controls="toolRgb">RGB（光の三原色）</button>
     <button class="tab" role="tab" id="tabHsv" aria-selected="false" aria-controls="toolHsv">HSV（色相・彩度・明度）</button>
     <button class="tab" role="tab" id="tabCmyk" aria-selected="false" aria-controls="toolCmyk">CMYK（色の三原色）</button>
-    <button class="tab" role="tab" id="tabMix" aria-selected="false" aria-controls="toolMix">混ぜ方のちがい</button>
+    <button class="tab" role="tab" id="tabMix" aria-selected="false" aria-controls="toolMix">混ぜ方の違い</button>
     <button class="tab" role="tab" id="tabFilter" aria-selected="false" aria-controls="toolFilter">カラーフィルタ</button>
     <button class="tab" role="tab" id="tabLight" aria-selected="false" aria-controls="toolLight">光で照らす</button>
     <button class="tab" role="tab" id="tabZoom" aria-selected="false" aria-controls="toolZoom">画面を拡大する</button>
@@ -292,7 +292,7 @@
     </div>
   </section>
 
-  <!-- ===== 混ぜ方のちがい ===== -->
+  <!-- ===== 混ぜ方の違い ===== -->
   <section class="tool" id="toolMix" role="tabpanel" aria-labelledby="tabMix">
     <div class="panel">
       <h2>円をドラッグして、重なりを変えてみましょう</h2>
@@ -438,7 +438,7 @@
     </div>
 
     <div class="zinfo">
-      <div class="zi"><div class="k">いまの色</div><div class="v" id="zName">白</div></div>
+      <div class="zi"><div class="k">今の色</div><div class="v" id="zName">白</div></div>
       <div class="zi"><div class="k">赤の光</div><div class="v" style="color:#C0392B" id="zR">255</div></div>
       <div class="zi"><div class="k">緑の光</div><div class="v" style="color:#1E8449" id="zG">255</div></div>
       <div class="zi"><div class="k">青の光</div><div class="v" style="color:#2F5496" id="zB">255</div></div>
@@ -482,7 +482,7 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>コンピュータはどうやって色を表しているのか</h2>
-    <p>ディスプレイに映るすべての色は、赤・緑・青の3つの光の組み合わせでできています。画面を虫めがねで拡大すると、この3色の小さな点が並んでいるのが見えます。人の目はそれらを混ざった1つの色として感じるため、たった3色でさまざまな色を表せます。</p>
+    <p>ディスプレイに映る全ての色は、赤・緑・青の3つの光の組み合わせでできています。画面を虫めがねで拡大すると、この3色の小さな点が並んでいるのが見えます。人の目はそれらを混ざった1つの色として感じるため、たった3色で様々な色を表せます。</p>
     <p>この赤（Red）・緑（Green）・青（Blue）を光の三原色といい、頭文字を取って RGB と呼びます。コンピュータは、それぞれの強さを数値で記録することで色を表しています。</p>
 
     <h3>1画素は24ビット</h3>
@@ -510,7 +510,7 @@
     <p>画像編集ソフトの色選択画面が、円や四角の組み合わせになっているのはこのためです。上のツールでも、色相環をクリックして色あいを選び、四角の中で鮮やかさと明るさを調整できます。RGB のスライダーを動かしたときに HSV の値がどう変わるかも、同時に確認してみてください。</p>
 
     <h2>CMYK ― 印刷で使う表し方</h2>
-    <p>ディスプレイと紙では、色ができるしくみが違います。ディスプレイは自分で光を出していますが、紙は光を出しません。紙に当たった光のうち、インクが吸収しなかった分だけが反射して目に届きます。</p>
+    <p>ディスプレイと紙では、色ができる仕組みが違います。ディスプレイは自分で光を出していますが、紙は光を出しません。紙に当たった光のうち、インクが吸収しなかった分だけが反射して目に届きます。</p>
     <p>そのため印刷では、シアン（C）・マゼンタ（M）・イエロー（Y）という<strong>色の三原色</strong>を使います。インクを重ねるほど吸収される光が増え、暗くなっていきます。</p>
     <table>
       <tr><th></th><th>RGB（光）</th><th>CMY（インク）</th></tr>
@@ -523,7 +523,7 @@
     <p>なお、ディスプレイで表せる色と印刷で表せる色の範囲は完全には一致しません。画面で見た鮮やかな色が、印刷すると少しくすんで見えることがあるのはこのためです。</p>
 
     <h2>色を減らすとどうなるか</h2>
-    <p>1画素に24ビットも使わず、もっと少ないビット数で色を表す方法もあります。たとえば1画素4ビットなら16色、8ビットなら256色です。使える色が少ないほどデータ量は減りますが、そのぶん元の色を正確に再現できなくなります。</p>
+    <p>1画素に24ビットも使わず、もっと少ないビット数で色を表す方法もあります。例えば1画素4ビットなら16色、8ビットなら256色です。使える色が少ないほどデータ量は減りますが、その分元の色を正確に再現できなくなります。</p>
     <p>色数が足りないとき、なめらかなグラデーションは境目のはっきりした縞模様になります。これをトーンジャンプやバンディングと呼びます。写真の空の部分などで起こりやすい現象です。</p>
     <p>限られた色数でも自然に見せる工夫として、ディザリングという手法があります。近い色の点を細かく散らして混ぜ、離れて見たときに中間色に見せるやり方です。新聞の写真が網点でできているのも、同じ考え方によるものです。</p>
 
@@ -532,7 +532,7 @@
     <p>現在ではほとんどの機器がフルカラーに対応しているため、この制約を意識する必要はほぼありません。ただし、機器によって色の見え方に差があること自体は今も変わりません。同じカラーコードを指定しても、ディスプレイの種類や設定によって微妙に違って見えます。正確な色が求められる仕事では、機器ごとに色を合わせるキャリブレーションという作業が行われます。</p>
 
     <h2>ディスプレイの中身</h2>
-    <p>画面が白く光っているとき、白い光を出す部品があるわけではありません。<strong>赤・緑・青の3つの小さな光が、すべて最大の強さで光っている</strong>のです。</p>
+    <p>画面が白く光っているとき、白い光を出す部品があるわけではありません。<strong>赤・緑・青の3つの小さな光が、全て最大の強さで光っている</strong>のです。</p>
     <p>スマートフォンやテレビの画面を虫めがねで拡大すると、細い縦じまが並んでいるのが見えます。この3本ひと組が1画素です。人の目は、これほど細かいものを見分けられないため、混ざった1つの色として感じます。</p>
     <p>黄色を表示しているときは、赤と緑だけが光り、青は完全に消えています。黄色い光を出す部品はどこにもありません。上のツールで拡大していくと、この様子が確かめられます。</p>
 
@@ -545,7 +545,7 @@
     <p>上のツールで実際に分解できます。りんごの画像なら、赤の板では実の部分が明るく、青の板では暗くなります。3枚を重ねると元の画像に戻ります。</p>
     <p>この考え方は、画像処理の基本です。色の調整、特定の色だけを取り出す処理、写真の加工などは、この3枚それぞれに操作を加えることで実現されています。</p>
 
-    <h2>カラーフィルタのしくみ</h2>
+    <h2>カラーフィルタの仕組み</h2>
     <p>赤いセロハンを通して景色を見ると、赤く見えます。ここで誤解しやすいのは、<strong>セロハンが赤い光を作り出しているわけではない</strong>という点です。</p>
     <p>フィルタがしているのは、逆のことです。当たった光のうち、緑と青の成分を吸収し、赤の成分だけを通しています。つまり<strong>色を足すのではなく、引いている</strong>のです。</p>
     <p>この性質から、意外な結果が起こります。青い光に赤いフィルタをかけると、通れる成分がないため<strong>真っ暗</strong>になります。上のツールで実際に確かめられます。</p>
@@ -562,9 +562,9 @@
     <p>どちらが優れているというものではなく、用途で使い分けられています。ウェブページの色指定ではHSLがよく使われ、画像編集ソフトではHSVが主流です。上部の表示で、同じ色がHSVとHSLでどう違う数値になるかを見比べられます。</p>
 
     <h2>物の色は、反射した光の色</h2>
-    <p>赤いりんごが赤く見えるのは、りんご自身が赤い光を出しているからではありません。当たった白い光のうち、<strong>赤い光だけを反射し、ほかの色は吸収している</strong>からです。</p>
+    <p>赤いりんごが赤く見えるのは、りんご自身が赤い光を出しているからではありません。当たった白い光のうち、<strong>赤い光だけを反射し、他の色は吸収している</strong>からです。</p>
     <p>では、赤い光を含まない光で照らしたらどうなるでしょうか。緑の光だけを当てると、りんごは反射できる光がなく、黒っぽく見えます。上のツールの「光で照らす」で、実際に確かめられます。</p>
-    <p>お店の照明で、肉や魚が売り場ではおいしそうに見えたのに、家では色がちがって見えることがあります。照明に含まれる光の成分がちがうためです。写真を撮るときに白い紙で色を合わせる「ホワイトバランス」も、この問題を補正するしくみです。</p>
+    <p>お店の照明で、肉や魚が売り場ではおいしそうに見えたのに、家では色が違って見えることがあります。照明に含まれる光の成分が違うためです。写真を撮るときに白い紙で色を合わせる「ホワイトバランス」も、この問題を補正する仕組みです。</p>
 
     <h2>板がずれると色がにじむ</h2>
     <p>カラー画像は、赤・緑・青の3枚の板が重なってできています。この3枚がぴったり重なっていれば元の画像になりますが、少しでもずれると、物の輪郭に色のにじみが出ます。</p>
@@ -572,11 +572,11 @@
 
     <h2>使い方</h2>
     <ul>
-      <li>どのタブで値を変えても、上の色見本と4つの表記がすべて連動して変わります。</li>
+      <li>どのタブで値を変えても、上の色見本と4つの表記が全て連動して変わります。</li>
       <li><strong>RGB</strong>：スライダーの右に2進数も表示されます。カラーコードとの対応を確かめてみてください。</li>
       <li><strong>HSV</strong>：色相環をクリックして色あいを選び、四角の中で鮮やかさと明るさを決められます。</li>
       <li><strong>CMYK</strong>：インクの割合で指定します。K を上げると全体が暗くなります。</li>
-      <li><strong>混ぜ方のちがい</strong>：3つの円をドラッグして動かせます。光やインクの強さも変えられ、円の上を指すとその場所の色の値が分かります。</li>
+      <li><strong>混ぜ方の違い</strong>：3つの円をドラッグして動かせます。光やインクの強さも変えられ、円の上を指すとその場所の色の値が分かります。</li>
       <li><strong>光で照らす</strong>：写真に当てる光の色を変えると、物の見え方が変わります。カメラの映像でも試せます。</li>
       <li><strong>カラーフィルタ</strong>：光とフィルタの組み合わせを変えると、目に届く色が変わります。真っ暗になる組み合わせも探してみてください。</li>
       <li><strong>画面を拡大する</strong>：ディスプレイの1画素を拡大して、赤・緑・青の3本組が見える様子を確かめられます。</li>
@@ -609,24 +609,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -639,12 +639,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -982,13 +982,13 @@ function drawMix(){
   if(add){
     hint.textContent='ディスプレイは自分で光を出すので、光を足していく「加法混色」です。';
     cap.textContent='円をドラッグして、重ね方を変えてみましょう（光の三原色）';
-    if(all) vd.innerHTML='3つがすべて重なった部分は <b style="color:#ffd97a;">白</b> になりました。光は混ぜるほど明るくなります。';
-    else if(cnt>0) vd.innerHTML='2つが重なると、<b style="color:#ffd97a;">黄・シアン・マゼンタ</b>という二次色ができます。3つすべて重ねると白になります。';
+    if(all) vd.innerHTML='3つが全て重なった部分は <b style="color:#ffd97a;">白</b> になりました。光は混ぜるほど明るくなります。';
+    else if(cnt>0) vd.innerHTML='2つが重なると、<b style="color:#ffd97a;">黄・シアン・マゼンタ</b>という二次色ができます。3つ全て重ねると白になります。';
     else vd.innerHTML='円を動かして重ねてみてください。何もない部分が<b style="color:#ffd97a;">黒</b>なのは、光がまったく来ていないからです。';
   }else{
     hint.textContent='紙は光を出さず、インクが光を吸収するので、反射する光を減らしていく「減法混色」です。';
     cap.textContent='円をドラッグして、重ね方を変えてみましょう（色の三原色）';
-    if(all) vd.innerHTML='3つがすべて重なった部分は <b style="color:#ffd97a;">黒に近い色</b> になりました。インクは混ぜるほど暗くなります。';
+    if(all) vd.innerHTML='3つが全て重なった部分は <b style="color:#ffd97a;">黒に近い色</b> になりました。インクは混ぜるほど暗くなります。';
     else if(cnt>0) vd.innerHTML='2つが重なると、<b style="color:#ffd97a;">赤・緑・青</b>ができます。光の三原色とちょうど逆の関係です。';
     else vd.innerHTML='円を動かして重ねてみてください。何もない部分が<b style="color:#ffd97a;">白</b>なのは、紙の色がそのまま見えているからです。';
   }
@@ -1111,7 +1111,7 @@ function drawFilter(){
             '255,255,0':'黄','0,255,255':'シアン','255,0,255':'マゼンタ','0,0,0':'黒（真っ暗）'}[k] || 'その色';
   };
   document.getElementById('fInName').textContent=L.n;
-  document.getElementById('fPass').textContent = F.n==='なし' ? 'すべて' : F.n+'の成分';
+  document.getElementById('fPass').textContent = F.n==='なし' ? '全て' : F.n+'の成分';
   document.getElementById('fOut').textContent=name(out);
 
   const v=document.getElementById('fVerdict');
@@ -1128,12 +1128,12 @@ function drawFilter(){
 
 /* ===== 画面を拡大する（サブピクセル） ===== */
 const ZCOLORS=[
-  {n:'白',    r:255,g:255,b:255, note:'白は「色がない」のではなく、<b>赤・緑・青がすべて最大に光っている</b>状態です。'},
+  {n:'白',    r:255,g:255,b:255, note:'白は「色がない」のではなく、<b>赤・緑・青が全て最大に光っている</b>状態です。'},
   {n:'黄',    r:255,g:255,b:0,   note:'黄色の光を出す部品はありません。<b>赤と緑が光り、青が消えている</b>だけです。'},
   {n:'シアン', r:0,  g:255,b:255, note:'<b>緑と青が光り、赤が消えている</b>状態です。'},
   {n:'マゼンタ',r:255,g:0, b:255, note:'<b>赤と青が光り、緑が消えている</b>状態です。'},
   {n:'オレンジ',r:255,g:140,b:0,  note:'赤が最大、緑が半分ほど、青は消えています。<b>強さの配分</b>で色が決まります。'},
-  {n:'黒',    r:0,  g:0,  b:0,   note:'すべての光が消えている状態です。画面は光っていません。'},
+  {n:'黒',    r:0,  g:0,  b:0,   note:'全ての光が消えている状態です。画面は光っていません。'},
   {n:'灰色',  r:128,g:128,b:128, note:'3つが<b>同じ強さ</b>で光ると、灰色になります。強さを揃えるのがポイントです。'}
 ];
 let zIdx=0;
@@ -1197,8 +1197,8 @@ function drawZoom(){
   const cap=document.getElementById('zCap');
   const v=document.getElementById('zVerdict');
   if(lv<4){
-    cap.textContent='ふつうに見た状態です。均一な1色に見えます。';
-    v.innerHTML='拡大率を上げてみてください。<b style="color:#ffd97a;">画面をどんどん近づけて見る</b>とどうなるでしょうか。';
+    cap.textContent='普通に見た状態です。均一な1色に見えます。';
+    v.innerHTML='拡大率を上げてみてください。<b style="color:#ffd97a;">画面をどんどん近付けて見る</b>とどうなるでしょうか。';
   }else if(lv<20){
     cap.textContent='細かい縦じまが見えてきました。';
     v.innerHTML='均一に見えていた色が、じつは<b style="color:#ffd97a;">3色の細い光の集まり</b>だったことが見えてきます。';
@@ -1441,7 +1441,7 @@ function drawLight(){
   const m=document.getElementById('lMsg');
   const eq=(a,b,cc)=>R===a&&G===b&&B===cc;
   if(eq(255,255,255)){
-    m.innerHTML='白い光には、赤・緑・青のすべてが含まれています。物はそのうち<b>自分の色の光だけを反射</b>するので、いつもどおりの色に見えます。';
+    m.innerHTML='白い光には、赤・緑・青の全てが含まれています。物はそのうち<b>自分の色の光だけを反射</b>するので、いつも通りの色に見えます。';
   }else if(eq(255,0,0)){
     m.innerHTML='<b>赤い光だけ</b>を当てました。赤いりんごは赤く見えますが、青い布や緑の葉は<b>黒っぽく</b>なります。反射できる光がないからです。';
   }else if(eq(0,255,0)){
@@ -1487,8 +1487,8 @@ function camErrorMessage(err){
     if(location.protocol==='file:') return 'カメラは https のページでのみ使えます。localhost か本番URLで開いてください。';
     return 'ブラウザのアドレスバー左のアイコンからカメラを許可してください。';
   }
-  if(name==='NotFoundError' || name==='DevicesNotFoundError') return 'カメラが見つかりません。カメラがつながっているか確認してください。';
-  if(name==='NotReadableError') return 'カメラを開けませんでした。ほかのアプリがカメラを使っていないか確認してください。';
+  if(name==='NotFoundError' || name==='DevicesNotFoundError') return 'カメラが見付かりません。カメラがつながっているか確認してください。';
+  if(name==='NotReadableError') return 'カメラを開けませんでした。他のアプリがカメラを使っていないか確認してください。';
   return 'カメラを使えませんでした。（'+(name||'原因不明')+'）';
 }
 function camNote(target,msg,isErr){

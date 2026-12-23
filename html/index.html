@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HTMLとCSSでWebページを作ろう（タグ・セレクタ・ボックスモデル）｜joholab（情報ラボ）</title>
-<meta name="description" content="HTMLとCSSを書くと、その場で結果が表示される無料のWebページ作成ツール。見本を書きかえて試し、タグの入れ子を木の形で確かめ、セレクタやボックスモデル、display:flex をスライダーで体験できます。HTMLファイルとして保存も可能。高校の情報Iに対応。">
+<meta name="description" content="HTMLとCSSを書くと、その場で結果が表示される無料のWebページ作成ツール。見本を書き換えて試し、タグの入れ子を木の形で確かめ、セレクタやボックスモデル、display:flex をスライダーで体験できます。HTMLファイルとして保存も可能。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/html/">
 <meta property="og:title" content="HTMLとCSSでWebページを作ろう｜joholab（情報ラボ）">
-<meta property="og:description" content="書いてすぐ見る、タグの構造を見る、CSSを試す。HTMLとCSSのしくみを手を動かして学べる無料教材。">
+<meta property="og:description" content="書いてすぐ見る、タグの構造を見る、CSSを試す。HTMLとCSSの仕組みを手を動かして学べる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/html/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -209,7 +209,7 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ HTMLとCSSでWebページを作ろう</p>
     <h1>HTMLとCSSでWebページを作ろう</h1>
-    <p class="lead">Webページは、文書の組み立てを表す HTML と、見た目を決める CSS でできています。書いたらすぐに結果を見ながら、そのしくみを確かめましょう。</p>
+    <p class="lead">Webページは、文書の組み立てを表す HTML と、見た目を決める CSS でできています。書いたらすぐに結果を見ながら、その仕組みを確かめましょう。</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -222,7 +222,7 @@
   <!-- ===== 書いてすぐ見る ===== -->
   <section class="tool show" id="toolEdit" role="tabpanel" aria-labelledby="tabEdit">
     <div class="panel">
-      <h2>見本を選んで書きかえるか、自分で書いてみましょう。書くと、少し待ってからプレビューが変わります</h2>
+      <h2>見本を選んで書き換えるか、自分で書いてみましょう。書くと、少し待ってからプレビューが変わります</h2>
       <div class="row" id="samples" aria-label="見本"></div>
       <div class="row" style="margin-top:12px;">
         <label class="ck"><input type="checkbox" id="optAuto" checked>自動で更新</label>
@@ -233,7 +233,7 @@
         <button class="chip" id="btnSaveHtml">index.html を保存</button>
         <button class="chip" id="btnSaveCss">style.css を保存</button>
       </div>
-      <p class="hint">見本の学校・人物・町などは、すべて説明のための架空のものです。書いた内容はこのページの中だけで使われ、どこにも送られません（ページを閉じると消えるので、残したいときは保存してください）。</p>
+      <p class="hint">見本の学校・人物・町などは、全て説明のための架空のものです。書いた内容はこのページの中だけで使われ、どこにも送られません（ページを閉じると消えるので、残したいときは保存してください）。</p>
     </div>
 
     <div class="ide">
@@ -281,10 +281,10 @@
   <!-- ===== タグの構造を見る ===== -->
   <section class="tool" id="toolTree" role="tabpanel" aria-labelledby="tabTree">
     <div class="panel">
-      <h2>「書いてすぐ見る」の index.html を、ブラウザと同じしくみで解析し、要素の入れ子を木の形で表します</h2>
+      <h2>「書いてすぐ見る」の index.html を、ブラウザと同じ仕組みで解析し、要素の入れ子を木の形で表します</h2>
       <div class="row">
-        <button class="primary" id="btnParse">いまの内容で解析する</button>
-        <button class="chip" id="btnBuggy">まちがいをふくむ見本で試す</button>
+        <button class="primary" id="btnParse">今の内容で解析する</button>
+        <button class="chip" id="btnBuggy">間違いをふくむ見本で試す</button>
       </div>
       <p class="hint">木の中の要素を押すと、下のプレビューでその要素に金色の枠がつきます（head の中は画面に表示されない部分です）。注意点の「〜行目」を押すと、エディタのその行へ移ります。</p>
     </div>
@@ -294,12 +294,12 @@
         <div class="treebox" id="tree" aria-label="要素の木"></div>
         <div class="stats">
           <div class="stt"><div class="k">要素の数</div><div class="v" id="tCount">0</div></div>
-          <div class="stt"><div class="k">いちばん深い入れ子</div><div class="v" id="tDepth">0</div></div>
-          <div class="stt"><div class="k">見つかった注意点</div><div class="v" id="tIssues">0</div></div>
+          <div class="stt"><div class="k">一番深い入れ子</div><div class="v" id="tDepth">0</div></div>
+          <div class="stt"><div class="k">見付かった注意点</div><div class="v" id="tIssues">0</div></div>
         </div>
       </div>
       <div>
-        <h3 style="color:var(--ink);font-size:15px;margin:0 0 8px;">よくあるまちがいのチェック</h3>
+        <h3 style="color:var(--ink);font-size:15px;margin:0 0 8px;">よくある間違いのチェック</h3>
         <ul class="issues" id="issues"></ul>
         <h3 style="color:var(--ink);font-size:15px;margin:16px 0 8px;">style.css のチェック</h3>
         <ul class="issues" id="cssIssues"></ul>
@@ -340,11 +340,11 @@
         <iframe class="pv sm" id="pvCss" sandbox="" title="CSSを試すプレビュー"></iframe>
         <div class="pvhead" style="margin-top:12px;"><b>HTML</b><span>選ばれる要素の行は赤</span></div>
         <pre class="code" id="c3Html"></pre>
-        <details class="base"><summary>もとから書いてある CSS を見る</summary><pre class="code" id="c3Base" style="margin-top:6px;"></pre></details>
+        <details class="base"><summary>元から書いてある CSS を見る</summary><pre class="code" id="c3Base" style="margin-top:6px;"></pre></details>
       </div>
     </div>
     <div class="panel" style="margin-top:16px;">
-      <h2>④ ボックスモデル：選んでいる要素の大きさの内わけ（左右方向）</h2>
+      <h2>④ ボックスモデル：選んでいる要素の大きさの内訳（左右方向）</h2>
       <div class="boxsvg"><svg id="c3Svg" viewBox="0 0 600 270" role="img" aria-label="margin、border、padding、content の関係を表す図"></svg></div>
       <div class="stats">
         <div class="stt"><div class="k">内容（content）の幅</div><div class="v" id="bxC">–</div></div>
@@ -354,7 +354,7 @@
       <p class="hint" id="bxNote"></p>
       <div class="row" style="margin-top:12px;">
         <button class="primary" id="c3Open">この HTML と CSS を「書いてすぐ見る」で開く</button>
-        <button class="chip" id="c3Reset">すべて元に戻す</button>
+        <button class="chip" id="c3Reset">全て元に戻す</button>
       </div>
     </div>
   </section>
@@ -379,8 +379,8 @@
   </section>
 
   <section class="article">
-    <h2>Webページのしくみ：HTML・CSS・JavaScript の役割分担</h2>
-    <p>ふだん見ているWebページは、ほとんどが3種類の言語を組み合わせて作られています。</p>
+    <h2>Webページの仕組み：HTML・CSS・JavaScript の役割分担</h2>
+    <p>普段見ているWebページは、ほとんどが3種類の言語を組み合わせて作られています。</p>
     <table>
       <tr><th>言語</th><th>受け持つこと</th><th>例</th></tr>
       <tr><td>HTML</td><td>文書の組み立て（どこが見出しで、どこが段落か）</td><td>見出し、段落、リスト、表、画像、リンク</td></tr>
@@ -388,19 +388,19 @@
       <tr><td>JavaScript</td><td>動き（操作に応じて内容を変える処理）</td><td>ボタンを押したらメニューを開く</td></tr>
     </table>
     <p><strong>HTML</strong>（HyperText Markup Language）は、文章に「ここは見出し」「ここは段落」といった<strong>意味の印</strong>をつける言語です。印をつけることを<strong>マークアップ</strong>といいます。<strong>CSS</strong>（Cascading Style Sheets）は、その印を手がかりに「見出しは紺色で大きく」と見た目を指定する言語です。<strong>JavaScript</strong> は、ブラウザの中で動くプログラミング言語です。</p>
-    <p>役割を分けておくと、同じHTMLのままCSSだけを取りかえてデザインを変えたり、画面の大きなパソコンと小さなスマートフォンで並べ方を変えたりできます。また、文書の組み立てがHTMLに正しく書かれていれば、画面を見られない人が使う読み上げソフトなども、ページの内容を正しく伝えやすくなります。</p>
+    <p>役割を分けておくと、同じHTMLのままCSSだけを取り替えてデザインを変えたり、画面の大きなパソコンと小さなスマートフォンで並べ方を変えたりできます。また、文書の組み立てがHTMLに正しく書かれていれば、画面を見られない人が使う読み上げソフトなども、ページの内容を正しく伝えやすくなります。</p>
     <p>HTMLの仕様は、WHATWG という団体が「HTML Living Standard」として公開し、いつも最新の状態に更新しています。2019年に W3C（World Wide Web Consortium）と WHATWG が結んだ覚え書きで、HTMLは主に WHATWG で作っていくことが決まりました。CSSの仕様は、W3C がボックスモデル、色、セレクタなどの<strong>モジュール</strong>（部品）ごとに作っています。JavaScript の中心となる言語仕様は、Ecma International という団体が ECMA-262（ECMAScript）として定めています。作ったページがサーバからブラウザに届くまでの流れは、<a href="/web/">Webページが表示されるまで</a>で確かめられます。</p>
 
     <h2>HTMLの基本</h2>
     <h3>要素・タグ・属性</h3>
     <p>HTMLでは、内容を<strong>開始タグ</strong> <code>&lt;p&gt;</code> と<strong>終了タグ</strong> <code>&lt;/p&gt;</code> ではさみます。開始タグから終了タグまでのまとまりを<strong>要素</strong>といいます。<code>&lt;p&gt;ようこそ&lt;/p&gt;</code> は「ようこそ」という内容をもつ p 要素（段落）です。</p>
-    <p>開始タグの中には、要素についての追加の情報である<strong>属性</strong>を「属性名="値"」の形で書けます。たとえば <code>&lt;a href="https://www.example.com/"&gt;</code> の href はリンク先、<code>&lt;img src="images/ball.svg" alt="バスケットボール"&gt;</code> の src は画像ファイルの場所、alt は画像の代わりになる文章です。</p>
-    <p>改行の <code>&lt;br&gt;</code> や画像の <code>&lt;img&gt;</code> のように、内容をもたず、終了タグを書かない要素もあります。仕様ではこれを<strong>空要素</strong>（void elements）とよび、area、base、br、col、embed、hr、img、input、link、meta、source、track、wbr が決められています。空要素に <code>&lt;/br&gt;</code> のような終了タグを書いてはいけません。</p>
-    <h3>入れ子は「あとから開いたものを先に閉じる」</h3>
-    <p>要素の中には、別の要素を入れられます。これを<strong>入れ子</strong>といいます。入れ子にしたときは、あとから開いたタグを先に閉じます。</p>
+    <p>開始タグの中には、要素についての追加の情報である<strong>属性</strong>を「属性名="値"」の形で書けます。例えば <code>&lt;a href="https://www.example.com/"&gt;</code> の href はリンク先、<code>&lt;img src="images/ball.svg" alt="バスケットボール"&gt;</code> の src は画像ファイルの場所、alt は画像の代わりになる文章です。</p>
+    <p>改行の <code>&lt;br&gt;</code> や画像の <code>&lt;img&gt;</code> のように、内容をもたず、終了タグを書かない要素もあります。仕様ではこれを<strong>空要素</strong>（void elements）と呼び、area、base、br、col、embed、hr、img、input、link、meta、source、track、wbr が決められています。空要素に <code>&lt;/br&gt;</code> のような終了タグを書いてはいけません。</p>
+    <h3>入れ子は「後から開いたものを先に閉じる」</h3>
+    <p>要素の中には、別の要素を入れられます。これを<strong>入れ子</strong>といいます。入れ子にしたときは、後から開いたタグを先に閉じます。</p>
     <pre>&lt;p&gt;集合は &lt;b&gt;8時30分&lt;/b&gt; です。&lt;/p&gt;   <span class="cm">← 正しい</span>
 &lt;p&gt;集合は &lt;b&gt;8時30分&lt;/p&gt;&lt;/b&gt; です。   <span class="cm">← b を閉じる前に p を閉じている</span></pre>
-    <p>ブラウザは、間違いがあってもできるだけ表示しようとして、決められた手順で自動的に直します。そのため、見た目では気づきにくいのですが、直された結果が書いた人の意図とちがうことがあります。たとえば p 要素の中に ul 要素（リスト）は入れられないので、<code>&lt;p&gt;</code> のあとに <code>&lt;ul&gt;</code> を書くと、その時点で段落は終わったものとして扱われます。「タグの構造を見る」では、ブラウザが実際に作った入れ子の形（<strong>DOMツリー</strong>）を木の形で確かめられます。</p>
+    <p>ブラウザは、間違いがあってもできるだけ表示しようとして、決められた手順で自動的に直します。そのため、見た目では気付きにくいのですが、直された結果が書いた人の意図と違うことがあります。例えば p 要素の中に ul 要素（リスト）は入れられないので、<code>&lt;p&gt;</code> のあとに <code>&lt;ul&gt;</code> を書くと、その時点で段落は終わったものとして扱われます。「タグの構造を見る」では、ブラウザが実際に作った入れ子の形（<strong>DOMツリー</strong>）を木の形で確かめられます。</p>
     <h3>文書の基本の形</h3>
     <pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
@@ -418,9 +418,9 @@
     <p>見出しには h1 から h6 までの6段階があり、数字が小さいほど上の階層です。仕様では、見出しの次に来る見出しは「同じ階層」「より上の階層」「1段だけ下の階層」のどれかでなければならないとされています。h1 の次にいきなり h3 を使うのは、この決まりに反します。</p>
     <p>見出しを選ぶときは、文字の大きさではなく文書の階層で決めます。大きな文字にしたいだけなら、CSSで font-size を指定します。見出しの並びは、ページの目次を作るのにも使われます。</p>
     <h3>alt 属性とアクセシビリティ</h3>
-    <p><strong>アクセシビリティ</strong>とは、障害の有無や年齢、使っている機器にかかわらず、だれもが情報を利用できることです。W3C の「Web Content Accessibility Guidelines（WCAG）2.2」は、画像のような文字でない内容には、同じ目的を果たす代わりの文章（テキストによる代替）を用意することを求めています。</p>
-    <p>img 要素では、その代わりの文章を <strong>alt 属性</strong>に書きます。alt の文章は、読み上げソフトで読まれるほか、画像が読みこめなかったときに画像の代わりに表示されます。見本の「画像」では、わざとファイル名を間違えた画像の場所に alt の文章が出ることを確かめられます。</p>
-    <p>alt には「画像」「写真」と書くのではなく、その画像が伝えている内容を書きます。一方、飾りのための画像で、なくても情報が減らないものは、仕様で <code>alt=""</code>（空の文字列）と書くことになっています。alt 属性そのものを省くのとはちがう、という点に注意しましょう。</p>
+    <p><strong>アクセシビリティ</strong>とは、障害の有無や年齢、使っている機器にかかわらず、誰もが情報を利用できることです。W3C の「Web Content Accessibility Guidelines（WCAG）2.2」は、画像のような文字でない内容には、同じ目的を果たす代わりの文章（テキストによる代替）を用意することを求めています。</p>
+    <p>img 要素では、その代わりの文章を <strong>alt 属性</strong>に書きます。alt の文章は、読み上げソフトで読まれる他、画像が読みこめなかったときに画像の代わりに表示されます。見本の「画像」では、わざとファイル名を間違えた画像の場所に alt の文章が出ることを確かめられます。</p>
+    <p>alt には「画像」「写真」と書くのではなく、その画像が伝えている内容を書きます。一方、飾りのための画像で、なくても情報が減らないものは、仕様で <code>alt=""</code>（空の文字列）と書くことになっています。alt 属性そのものを省くのとは違う、という点に注意しましょう。</p>
 
     <h2>CSSの基本</h2>
     <h3>セレクタ・プロパティ・値</h3>
@@ -432,26 +432,26 @@
     <h3>セレクタの種類</h3>
     <table>
       <tr><th>種類</th><th>書き方</th><th>選ばれる要素</th></tr>
-      <tr><td>要素（型）セレクタ</td><td><code>p</code></td><td>すべての p 要素</td></tr>
+      <tr><td>要素（型）セレクタ</td><td><code>p</code></td><td>全ての p 要素</td></tr>
       <tr><td>クラスセレクタ</td><td><code>.note</code></td><td>class="note" がついた要素（いくつあってもよい）</td></tr>
       <tr><td>IDセレクタ</td><td><code>#title</code></td><td>id="title" がついた要素</td></tr>
     </table>
-    <p>class は同じ名前をいくつの要素につけてもかまいません。id は、HTMLの仕様で文書の中で重ならない名前（ただ1つの名前）にすることになっています。「CSSを試す」で、セレクタを切りかえると選ばれる要素の数が変わることを確かめましょう。</p>
+    <p>class は同じ名前をいくつの要素につけてもかまいません。id は、HTMLの仕様で文書の中で重ならない名前（ただ1つの名前）にすることになっています。「CSSを試す」で、セレクタを切り替えると選ばれる要素の数が変わることを確かめましょう。</p>
     <h3>どの指定が使われるか（カスケード）</h3>
-    <p>1つの要素に、いくつかのルールが同時に当てはまることがあります。そのときどれを使うかを決めるしくみを<strong>カスケード</strong>といい、CSSの名前の由来にもなっています。セレクタには<strong>詳細度</strong>という強さがあり、IDセレクタの数、クラスセレクタなどの数、要素セレクタの数の順に比べて、強いほうが使われます。詳細度が同じなら、あとに書いたほうが使われます。</p>
+    <p>1つの要素に、いくつかのルールが同時に当てはまることがあります。そのときどれを使うかを決める仕組みを<strong>カスケード</strong>といい、CSSの名前の由来にもなっています。セレクタには<strong>詳細度</strong>という強さがあり、IDセレクタの数、クラスセレクタなどの数、要素セレクタの数の順に比べて、強いほうが使われます。詳細度が同じなら、後に書いたほうが使われます。</p>
     <h3>ボックスモデル</h3>
-    <p>CSSでは、すべての要素を四角い箱（ボックス）として扱います。箱は内側から順に、内容（<strong>content</strong>）、内側の余白（<strong>padding</strong>）、枠線（<strong>border</strong>）、外側の余白（<strong>margin</strong>）の4つの領域でできています。背景の色は content・padding・border の部分に塗られ、margin には塗られません。</p>
-    <p>width で指定した幅は、初期の設定（<code>box-sizing: content-box</code>）では content の幅を表します。たとえば <code>width: 200px; padding: 10px; border: 2px solid;</code> のとき、枠線の外側までの幅は 200＋10×2＋2×2＝224px になり、<code>margin: 20px;</code> も加えると、まわりの余白をふくめて 264px の場所を使います。<code>box-sizing: border-box</code> にすると、width は枠線の外側までの幅を表すようになり、content の幅は 200−10×2−2×2＝176px になります。「CSSを試す」の④で、数字を変えて計算を確かめられます。</p>
+    <p>CSSでは、全ての要素を四角い箱（ボックス）として扱います。箱は内側から順に、内容（<strong>content</strong>）、内側の余白（<strong>padding</strong>）、枠線（<strong>border</strong>）、外側の余白（<strong>margin</strong>）の4つの領域でできています。背景の色は content・padding・border の部分に塗られ、margin には塗られません。</p>
+    <p>width で指定した幅は、初期の設定（<code>box-sizing: content-box</code>）では content の幅を表します。例えば <code>width: 200px; padding: 10px; border: 2px solid;</code> のとき、枠線の外側までの幅は 200＋10×2＋2×2＝224px になり、<code>margin: 20px;</code> も加えると、周りの余白をふくめて 264px の場所を使います。<code>box-sizing: border-box</code> にすると、width は枠線の外側までの幅を表すようになり、content の幅は 200−10×2−2×2＝176px になります。「CSSを試す」の④で、数字を変えて計算を確かめられます。</p>
     <h3>色の指定</h3>
-    <p>色は、<code>red</code> のような色の名前、<code>#FF0000</code> のような16進数、<code>rgb(255 0 0)</code> のような数値で指定できます。16進数の書き方では、# のあとの6けたを2けたずつ区切り、赤・緑・青の強さを 00〜FF（0〜255）で表します。3けたの <code>#F00</code> は、各けたを2回くり返した <code>#FF0000</code> と同じ意味です。英字は大文字でも小文字でもかまいません。光の三原色と16進数のしくみは<a href="/color/">色の表し方</a>でくわしく体験できます。</p>
+    <p>色は、<code>red</code> のような色の名前、<code>#FF0000</code> のような16進数、<code>rgb(255 0 0)</code> のような数値で指定できます。16進数の書き方では、# のあとの6桁を2桁ずつ区切り、赤・緑・青の強さを 00〜FF（0〜255）で表します。3桁の <code>#F00</code> は、各桁を2回繰り返した <code>#FF0000</code> と同じ意味です。英字は大文字でも小文字でもかまいません。光の三原色と16進数の仕組みは<a href="/color/">色の表し方</a>で詳しく体験できます。</p>
     <h3>横に並べる（display: flex）</h3>
-    <p>親の要素に <code>display: flex</code> を指定すると、その子の要素が<strong>フレックスアイテム</strong>として、ふつうは横一列に並びます。並ぶ向き（主軸）にそったそろえ方を <code>justify-content</code>、それと直角の向きのそろえ方を <code>align-items</code> で指定します。部活紹介のカードのように、同じ形のものを並べるときに便利です。</p>
+    <p>親の要素に <code>display: flex</code> を指定すると、その子の要素が<strong>フレックスアイテム</strong>として、普通は横一列に並びます。並ぶ向き（主軸）にそったそろえ方を <code>justify-content</code>、それと直角の向きのそろえ方を <code>align-items</code> で指定します。部活紹介のカードのように、同じ形のものを並べるときに便利です。</p>
 
     <h2>相対パスと絶対パス</h2>
     <p>リンク先や画像の場所の書き方には、大きく2つあります。</p>
     <ul>
       <li><strong>絶対パス（絶対URL）</strong>：<code>https://www.example.com/images/ball.svg</code> のように、スキームやホスト名から全部書く方法。どのページから使っても同じ場所を指します。</li>
-      <li><strong>相対パス</strong>：<code>images/ball.svg</code> のように、<strong>いま書いているファイルのある場所</strong>を基準にして書く方法。</li>
+      <li><strong>相対パス</strong>：<code>images/ball.svg</code> のように、<strong>今書いているファイルのある場所</strong>を基準にして書く方法。</li>
     </ul>
     <pre>mysite/
 ├─ index.html          <span class="cm">← ここから見ると images/ball.svg</span>
@@ -459,29 +459,29 @@
 │   └─ ball.svg
 └─ club/
     └─ photo.html      <span class="cm">← ここから見ると ../images/ball.svg</span></pre>
-    <p><code>../</code> は「1つ上のフォルダ」を表します。相対パスを使うと、フォルダごとほかのサーバへ移しても、ファイルどうしのつながりがそのまま保たれます。一方、<code>C:\Users\…</code> のような自分のパソコンの中の場所を書くと、ほかの人のパソコンやWebサーバには同じ場所がないので、画像が表示されません。また、URLのパスは大文字と小文字を区別するものとして扱われるので、<code>Images/Ball.svg</code> と <code>images/ball.svg</code> は別のファイルを指すことがあります。ファイル名は半角の小文字・数字でそろえておくと安全です。</p>
+    <p><code>../</code> は「1つ上のフォルダ」を表します。相対パスを使うと、フォルダごと他のサーバへ移しても、ファイル同士のつながりがそのまま保たれます。一方、<code>C:\Users\…</code> のような自分のパソコンの中の場所を書くと、他の人のパソコンやWebサーバには同じ場所がないので、画像が表示されません。また、URLのパスは大文字と小文字を区別するものとして扱われるので、<code>Images/Ball.svg</code> と <code>images/ball.svg</code> は別のファイルを指すことがあります。ファイル名は半角の小文字・数字でそろえておくと安全です。</p>
 
     <h2>文字コードと meta charset</h2>
-    <p>コンピュータの中では、文字は番号（数値）として記録されています。どの文字に何番を割り当てるかの決まりが<strong>文字コード</strong>です。ブラウザが、ファイルを作ったときとちがう文字コードで読んでしまうと、意味のない文字の並びが表示されます。これが<strong>文字化け</strong>です。文字と番号の対応は<a href="/charcode/">文字コード</a>で確かめられます。</p>
-    <p>HTMLの仕様では、文書の文字コードは UTF-8 でなければならないとされています。また、<code>&lt;meta charset="UTF-8"&gt;</code> の宣言は、ファイルの先頭から 1024 バイト以内に書き終わっていなければなりません。そのため、head の中のいちばん最初に書くのが一般的です。テキストエディタで保存するときも、文字コードに UTF-8 を選びましょう。このページの「保存」ボタンは UTF-8 でファイルを作ります。</p>
+    <p>コンピュータの中では、文字は番号（数値）として記録されています。どの文字に何番を割り当てるかの決まりが<strong>文字コード</strong>です。ブラウザが、ファイルを作ったときと違う文字コードで読んでしまうと、意味のない文字の並びが表示されます。これが<strong>文字化け</strong>です。文字と番号の対応は<a href="/charcode/">文字コード</a>で確かめられます。</p>
+    <p>HTMLの仕様では、文書の文字コードは UTF-8 でなければならないとされています。また、<code>&lt;meta charset="UTF-8"&gt;</code> の宣言は、ファイルの先頭から 1024 バイト以内に書き終わっていなければなりません。そのため、head の中の一番最初に書くのが一般的です。テキストエディタで保存するときも、文字コードに UTF-8 を選びましょう。このページの「保存」ボタンは UTF-8 でファイルを作ります。</p>
 
     <h2>Webページを公開するときの注意</h2>
     <p>作ったページをインターネットに公開すると、世界中のだれでも見られるようになります。公開する前に、次のことを確かめましょう。</p>
     <ul>
-      <li><strong>著作権</strong>：他人が作った写真・イラスト・文章・音楽は、作った人の許可なく載せられないのが原則です。引用などの例外にも守るべき条件があります。くわしくは<a href="/copyright/">著作権と知的財産</a>で確かめましょう。</li>
+      <li><strong>著作権</strong>：他人が作った写真・イラスト・文章・音楽は、作った人の許可なく載せられないのが原則です。引用などの例外にも守るべき条件があります。詳しくは<a href="/copyright/">著作権と知的財産</a>で確かめましょう。</li>
       <li><strong>個人情報</strong>：氏名・住所・学校名・顔写真などは、組み合わせると個人を特定できます。一度公開した情報は、コピーされて広がると完全に消すことが難しくなります。</li>
       <li><strong>肖像権</strong>：人が写っている写真を載せるときは、写っている人に載せてよいかを確かめます。</li>
     </ul>
     <p>見本の「自己紹介ページ」が架空の名前と学校で作ってあるのは、このためです。授業で作ったページを公開するときは、先生の指示にしたがいましょう。</p>
 
-    <h2>このページのプレビューのしくみ</h2>
+    <h2>このページのプレビューの仕組み</h2>
     <p>プレビューは、ページの中に別のページを表示する <strong>iframe</strong> 要素の中に、書いたHTMLを表示しています。iframe には <strong>sandbox</strong> 属性をつけてあり、仕様では、sandbox に allow-scripts の指定がないとスクリプトは動かず、allow-forms の指定がないとフォームの送信もできません。また、iframe の中の文書は、このページとは別の出所（オリジン）として扱われ、このページの中身にさわれません。そのため、JavaScript（<code>&lt;script&gt;</code> や onclick など）を書いても、プレビューでは実行されません。</p>
     <p>あわせて、プレビューでは外部のサイトから画像やCSSを読みこまないようにしてあり、プレビューの中のリンクを押してもページは移動しません。使える画像は images フォルダの4つの画像だけです。保存したファイルをブラウザで直接開くと、リンクも動きます。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>書いてすぐ見る</strong>：見本を選ぶと、index.html と style.css に例が入ります。書きかえると、少し待ってからプレビューが変わります。HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> があるときだけ style.css が使われるのは、実際のWebページと同じです。自分のパソコンにあるHTMLファイルやCSSファイルを読みこんだり、作ったページをファイルとして保存したりできます。</li>
-      <li><strong>タグの構造を見る</strong>：書いたHTMLを解析して、要素の入れ子を木の形で表示します。閉じ忘れ・入れ子の誤り・alt 属性の書き忘れ・見出しの順序など、よくある間違いを日本語で知らせます。「まちがいをふくむ見本で試す」で、どんな間違いがどう知らされるかを確かめましょう。</li>
+      <li><strong>書いてすぐ見る</strong>：見本を選ぶと、index.html と style.css に例が入ります。書き換えると、少し待ってからプレビューが変わります。HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> があるときだけ style.css が使われるのは、実際のWebページと同じです。自分のパソコンにあるHTMLファイルやCSSファイルを読みこんだり、作ったページをファイルとして保存したりできます。</li>
+      <li><strong>タグの構造を見る</strong>：書いたHTMLを解析して、要素の入れ子を木の形で表示します。閉じ忘れ・入れ子の誤り・alt 属性の書き忘れ・見出しの順序など、よくある間違いを日本語で知らせます。「間違いをふくむ見本で試す」で、どんな間違いがどう知らされるかを確かめましょう。</li>
       <li><strong>CSSを試す</strong>：セレクタを選び、色・文字の大きさ・余白・枠線をスライダーなどで変えると、CSSの文とプレビューが同時に変わります。④の図と数字で、ボックスモデルの幅の計算を確かめられます。</li>
       <li><strong>クイズ</strong>：タグとCSSの基本を12問で確かめます。</li>
     </ul>
@@ -531,24 +531,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -561,12 +561,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -599,7 +599,7 @@ const SVG={
 const ASSET={}; for(const k in SVG) ASSET[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVG[k]);
 const IMG_ALT={'ball.svg':'バスケットボールの絵','flower.svg':'ピンクの花の絵','camera.svg':'カメラの絵','star.svg':'青い丸に金色の星のマーク'};
 
-/* ===================== 見本（すべて架空） ===================== */
+/* ===================== 見本（全て架空） ===================== */
 const HEAD=(title,extra)=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -616,7 +616,7 @@ const SAMPLES=[
   <h2>町の自まん</h2>
   <p>春には川ぞいに桜がさきます。<strong>4月の第1日曜日</strong>には桜まつりが開かれます。</p>
 
-  <h2>おすすめの食べ物</h2>
+  <h2>お勧めの食べ物</h2>
   <p>名物は「川魚の塩焼き」です。<br>駅前の店で食べられます。</p>
 
   <p><small>※この町は説明のための架空の町です。</small></p>
@@ -660,7 +660,7 @@ strong {
     <li>8時30分　校庭に集合</li>
     <li>9時　バスで出発</li>
     <li>12時　昼食</li>
-    <li>15時　学校にもどる</li>
+    <li>15時　学校に戻る</li>
   </ol>
 </body>
 </html>
@@ -722,7 +722,7 @@ a {
     <figcaption>図1　花の絵（figcaption は図の説明）</figcaption>
   </figure>
 
-  <p>次の画像は、ファイル名をまちがえているので表示されず、代わりに alt の文章が出ます。</p>
+  <p>次の画像は、ファイル名を間違えているので表示されず、代わりに alt の文章が出ます。</p>
   <img src="images/flowr.svg" alt="（ここに花の絵が入るはず）" width="140">
 </body>
 </html>
@@ -1062,7 +1062,7 @@ function buildDoc(html,css,extra,forSave){
   h=h.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,(m,a,b,c)=>a+b.replace(/url\(\s*(["']?)([^"')]*)\1\s*\)/gi,(mm,q,u)=>`url("${mapUrl(u,forSave,notes)}")`)+c);
   notes.script=/<script\b/i.test(html) || /<[a-z][^>]*\son[a-z]+\s*=/i.test(html);
   if(!forSave){
-    // プレビューでは script を中身のない template 要素に置きかえ、on〜 属性も無効にする（sandbox で止まるが、念のため二重に止める）。
+    // プレビューでは script を中身のない template 要素に置き換え、on〜 属性も無効にする（sandbox で止まるが、念のため二重に止める）。
     // 要素の数と順番は変わらないので、「タグの構造を見る」の位置の指定はずれない
     h=h.replace(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi,(m,c)=>'<template>'+c.replace(/</g,'&lt;')+'</template>');
     let prev; do{ prev=h; h=h.replace(/(<[a-zA-Z][^>]*?\s)on([a-z]+\s*=)/gi,'$1data-off-on$2'); }while(h!==prev);
@@ -1075,7 +1075,7 @@ function buildDoc(html,css,extra,forSave){
 function drawNotes(n,css){
   const li=[];
   if(css.trim() && !n.linked) li.push(['w',`HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> がないので、style.css は使われていません（実際のWebページでも同じです）。head の中に書き加えましょう。`]);
-  if(n.missing.size) li.push(['w',`見つからない画像：${[...n.missing].slice(0,5).map(x=>'<code>'+esc(x||'（空）')+'</code>').join('、')}。このページで使える画像は <code>images/ball.svg</code> など images フォルダの4つだけです（外部のサイトの画像は読みこみません）。ファイル名やフォルダ名のつづり、大文字・小文字を確かめましょう。`]);
+  if(n.missing.size) li.push(['w',`見付からない画像：${[...n.missing].slice(0,5).map(x=>'<code>'+esc(x||'（空）')+'</code>').join('、')}。このページで使える画像は <code>images/ball.svg</code> など images フォルダの4つだけです（外部のサイトの画像は読みこみません）。ファイル名やフォルダ名のつづり、大文字・小文字を確かめましょう。`]);
   if(n.extCss.size) li.push(['w',`style.css 以外のCSSファイル ${[...n.extCss].slice(0,3).map(x=>'<code>'+esc(x)+'</code>').join('、')} は読みこめません。`]);
   if(n.script) li.push(['',`このプレビューでは、安全のため JavaScript（<code>&lt;script&gt;</code> や onclick など）は実行しません。`]);
   li.push(['',`プレビューの中のリンクは、安全のため押しても移動しません。`]);
@@ -1220,15 +1220,15 @@ function lintHtml(src){
     const above=stack.slice(k+1).filter(e=>!OPT_END.has(e.name));
     if(above.length){
       if(n==='body'||n==='html'){ above.forEach(e=>add('ng',e.line,`${e.line}行目の ${T('<'+e.name+'>')} が閉じられていません（${T('</'+e.name+'>')} がありません）。`)); }
-      else { const e=above[above.length-1]; add('ng',line,`入れ子のまちがい：${e.line}行目の ${T('<'+e.name+'>')} を閉じる前に ${T('</'+n+'>')} が来ています。あとから開いたタグを先に閉じます（例：${T('<p><b>…</b></p>')}）。`); above.forEach(x=>forced.push(x.name)); }
+      else { const e=above[above.length-1]; add('ng',line,`入れ子の間違い：${e.line}行目の ${T('<'+e.name+'>')} を閉じる前に ${T('</'+n+'>')} が来ています。後から開いたタグを先に閉じます（例：${T('<p><b>…</b></p>')}）。`); above.forEach(x=>forced.push(x.name)); }
     }
     stack.length=k;
   }
   let i=0;
   while(i<src.length){
     const lt=src.indexOf('<',i); if(lt<0) break;
-    if(src.startsWith(CMT_OPEN,lt)){ const e=src.indexOf('--\x3E',lt+4); if(e<0){ add('ng',lineOf(lt),`コメントの始まり ${T(CMT_OPEN)} が ${T('--\x3E')} で閉じられていません。ここから後ろがすべてコメントになり、表示されません。`); break; } i=e+3; continue; }
-    if(/^<!doctype/i.test(src.substr(lt,9))){ if(firstTag) add('warn',lineOf(lt),`${T('<!DOCTYPE html>')} は、ファイルのいちばん最初に書きます。`); sawDoctype=true; firstTag=true; const e=src.indexOf('>',lt); i=e<0?src.length:e+1; continue; }
+    if(src.startsWith(CMT_OPEN,lt)){ const e=src.indexOf('--\x3E',lt+4); if(e<0){ add('ng',lineOf(lt),`コメントの始まり ${T(CMT_OPEN)} が ${T('--\x3E')} で閉じられていません。ここから後ろが全てコメントになり、表示されません。`); break; } i=e+3; continue; }
+    if(/^<!doctype/i.test(src.substr(lt,9))){ if(firstTag) add('warn',lineOf(lt),`${T('<!DOCTYPE html>')} は、ファイルの一番最初に書きます。`); sawDoctype=true; firstTag=true; const e=src.indexOf('>',lt); i=e<0?src.length:e+1; continue; }
     const t=readTag(src,lt);
     if(!t){ if(src[lt+1]===' ' && /[a-zA-Z\/]/.test(src[lt+2]||'')) add('info',lineOf(lt),`「&lt; 」のように ${T('<')} のすぐ後ろに空白があると、タグではなく文字として扱われます。文字として「&lt;」を表示したいときは ${T('&lt;')} と書くのが正式な書き方です。`); i=lt+1; continue; }
     firstTag=true;
@@ -1265,7 +1265,7 @@ const KNOWN_PROPS=new Set(('color background background-color background-image b
  'transition transition-property transition-duration transform transform-origin rotate scale translate animation animation-name animation-duration animation-delay animation-iteration-count animation-timing-function cursor content quotes table-layout caption-side empty-cells object-fit object-position filter backdrop-filter clip-path user-select pointer-events resize scroll-behavior accent-color caret-color columns column-count column-width column-rule hyphens tab-size counter-reset counter-increment font-feature-settings appearance mix-blend-mode isolation will-change src font-display unicode-range all image-rendering text-wrap').split(' '));
 function lintCss(css,htmlDoc){
   const out=[]; const add=(lv,line,msg)=>out.push({lv,line,msg});
-  // コメントを同じ長さの空白に置きかえる（行番号を保つ）
+  // コメントを同じ長さの空白に置き換える（行番号を保つ）
   let s=css.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' '));
   const oc=s.indexOf('/*'); if(oc>=0){ add('ng',css.slice(0,oc).split('\n').length,`コメント ${T('/*')} が ${T('*/')} で閉じられていません。`); s=s.slice(0,oc); }
   { const ls=new Set(); s.split('\n').forEach((L,i)=>{ if(/[：；｛｝]/.test(L)) ls.add(i+1); });
@@ -1356,8 +1356,8 @@ function buildTree(el,depth,inHead,stat){
   return h+'</li>';
 }
 function issueList(list){
-  if(!list.length) return `<li class="okline">よくある間違いは見つかりませんでした。</li>`;
-  const L={ng:'まちがい',warn:'注意',info:'ヒント'};
+  if(!list.length) return `<li class="okline">よくある間違いは見付かりませんでした。</li>`;
+  const L={ng:'間違い',warn:'注意',info:'ヒント'};
   return list.map(x=>`<li><span class="lv ${x.lv}">${L[x.lv]}</span><span><button class="lnk" data-line="${x.line}">${x.line}行目</button>：${x.msg}</span></li>`).join('');
 }
 function drawTreePreview(){
@@ -1401,8 +1401,8 @@ const C3_BASE=`body { font-family: sans-serif; margin: 16px; line-height: 1.6; }
 .cards { list-style: none; padding: 0; margin: 0; }
 .card { background-color: #E7ECF5; }`;
 const C3_SELS=[
-  {s:'h1',kind:'要素セレクタ',d:'h1 要素すべて'},
-  {s:'p',kind:'要素セレクタ',d:'p 要素すべて'},
+  {s:'h1',kind:'要素セレクタ',d:'h1 要素全て'},
+  {s:'p',kind:'要素セレクタ',d:'p 要素全て'},
   {s:'.note',kind:'クラスセレクタ',d:'class="note" がついた要素'},
   {s:'#title',kind:'IDセレクタ',d:'id="title" がついた要素'},
   {s:'.card',kind:'クラスセレクタ',d:'class="card" がついた要素'},
@@ -1446,7 +1446,7 @@ function ctlHtml(p){
 }
 $('c3Text').innerHTML=PDEF.filter(p=>p.g==='text').map(ctlHtml).join('');
 $('c3Box').innerHTML=PDEF.filter(p=>p.g==='box').map(ctlHtml).join('');
-$('c3Flex').innerHTML=`<div class="prow"><div class="pname">display<small>表示のしかた</small></div><div class="pctl"><button class="chip" data-fon="0">block（初期）</button><button class="chip" data-fon="1">flex</button></div></div>`+
+$('c3Flex').innerHTML=`<div class="prow"><div class="pname">display<small>表示の仕方</small></div><div class="pctl"><button class="chip" data-fon="0">block（初期）</button><button class="chip" data-fon="1">flex</button></div></div>`+
   FDEF.map(f=>`<div class="prow"><div class="pname">${f.k}<small>${f.lab}</small></div><div class="pctl">${f.o.map(v=>`<button class="chip" data-fk="${f.k}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')+
   `<div class="prow"><div class="pname">gap<small>アイテムの間</small></div><div class="pctl"><input type="range" id="fGap" min="0" max="30" step="1" aria-label="gap"><output id="fGapO"></output></div></div>`+
   `<p class="hint" id="fHint"></p>`;
@@ -1496,7 +1496,7 @@ function c3Controls(){
   document.querySelectorAll('[data-fon]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fon==='1')===F.on)));
   FDEF.forEach(f=>document.querySelectorAll(`[data-fk="${f.k}"]`).forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.v===F[f.k])); b.disabled=!F.on; }));
   $('fGap').value=F.gap; $('fGap').disabled=!F.on; $('fGapO').textContent=F.gap+'px';
-  $('fHint').textContent= F.on? 'display: flex にすると、.cards の子（3つの .card）が横に並びます。justify-content は並ぶ向き、align-items はそれと直角の向きのそろえ方です（「展示会」のカードだけ2行なので、align-items のちがいが分かります）。' : '「flex」を押すと、.cards の中の .card が横に並びます。';
+  $('fHint').textContent= F.on? 'display: flex にすると、.cards の子（3つの .card）が横に並びます。justify-content は並ぶ向き、align-items はそれと直角の向きのそろえ方です（「展示会」のカードだけ2行なので、align-items の違いが分かります）。' : '「flex」を押すと、.cards の中の .card が横に並びます。';
 }
 function hexToRgb(h){ const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h); return m? `= rgb(${parseInt(m[1],16)} ${parseInt(m[2],16)} ${parseInt(m[3],16)})` : ''; }
 function boxCalc(){
@@ -1550,9 +1550,9 @@ function c3Draw(){
   const n=new DOMParser().parseFromString(C3_HTML,'text/html').querySelectorAll(c3cur).length;
   $('c3SelMsg').innerHTML=`<div class="t"><code>${esc(c3cur)}</code>（${info.kind}）で ${n} 個の要素が選ばれます</div>${esc(info.d)}を選びます。`+
     (c3cur==='#title'?' id は文書の中で1つだけなので、IDセレクタで選ばれるのは1つです。':'')+
-    (c3cur==='p'?' 要素セレクタは、その種類の要素をすべて選びます。class="note" の p も選ばれます。':'')+
+    (c3cur==='p'?' 要素セレクタは、その種類の要素を全て選びます。class="note" の p も選ばれます。':'')+
     (c3cur==='.note'?' 同じ p 要素でも、class="note" がついたものだけが選ばれます。':'')+
-    (c3cur==='h1'?' この h1 には id="title" もついているので、#title でも同じ要素を選べます。両方で同じプロパティを指定すると、詳細度の高い #title のほうが使われます。':'');
+    (c3cur==='h1'?' この h1 には id="title" もついているので、#title でも同じ要素を選べます。両方で同じプロパティを指定すると、詳細度の高い #title の方が使われます。':'');
   drawBox();
 }
 $('c3Sels').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(!b) return; c3cur=b.dataset.s; c3Draw(); });
@@ -1592,15 +1592,15 @@ $('c3Open').addEventListener('click',()=>{
 const QUIZ=[
  {q:'Webページの「見た目」（文字の色や大きさ、余白、並べ方）を主に受け持つ言語はどれでしょう。',c:['HTML','CSS','JavaScript','HTTP'],a:1,why:'CSS（Cascading Style Sheets）は見た目を指定する言語です。HTMLは文書の組み立て、JavaScriptは動き（処理）を受け持ちます。HTTPは言語ではなく、ブラウザとサーバのやり取りの決まり（プロトコル）です。'},
  {q:'次のうち、終了タグを書かない要素（空要素）はどれでしょう。',c:['<code>&lt;p&gt;</code>','<code>&lt;li&gt;</code>','<code>&lt;br&gt;</code>','<code>&lt;div&gt;</code>'],a:2,why:'br（改行）は内容をもたない空要素で、終了タグ &lt;/br&gt; は書きません。img、meta、link、input なども空要素です。'},
- {q:'次のHTMLのうち、入れ子が正しいものはどれでしょう。',c:['<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;&lt;/b&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;b&gt;&lt;p&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;</code>'],a:1,why:'あとから開いたタグ（b）を先に閉じてから、外側のタグ（p）を閉じます。閉じる順番が逆になると、ブラウザが自動で直すため、意図とちがう形になることがあります。'},
+ {q:'次のHTMLのうち、入れ子が正しいものはどれでしょう。',c:['<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;&lt;/b&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;b&gt;&lt;p&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;</code>'],a:1,why:'後から開いたタグ（b）を先に閉じてから、外側のタグ（p）を閉じます。閉じる順番が逆になると、ブラウザが自動で直すため、意図と違う形になることがあります。'},
  {q:'画像の内容を文章で表し、読み上げソフトで読まれたり、画像が表示できないときに代わりに出たりする属性はどれでしょう。',c:['src','alt','href','width'],a:1,why:'alt 属性には画像が伝えている内容を書きます。飾りだけの画像なら alt=""（空）と書きます。src は画像ファイルの場所、href はリンク先です。'},
- {q:'見出しの使い方として、HTMLの仕様にそっているものはどれでしょう。',c:['文字を大きくしたいので、短い文を h1 にする','h1 の次の見出しに、いきなり h3 を使う','章の見出しに h2、その中の節の見出しに h3 を使う','見出しはすべて h6 にそろえる'],a:2,why:'見出しは文書の階層を表します。見出しの次の見出しは、同じ階層か、より上か、1段だけ下にします。文字の大きさはCSSの font-size で指定します。'},
+ {q:'見出しの使い方として、HTMLの仕様にそっているものはどれでしょう。',c:['文字を大きくしたいので、短い文を h1 にする','h1 の次の見出しに、いきなり h3 を使う','章の見出しに h2、その中の節の見出しに h3 を使う','見出しは全て h6 にそろえる'],a:2,why:'見出しは文書の階層を表します。見出しの次の見出しは、同じ階層か、より上か、1段だけ下にします。文字の大きさはCSSの font-size で指定します。'},
  {q:'CSS の <code>.note { color: red; }</code> の <code>.note</code> は、どの種類のセレクタでしょう。',c:['要素（型）セレクタ','クラスセレクタ','IDセレクタ','プロパティ'],a:1,why:'「.」で始まるのはクラスセレクタで、class="note" がついた要素を選びます。「#」で始まるのが IDセレクタ、p や h1 のように要素名だけを書くのが要素セレクタです。'},
  {q:'<code>&lt;h2 id="contact"&gt;</code> の要素だけを選ぶ CSS のセレクタはどれでしょう。',c:['<code>contact</code>','<code>.contact</code>','<code>#contact</code>','<code>id=contact</code>'],a:2,why:'id 属性で選ぶときは「#」をつけます。id は文書の中で1つだけにするので、#contact で選ばれるのはその1つの要素です。'},
- {q:'ボックスモデルで、枠線（border）の内側にあって、内容（content）とのすきまを作る余白はどれでしょう。',c:['margin','padding','border','outline'],a:1,why:'内側から content → padding → border → margin の順です。padding は枠線の内側の余白、margin は枠線の外側の余白です。'},
+ {q:'ボックスモデルで、枠線（border）の内側にあって、内容（content）との隙間を作る余白はどれでしょう。',c:['margin','padding','border','outline'],a:1,why:'内側から content → padding → border → margin の順です。padding は枠線の内側の余白、margin は枠線の外側の余白です。'},
  {q:'<code>width: 200px; padding: 10px; border: 2px solid; margin: 20px;</code> の要素（box-sizing は初期の content-box）で、枠線の外側までの幅は何pxでしょう。',c:['200px','224px','244px','264px'],a:1,why:'content-box では width は内容の幅です。200 ＋ 10×2（左右の padding）＋ 2×2（左右の border）＝ 224px。margin まで入れると 264px になります。「CSSを試す」の④で確かめられます。'},
- {q:'CSSで <code>color: #FF0000;</code> と書いたときの文字の色はどれでしょう。',c:['赤','緑','青','黒'],a:0,why:'# のあとの6けたは、2けたずつ赤・緑・青の強さを表します。FF0000 は赤が最大（FF＝255）、緑と青が 0 なので赤です。'},
- {q:'index.html と同じフォルダにある images フォルダの中の cat.png を、index.html に表示したいとき、src に書く相対パスはどれでしょう。',c:['<code>images/cat.png</code>','<code>../images/cat.png</code>','<code>cat.png</code>','<code>C:\\Users\\taro\\images\\cat.png</code>'],a:0,why:'相対パスは、いま書いているファイル（index.html）のある場所が基準です。同じ場所の images フォルダの中なので images/cat.png です。../ は1つ上のフォルダを表します。自分のパソコンの中の場所を書くと、ほかのコンピュータでは表示されません。'},
+ {q:'CSSで <code>color: #FF0000;</code> と書いたときの文字の色はどれでしょう。',c:['赤','緑','青','黒'],a:0,why:'# のあとの6桁は、2桁ずつ赤・緑・青の強さを表します。FF0000 は赤が最大（FF＝255）、緑と青が 0 なので赤です。'},
+ {q:'index.html と同じフォルダにある images フォルダの中の cat.png を、index.html に表示したいとき、src に書く相対パスはどれでしょう。',c:['<code>images/cat.png</code>','<code>../images/cat.png</code>','<code>cat.png</code>','<code>C:\\Users\\taro\\images\\cat.png</code>'],a:0,why:'相対パスは、今書いているファイル（index.html）のある場所が基準です。同じ場所の images フォルダの中なので images/cat.png です。../ は1つ上のフォルダを表します。自分のパソコンの中の場所を書くと、他のコンピュータでは表示されません。'},
  {q:'部活紹介のページに、部員みんなが写った写真を載せて公開したいと考えています。まずすべきことはどれでしょう。',c:['写っている人に、載せてよいかを確かめる','写真を白黒にする','写真の画質を下げてファイルを小さくする','とくに何もしなくてよい'],a:0,why:'人が写っている写真を公開するときは、写っている人の許可を取ります（肖像権）。顔と学校名などの組み合わせで個人が特定されることもあるので、公開する範囲にも気をつけましょう。'},
 ];
 let qi=0; const qAns=QUIZ.map(()=>null);

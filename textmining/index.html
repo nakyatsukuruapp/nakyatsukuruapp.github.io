@@ -7,7 +7,7 @@
 <meta name="description" content="自由記述のアンケートを単語に分けて数え、出現回数のグラフやワードクラウド、共起ネットワークを作れる無料ツール。表記ゆれ・欠損値・外れ値を整えるデータクレンジングや、オープンデータとCSV・JSONの違いも体験できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/textmining/">
 <meta property="og:title" content="テキストマイニングとオープンデータ｜joholab（情報ラボ）">
-<meta property="og:description" content="文章を単語に分けて数える、いっしょに出る語を線で結ぶ、データを整える、オープンデータを使う。データ活用の流れを体験できる無料教材。">
+<meta property="og:description" content="文章を単語に分けて数える、一緒に出る語を線で結ぶ、データを整える、オープンデータを使う。データ活用の流れを体験できる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/textmining/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -215,13 +215,13 @@
   </header>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tabCount" aria-selected="true" aria-controls="toolCount">ことばを数える</button>
-    <button class="tab" role="tab" id="tabCo" aria-selected="false" aria-controls="toolCo">いっしょに出ることば</button>
+    <button class="tab" role="tab" id="tabCount" aria-selected="true" aria-controls="toolCount">言葉を数える</button>
+    <button class="tab" role="tab" id="tabCo" aria-selected="false" aria-controls="toolCo">一緒に出る言葉</button>
     <button class="tab" role="tab" id="tabClean" aria-selected="false" aria-controls="toolClean">データを整える</button>
     <button class="tab" role="tab" id="tabOpen" aria-selected="false" aria-controls="toolOpen">オープンデータ</button>
   </div>
 
-  <!-- ===== ことばを数える ===== -->
+  <!-- ===== 言葉を数える ===== -->
   <section class="tool show" id="toolCount" role="tabpanel" aria-labelledby="tabCount">
     <div class="panel">
       <h2>分析する文章（1行に1人分の回答）。例を選ぶか、自分で書いたり貼り付けたりします</h2>
@@ -241,7 +241,7 @@
         <label class="ck"><input type="checkbox" id="oNfkc" checked><span>全角・半角をそろえる（ｽﾏﾎ → スマホ、１２０ → 120）</span></label>
         <label class="ck"><input type="checkbox" id="oNum" checked><span>数字・記号だけの語を除く</span></label>
         <label class="ck"><input type="checkbox" id="oHira" checked><span>ひらがなだけの短い語を除く（<select id="oHiraN" aria-label="除く文字数"><option value="1">1文字</option><option value="2" selected>2文字以下</option><option value="3">3文字以下</option></select>）</span></label>
-        <label class="ck"><input type="checkbox" id="oOne"><span>1文字の語をすべて除く（「列」「席」のような語も消えます）</span></label>
+        <label class="ck"><input type="checkbox" id="oOne"><span>1文字の語を全て除く（「列」「席」のような語も消えます）</span></label>
         <label class="ck"><input type="checkbox" id="oStop" checked><span>下のストップワードを除く</span></label>
         <label class="ck"><input type="checkbox" id="oDict" checked><span>下のユーザー辞書を使う</span></label>
       </div>
@@ -264,7 +264,7 @@
       <h2>単語に分けた結果</h2>
       <div class="seg" id="cSeg"></div>
       <div class="legend"><span><span class="tk">数える語</span></span><span><span class="tk rm">除いた語</span></span><span><span class="tk dc">辞書でつないだ語</span></span><span>（語にふれると理由が出ます）</span></div>
-      <div class="row" style="margin-top:10px;"><button class="chip" id="cSegAll" aria-pressed="false">すべての回答を表示する</button></div>
+      <div class="row" style="margin-top:10px;"><button class="chip" id="cSegAll" aria-pressed="false">全ての回答を表示する</button></div>
     </div>
 
     <div class="two">
@@ -283,13 +283,13 @@
     <p class="hint" id="cCloudNote"></p>
 
     <div class="panel" style="margin-top:16px;">
-      <h2 id="cCtxT">語を選ぶと、その語が使われた文をすべて表示します</h2>
+      <h2 id="cCtxT">語を選ぶと、その語が使われた文を全て表示します</h2>
       <div class="ctx" id="cCtx"><span class="hint" style="margin:0;">グラフ・表・ワードクラウドの語を押してください。</span></div>
     </div>
     <div class="msg" id="cMsg"></div>
   </section>
 
-  <!-- ===== いっしょに出ることば ===== -->
+  <!-- ===== 一緒に出る言葉 ===== -->
   <section class="tool" id="toolCo" role="tabpanel" aria-labelledby="tabCo">
     <div class="panel">
       <h2>同じ文の中に一緒に出てくる語（共起）を数えて、線で結びます</h2>
@@ -338,7 +338,7 @@
         <button class="step" data-k="drop" aria-pressed="false"><b>⑥ 欠損値：その行を除く</b><span>空欄がある回答を集計に入れない</span></button>
         <button class="step" data-k="fill" aria-pressed="false"><b>⑥ 欠損値：平均で補う</b><span>空欄の時間を平均値で埋める</span></button>
       </div>
-      <div class="row" style="margin-top:12px;"><button class="primary" id="kAll">①〜⑥をまとめて行う</button><button class="chip" id="kReset">はじめにもどす</button></div>
+      <div class="row" style="margin-top:12px;"><button class="primary" id="kAll">①〜⑥をまとめて行う</button><button class="chip" id="kReset">初めに戻す</button></div>
     </div>
     <div class="stats" id="kStats" style="margin-top:0;"></div>
     <div class="msg" id="kMsg"></div>
@@ -350,7 +350,7 @@
       <div>
         <h2 style="font-size:15px;color:var(--ink);margin:0 0 8px;">端末ごとの人数</h2>
         <div class="bars" id="kBars"></div>
-        <p class="hint">はじめは、同じ端末が別々の書き方で数えられています。表計算ソフトの集計でも、同じことが起こります。</p>
+        <p class="hint">初めは、同じ端末が別々の書き方で数えられています。表計算ソフトの集計でも、同じことが起こります。</p>
       </div>
     </div>
   </section>
@@ -358,7 +358,7 @@
   <!-- ===== オープンデータ ===== -->
   <section class="tool" id="toolOpen" role="tabpanel" aria-labelledby="tabOpen">
     <div class="panel">
-      <h2>オープンデータとは：次の3つすべてに当てはまる形で公開されたデータ（オープンデータ基本指針による定義）</h2>
+      <h2>オープンデータとは：次の3つ全てに当てはまる形で公開されたデータ（オープンデータ基本指針による定義）</h2>
       <div class="cards">
         <div class="card"><span class="n">1</span><b>二次利用できるルールがある</b><br><span style="font-size:13.5px;">営利目的でも非営利目的でも、加工したり配ったりしてよいという利用ルールがついている。</span></div>
         <div class="card"><span class="n">2</span><b>機械判読に適している</b><br><span style="font-size:13.5px;">コンピュータのプログラムが、自動でデータを加工・編集できる形になっている。</span></div>
@@ -422,16 +422,16 @@
 
   <section class="article">
     <h2>データを活用する流れ</h2>
-    <p>データを活用するときは、「何を知りたいか」を決め、データを<strong>集め</strong>、使える形に<strong>整え</strong>、<strong>分析</strong>して、結果を読み取るという流れで進めます。大量のデータの中から、役に立つ規則やパターンを見つけ出すことを<strong>データマイニング</strong>といいます。マイニング（mining）は「採掘」という意味で、データの山から価値のあるものを掘り出すイメージです。このページでは、文章を対象にしたデータマイニングである<strong>テキストマイニング</strong>と、データの集め方・整え方、そして公開されているデータ（オープンデータ）の使い方を体験します。</p>
+    <p>データを活用するときは、「何を知りたいか」を決め、データを<strong>集め</strong>、使える形に<strong>整え</strong>、<strong>分析</strong>して、結果を読み取るという流れで進めます。大量のデータの中から、役に立つ規則やパターンを見付け出すことを<strong>データマイニング</strong>といいます。マイニング（mining）は「採掘」という意味で、データの山から価値のあるものを掘り出すイメージです。このページでは、文章を対象にしたデータマイニングである<strong>テキストマイニング</strong>と、データの集め方・整え方、そして公開されているデータ（オープンデータ）の使い方を体験します。</p>
 
     <h2>テキストマイニングとは</h2>
-    <p>アンケートの選択式の質問なら、「はい」が何人、「いいえ」が何人と、すぐに数えられます。しかし、「文化祭の感想を自由に書いてください」のような<strong>自由記述</strong>の回答は、一人ひとり書き方がちがうので、そのままでは数えられません。何百人分もあれば、全部を読んでまとめるのも大変です。</p>
-    <p>そこで、文章を単語に分け、どの語が何回出てくるか、どの語とどの語が一緒に出てくるかを数えて、文章全体の傾向をつかみます。これがテキストマイニングです。お店の口コミ、問い合わせの内容、SNSの投稿、授業の振り返りなど、文章のデータはたくさんあり、さまざまな場面で使われています。</p>
+    <p>アンケートの選択式の質問なら、「はい」が何人、「いいえ」が何人と、すぐに数えられます。しかし、「文化祭の感想を自由に書いてください」のような<strong>自由記述</strong>の回答は、一人ひとり書き方が違うので、そのままでは数えられません。何百人分もあれば、全部を読んでまとめるのも大変です。</p>
+    <p>そこで、文章を単語に分け、どの語が何回出てくるか、どの語とどの語が一緒に出てくるかを数えて、文章全体の傾向をつかみます。これがテキストマイニングです。お店の口コミ、問い合わせの内容、SNSの投稿、授業の振り返りなど、文章のデータはたくさんあり、様々な場面で使われています。</p>
 
     <h3>文章を単語に分ける（形態素解析）</h3>
-    <p>英語は単語と単語の間に空白があるので、空白で区切れば単語に分けられます。日本語は単語の間に空白を入れないので、どこで区切るかをコンピュータが判断しなければなりません。文章を、意味を持つ最小の単位である<strong>形態素</strong>に分けることを<strong>形態素解析</strong>といいます。形態素解析のソフトウェアは、大きな辞書を使って文章を区切り、それぞれの語の<strong>品詞</strong>（名詞・動詞など）を判定し、「楽しかっ」を「楽しい」のように<strong>もとの形（原形）</strong>に直すこともできます。実際のテキストマイニングでは、名詞・動詞・形容詞だけを数える、といった使い方をします。</p>
+    <p>英語は単語と単語の間に空白があるので、空白で区切れば単語に分けられます。日本語は単語の間に空白を入れないので、どこで区切るかをコンピュータが判断しなければなりません。文章を、意味を持つ最小の単位である<strong>形態素</strong>に分けることを<strong>形態素解析</strong>といいます。形態素解析のソフトウェアは、大きな辞書を使って文章を区切り、それぞれの語の<strong>品詞</strong>（名詞・動詞など）を判定し、「楽しかっ」を「楽しい」のように<strong>元の形（原形）</strong>に直すこともできます。実際のテキストマイニングでは、名詞・動詞・形容詞だけを数える、といった使い方をします。</p>
     <p><strong>このページの単語の区切りは、形態素解析ではありません。</strong>ブラウザに組み込まれている Intl.Segmenter という機能を使った、簡易的な区切りです。Intl.Segmenter は、JavaScript の国際化機能の仕様（ECMA-402）で定められていますが、どこで区切るかの具体的な方法は、ブラウザなどの実装に任されています。そのため、使うブラウザによって結果が少し変わることがあります。また、品詞は分からず、原形にも直しません。「楽しかった」が「楽」「しか」「っ」「た」のように細かく分かれることもあります。</p>
-    <p>そこで、このページでは2つの工夫で補っています。1つは<strong>ストップワード</strong>です。「の」「が」「て」のような短いひらがなの語や、「する」「こと」のように、どの文章にも出てきて内容を表さない語を、数えない語として除きます。もう1つは<strong>ユーザー辞書</strong>です。「模擬店」のように分かれてほしくない語を登録したり、「楽しかった=楽しい」のように、ちがう形を1つの語にまとめたりできます。本格的な形態素解析のソフトウェアにも、利用者が語を登録できる辞書の機能があります。</p>
+    <p>そこで、このページでは2つの工夫で補っています。1つは<strong>ストップワード</strong>です。「の」「が」「て」のような短いひらがなの語や、「する」「こと」のように、どの文章にも出てきて内容を表さない語を、数えない語として除きます。もう1つは<strong>ユーザー辞書</strong>です。「模擬店」のように分かれてほしくない語を登録したり、「楽しかった=楽しい」のように、違う形を1つの語にまとめたりできます。本格的な形態素解析のソフトウェアにも、利用者が語を登録できる辞書の機能があります。</p>
 
     <h3>出現回数とワードクラウド</h3>
     <p>単語に分けたら、それぞれの語が何回出てくるか（<strong>出現頻度</strong>）を数えます。回数の多い語を棒グラフにすると、回答の中でよく話題にされていることが分かります。<strong>ワードクラウド</strong>は、出現回数の多い語ほど文字を大きくして並べた図です。全体の印象を一目でつかめますが、文字の位置には意味がなく、長い語ほど目立ちやすいという弱点もあります。正確に比べたいときは、棒グラフや表を見ましょう。</p>
@@ -440,31 +440,31 @@
     <p>出現回数を読むときには、いくつか注意が必要です。</p>
     <ul>
       <li><strong>言い方のくせが数えられる</strong>：要望を聞くアンケートでは、「〜してほしい」の「ほしい」が上位に来ます。これは内容ではなく、要望を書くときの言い方です。</li>
-      <li><strong>少数の意見が見えなくなる</strong>：1人しか書いていないことでも、大切な意見があります。たとえば食べ物のアレルギーの表示を求める声は、人数が少なくても、安全に関わる重要な意見です。</li>
+      <li><strong>少数の意見が見えなくなる</strong>：1人しか書いていないことでも、大切な意見があります。例えば食べ物のアレルギーの表示を求める声は、人数が少なくても、安全に関わる重要な意見です。</li>
       <li><strong>文脈が分からない</strong>：「楽しく」という語が数えられていても、元の文が「楽しくなかった」なら意味は逆です。気になる語は、必ず元の文を読んで確かめます。このページで語を押すと、その語が使われた文を表示するのはそのためです。</li>
-      <li><strong>設定で結果が変わる</strong>：どの語をストップワードにするか、どの語を辞書でまとめるかは、分析する人が決めます。設定によって上位の語が入れかわるので、どんな設定で分析したかを結果と一緒に示すことが大切です。</li>
+      <li><strong>設定で結果が変わる</strong>：どの語をストップワードにするか、どの語を辞書でまとめるかは、分析する人が決めます。設定によって上位の語が入れ替わるので、どんな設定で分析したかを結果と一緒に示すことが大切です。</li>
     </ul>
 
     <h3>共起と共起ネットワーク</h3>
     <p>同じ文の中に、2つの語が一緒に出てくることを<strong>共起</strong>といいます。「模擬店」と「待ち時間」がよく一緒に出てくるなら、「模擬店の待ち時間」が話題になっていると考えられます。語を丸（ノード）、共起を線で表し、一緒に出た回数が多いほど線を太くした図を<strong>共起ネットワーク</strong>といいます。</p>
     <p>ただし、出現回数の多い語は、どの語とも一緒に出やすくなります。そこで、結びつきの強さを表す指標として<strong>Jaccard（ジャッカード）係数</strong>がよく使われます。</p>
     <div class="formula">Jaccard係数 ＝ AとBが一緒に出た文の数 ÷ AかBの少なくとも一方が出た文の数</div>
-    <p>値は0から1で、AとBがいつも一緒に出るなら1、一度も一緒に出ないなら0になります。このページの図は、線でつながった語どうしが近づき、すべての語が互いに離れようとする力を計算して並べています（力学モデルによる配置）。そのため、図の上での位置や線の長さには、はっきりした意味はありません。読み取るのは「どの語とどの語が線で結ばれているか」と「線の太さ」です。また、共起は「一緒に出た」ことを示すだけで、原因と結果の関係を示すものではありません。</p>
+    <p>値は0から1で、AとBがいつも一緒に出るなら1、一度も一緒に出ないなら0になります。このページの図は、線でつながった語同士が近付き、全ての語が互いに離れようとする力を計算して並べています（力学モデルによる配置）。そのため、図の上での位置や線の長さには、はっきりした意味はありません。読み取るのは「どの語とどの語が線で結ばれているか」と「線の太さ」です。また、共起は「一緒に出た」ことを示すだけで、原因と結果の関係を示すものではありません。</p>
 
     <h2>データの集め方</h2>
-    <p>分析に使うデータは、さまざまな方法で集めます。</p>
+    <p>分析に使うデータは、様々な方法で集めます。</p>
     <ul>
-      <li><strong>アンケート・インタビュー</strong>：知りたいことを直接たずねます。選択式は集計しやすく、自由記述は思いがけない意見を拾えます。質問の書き方で答えが変わることがあるので、かたよった聞き方をしないようにします。</li>
-      <li><strong>センサー</strong>：温度・明るさ・加速度などを、機器が自動で計測し続けます。さまざまな「もの」がインターネットにつながる IoT によって、大量のデータが集まるようになりました。</li>
+      <li><strong>アンケート・インタビュー</strong>：知りたいことを直接尋ねます。選択式は集計しやすく、自由記述は思いがけない意見を拾えます。質問の書き方で答えが変わることがあるので、偏った聞き方をしないようにします。</li>
+      <li><strong>センサー</strong>：温度・明るさ・加速度などを、機器が自動で計測し続けます。様々な「もの」がインターネットにつながる IoT によって、大量のデータが集まるようになりました。</li>
       <li><strong>ログ</strong>：Webサイトのアクセスの記録や、お店のレジ（POSシステム）の販売記録のように、システムを使ったときに自動で残る記録です。</li>
       <li><strong>オープンデータ</strong>：国や自治体などが公開しているデータを使います。自分では集められない規模のデータも使えます。</li>
     </ul>
     <p>Webページから情報を自動で集めるプログラム（Webスクレイピング）もありますが、そのサイトの利用規約を確かめ、相手のサーバーに負担をかけないようにする必要があります。また、自由記述の回答には、名前など個人を特定できる情報が書かれていることがあります。結果を発表したりデータを共有したりする前に、そうした部分を取り除きます。</p>
 
     <h2>データを整える（データクレンジング）</h2>
-    <p>集めたばかりのデータには、まちがいや書き方のばらつきがあります。分析の前にそれを直す作業を<strong>データクレンジング</strong>（データクリーニング）といいます。分析にかかる時間の多くは、この作業に使われるともいわれます。主な作業は次のとおりです。</p>
+    <p>集めたばかりのデータには、間違いや書き方のばらつきがあります。分析の前にそれを直す作業を<strong>データクレンジング</strong>（データクリーニング）といいます。分析にかかる時間の多くは、この作業に使われるともいわれます。主な作業は次の通りです。</p>
     <h3>表記ゆれ・全角と半角</h3>
-    <p>「スマホ」「スマートフォン」「ｽﾏﾎ」は、人が読めば同じ意味ですが、コンピュータは別の文字列として数えます。全角と半角のちがいや、前後に入った空白も同じです。全角・半角をそろえ、同じ意味の書き方を1つにまとめる必要があります。「データを整える」のタブで、②の表記ゆれをまとめる前に①の全角・半角をそろえないと、「ｽﾏﾎ」がまとめられずに残ることを確かめてみましょう。整える順番にも意味があるのです。</p>
+    <p>「スマホ」「スマートフォン」「ｽﾏﾎ」は、人が読めば同じ意味ですが、コンピュータは別の文字列として数えます。全角と半角の違いや、前後に入った空白も同じです。全角・半角をそろえ、同じ意味の書き方を1つにまとめる必要があります。「データを整える」のタブで、②の表記ゆれをまとめる前に①の全角・半角をそろえないと、「ｽﾏﾎ」がまとめられずに残ることを確かめてみましょう。整える順番にも意味があるのです。</p>
     <h3>数値として読めないデータ</h3>
     <p>「90分」のように単位がついていたり、全角の数字で書かれていたりすると、表計算ソフトやプログラムは数値として扱わず、平均などの計算から黙って外してしまうことがあります。計算結果がおかしいときは、数値として読めているかを確かめます。</p>
     <h3>重複</h3>
@@ -472,17 +472,17 @@
     <h3>欠損値</h3>
     <p>答えが空欄になっているなど、値がないことを<strong>欠損値</strong>といいます。扱い方には、その行を集計から除く方法と、平均値などで補う方法があります。除くとデータの数が減り、補うとデータの数は保てますが、平均で補った値は実際に答えられた値ではないので、ばらつきが実際より小さく見えます。どちらを選んだかを記録しておくことが大切です。</p>
     <h3>外れ値</h3>
-    <p>ほかの値から大きく離れた値を<strong>外れ値</strong>といいます。目安としては、箱ひげ図で使う「第3四分位数＋四分位範囲×1.5より大きい、または第1四分位数−四分位範囲×1.5より小さい」という基準がよく使われます。外れ値には、「1日の利用時間が1500分」のように、ありえない値（入力のまちがいなど）と、めずらしいけれど本当にある値があります。ありえない値は除きますが、本当の値かもしれないものは、すぐに消さずに確かめます。都合の悪い値を消すと、分析結果をゆがめてしまいます。</p>
+    <p>他の値から大きく離れた値を<strong>外れ値</strong>といいます。目安としては、箱ひげ図で使う「第3四分位数＋四分位範囲×1.5より大きい、または第1四分位数−四分位範囲×1.5より小さい」という基準がよく使われます。外れ値には、「1日の利用時間が1500分」のように、ありえない値（入力の間違いなど）と、めずらしいけれど本当にある値があります。ありえない値は除きますが、本当の値かもしれないものは、すぐに消さずに確かめます。都合の悪い値を消すと、分析結果をゆがめてしまいます。</p>
 
     <h2>データの形式：CSV と JSON</h2>
     <p>データを保存したり受け渡したりするときは、決まった形式を使います。代表的なのが CSV と JSON です。どちらも文字だけで書かれたテキストのファイルなので、特定のソフトウェアがなくても読めます。</p>
     <h3>CSV</h3>
-    <p>CSV（Comma-Separated Values）は、表の1行を1行に書き、値をカンマで区切る形式です。RFC 4180 という文書で、よく使われる書き方がまとめられています。値の中にカンマや改行、ダブルクォーテーション（"）が入るときは、値全体を " で囲み、値の中の " は "" のように2つ重ねて書きます。表計算ソフトで開けるので、表の形のデータによく使われます。文字コードがちがうと文字化けすることがあるので注意します（<a href="/charcode/">文字コード</a>）。</p>
+    <p>CSV（Comma-Separated Values）は、表の1行を1行に書き、値をカンマで区切る形式です。RFC 4180 という文書で、よく使われる書き方がまとめられています。値の中にカンマや改行、ダブルクォーテーション（"）が入るときは、値全体を " で囲み、値の中の " は "" のように2つ重ねて書きます。表計算ソフトで開けるので、表の形のデータによく使われます。文字コードが違うと文字化けすることがあるので注意します（<a href="/charcode/">文字コード</a>）。</p>
     <h3>JSON</h3>
     <p>JSON（JavaScript Object Notation）は、<code>{"月": "4月", "貸出冊数": 8421}</code> のように、名前と値の組をまとめた「オブジェクト」と、値を並べた「配列」<code>[ ]</code>を組み合わせてデータを表す形式です。RFC 8259 で定められています。表の形でなくても、入れ子になったデータを表せるので、Webのサービスとプログラムの間でデータをやり取りするときによく使われます。数値と文字列が区別されるのも特徴です。</p>
 
     <h2>オープンデータ</h2>
-    <p>国や自治体、企業が持っているデータのうち、だれでも自由に使えるように公開されたものを<strong>オープンデータ</strong>といいます。政府の「オープンデータ基本指針」では、次のいずれにも当てはまる形で公開されたデータをオープンデータと定義しています。</p>
+    <p>国や自治体、企業が持っているデータのうち、誰でも自由に使えるように公開されたものを<strong>オープンデータ</strong>といいます。政府の「オープンデータ基本指針」では、次のいずれにも当てはまる形で公開されたデータをオープンデータと定義しています。</p>
     <ol>
       <li>営利目的、非営利目的を問わず二次利用可能なルールが適用されたもの</li>
       <li>機械判読に適したもの</li>
@@ -490,17 +490,17 @@
     </ol>
     <p>「機械判読」とは、コンピュータのプログラムが自動的にデータを加工、編集などできることを指します。指針では、機械が読みやすい形式の例として、CSV、XML、JSON、RDF、Markdown などを挙げています。日本では、官民データ活用推進基本法（平成28年法律第103号）によって、国と地方公共団体はオープンデータに取り組むことが義務づけられました。公開されたデータを使うことで、地域の課題の解決や新しいサービスづくり、行政の効率化などが期待されています。</p>
     <h3>PDF や画像の表は、なぜ使いにくいのか</h3>
-    <p>PDF や画像は、印刷したときの見た目のまま閲覧できる一方で、プログラムでデータを読むのには向いていません。画像の中の表は、コンピュータにとっては色の点の集まりで、どこに何の数字が書いてあるかは分かりません。集計するには、人が数字を打ち直すか、文字を読み取る技術（OCR）を使い、まちがいがないかを確かめる必要があります。同じ表でも、CSV で公開されていれば、そのまま集計やグラフづくりに使えます。</p>
+    <p>PDF や画像は、印刷したときの見た目のまま閲覧できる一方で、プログラムでデータを読むのには向いていません。画像の中の表は、コンピュータにとっては色の点の集まりで、どこに何の数字が書いてあるかは分かりません。集計するには、人が数字を打ち直すか、文字を読み取る技術（OCR）を使い、間違いがないかを確かめる必要があります。同じ表でも、CSV で公開されていれば、そのまま集計やグラフづくりに使えます。</p>
     <h3>5つ星オープンデータ</h3>
-    <p>Webを発明したティム・バーナーズ＝リーは、オープンデータの使いやすさを5つの段階で表す「5つ星」の考え方を提案しています。★1つは「形式は問わず、オープンなライセンスでWebに公開する」、★2つは「構造化されたデータ（表の画像ではなく表計算ソフトのファイルなど）で公開する」、★3つは「特定のソフトウェアに縛られない形式（CSVなど）を使う」、★4つは「データの一つ一つを URI で示し、ほかの人がリンクできるようにする」、★5つは「ほかのデータにリンクして、データのつながりを示す」です。星が増えるほど、公開する側の手間は増えますが、使う側はデータを組み合わせやすくなります。</p>
+    <p>Webを発明したティム・バーナーズ＝リーは、オープンデータの使いやすさを5つの段階で表す「5つ星」の考え方を提案しています。★1つは「形式は問わず、オープンなライセンスでWebに公開する」、★2つは「構造化されたデータ（表の画像ではなく表計算ソフトのファイルなど）で公開する」、★3つは「特定のソフトウェアに縛られない形式（CSVなど）を使う」、★4つは「データの一つ一つを URI で示し、他の人がリンクできるようにする」、★5つは「他のデータにリンクして、データのつながりを示す」です。星が増えるほど、公開する側の手間は増えますが、使う側はデータを組み合わせやすくなります。</p>
     <h3>オープンデータの入手先</h3>
     <p>国の統計は、政府統計の総合窓口「e-Stat」で探せます。「RESAS（地域経済分析システム）」は、人口や産業構造などの地域経済に関するデータを、地図やグラフで分かりやすく見られるシステムで、経済産業省と内閣官房が提供しています。行政機関のオープンデータをまとめて検索できる「e-Govデータポータル」もあります。データを使うときは、利用規約を確かめ、出典を示しましょう。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>ことばを数える</strong>：例の文章を選ぶか、1行に1人分ずつ文章を入力します。単語に分けた結果、出現回数の棒グラフと表、ワードクラウドがすぐに更新されます。ストップワードや辞書を書きかえたり、チェックを外したりして、結果がどう変わるかを比べましょう。語を押すと、その語が使われた文がすべて表示されます。</li>
-      <li><strong>いっしょに出ることば</strong>：「ことばを数える」の文章と設定を使って、共起ネットワークを描きます。まとまりの単位（1つの文／1人分の回答）や線の太さ（回数／Jaccard係数）を切りかえて、図がどう変わるかを見ましょう。丸や線、表を押すと、その語が出てくる文を表示します。</li>
-      <li><strong>データを整える</strong>：①〜⑥のボタンを押して、データを1つずつ整えます。押すたびに、端末ごとの人数や利用時間の平均・中央値が再計算されます。ボタンはもう一度押すと取り消せます。どの順番で押しても、結果は①から⑥の順に処理した場合と同じになります。</li>
+      <li><strong>言葉を数える</strong>：例の文章を選ぶか、1行に1人分ずつ文章を入力します。単語に分けた結果、出現回数の棒グラフと表、ワードクラウドがすぐに更新されます。ストップワードや辞書を書き換えたり、チェックを外したりして、結果がどう変わるかを比べましょう。語を押すと、その語が使われた文が全て表示されます。</li>
+      <li><strong>一緒に出る言葉</strong>：「言葉を数える」の文章と設定を使って、共起ネットワークを描きます。まとまりの単位（1つの文／1人分の回答）や線の太さ（回数／Jaccard係数）を切り替えて、図がどう変わるかを見ましょう。丸や線、表を押すと、その語が出てくる文を表示します。</li>
+      <li><strong>データを整える</strong>：①〜⑥のボタンを押して、データを1つずつ整えます。押す度に、端末ごとの人数や利用時間の平均・中央値が再計算されます。ボタンはもう一度押すと取り消せます。どの順番で押しても、結果は①から⑥の順に処理した場合と同じになります。</li>
       <li><strong>オープンデータ</strong>：同じ表を画像・CSV・JSON で見比べ、集計できるかを確かめます。CSV と JSON の変換ツールには、自分で用意したデータも貼り付けられます。</li>
     </ul>
     <!-- lessons:start -->
@@ -548,24 +548,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -578,12 +578,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -608,7 +608,7 @@ TABS.forEach(([tid])=>$(tid).addEventListener('click',()=>{
   if(tid==='tabOpen') drawCanvas();
 }));
 
-/* ===================== ことばを数える ===================== */
+/* ===================== 言葉を数える ===================== */
 const SAMPLES={
   fes:{name:'文化祭の感想', text:`クラス展示の準備は大変だったけど、当日はとても楽しかった。
 模擬店の待ち時間が長くて、食べたいものが買えなかった。
@@ -621,7 +621,7 @@ const SAMPLES={
 ステージ発表は楽しかったが、席が足りなくて立って見た。
 準備期間が短く、クラス展示の完成がぎりぎりだった。
 写真をたくさん撮った。最高の思い出になった。
-案内の地図がわかりにくく、展示の場所を探すのに時間がかかった。
+案内の地図が分かりにくく、展示の場所を探すのに時間がかかった。
 部活の発表を家族に見てもらえてうれしかった。
 暑くて疲れた。休憩できる場所がもっとあるとよい。
 来年もクラスで協力して、もっと良い展示を作りたい。
@@ -640,7 +640,7 @@ const SAMPLES={
 席が足りなくて、座れないことがある。
 日替わりメニューがあると楽しみが増える。
 アレルギーの表示をメニューにのせてほしい。
-売り切れたメニューがわかる表示があるとよい。
+売り切れたメニューが分かる表示があるとよい。
 量が多くて値段も安いので満足している。
 列に並ぶ時間を減らしたい。
 席を増やしてほしい。外の席もあるとよい。
@@ -652,7 +652,7 @@ const SAMPLES={
 動画を見ていると、時間がすぐに過ぎてしまう。
 寝る前にスマホを見て、寝る時間が遅くなる。
 通知を切ると勉強に集中できた。
-調べものにはスマホが便利だが、ほかのアプリを開いてしまう。
+調べものにはスマホが便利だが、他のアプリを開いてしまう。
 友達へのメッセージの返信が気になって不安になる。
 勉強の時間を記録するアプリを使っている。
 スマホを別の部屋に置くと集中できる。
@@ -667,7 +667,7 @@ const STOP_DEFAULT='する した して します いる ある なる なり �
 $('cStop').value=STOP_DEFAULT;
 
 const SEG=(typeof Intl!=='undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja',{granularity:'word'}) : null;
-if(!SEG) $('cSegNote').innerHTML='<b style="color:var(--ng)">このブラウザは Intl.Segmenter に対応していないため、文字の種類（漢字・カタカナ・ひらがな）が変わるところで区切る、さらに簡単な方法を使っています。</b>';
+if(!SEG) $('cSegNote').innerHTML='<b style="color:var(--ng)">このブラウザは Intl.Segmenter に対応していないため、文字の種類（漢字・カタカナ・ひらがな）が変わるところで区切る、更に簡単な方法を使っています。</b>';
 function segRaw(s){
   if(SEG) return [...SEG.segment(s)].map(g=>({t:g.segment, wl:!!g.isWordLike}));
   return (s.match(/[一-鿿々〆ヵヶ]+|[ァ-ヺー]+|[ぁ-ゟ]+|[A-Za-z0-9]+|[\s\S]/gu)||[]).map(t=>({t, wl:!/^[\s\p{P}\p{S}]+$/u.test(t)}));
@@ -740,18 +740,18 @@ function drawCount(){
   $('cTable').innerHTML=`<tr><th>順位</th><th>語</th><th>回数</th><th>回答数</th></tr>`+ A.list.slice(0,60).map((o,i)=>{
     const rank= i>0 && A.list[i-1].c===o.c ? '' : (i+1);
     return `<tr class="click${o.w===selWord?' sel':''}" data-w="${esc(o.w)}"><td class="m">${rank}</td><td>${esc(o.w)}</td><td class="m">${o.c}</td><td class="m">${o.d}</td></tr>`; }).join('')
-    + (A.list.length>60? `<tr><td colspan="4" class="hint">ほか ${A.list.length-60} 語（すべて1〜${A.list[60].c}回）</td></tr>`:'');
+    + (A.list.length>60? `<tr><td colspan="4" class="hint">ほか ${A.list.length-60} 語（全て1〜${A.list[60].c}回）</td></tr>`:'');
   drawCloud(); drawCtx();
   const m=$('cMsg');
   if(!A.list.length){ m.className='msg'; m.innerHTML='<div class="t">数える語がありません</div>文章を入力するか、例を選んでください。'; return; }
   const once=A.list.filter(o=>o.c===1).length, t0=A.list[0];
   const hiraTop=A.list.slice(0,5).find(o=>/^[ぁ-ゟー]+$/.test(o.w));
   m.className='msg';
-  m.innerHTML=`<div class="t">いちばん多いのは「${esc(t0.w)}」（${t0.c}回、${t0.d}件の回答）</div>${A.docs.length}件の回答を ${A.total} 語に区切り、そのうち ${A.kept} 語を数えました。1回しか出てこない語が <b>${once}語</b> あります。回数が少なくても大切な意見があるかもしれません。表の下のほうや、元の文章も読んでみましょう。`
+  m.innerHTML=`<div class="t">一番多いのは「${esc(t0.w)}」（${t0.c}回、${t0.d}件の回答）</div>${A.docs.length}件の回答を ${A.total} 語に区切り、そのうち ${A.kept} 語を数えました。1回しか出てこない語が <b>${once}語</b> あります。回数が少なくても大切な意見があるかもしれません。表の下の方や、元の文章も読んでみましょう。`
     + (hiraTop? `<br>上位に、ひらがなだけの語「<b>${esc(hiraTop.w)}</b>」があります。内容ではなく言い方を表す語なら、ストップワードに加えると、結果がどう変わるか試してみましょう。`:'');
 }
 function drawCtx(){
-  if(!selWord){ $('cCtxT').textContent='語を選ぶと、その語が使われた文をすべて表示します'; $('cCtx').innerHTML='<span class="hint" style="margin:0;">グラフ・表・ワードクラウドの語を押してください。</span>'; return; }
+  if(!selWord){ $('cCtxT').textContent='語を選ぶと、その語が使われた文を全て表示します'; $('cCtx').innerHTML='<span class="hint" style="margin:0;">グラフ・表・ワードクラウドの語を押してください。</span>'; return; }
   const set=new Set([selWord]), items=[];
   AN.docs.forEach((d,di)=>d.sents.forEach(s=>{ if(s.toks.some(t=>t.keep&&t.w===selWord)) items.push(`<li><span class="who">回答${di+1}</span>${ctxSentence(s,set)}</li>`); }));
   $('cCtxT').textContent=`「${selWord}」が使われた文（${items.length}文）`;
@@ -804,7 +804,7 @@ const cLater=()=>{ clearTimeout(cTimer); cTimer=setTimeout(drawCount,250); };
 ['oNfkc','oNum','oHira','oHiraN','oOne','oStop','oDict'].forEach(id=>$(id).addEventListener('change',drawCount));
 $('cSegAll').addEventListener('click',()=>{ segAll=!segAll; $('cSegAll').setAttribute('aria-pressed',String(segAll)); drawCount(); });
 
-/* ===================== いっしょに出ることば ===================== */
+/* ===================== 一緒に出る言葉 ===================== */
 let coUnit='sent', coMetric='count', coSeed=1, CO=null, coSel=null, coPos=[];
 function coCompute(){
   const N=+$('coN').value, minC=+$('coMin').value;
@@ -863,7 +863,7 @@ function drawCo(relayout){
   const box=$('coNet'); const W=box.clientWidth; if(!W) return;
   const H=Math.round(W<600? Math.max(340,W*1.1) : Math.min(560,W*0.62));
   CO=coCompute(); CO.W=W; CO.H=H; CO.fs=W<500?12.5:14;
-  $('coSrc').innerHTML=`「ことばを数える」タブの文章（${AN.docs.length}件の回答・${AN.nsent}文）と、ストップワード・辞書の設定を使います。`;
+  $('coSrc').innerHTML=`「言葉を数える」タブの文章（${AN.docs.length}件の回答・${AN.nsent}文）と、ストップワード・辞書の設定を使います。`;
   if(coSel && coSel.type==='node' && !CO.nodes.includes(coSel.w)) coSel=null;
   if(coSel && coSel.type==='pair' && !CO.pairs.some(p=>p.a===coSel.a&&p.b===coSel.b)) coSel=null;
   if(!CO.nodes.length){
@@ -893,7 +893,7 @@ function drawCo(relayout){
   s+='</g>';
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="共起ネットワーク">${s}</svg>`;
   const iso=CO.top.filter(w=>!CO.nodes.includes(w));
-  $('coNote').textContent=`丸の大きさは出現回数、線の太さは${coMetric==='jac'?'Jaccard係数':'一緒に出た回数'}を表します（線は強い順に最大45本）。`+(iso.length?`ほかの語と${CO.minC}回以上一緒に出なかった語（${iso.join('、')}）は表示していません。`:'');
+  $('coNote').textContent=`丸の大きさは出現回数、線の太さは${coMetric==='jac'?'Jaccard係数':'一緒に出た回数'}を表します（線は強い順に最大45本）。`+(iso.length?`他の語と${CO.minC}回以上一緒に出なかった語（${iso.join('、')}）は表示していません。`:'');
   applyCoSel(); drawCoTable(); drawCoCtx(); coMessage();
 }
 function applyCoSel(){
@@ -936,10 +936,10 @@ function coMessage(){
   if(!CO.edges.length){ m.className='msg'; m.innerHTML='<div class="t">線を引ける組がありません</div>語が少ないか、一緒に出る回数が少ないためです。条件をゆるめてみましょう。'; return; }
   const e=CO.edges[0];
   m.className='msg';
-  m.innerHTML=`<div class="t">${coMetric==='jac'?'結びつきがいちばん強い':'いちばん多く一緒に出た'}のは「${esc(e.a)}」と「${esc(e.b)}」（${e.c}回、Jaccard ${e.j.toFixed(2)}）</div>`
+  m.innerHTML=`<div class="t">${coMetric==='jac'?'結びつきが一番強い':'一番多く一緒に出た'}のは「${esc(e.a)}」と「${esc(e.b)}」（${e.c}回、Jaccard ${e.j.toFixed(2)}）</div>`
     + (coMetric==='count'
-      ? '回数で線の太さを決めると、出現回数の多い語ほど、いろいろな語と太い線で結ばれやすくなります。「Jaccard係数」に切りかえて、どの線が残るかを比べてみましょう。'
-      : 'Jaccard係数は「一緒に出た数 ÷ どちらかが出た数」です。出現回数の多い語でも、いつも一緒に出るわけでなければ値は小さくなります。ただし、1回ずつしか出ない語どうしが1回一緒に出ただけでも 1.00 になるので、回数もあわせて見ましょう。')
+      ? '回数で線の太さを決めると、出現回数の多い語ほど、色々な語と太い線で結ばれやすくなります。「Jaccard係数」に切り替えて、どの線が残るかを比べてみましょう。'
+      : 'Jaccard係数は「一緒に出た数 ÷ どちらかが出た数」です。出現回数の多い語でも、いつも一緒に出るわけでなければ値は小さくなります。ただし、1回ずつしか出ない語同士が1回一緒に出ただけでも 1.00 になるので、回数もあわせて見ましょう。')
     + ' 図の位置や線の長さには意味がありません。';
 }
 // 操作
@@ -1026,22 +1026,22 @@ const showCell=x=> x===''? '<span class="emp">（空欄）</span>' : esc(x).repl
 function drawClean(){
   const {rows,L}=pipeline(KON), S=kStatsOf(rows);
   document.querySelectorAll('[data-k]').forEach(b=>{ const k=b.dataset.k; b.setAttribute('aria-pressed',String(k==='drop'||k==='fill'? KON.miss===k : KON[k])); });
-  const tile=(k,v,was,cls='')=>`<div class="stt"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="was">はじめ：${was}</div></div>`;
+  const tile=(k,v,was,cls='')=>`<div class="stt"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="was">初め：${was}</div></div>`;
   $('kStats').innerHTML=tile('集計する行の数',S.rows,K0.rows)+tile('端末の書き方の種類',S.ndev,K0.ndev)+tile('時間を数値として読めた行',S.nnum,K0.nnum)
     +tile('利用時間の平均（分）',fmt(S.mean),fmt(K0.mean),'ok')+tile('中央値（分）',fmt(S.med),fmt(K0.med))+tile('最大値（分）',fmt(S.max,0),fmt(K0.max,0));
-  $('kTable').innerHTML=`<tr>${KCOLS.map(c=>`<th>${c}</th>`).join('')}<th>メモ</th></tr>`+rows.map(r=>`<tr class="${r.gone?'gone':''}">${r.v.map((x,j)=>`<td class="${r.chg[j]?'chg':''}${j===0||j===3?' m':''}"${r.chg[j]?` title="もとの値：${esc(RAW[r.i][j]||'（空欄）')}"`:''}>${showCell(x)}</td>`).join('')}<td class="memo${!r.gone&&r.flag?' fl':''}">${esc(r.gone||r.flag)}</td></tr>`).join('');
+  $('kTable').innerHTML=`<tr>${KCOLS.map(c=>`<th>${c}</th>`).join('')}<th>メモ</th></tr>`+rows.map(r=>`<tr class="${r.gone?'gone':''}">${r.v.map((x,j)=>`<td class="${r.chg[j]?'chg':''}${j===0||j===3?' m':''}"${r.chg[j]?` title="元の値：${esc(RAW[r.i][j]||'（空欄）')}"`:''}>${showCell(x)}</td>`).join('')}<td class="memo${!r.gone&&r.flag?' fl':''}">${esc(r.gone||r.flag)}</td></tr>`).join('');
   const dv=[...S.dev].sort((a,b)=>b[1]-a[1]), mx=dv.length? dv[0][1]:1;
   $('kBars').innerHTML=dv.map(([d,c])=>`<div class="br" style="cursor:default" title="${esc(d||'（空欄）')}：${c}人"><span class="lb">${d===''?'（空欄）':esc(d).replace(/^ +| +$/g,m=>'␣'.repeat(m.length))}</span><span class="bt"><span class="bf" style="display:block;width:${(c/mx*100).toFixed(1)}%"></span></span><span class="vl">${c}</span></div>`).join('');
   const m=$('kMsg'); const avg=`利用時間の平均は ${fmt(K0.mean)} 分 → <b>${fmt(S.mean)} 分</b>、中央値は ${fmt(K0.med)} 分 → <b>${fmt(S.med)} 分</b>になりました。`;
   const T={
-    '':()=>`<div class="t">①〜⑥のボタンで、データを1つずつ整えましょう</div>いまの平均 ${fmt(K0.mean)} 分は、数値として読めた ${K0.nnum} 行だけで計算されています。「90分」や全角の「１５０」、空欄は、計算から黙って外されています。端末の人数も、同じ端末が ${K0.ndev} 種類の書き方に分かれています。`,
+    '':()=>`<div class="t">①〜⑥のボタンで、データを1つずつ整えましょう</div>今の平均 ${fmt(K0.mean)} 分は、数値として読めた ${K0.nnum} 行だけで計算されています。「90分」や全角の「１５０」、空欄は、計算から黙って外されています。端末の人数も、同じ端末が ${K0.ndev} 種類の書き方に分かれています。`,
     nfkc:()=>`<div class="t">① ${L.nfkc} か所の全角・半角や空白をそろえました</div>「ｽﾏﾎ」が「スマホ」に、全角の「１５０」が「150」になり、数として読めるようになりました。「 スマホ」の前の空白も取りました。空白があるだけで、コンピュータは別の文字列として扱います。`,
-    yure:()=>`<div class="t">② ${L.yure} 件の表記ゆれをまとめました</div>「スマホ」を「スマートフォン」に、「PC」を「パソコン」にそろえました。`+(L.yureLeft.length? `<br><b>まだ ${L.yureLeft.map(x=>'「'+esc(x)+'」').join('')} が残っています。</b>全角・半角がちがうため、同じ語だと判定できませんでした。①もしてみましょう。` : ' 端末の書き方が3種類（と空欄）になりました。'),
+    yure:()=>`<div class="t">② ${L.yure} 件の表記ゆれをまとめました</div>「スマホ」を「スマートフォン」に、「PC」を「パソコン」にそろえました。`+(L.yureLeft.length? `<br><b>まだ ${L.yureLeft.map(x=>'「'+esc(x)+'」').join('')} が残っています。</b>全角・半角が違うため、同じ語だと判定できませんでした。①もしてみましょう。` : ' 端末の書き方が3種類（と空欄）になりました。'),
     num:()=>`<div class="t">③ ${L.num} 件を数値に直しました</div>「90分」の「分」を取って、90 という数にしました。`+(L.numLeft.length? `<br><b>${L.numLeft.map(x=>'「'+esc(x)+'」').join('')} は、まだ数として読めません。</b>全角の数字は、①でそろえる必要があります。` : ''),
-    dup:()=>`<div class="t">④ 重複していた ${L.dup} 行を取り除きました</div>同じ回答番号で、内容もまったく同じ行は、同じ回答が2回送られたものと考えられます。回答番号4と16は内容が同じですが、番号がちがうので、別の人の回答として残しています。`+(L.dupHidden? `<br><b>全角・半角がそろっていないため、見つけられなかった重複があと ${L.dupHidden} 行あります。</b>①もしてみましょう。` : ''),
-    out:()=> L.q? `<div class="t">⑤ ありえない値を ${L.out} 行除き、${L.flag} 件に印をつけました</div>四分位数は 第1：${fmt(L.q.q1)}、第3：${fmt(L.q.q3)} 分なので、${fmt(L.hiF)} 分より大きい値が外れ値の目安です（第3四分位数 ＋ 四分位範囲 × 1.5）。1500分は、1日（1440分）をこえるので入力のまちがいと考えて除きました。600分（10時間）は外れ値ですが、ありえない値ではないので、消さずに印をつけています。本当かどうかは、回答した人に確かめるなどして判断します。` : `<div class="t">⑤ 数値として読める値が少なすぎます</div>先に①や③をしましょう。`,
+    dup:()=>`<div class="t">④ 重複していた ${L.dup} 行を取り除きました</div>同じ回答番号で、内容もまったく同じ行は、同じ回答が2回送られたものと考えられます。回答番号4と16は内容が同じですが、番号が違うので、別の人の回答として残しています。`+(L.dupHidden? `<br><b>全角・半角がそろっていないため、見付けられなかった重複があと ${L.dupHidden} 行あります。</b>①もしてみましょう。` : ''),
+    out:()=> L.q? `<div class="t">⑤ ありえない値を ${L.out} 行除き、${L.flag} 件に印をつけました</div>四分位数は 第1：${fmt(L.q.q1)}、第3：${fmt(L.q.q3)} 分なので、${fmt(L.hiF)} 分より大きい値が外れ値の目安です（第3四分位数 ＋ 四分位範囲 × 1.5）。1500分は、1日（1440分）を超えるので入力の間違いと考えて除きました。600分（10時間）は外れ値ですが、ありえない値ではないので、消さずに印をつけています。本当かどうかは、回答した人に確かめるなどして判断します。` : `<div class="t">⑤ 数値として読める値が少なすぎます</div>先に①や③をしましょう。`,
     drop:()=>`<div class="t">⑥ 空欄のある ${L.miss} 行を集計から除きました</div>データの数は減りますが、答えられていない値を想像で埋めることはしません。`,
-    fill:()=>`<div class="t">⑥ 空欄 ${L.miss} か所を補いました</div>空欄の時間を、ほかの回答の平均 ${L.mean} 分で埋め、空欄の端末は「不明」にしました。平均で補っても平均値はほとんど変わりませんが、実際には答えられていない値なので、ばらつきが小さく見えます。どの方法で補ったかを記録しておきましょう。`,
+    fill:()=>`<div class="t">⑥ 空欄 ${L.miss} か所を補いました</div>空欄の時間を、他の回答の平均 ${L.mean} 分で埋め、空欄の端末は「不明」にしました。平均で補っても平均値はほとんど変わりませんが、実際には答えられていない値なので、ばらつきが小さく見えます。どの方法で補ったかを記録しておきましょう。`,
     all:()=>`<div class="t">①〜⑥をまとめて行いました</div>集計する行は ${K0.rows} → ${S.rows} 行、端末の書き方は ${K0.ndev} → ${S.ndev} 種類になりました。`,
   };
   m.className='msg'+(kLast===''?'':' ok'); m.innerHTML=(T[kLast]||T[''])()+(kLast?'<br>'+avg:'');
@@ -1060,8 +1060,8 @@ const STARS=[
   ['★','形式は問わず、オープンなライセンスでWebに公開する','例：表を画像やPDFにして公開。人が見て、印刷して、保存できます。でも、データを取り出すのは大変です。'],
   ['★★','構造化されたデータとして公開する','例：表の画像ではなく、表計算ソフトのファイルで公開。そのソフトがあれば、集計やグラフづくりができます。'],
   ['★★★','特定のソフトウェアに縛られない形式を使う','例：表計算ソフトの独自の形式ではなく CSV で公開。どのソフトやプログラムでも、好きな方法で扱えます。'],
-  ['★★★★','データの一つ一つを URI で示し、ほかの人がリンクできるようにする','例：RDF という形式などで、「この図書館の、この月の貸出冊数」のような一つ一つのデータにWeb上の住所（URI）をつけます。'],
-  ['★★★★★','ほかのデータへリンクして、データのつながりを示す','例：図書館のデータを、市の人口のデータや地図のデータにリンクします。データを組み合わせて、新しいことが分かるようになります。'],
+  ['★★★★','データの一つ一つを URI で示し、他の人がリンクできるようにする','例：RDF という形式などで、「この図書館の、この月の貸出冊数」のような一つ一つのデータにWeb上の住所（URI）をつけます。'],
+  ['★★★★★','他のデータへリンクして、データのつながりを示す','例：図書館のデータを、市の人口のデータや地図のデータにリンクします。データを組み合わせて、新しいことが分かるようになります。'],
 ];
 let oStar=2;
 function drawStars(){
@@ -1095,11 +1095,11 @@ function drawCanvas(){
 }
 function sumRes(rows,label){
   const v=rows.map(r=>r[1]), sum=v.reduce((a,b)=>a+b,0), mx=rows.reduce((a,b)=>b[1]>a[1]?b:a);
-  return `<b>${label}</b><br>合計 ${sum.toLocaleString('ja-JP')} 冊、1か月の平均 ${fmt(sum/v.length)} 冊、いちばん多いのは ${esc(mx[0])}（${mx[1].toLocaleString('ja-JP')} 冊）`;
+  return `<b>${label}</b><br>合計 ${sum.toLocaleString('ja-JP')} 冊、1か月の平均 ${fmt(sum/v.length)} 冊、一番多いのは ${esc(mx[0])}（${mx[1].toLocaleString('ja-JP')} 冊）`;
 }
 document.querySelectorAll('[data-calc]').forEach(b=>b.addEventListener('click',()=>{
   const k=b.dataset.calc;
-  if(k==='img'){ const r=$('oResImg'); r.className='res ng'; r.innerHTML='<b>計算できません</b><br>画像の中の文字は、コンピュータにとっては色のついた点の集まりです。どこに何の数字があるかは分かりません。人が打ち直すか、文字を読み取る技術（OCR）を使い、まちがいがないか確かめる必要があります。'; }
+  if(k==='img'){ const r=$('oResImg'); r.className='res ng'; r.innerHTML='<b>計算できません</b><br>画像の中の文字は、コンピュータにとっては色のついた点の集まりです。どこに何の数字があるかは分かりません。人が打ち直すか、文字を読み取る技術（OCR）を使い、間違いがないか確かめる必要があります。'; }
   if(k==='csv'){ const r=$('oResCsv'); try{ const rows=parseCSV($('oCsv').textContent); const h=rows[0], ci=h.indexOf('貸出冊数'); const data=rows.slice(1).map(x=>[x[0],Number(x[ci])]);
     r.className='res ok'; r.innerHTML=sumRes(data,`すぐに計算できました（${data.length}行を読み取り）`); }catch(err){ r.className='res ng'; r.textContent=err.message; } }
   if(k==='json'){ const r=$('oResJson'); try{ const arr=JSON.parse($('oJson').textContent); const data=arr.map(o=>[o['月'],o['貸出冊数']]);
@@ -1133,7 +1133,7 @@ function csvCell(v){ let s= v===null||v===undefined? '' : typeof v==='object'? J
 function jsonToCsv(s){
   let a; try{ a=JSON.parse(s); }catch(e){ throw new Error('JSONとして読めません。カッコの対応や「"」、カンマを確かめましょう。（'+e.message+'）'); }
   if(!Array.isArray(a)) throw new Error('全体を [ ] で囲んだ配列にしてください。表の1行が、配列の中の { } 1つになります。');
-  if(a.some(o=>!o||typeof o!=='object'||Array.isArray(o))) throw new Error('配列の中身は、すべて { } のオブジェクトにしてください。');
+  if(a.some(o=>!o||typeof o!=='object'||Array.isArray(o))) throw new Error('配列の中身は、全て { } のオブジェクトにしてください。');
   const keys=[]; a.forEach(o=>Object.keys(o).forEach(k=>{ if(!keys.includes(k)) keys.push(k); }));
   return {text:[keys.map(csvCell).join(','),...a.map(o=>keys.map(k=>csvCell(o[k])).join(','))].join('\n'), n:a.length, cols:keys.length, miss:a.some(o=>keys.some(k=>!(k in o)))};
 }
@@ -1161,7 +1161,7 @@ $('vToCsv').addEventListener('click',()=>vRun('toCsv'));
 let rzT=0, lastW=window.innerWidth;
 window.addEventListener('resize',()=>{ if(window.innerWidth===lastW) return; lastW=window.innerWidth; clearTimeout(rzT); rzT=setTimeout(()=>{ drawCloud(); if($('toolCo').classList.contains('show')) drawCo(true); },200); });
 setSample('fes'); drawClean(); drawStars(); $('vCsv').value=LIB_CSV; vRun('toJson');
-$('vMsg').className='msg'; $('vMsg').innerHTML='<div class="t">左のCSVを右のJSONに変換しました</div>どちらかを書きかえて、ボタンで変換してみましょう。自分で用意したデータも貼り付けられます。';
+$('vMsg').className='msg'; $('vMsg').innerHTML='<div class="t">左のCSVを右のJSONに変換しました</div>どちらかを書き換えて、ボタンで変換してみましょう。自分で用意したデータも貼り付けられます。';
 </script>
 </body>
 </html>

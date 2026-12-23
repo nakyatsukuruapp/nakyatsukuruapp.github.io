@@ -187,7 +187,7 @@
     <div class="panel">
       <h2>標本化と量子化のようすを見る</h2>
       <div class="sl">
-        <div class="top"><label for="wRate">標本化：1秒あたり何回はかるか</label>
+        <div class="top"><label for="wRate">標本化：1秒あたり何回測るか</label>
           <span class="val" id="wRateV">16 回</span></div>
         <input type="range" id="wRate" min="4" max="64" step="1" value="16">
         <div class="note">この画面では、波1つ分（1周期）を何点で拾うかとして表示しています。</div>
@@ -223,13 +223,13 @@
       <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
     </div>
     <div class="panel">
-      <h2>はかる回数が足りないと、別の音になってしまう</h2>
+      <h2>測る回数が足りないと、別の音になってしまう</h2>
       <div class="sl">
         <div class="top"><label for="nqF">元の音の高さ</label><span class="val" id="nqFv">440 Hz</span></div>
         <input type="range" id="nqF" min="50" max="4000" step="10" value="440">
       </div>
       <div class="sl">
-        <div class="top"><label for="nqS">標本化周波数（1秒にはかる回数）</label><span class="val" id="nqSv">4,000 Hz</span></div>
+        <div class="top"><label for="nqS">標本化周波数（1秒に測る回数）</label><span class="val" id="nqSv">4,000 Hz</span></div>
         <input type="range" id="nqS" min="500" max="8000" step="100" value="4000">
       </div>
       <div class="row">
@@ -252,7 +252,7 @@
     <div class="row" style="justify-content:center;margin-top:14px;">
       <button class="primary" id="nqPlayO">元の音を聴く</button>
       <button class="primary" id="nqPlayR" style="background:var(--gold)">復元された音を聴く</button>
-      <button class="primary danger" id="nqStop" disabled>とめる</button>
+      <button class="primary danger" id="nqStop" disabled>止める</button>
     </div>
 
     <div class="msg" id="nqMsg"></div>
@@ -270,7 +270,7 @@
         <button class="chip" data-snd="tone" aria-pressed="true">単純な音（440Hz）</button>
         <button class="chip" data-snd="chord" aria-pressed="false">和音</button>
         <button class="chip" data-snd="sweep" aria-pressed="false">上がっていく音</button>
-        <button class="chip" data-snd="melody" aria-pressed="false">かんたんなメロディ</button>
+        <button class="chip" data-snd="melody" aria-pressed="false">簡単なメロディ</button>
         <span style="flex:1"></span>
         <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
           音量 <input type="range" id="lVol" min="0" max="60" value="20" style="width:120px;accent-color:var(--navy);">
@@ -296,13 +296,13 @@
       <div class="row">
         <button class="primary" id="lPlay">この設定で聴く</button>
         <button class="primary" id="lPlayCD" style="background:var(--ok)">CD品質と比べる</button>
-        <button class="primary danger" id="lStop" disabled>とめる</button>
+        <button class="primary danger" id="lStop" disabled>止める</button>
       </div>
       <p class="hint">標本化周波数を下げると高い音から失われ、ビット数を下げるとザラザラした雑音が混じります。</p>
     </div>
 
     <canvas id="lCanvas" width="1000" height="240"></canvas>
-    <p class="cap">いまの設定で作られる波形</p>
+    <p class="cap">今の設定で作られる波形</p>
     <div class="status" id="lStatus"></div>
   </section>
 
@@ -377,7 +377,7 @@
 
       <div class="row" style="justify-content:center;margin-top:12px;">
         <button class="chip" id="playAB">交互に聴き比べる</button>
-        <button class="primary danger" id="myStop" disabled>とめる</button>
+        <button class="primary danger" id="myStop" disabled>止める</button>
       </div>
 
       <canvas id="myCv" width="1000" height="230" style="margin-top:16px;"></canvas>
@@ -403,7 +403,7 @@
       </div>
       <div class="row">
         <button class="primary" id="hiPlay">鳴らす</button>
-        <button class="primary danger" id="hiStop" disabled>とめる</button>
+        <button class="primary danger" id="hiStop" disabled>止める</button>
         <span style="flex:1"></span>
         <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
           音量 <input type="range" id="hiVol" min="0" max="60" value="15" style="width:110px;accent-color:var(--navy);">
@@ -419,7 +419,7 @@
     </div>
 
     <div class="panel">
-      <h2>音の規格をくらべる</h2>
+      <h2>音の規格を比べる</h2>
       <div style="overflow-x:auto;"><table class="fmt" id="hiTable"></table></div>
       <p class="hint">
         灰色の欄は、人の耳の上限（約20,000Hz）を超えている部分です。
@@ -434,7 +434,7 @@
         そのため、96,000Hz や 192,000Hz のデータを用意しても、ここでは同じ音になってしまいます。
       </p>
       <p style="margin:0;font-size:15px;">
-        また、CD の 44,100Hz でも、人の耳の上限をこえる 22,050Hz まで再現できます。
+        また、CD の 44,100Hz でも、人の耳の上限を超える 22,050Hz まで再現できます。
         ハイレゾの違いを聞き分けられるかどうかは、わずかに聞き分けられるとする研究もあれば、差はほとんどないとする研究もあり、
         はっきりした結論は出ていません。ハイレゾには、録音や編集のときに余裕をもたせられるという利点もあります。
       </p>
@@ -478,16 +478,16 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>音とは何か</h2>
-    <p>音の正体は、空気の振動です。太鼓の皮が震えると、まわりの空気が押されたり引かれたりして、その変化が波となって耳に届きます。この空気の圧力の変化を、時間とともに描いたものが波形です。</p>
+    <p>音の正体は、空気の振動です。太鼓の皮が震えると、周りの空気が押されたり引かれたりして、その変化が波となって耳に届きます。この空気の圧力の変化を、時間とともに描いたものが波形です。</p>
     <p>波形の上下は空気の圧力の強さ、つまり音の大きさを表します。波が細かく振動していれば高い音、ゆっくり振動していれば低い音です。1秒あたりに何回振動するかを周波数といい、単位はヘルツ（Hz）です。ピアノの中央のラの音は440Hz、つまり1秒間に440回振動しています。</p>
-    <p>この波は、時間的にも大きさ的にも切れ目なく連続しています。つまりアナログの量です。コンピュータで扱うには、0と1に置きかえる必要があります。</p>
+    <p>この波は、時間的にも大きさ的にも切れ目なく連続しています。つまりアナログの量です。コンピュータで扱うには、0と1に置き換える必要があります。</p>
 
     <h2>音のデジタル化の3ステップ</h2>
     <p>画像のときと同じで、標本化・量子化・符号化の順に進みます。</p>
 
     <h3>1. 標本化（サンプリング）</h3>
-    <p>連続している波を、一定の時間間隔で区切り、その瞬間の値を取り出します。1秒間に何回はかるかを標本化周波数（サンプリング周波数）といいます。</p>
-    <p>CDでは44,100Hz、つまり1秒間に44,100回はかっています。1回あたり約0.0000227秒という細かさです。</p>
+    <p>連続している波を、一定の時間間隔で区切り、その瞬間の値を取り出します。1秒間に何回測るかを標本化周波数（サンプリング周波数）といいます。</p>
+    <p>CDでは44,100Hz、つまり1秒間に44,100回測っています。1回あたり約0.0000227秒という細かさです。</p>
     <p>この回数が少ないと、波の細かい変化を拾いきれません。特に高い音は波が細かいので、先に失われます。上のツールで標本化周波数を下げていくと、シャリシャリした高音成分が消えて、こもった音になるのが確かめられます。</p>
 
     <h3>標本化定理という決まり</h3>
@@ -498,12 +498,12 @@
 
     <h3>回数が足りないと、別の音に化ける</h3>
     <p>標本化周波数が元の音の2倍に届かないと、どうなるのでしょうか。音が少し粗くなるだけではありません。<strong>まったく別の、低い音に化けてしまいます</strong>。</p>
-    <p>たとえば1秒に1,000回はかる設定で900Hzの音を記録すると、はかった点をつなぐと100Hzの波になります。900Hzの音は記録から消え、代わりに元の音には含まれていなかった100Hzの音が現れます。この現象をエイリアシング（折り返し）といいます。</p>
+    <p>例えば1秒に1,000回測る設定で900Hzの音を記録すると、測った点をつなぐと100Hzの波になります。900Hzの音は記録から消え、代わりに元の音には含まれていなかった100Hzの音が現れます。この現象をエイリアシング（折り返し）といいます。</p>
     <p>映画で走る車のタイヤが、止まって見えたり逆回転して見えたりすることがあります。これも同じ現象です。1秒に24コマという撮影の回数が、タイヤの回転に対して足りないために起こります。</p>
-    <p>実際の録音機器では、標本化する前に、上限をこえる高い音をあらかじめ取り除いておきます。そうしないと、聞こえないはずの高い音が、聞こえる低い音に化けて混ざってしまうからです。</p>
+    <p>実際の録音機器では、標本化する前に、上限を超える高い音をあらかじめ取り除いておきます。そうしないと、聞こえないはずの高い音が、聞こえる低い音に化けて混ざってしまうからです。</p>
 
     <h3>2. 量子化</h3>
-    <p>取り出した値を、決められた段階のうち最も近いものに置きかえます。何段階で表すかを量子化ビット数で決めます。</p>
+    <p>取り出した値を、決められた段階のうち最も近いものに置き換えます。何段階で表すかを量子化ビット数で決めます。</p>
     <table>
       <tr><th>ビット数</th><th>段階数</th><th>使われる場面</th></tr>
       <tr><td class="mono">8ビット</td><td class="mono">256</td><td>昔のゲーム機の音など</td></tr>
@@ -525,7 +525,7 @@
 
     <h2>圧縮という工夫</h2>
     <p>実際に配信されている音楽ファイルは、これよりずっと小さくなっています。MP3やAACといった形式で圧縮されているからです。</p>
-    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削ってもわからない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。もとに完全には戻せないので、非可逆圧縮と呼ばれます。</p>
+    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削っても分からない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。もとに完全には戻せないので、非可逆圧縮と呼ばれます。</p>
     <p>一方、ZIPのようにもとに完全に戻せる圧縮を可逆圧縮といいます。音楽ではFLACなどがこれにあたり、CD品質のまま6割程度まで小さくできます。</p>
 
     <h2>ハイレゾという言葉</h2>
@@ -544,14 +544,14 @@
     <h3>何が聞こえなくなるのか</h3>
     <p>標本化周波数を下げると、まず<strong>高い音</strong>から失われます。シンバルやハイハットのシャリシャリした音、歯擦音（サ行の子音）などが最初に消えます。全体がこもった印象になります。</p>
     <p>量子化ビット数を下げると、<strong>小さい音</strong>の表現が粗くなります。静かな部分にザラザラした雑音が乗り、音の余韻が不自然に途切れます。</p>
-    <p>どちらも、大きな音が鳴っているときは気づきにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べるときは、曲の静かな部分に注目してみてください。</p>
+    <p>どちらも、大きな音が鳴っているときは気付きにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べるときは、曲の静かな部分に注目してみてください。</p>
 
     <h3>波形でも見える</h3>
     <p>ツールでは、元の波形と設定を落とした波形を上下に並べて表示しています。標本化周波数を下げると波形が階段状に粗くなり、ビット数を下げると縦方向の段差が大きくなります。耳で感じる違いが、目でも確認できます。</p>
 
     <h2>人の耳の上限とハイレゾ</h2>
     <p>人が聞き取れる音の高さには限りがあります。一般に上限は約20,000Hzといわれ、年齢とともに下がっていきます。上のツールの「聞こえる範囲とハイレゾ」で、自分の耳の上限を確かめられます。</p>
-    <p>CDの標本化周波数44,100Hzは、この上限をこえる22,050Hzまで再現できるように決められています。ハイレゾの96,000Hzや192,000Hzは、さらにその上まで記録できますが、その範囲は人の耳には聞こえません。</p>
+    <p>CDの標本化周波数44,100Hzは、この上限を超える22,050Hzまで再現できるように決められています。ハイレゾの96,000Hzや192,000Hzは、更にその上まで記録できますが、その範囲は人の耳には聞こえません。</p>
     <p>ハイレゾの価値は、聞こえる音を増やすことよりも、録音や編集の途中で余裕をもたせられる点にあるとも考えられています。量子化ビット数を24ビットにすると、小さな音から大きな音までの幅（ダイナミックレンジ）が広がり、音量を調整しても細部が失われにくくなります。</p>
 
     <h2>使い方</h2>
@@ -559,7 +559,7 @@
       <li><strong>波を数値にする</strong>：スライダーを動かすと、標本化と量子化のようすが図で確かめられます。粗くすると、元の波から離れていくのが見えます。</li>
       <li><strong>音質を聴き比べる</strong>：実際に音を鳴らします。設定を変えて聴き、CD品質と比べてみてください。</li>
       <li><strong>自分の音で試す</strong>：手持ちの音楽ファイルを読み込むか、マイクで録音して、音質を落とした音と聴き比べられます。「交互に聴き比べる」を使うと違いが分かりやすくなります。</li>
-      <li><strong>標本化定理</strong>：元の音の高さと、はかる回数を変えて、エイリアシング（別の音に化ける現象）を確かめられます。化けた音を実際に聴くこともできます。</li>
+      <li><strong>標本化定理</strong>：元の音の高さと、測る回数を変えて、エイリアシング（別の音に化ける現象）を確かめられます。化けた音を実際に聴くこともできます。</li>
       <li><strong>聞こえる範囲とハイレゾ</strong>：自分の耳が聞き取れる高さの上限を調べられます。CDとハイレゾの規格も比べられます。</li>
       <li><strong>データ量を計算する</strong>：条件を変えると、ファイルの大きさが自動で計算されます。身近なファイルとの比較も表示されます。</li>
     </ul>
@@ -591,24 +591,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -621,12 +621,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -667,10 +667,10 @@ function micErrorMessage(err){
     return 'ブラウザのアドレスバー左のアイコンからマイクを許可してください。';
   }
   if(name==='NotFoundError' || name==='DevicesNotFoundError'){
-    return 'マイクが見つかりません。マイクがつながっているか確認してください。';
+    return 'マイクが見付かりません。マイクがつながっているか確認してください。';
   }
   if(name==='NotReadableError'){
-    return 'マイクを開けませんでした。ほかのアプリがマイクを使っていないか確認してください。';
+    return 'マイクを開けませんでした。他のアプリがマイクを使っていないか確認してください。';
   }
   return 'マイクを使えませんでした。（'+(name||'原因不明')+'）';
 }
@@ -755,7 +755,7 @@ function drawWave(){
   document.getElementById('wBit').textContent=bits+' ビット';
   document.getElementById('wCalc').innerHTML=
     `波1つ分を <b>${n}点</b> で拾い、それぞれを <b>${steps}段階</b> に当てはめています。`+
-    `　点を増やすほど横方向が、段階を増やすほど縦方向が、元の波に近づきます。`;
+    `　点を増やすほど横方向が、段階を増やすほど縦方向が、元の波に近付きます。`;
 }
 ['wRate','wBits'].forEach(id=>document.getElementById(id).addEventListener('input',drawWave));
 document.getElementById('wShowOrig').addEventListener('change',drawWave);
@@ -879,7 +879,7 @@ function stop(){
   document.getElementById('lStop').disabled=true;
 }
 document.getElementById('lPlay').addEventListener('click',()=>{
-  play(RATES[+document.getElementById('lRate').value], +document.getElementById('lBits').value, 'いまの設定');
+  play(RATES[+document.getElementById('lRate').value], +document.getElementById('lBits').value, '今の設定');
 });
 document.getElementById('lPlayCD').addEventListener('click',()=>{ play(44100,16,'CD品質'); });
 document.getElementById('lStop').addEventListener('click',()=>{
@@ -954,7 +954,7 @@ function updateData(){
   document.getElementById('dCompare').innerHTML=
     `<p style="margin:0 0 8px;font-size:14.5px;">同じ長さで比べると：</p>`+
     `<ul style="margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.9;">`+
-    `<li>いまの設定：<strong>${mb.toFixed(1)} MB</strong></li>`+
+    `<li>今の設定：<strong>${mb.toFixed(1)} MB</strong></li>`+
     `<li>CD品質（44,100Hz・16ビット・ステレオ）：${cd.toFixed(1)} MB</li>`+
     `<li>MP3で圧縮した場合の目安（約10分の1）：${mp3.toFixed(1)} MB</li>`+
     `</ul>`;
@@ -1098,7 +1098,7 @@ function updateMy(){
   r.innerHTML=
     `<div class="ro"><div class="k">データ量の比</div><div class="v gold">${pct}%</div></div>`+
     `<div class="ro"><div class="k">元の何分の1か</div><div class="v">1/${(1/ratio).toFixed(1)}</div></div>`+
-    `<div class="ro"><div class="k">減ったぶん</div><div class="v">${myFmtBytes(origBytes-lowBytes)}</div></div>`+
+    `<div class="ro"><div class="k">減った分</div><div class="v">${myFmtBytes(origBytes-lowBytes)}</div></div>`+
     `<div class="calc">${rate.toLocaleString()} × ${bits} × ${ch} × ${sec.toFixed(1)}秒 ÷ 8 ＝ `+
     `<b>${myFmtBytes(lowBytes)}</b>　　${judge}</div>`;
 }
@@ -1266,7 +1266,7 @@ document.getElementById('playAB').addEventListener('click',()=>{
   const low=myMakeBuffer(rate,bits);
   const dur=Math.min(2.2, myBuf.duration);
   let turn=0;
-  document.getElementById('playAB').textContent='とめる';
+  document.getElementById('playAB').textContent='止める';
   const go=()=>{
     if(mySrc){ try{mySrc.stop();}catch(e){} }
     myPlay(turn%2===0?myBuf:low, turn%2===0?'orig':'low');
@@ -1312,7 +1312,7 @@ function drawNyq(){
   c.strokeStyle='#C49A2B'; c.lineWidth=3; c.beginPath();
   for(let x=0;x<=W;x++){ const t=x/W*T; const y=Y(Math.sin(2*Math.PI*fa*t)); x?c.lineTo(x,y):c.moveTo(x,y); }
   c.stroke();
-  // はかった点
+  // 測った点
   c.fillStyle='#C0392B';
   const n=Math.floor(T*fs);
   for(let i=0;i<=n;i++){
@@ -1320,7 +1320,7 @@ function drawNyq(){
     c.beginPath(); c.arc(X(t),Y(Math.sin(2*Math.PI*f*t)),5,0,Math.PI*2); c.fill();
   }
   c.fillStyle='#5B6472'; c.font='11px sans-serif'; c.textAlign='right';
-  c.fillText((T*1000).toFixed(1)+' ミリ秒ぶん', W-8, 14);
+  c.fillText((T*1000).toFixed(1)+' ミリ秒分', W-8, 14);
 
   document.getElementById('nqR1').textContent=f.toLocaleString()+' Hz';
   document.getElementById('nqR2').textContent=(fs/2).toLocaleString()+' Hz';
@@ -1337,12 +1337,12 @@ function drawNyq(){
   }else if(f===fs/2){
     m.className='msg';
     m.innerHTML=`<div class="t">ちょうど2倍では、うまくいきません</div>`+
-      `はかる点がちょうど波の0の位置に重なり、<b>音が消えてしまいました</b>。`+
+      `測る点がちょうど波の0の位置に重なり、<b>音が消えてしまいました</b>。`+
       `標本化定理が「2倍<b>より大きく</b>」としているのは、このためです。`;
   }else{
     m.className='msg ng';
     m.innerHTML=`<div class="t">${f.toLocaleString()}Hz が ${afa.toLocaleString()}Hz の音に化けました</div>`+
-      `はかる回数が足りないため、赤い点をつなぐと<b>元とは別の、低い音の波</b>になってしまいます。`+
+      `測る回数が足りないため、赤い点をつなぐと<b>元とは別の、低い音の波</b>になってしまいます。`+
       `この現象を<b>エイリアシング（折り返し）</b>といいます。`+
       `防ぐには、標本化周波数を元の音の2倍より大きくします。`;
   }

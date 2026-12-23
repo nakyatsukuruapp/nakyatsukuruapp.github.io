@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>データベースとSQLを体験しよう（選択・射影・結合・正規化）｜joholab（情報ラボ）</title>
-<meta name="description" content="リレーショナルデータベースのしくみを体験できる無料ツール。ブラウザでSQLのSELECT文を実行したり、選択・射影・結合をボタンで試したり、正規化で更新時の矛盾がなくなるようすを確かめたりできます。高校の情報Iに対応。">
+<meta name="description" content="リレーショナルデータベースの仕組みを体験できる無料ツール。ブラウザでSQLのSELECT文を実行したり、選択・射影・結合をボタンで試したり、正規化で更新時の矛盾がなくなるようすを確かめたりできます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/sql/">
 <meta property="og:title" content="データベースとSQLを体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="SQLの実行、選択・射影・結合、正規化。リレーショナルデータベースのしくみを動かして学ぶ無料教材。">
+<meta property="og:description" content="SQLの実行、選択・射影・結合、正規化。リレーショナルデータベースの仕組みを動かして学ぶ無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/sql/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -233,7 +233,7 @@
       </div>
       <div class="op">
         <h3>結合（表をつなぐ）</h3>
-        <p>2つの表を、共通の列の値が等しい行どうしでつなぎます。</p>
+        <p>2つの表を、共通の列の値が等しい行同士でつなぎます。</p>
         <div class="row"><select id="joinTbl" aria-label="つなぐ表"></select>
           <span style="font-size:13px;">を</span>
           <select id="joinCol" aria-label="共通の列"></select>
@@ -261,8 +261,8 @@
       <aside class="schema">
         <h3>操作してみる</h3>
         <div class="acts">
-          <button class="chip" id="actPlace">吹奏楽部の活動場所を「多目的室」に変える（書きかえは1か所だけ）</button>
-          <button class="chip" id="actTeacher">1組の担任を「佐藤」に変える（書きかえは1か所だけ）</button>
+          <button class="chip" id="actPlace">吹奏楽部の活動場所を「多目的室」に変える（書き換えは1か所だけ）</button>
+          <button class="chip" id="actTeacher">1組の担任を「佐藤」に変える（書き換えは1か所だけ）</button>
           <button class="chip" id="actDelete">青木が美術部をやめる（その行を消す）</button>
           <button class="chip" id="actInsert">部員がまだいない「写真部」を登録する</button>
           <button class="chip" id="actUndo">元に戻す</button>
@@ -275,7 +275,7 @@
 
   <section class="article">
     <h2>データベースとは</h2>
-    <p>たくさんのデータを、あとから探したり、追加したり、書きかえたりしやすいように、決まった形で整理して蓄えたものを<strong>データベース</strong>といいます。学校の名簿や成績、図書館の蔵書、ネットショップの商品と注文、交通系ICカードの利用記録など、身の回りの情報システムの多くは、裏側でデータベースを使っています。</p>
+    <p>たくさんのデータを、後から探したり、追加したり、書き換えたりしやすいように、決まった形で整理して蓄えたものを<strong>データベース</strong>といいます。学校の名簿や成績、図書館の蔵書、ネットショップの商品と注文、交通系ICカードの利用記録など、身の回りの情報システムの多くは、裏側でデータベースを使っています。</p>
     <p>データベースを管理するソフトウェアを<strong>DBMS</strong>（データベース管理システム）といいます。DBMS は、データを決まった構造で蓄えるだけでなく、データの矛盾が起きないように保つこと（一貫性）、必要なデータを効率よく取り出すこと、たくさんの人が同時に使っても困らないようにすること、障害が起きたときに元に戻すことなどを受け持ちます。</p>
 
     <h2>リレーショナルデータベース</h2>
@@ -284,9 +284,9 @@
       <li><strong>列</strong>（フィールド）：「氏名」「組」のような項目。表の上に並ぶ見出しです</li>
       <li><strong>行</strong>（レコード）：1件分のデータ。このページの「生徒」の表なら、生徒1人分が1行です</li>
       <li><strong>主キー</strong>：その行を1つに決めるための列。「生徒」の表では学籍番号です。氏名は同じ人がいるかもしれないので、主キーには向きません</li>
-      <li><strong>外部キー</strong>：ほかの表の主キーを指す列。「生徒」の表の部活IDは、「部活」の表の部活IDを指しています</li>
+      <li><strong>外部キー</strong>：他の表の主キーを指す列。「生徒」の表の部活IDは、「部活」の表の部活IDを指しています</li>
     </ul>
-    <p>外部キーを使うと、表どうしを関連づけられます。生徒の表に部活の名前や活動場所を書かなくても、部活IDを手がかりに部活の表から取り出せるのです。</p>
+    <p>外部キーを使うと、表同士を関連づけられます。生徒の表に部活の名前や活動場所を書かなくても、部活IDを手がかりに部活の表から取り出せるのです。</p>
 
     <h2>選択・射影・結合</h2>
     <p>リレーショナルデータベースでは、表から必要なデータを取り出すために、次の3つの<strong>関係演算</strong>がよく使われます。</p>
@@ -296,7 +296,7 @@
       <tr><td>射影</td><td>必要な列だけを取り出す</td><td><code>SELECT 氏名, 組</code></td></tr>
       <tr><td>結合</td><td>共通の列で2つの表をつなぐ</td><td><code>JOIN 部活 ON 生徒.部活ID = 部活.部活ID</code></td></tr>
     </table></div>
-    <p>「選択・射影・結合」のタブでは、これらをボタンで1つずつ試せます。操作をするたびに、同じ結果を作る SQL 文が下に表示されます。たとえば、生徒の表と部活の表を結合すると、部活IDが空の生徒（斎藤）は、相手の表に同じ値がないので結果に入りません。</p>
+    <p>「選択・射影・結合」のタブでは、これらをボタンで1つずつ試せます。操作をする度に、同じ結果を作る SQL 文が下に表示されます。例えば、生徒の表と部活の表を結合すると、部活IDが空の生徒（斎藤）は、相手の表に同じ値がないので結果に入りません。</p>
 
     <h2>SQL の基本</h2>
     <p>リレーショナルデータベースを操作するための言語が <strong>SQL</strong> です。SQL は国際規格（ISO/IEC 9075）で定められていて、多くの DBMS で同じように使えます。データを取り出すときは <code>SELECT</code> 文を使い、次の順に書きます。</p>
@@ -313,30 +313,30 @@ LIMIT 件数;</pre>
       <li><code>GROUP BY</code> を使うと、同じ値の行をまとめて、<code>COUNT</code>（件数）、<code>SUM</code>（合計）、<code>AVG</code>（平均）、<code>MAX</code>（最大）、<code>MIN</code>（最小）で集計できます</li>
       <li><code>ORDER BY</code> は並べ替えです。<code>ASC</code> は小さい順（省略できます）、<code>DESC</code> は大きい順です</li>
     </ul>
-    <p>SQL には、データを追加する <code>INSERT</code>、書きかえる <code>UPDATE</code>、削除する <code>DELETE</code> などもあります。このページでは、データを壊さずに試せるよう、検索の <code>SELECT</code> 文だけを実行できるようにしています。</p>
+    <p>SQL には、データを追加する <code>INSERT</code>、書き換える <code>UPDATE</code>、削除する <code>DELETE</code> などもあります。このページでは、データを壊さずに試せるよう、検索の <code>SELECT</code> 文だけを実行できるようにしています。</p>
 
     <h2>正規化と異常</h2>
-    <p>1枚の表にすべてを書きこむと、同じ情報が何度も出てきます。たとえば、部活の活動場所を生徒1人ずつの行に書くと、同じ部活の生徒の数だけ活動場所がくり返されます。このとき、次のような困りごと（<strong>異常</strong>）が起きます。</p>
+    <p>1枚の表に全てを書きこむと、同じ情報が何度も出てきます。例えば、部活の活動場所を生徒1人ずつの行に書くと、同じ部活の生徒の数だけ活動場所が繰り返されます。このとき、次のような困りごと（<strong>異常</strong>）が起きます。</p>
     <ul>
-      <li><strong>更新時異常</strong>：活動場所が変わったとき、全部の行を書きかえないと、古い場所と新しい場所が混ざって矛盾する</li>
+      <li><strong>更新時異常</strong>：活動場所が変わったとき、全部の行を書き換えないと、古い場所と新しい場所が混ざって矛盾する</li>
       <li><strong>削除時異常</strong>：ある部活の最後の部員の行を消すと、部活があったことまで消えてしまう</li>
       <li><strong>挿入時異常</strong>：部員がまだいない部活を登録しようとしても、主キーの学籍番号が空になるので登録できない</li>
     </ul>
-    <p>こうした問題が起きないように、表を適切に分けることを<strong>正規化</strong>といいます。くり返しをなくして1つのセルに1つの値だけにした形を第1正規形、主キーの一部だけで決まる列を別の表に分けた形を第2正規形、主キー以外の列で決まる列をさらに分けた形を第3正規形といいます。正規化を進めると、どの情報も1か所だけに書かれるようになり、書きかえは1回で済みます。「正規化」のタブで、表の形を変えながら同じ操作をして、結果を比べてください。</p>
+    <p>こうした問題が起きないように、表を適切に分けることを<strong>正規化</strong>といいます。繰り返しをなくして1つのセルに1つの値だけにした形を第1正規形、主キーの一部だけで決まる列を別の表に分けた形を第2正規形、主キー以外の列で決まる列を更に分けた形を第3正規形といいます。正規化を進めると、どの情報も1か所だけに書かれるようになり、書き換えは1回で済みます。「正規化」のタブで、表の形を変えながら同じ操作をして、結果を比べてください。</p>
 
     <h2>たくさんの人が同時に使うとき</h2>
-    <p>銀行の口座や座席の予約のように、たくさんの人が同時に同じデータを書きかえる場面では、処理の順番によっては残高や空き席の数が合わなくなるおそれがあります。DBMS は、ひとまとまりの処理（<strong>トランザクション</strong>）を、すべて行うか、まったく行わないかのどちらかにしたり、だれかが書きかえている間はほかの人が同じデータを書きかえられないようにしたり（<strong>排他制御</strong>）して、データの整合性を保っています。</p>
+    <p>銀行の口座や座席の予約のように、たくさんの人が同時に同じデータを書き換える場面では、処理の順番によっては残高や空き席の数が合わなくなるおそれがあります。DBMS は、一まとまりの処理（<strong>トランザクション</strong>）を、全て行うか、まったく行わないかのどちらかにしたり、誰かが書き換えている間は他の人が同じデータを書き換えられないようにしたり（<strong>排他制御</strong>）して、データの整合性を保っています。</p>
 
     <h3>表の形ではないデータベース</h3>
     <p>データベースは表の形のものだけではありません。項目（キー）と値（バリュー）の組でデータを記録する<strong>キー・バリュー形式</strong>のデータベースなどもあり、こうした表以外の形式に対応したデータベースは、まとめて <strong>NoSQL</strong> と呼ばれます。大量のデータを扱う場面で使われています。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>SQLで検索する</strong>：見本のボタンを押すか、SELECT 文を書いて「実行」を押します。右の表の一覧で、表の名前を押すと中身が見られます。書き方がまちがっているときは、どこがおかしいかを表示します。</li>
+      <li><strong>SQLで検索する</strong>：見本のボタンを押すか、SELECT 文を書いて「実行」を押します。右の表の一覧で、表の名前を押すと中身が見られます。書き方が間違っているときは、どこがおかしいかを表示します。</li>
       <li><strong>選択・射影・結合</strong>：表を選び、条件や列を決めてボタンを押します。条件に合う行や残る列が黄色になってから、結果の表に変わります。</li>
-      <li><strong>正規化</strong>：非正規形から第3正規形までの表の形を切りかえて、活動場所の変更や部員の削除などを試します。</li>
+      <li><strong>正規化</strong>：非正規形から第3正規形までの表の形を切り替えて、活動場所の変更や部員の削除などを試します。</li>
     </ul>
-    <p>このページの生徒や成績のデータは、すべて架空のものです。小数は小数第3位を四捨五入して表示しています。</p>
+    <p>このページの生徒や成績のデータは、全て架空のものです。小数は小数第3位を四捨五入して表示しています。</p>
     <!-- lessons:start -->
     <h2>この教材を使う授業</h2>
     <p><a href="/lessons/">情報Ⅰ 授業の進め方ガイド</a>では、この教材を次の授業で使います。ねらい・導入の問い・50分の流れ・確認問題をまとめています。</p>
@@ -370,24 +370,24 @@ LIMIT 件数;</pre>
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -400,12 +400,12 @@ LIMIT 件数;</pre>
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -570,7 +570,7 @@ function parse(src){
   }
   if(eatKw('LIMIT')){ const t=peek(); if(t.k!=='num'||!Number.isInteger(t.v)) fail('LIMIT の後ろには件数（整数）が必要です'); p++; q.limit=t.v; }
   eatOp(';');
-  if(peek().k!=='eof') fail(desc(peek())+' の書き方が正しくありません（または文の順番がちがいます）');
+  if(peek().k!=='eof') fail(desc(peek())+' の書き方が正しくありません（または文の順番が違います）');
   return q;
 }
 
@@ -609,7 +609,7 @@ function run(sql,db){
     if(hits.length>1) throw new SErr('列「'+c.name+'」は '+hits.map(t=>t.alias).join(' と ')+' の両方にあります。「'+hits[0].alias+'.'+c.name+'」のように表の名前を付けてください',c.pos);
     return hits[0].alias+'.'+c.name;
   }
-  // 行をつくる（FROM・JOIN）
+  // 行を作る（FROM・JOIN）
   const rowsOf=t=>db[t.name].rows.map(r=>{ const o={}; db[t.name].cols.forEach((c,i)=>o[t.alias+'.'+c]=r[i]); return o; });
   let rows=rowsOf(q.from);
   const ctx={};
@@ -682,7 +682,7 @@ function run(sql,db){
     q.group.forEach(check);
     const gkeys=q.group.map(g=>g.t==='col'?resolve(g):null);
     // 集計しない列は GROUP BY にあるものだけ
-    function bare(e,inAgg){ if(!e||typeof e!=='object') return; if(e.t==='agg') return; if(e.t==='col'){ const k=resolve(e); if(!gkeys.includes(k)) throw new SErr('列「'+e.name+'」は GROUP BY に書かれていないので、集計（COUNT や AVG など）といっしょには表示できません',e.pos); return; } ['l','r','e','a','b'].forEach(k=>bare(e[k])); (e.items||[]).forEach(x=>bare(x)); }
+    function bare(e,inAgg){ if(!e||typeof e!=='object') return; if(e.t==='agg') return; if(e.t==='col'){ const k=resolve(e); if(!gkeys.includes(k)) throw new SErr('列「'+e.name+'」は GROUP BY に書かれていないので、集計（COUNT や AVG など）と一緒には表示できません',e.pos); return; } ['l','r','e','a','b'].forEach(k=>bare(e[k])); (e.items||[]).forEach(x=>bare(x)); }
     items.forEach(i=>bare(i.e)); if(q.having) { check(q.having); bare(q.having); }
     const groups=new Map();
     for(const r of rows){ const key=JSON.stringify(q.group.map(g=>ev(g,r,null))); if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(r); }
@@ -692,7 +692,7 @@ function run(sql,db){
       out.push({vals:items.map(i=>ev(i.e,null,g)), row:g[0]||{}, group:g});
     }
   } else {
-    if(q.having) throw new SErr('HAVING は GROUP BY といっしょに使います',null);
+    if(q.having) throw new SErr('HAVING は GROUP BY と一緒に使います',null);
     out=rows.map(r=>({vals:items.map(i=>ev(i.e,r,null)), row:r, group:null}));
   }
   if(q.distinct){ const s=new Set(); out=out.filter(o=>{ const k=JSON.stringify(o.vals); if(s.has(k)) return false; s.add(k); return true; }); }
@@ -746,7 +746,7 @@ const DB0={
 })();
 
 const EXAMPLES=[
- {k:'表をすべて見る', sql:"SELECT * FROM 生徒;"},
+ {k:'表を全て見る', sql:"SELECT * FROM 生徒;"},
  {k:'射影：列をしぼる', sql:"SELECT 氏名, 組 FROM 生徒;"},
  {k:'選択：行をしぼる', sql:"SELECT * FROM 生徒 WHERE 組 = 2;"},
  {k:'条件を組み合わせる', sql:"SELECT * FROM 成績\nWHERE 科目 = '情報' AND 点数 >= 80;"},
@@ -815,7 +815,7 @@ function runSql(){
   try{
     const r=S.run(src,DB);
     $('sqlMsg').innerHTML='';
-    $('sqlRes').innerHTML=`<div class="cnt"><b>${r.rows.length}</b> 件の行が見つかりました（${r.cols.length} 列）</div><div class="tw tall">${tableHTML(r.cols,r.rows)}</div>`;
+    $('sqlRes').innerHTML=`<div class="cnt"><b>${r.rows.length}</b> 件の行が見付かりました（${r.cols.length} 列）</div><div class="tw tall">${tableHTML(r.cols,r.rows)}</div>`;
   }catch(e){
     if(!(e instanceof S.SErr)) { console.warn(e); }
     let snip='';
@@ -876,7 +876,7 @@ function opsRender(){
   if(!ops.flash){
     $('opsView').innerHTML=`<div class="cnt"><b>${cur.rows.length}</b> 行 × <b>${cur.cols.length}</b> 列</div><div class="tw tall">${tableHTML(cur.cols,cur.rows,ops.keyColor?{cellCls:(i,j)=>ops.keyColor(cur,i,j)}:{})}</div>`;
   }
-  $('opsSql').innerHTML=`<span class="c">-- いまの表を作る SQL 文</span>\n${esc(opsSQL())}`;
+  $('opsSql').innerHTML=`<span class="c">-- 今の表を作る SQL 文</span>\n${esc(opsSQL())}`;
 }
 function joinColsFill(){
   const t=$('joinTbl').value; if(!t){ $('joinCol').innerHTML=''; return; }
@@ -889,7 +889,7 @@ function opsMsg(t,b,cls=''){ $('opsMsg').className='msg'+(cls?' '+cls:''); $('op
 let opsTimer=null;
 $('selGo').addEventListener('click',()=>{
   const col=$('selCol').value, op=$('selOp').value, val=$('selVal').value.trim();
-  if(!val){ opsMsg('値を入れてください','たとえば、組 が次と等しい「2」のように入れます。','ng'); return; }
+  if(!val){ opsMsg('値を入れてください','例えば、組 が次と等しい「2」のように入れます。','ng'); return; }
   const before=opsRun(Object.assign({},ops,{proj:null}));
   const ci=before.cols.indexOf(col);
   const numCol=before.rows.length? before.rows.every(r=>r[ci]===null||typeof r[ci]==='number') : false;
@@ -922,11 +922,11 @@ $('joinGo').addEventListener('click',()=>{
   const vals=[...new Set(left.rows.map(r=>r[li]).filter(v=>v!==null))];
   const color=v=>{ const k=vals.indexOf(v); return k>=0 && right.rows.some(r=>r[ri]===v) ? PAL[k%PAL.length] : ''; };
   clearTimeout(opsTimer); ops.flash=true;
-  $('opsView').innerHTML=`<div class="pair"><div><h3>いまの表（${esc(ops.base)}）</h3><div class="tw tall">${tableHTML(left.cols,left.rows,{cellCls:(i,j)=>j===li?color(left.rows[i][li]):'' ,rowCls:i=>color(left.rows[i][li])?'':'dim'})}</div></div>
+  $('opsView').innerHTML=`<div class="pair"><div><h3>今の表（${esc(ops.base)}）</h3><div class="tw tall">${tableHTML(left.cols,left.rows,{cellCls:(i,j)=>j===li?color(left.rows[i][li]):'' ,rowCls:i=>color(left.rows[i][li])?'':'dim'})}</div></div>
     <div><h3>つなぐ表（${esc(t)}）</h3><div class="tw tall">${tableHTML(right.cols,right.rows,{cellCls:(i,j)=>j===ri?color(right.rows[i][ri]):'',rowCls:i=>color(right.rows[i][ri])?'':'dim'})}</div></div></div>`;
   const nl=left.rows.filter(r=>!color(r[li])).length, nr=right.rows.filter(r=>!color(r[ri])).length;
-  opsMsg(`「${col}」の値が同じ行どうしをつなぎます`,`同じ色の「${esc(col)}」どうしが1つの行になります。これが<b>結合</b>です。`+
-    (nl||nr? `<br>うすい行は、相手の表に同じ値がないので、結果に入りません（いまの表 ${nl} 行、つなぐ表 ${nr} 行）。` : ''),'ok');
+  opsMsg(`「${col}」の値が同じ行同士をつなぎます`,`同じ色の「${esc(col)}」同士が1つの行になります。これが<b>結合</b>です。`+
+    (nl||nr? `<br>うすい行は、相手の表に同じ値がないので、結果に入りません（今の表 ${nl} 行、つなぐ表 ${nr} 行）。` : ''),'ok');
   opsTimer=setTimeout(()=>{
     ops.conds.forEach(c=>{ if(!c.col.includes('.') && DB[t].cols.includes(c.col)) c.col=ops.base+'.'+c.col; });
     ops.join={table:t,col}; ops.proj=null; ops.flash=null;
@@ -945,10 +945,10 @@ const NF_MEMBERS=[ // 学籍番号, 氏名, 組, 担任, 部活ID
   [2103,'上田',2,'森','C1'],[2104,'遠藤',2,'森','C2'],[2105,'小川',3,'林','C1'],[2106,'加藤',3,'林','C2']];
 const NF_CLUBS=[['C1','吹奏楽','音楽室'],['C2','バスケットボール','体育館'],['C3','美術','美術室']];
 const STAGES=[
-  {id:'nf0',name:'非正規形',note:'1人の生徒の行の中に、入っている部活が「くり返し」書かれています。表計算でよく見る形ですが、データベースではこのままでは扱えません。'},
-  {id:'nf1',name:'第1正規形',note:'くり返しをなくし、1つのセルに1つの値だけが入るようにしました。主キーは「学籍番号」と「部活ID」の組です。部活の名前や活動場所、担任が、何度も書かれています。'},
+  {id:'nf0',name:'非正規形',note:'1人の生徒の行の中に、入っている部活が「繰り返し」書かれています。表計算でよく見る形ですが、データベースではこのままでは扱えません。'},
+  {id:'nf1',name:'第1正規形',note:'繰り返しをなくし、1つのセルに1つの値だけが入るようにしました。主キーは「学籍番号」と「部活ID」の組です。部活の名前や活動場所、担任が、何度も書かれています。'},
   {id:'nf2',name:'第2正規形',note:'主キーの一部だけで決まる列を、別の表に分けました。「部活ID」だけで決まる部活名・活動場所は部活の表へ、「学籍番号」だけで決まる氏名・組・担任は生徒の表へ移しました。'},
-  {id:'nf3',name:'第3正規形',note:'主キー以外の列で決まる列を、さらに分けました。担任は「組」で決まるので、組の表へ移しました。どの情報も1か所だけに書かれています。'},
+  {id:'nf3',name:'第3正規形',note:'主キー以外の列で決まる列を、更に分けました。担任は「組」で決まるので、組の表へ移しました。どの情報も1か所だけに書かれています。'},
 ];
 let nf;
 function nfBuild(stage){
@@ -991,7 +991,7 @@ function nfRender(){
   $('nfTables').innerHTML=h;
 }
 function nfClear(){ for(const t of Object.values(nf.T)){ t.mark={}; t.rowMark={}; } nf.ghost=null; }
-/* 「keyCol が同じなのに valCol がちがう」セルを赤にする。矛盾があれば true */
+/* 「keyCol が同じなのに valCol が違う」セルを赤にする。矛盾があれば true */
 function nfCheck(keyCol,valCol){
   let bad=false;
   for(const t of Object.values(nf.T)){
@@ -1000,7 +1000,7 @@ function nfCheck(keyCol,valCol){
       t.rows.forEach(r=>{ (seen[r[ki]]=seen[r[ki]]||new Set()).add(r[vi]); });
       t.rows.forEach((r,i)=>{ if(seen[r[ki]].size>1){ bad=true; if(!t.mark[i+','+vi]) t.mark[i+','+vi]='bad'; } });
     }
-    // 非正規形：部活のくり返しの中
+    // 非正規形：部活の繰り返しの中
     if(nf.stage==='nf0'&&keyCol==='部活ID'){
       const seen={}; t.rows.forEach(r=>r.forEach(v=>{ if(v&&v.multi) v.multi.forEach(x=>{ (seen[x[0]]=seen[x[0]]||new Set()).add(x[2]); }); }));
       t.rows.forEach((r,i)=>r.forEach((v,j)=>{ if(v&&v.multi&&v.multi.some(x=>seen[x[0]].size>1)){ bad=true; t.mark[i+','+j]='bad'; } }));
@@ -1019,7 +1019,7 @@ function countPlaces(keyCol,key,valCol){
 $('actPlace').addEventListener('click',()=>{
   nfClear();
   const places=countPlaces('部活ID','C1','活動場所');
-  // 最初の1か所だけ書きかえる
+  // 最初の1か所だけ書き換える
   let done=false;
   for(const t of Object.values(nf.T)){
     if(done) break;
@@ -1032,8 +1032,8 @@ $('actPlace').addEventListener('click',()=>{
   }
   const bad=nfCheck('部活ID','活動場所');
   nfRender();
-  if(bad) nfMsg('矛盾が起きました（更新時異常）',`吹奏楽部の活動場所は、この表では <b>${places} か所</b>に書かれています。1か所だけ書きかえたので、「音楽室」と「多目的室」が混ざってしまいました（赤いセル）。正しく変えるには、${places} か所すべてを書きかえる必要があります。`,'ng');
-  else nfMsg('1か所の書きかえで済みました',`活動場所は部活の表に <b>1か所</b>しか書かれていないので、書きかえは1回で済み、矛盾は起きません。`,'ok');
+  if(bad) nfMsg('矛盾が起きました（更新時異常）',`吹奏楽部の活動場所は、この表では <b>${places} か所</b>に書かれています。1か所だけ書き換えたので、「音楽室」と「多目的室」が混ざってしまいました（赤いセル）。正しく変えるには、${places} か所全てを書き換える必要があります。`,'ng');
+  else nfMsg('1か所の書き換えで済みました',`活動場所は部活の表に <b>1か所</b>しか書かれていないので、書き換えは1回で済み、矛盾は起きません。`,'ok');
 });
 $('actTeacher').addEventListener('click',()=>{
   nfClear();
@@ -1046,8 +1046,8 @@ $('actTeacher').addEventListener('click',()=>{
   }
   const bad=nfCheck('組','担任');
   nfRender();
-  if(bad) nfMsg('矛盾が起きました（更新時異常）',`1組の担任は、この表では <b>${places} か所</b>に書かれています。1か所だけ書きかえたので、「山本」と「佐藤」が混ざってしまいました。`+(nf.stage==='nf2'?'<br>第2正規形でも、担任は生徒の人数分くり返し書かれています。第3正規形にすると解決します。':''),'ng');
-  else nfMsg('1か所の書きかえで済みました',`担任は組の表に <b>1か所</b>しか書かれていないので、矛盾は起きません。`,'ok');
+  if(bad) nfMsg('矛盾が起きました（更新時異常）',`1組の担任は、この表では <b>${places} か所</b>に書かれています。1か所だけ書き換えたので、「山本」と「佐藤」が混ざってしまいました。`+(nf.stage==='nf2'?'<br>第2正規形でも、担任は生徒の人数分繰り返し書かれています。第3正規形にすると解決します。':''),'ng');
+  else nfMsg('1か所の書き換えで済みました',`担任は組の表に <b>1か所</b>しか書かれていないので、矛盾は起きません。`,'ok');
 });
 $('actDelete').addEventListener('click',()=>{
   nfClear();

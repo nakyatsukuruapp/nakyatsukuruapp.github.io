@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JPEGをくり返し保存すると画像はどうなる？（世代劣化を目で見る）｜joholab（情報ラボ）</title>
-<meta name="description" content="画像をJPEGで何回も保存しなおすと、どのように傷んでいくのかを確かめられる無料ツール。回数・画質・保存のしかたを選んで、1回ごとの変化を拡大や差分、グラフで見比べられます。高校の情報Iの非可逆圧縮に対応。">
+<title>JPEGを繰り返し保存すると画像はどうなる？（世代劣化を目で見る）｜joholab（情報ラボ）</title>
+<meta name="description" content="画像をJPEGで何回も保存し直すと、どのように傷んでいくのかを確かめられる無料ツール。回数・画質・保存の仕方を選んで、1回ごとの変化を拡大や差分、グラフで見比べられます。高校の情報Iの非可逆圧縮に対応。">
 <link rel="canonical" href="https://joholab.net/jpeg/">
-<meta property="og:title" content="JPEGをくり返し保存すると画像はどうなる？｜joholab（情報ラボ）">
-<meta property="og:description" content="JPEGで保存しなおすたびに画像がどう変わるかを、回数を決めて目で確かめる無料教材。">
+<meta property="og:title" content="JPEGを繰り返し保存すると画像はどうなる？｜joholab（情報ラボ）">
+<meta property="og:description" content="JPEGで保存し直す度に画像がどう変わるかを、回数を決めて目で確かめる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/jpeg/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -140,9 +140,9 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="sitenav"><a href="/">情報ラボ</a> ＞ <a href="/compress/">データ圧縮</a> ＞ JPEGのくり返し保存</p>
-    <h1>JPEGをくり返し保存すると、どうなる？</h1>
-    <p class="lead">JPEGで保存しなおすたびに、画像は少しずつ傷んでいきます。回数を決めて、その変わり方を目で確かめましょう。</p>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ <a href="/compress/">データ圧縮</a> ＞ JPEGの繰り返し保存</p>
+    <h1>JPEGを繰り返し保存すると、どうなる？</h1>
+    <p class="lead">JPEGで保存し直す度に、画像は少しずつ傷んでいきます。回数を決めて、その変わり方を目で確かめましょう。</p>
   </header>
 
   <div class="two">
@@ -158,18 +158,18 @@
     </div>
 
     <div class="panel">
-      <h2>2. 保存のしかたを選ぶ</h2>
+      <h2>2. 保存の仕方を選ぶ</h2>
       <div class="row">
-        <button class="chip" data-mode="same" aria-pressed="false">そのまま保存しなおす</button>
+        <button class="chip" data-mode="same" aria-pressed="false">そのまま保存し直す</button>
         <button class="chip" data-mode="crop" aria-pressed="true">区切りをずらして保存</button>
-        <button class="chip" data-mode="vary" aria-pressed="false">毎回ちがう画質で保存</button>
+        <button class="chip" data-mode="vary" aria-pressed="false">毎回違う画質で保存</button>
       </div>
       <p class="hint" id="modeHint"></p>
     </div>
   </div>
 
   <div class="panel">
-    <h2>3. 画質と回数を決めて、保存をくり返す</h2>
+    <h2>3. 画質と回数を決めて、保存を繰り返す</h2>
     <div class="two" style="gap:6px 24px;">
       <div class="sl">
         <div class="top"><label for="q">JPEGの画質</label><span class="val" id="qv">75</span></div>
@@ -181,21 +181,21 @@
       </div>
     </div>
     <div class="go">
-      <button class="run" id="runBtn">保存をくり返す</button>
+      <button class="run" id="runBtn">保存を繰り返す</button>
       <div class="prog"><div class="track"><div class="fill" id="progFill"></div></div><div class="t" id="progT">待機中</div></div>
     </div>
-    <p class="hint">保存には、このブラウザのJPEGの機能を使っています。ブラウザによって、結果が少しちがうことがあります。</p>
+    <p class="hint">保存には、このブラウザのJPEGの機能を使っています。ブラウザによって、結果が少し違うことがあります。</p>
   </div>
 
   <div class="panel">
     <h2>4. 何回目かを選んで見比べる</h2>
     <div class="row" style="margin-bottom:12px;">
       <button class="chip" data-show="img" aria-pressed="true">画像</button>
-      <button class="chip" data-show="diff" aria-pressed="false">元とのちがい（8倍に強調）</button>
+      <button class="chip" data-show="diff" aria-pressed="false">元との違い（8倍に強調）</button>
     </div>
     <div class="view">
       <div class="pic"><p class="cap">元の画像</p><canvas id="vOrig" width="480" height="320" aria-label="元の画像"></canvas></div>
-      <div class="pic"><p class="cap" id="vCap"><b>0</b> 回目</p><canvas id="vGen" width="480" height="320" aria-label="保存しなおした画像"></canvas></div>
+      <div class="pic"><p class="cap" id="vCap"><b>0</b> 回目</p><canvas id="vGen" width="480" height="320" aria-label="保存し直した画像"></canvas></div>
     </div>
     <div class="scrub">
       <button class="play" id="playBtn" aria-label="1回目から順に見る">▶</button>
@@ -208,7 +208,7 @@
     <p class="hint">画像をクリックまたはタッチすると、四角の場所を6倍に拡大して見られます。</p>
     <div class="stats">
       <div class="stt"><div class="k" id="sKk">見ている回</div><div class="v" id="sK">–</div></div>
-      <div class="stt"><div class="k">元とのちがい（平均）</div><div class="v" id="sD">–</div></div>
+      <div class="stt"><div class="k">元との違い（平均）</div><div class="v" id="sD">–</div></div>
       <div class="stt"><div class="k">前の回からの変化</div><div class="v" id="sC">–</div></div>
       <div class="stt"><div class="k">ファイルの大きさ</div><div class="v" id="sS">–</div></div>
     </div>
@@ -220,10 +220,10 @@
   </div>
 
   <div class="panel">
-    <h2>回数とちがいのグラフ（直近3回の実験を重ねて表示）</h2>
+    <h2>回数と違いのグラフ（直近3回の実験を重ねて表示）</h2>
     <div class="legend" id="legend"></div>
     <div class="two">
-      <div class="chartbox"><h3>元の画像とのちがい（平均）</h3><svg id="chD" viewBox="0 0 520 260" role="img" aria-label="保存した回数と元の画像とのちがいのグラフ"></svg><div class="tip" id="tipD"></div></div>
+      <div class="chartbox"><h3>元の画像との違い（平均）</h3><svg id="chD" viewBox="0 0 520 260" role="img" aria-label="保存した回数と元の画像との違いのグラフ"></svg><div class="tip" id="tipD"></div></div>
       <div class="chartbox"><h3>ファイルの大きさ（KB）</h3><svg id="chS" viewBox="0 0 520 260" role="img" aria-label="保存した回数とファイルの大きさのグラフ"></svg><div class="tip" id="tipS"></div></div>
     </div>
     <p class="hint">グラフをクリックすると、その回の画像を上で見られます。条件を変えて何回か試すと、線を重ねて比べられます。</p>
@@ -234,73 +234,73 @@
 
   <!-- ===== 解説 ===== -->
   <section class="article">
-    <h2>JPEGをくり返し保存すると傷むのはなぜ？</h2>
+    <h2>JPEGを繰り返し保存すると傷むのはなぜ？</h2>
     <p>スマートフォンで撮った写真や、Webページの画像の多くはJPEGという形式で保存されています。JPEGは、人の目に目立ちにくい細かい情報を捨てることでデータ量を大きく減らす、<strong>非可逆圧縮</strong>の形式です。一度捨てた情報は、もう元には戻せません。</p>
-    <p>では、JPEGの画像を開いて、もう一度JPEGで保存したらどうなるでしょうか。保存するたびに、また少しずつ情報が捨てられていきます。このように、保存や変換をくり返すたびに品質が下がっていくことを<strong>世代劣化</strong>といいます。コピーのコピーを取るたびに文字がかすれていくのと似ています。</p>
-    <p>このページでは、同じ画像をJPEGで何回も保存しなおし、1回ごとの画像を見比べられます。ただし実際にやってみると、「保存のしかた」によって傷み方が大きくちがうことに気づくはずです。</p>
+    <p>では、JPEGの画像を開いて、もう一度JPEGで保存したらどうなるでしょうか。保存する度に、また少しずつ情報が捨てられていきます。このように、保存や変換を繰り返す度に品質が下がっていくことを<strong>世代劣化</strong>といいます。コピーのコピーを取る度に文字がかすれていくのと似ています。</p>
+    <p>このページでは、同じ画像をJPEGで何回も保存し直し、1回ごとの画像を見比べられます。ただし実際にやってみると、「保存の仕方」によって傷み方が大きく違うことに気付くはずです。</p>
 
-    <h2>JPEGが画像を小さくするしくみ</h2>
+    <h2>JPEGが画像を小さくする仕組み</h2>
     <p>JPEGの圧縮は、おおまかに次の順で進みます。</p>
     <ol>
       <li>画像を<strong>8×8画素の小さなブロック</strong>に区切る</li>
       <li>ブロックごとに、明るさの変化を「なだらかな変化」から「細かい変化」まで64個の成分に分ける（離散コサイン変換、DCT）</li>
       <li>それぞれの成分を決まった数で割り、<strong>整数に丸める</strong>（量子化）。割る数を大きくするほど、細かい成分は0になって消える</li>
-      <li>0が多く並んだデータを、ハフマン符号化などでさらに短くする</li>
+      <li>0が多く並んだデータを、ハフマン符号化などで更に短くする</li>
     </ol>
-    <p>情報が捨てられるのは、3の「丸める」ところです。保存するときに選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字のまわりにもやもやしたノイズが出たりします。</p>
+    <p>情報が捨てられるのは、3の「丸める」ところです。保存するときに選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字の周りにもやもやしたノイズが出たりします。</p>
     <p class="src">出典：CCITT Recommendation T.81（ISO/IEC 10918-1）"Digital Compression and Coding of Continuous-tone Still Images"（1992年）</p>
 
-    <h2>そのまま保存しなおすと、やがて変わらなくなる</h2>
-    <p>「そのまま保存しなおす」を選んで試すと、1回目の保存で画像は少し変わりますが、2回目からの変化はとても小さく、何回か保存するうちに、ほとんど変わらなくなることが多いはずです。グラフの線が、途中から横にまっすぐになります。</p>
-    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分はすでに整数に丸められています。同じ区切り方で、同じ数で割って丸めなおしても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開くときにも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
+    <h2>そのまま保存し直すと、やがて変わらなくなる</h2>
+    <p>「そのまま保存し直す」を選んで試すと、1回目の保存で画像は少し変わりますが、2回目からの変化はとても小さく、何回か保存するうちに、ほとんど変わらなくなることが多いはずです。グラフの線が、途中から横にまっすぐになります。</p>
+    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分はすでに整数に丸められています。同じ区切り方で、同じ数で割って丸め直しても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開くときにも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
 
     <h2>区切りがずれると、傷みが積み重なる</h2>
-    <p>次に「区切りをずらして保存」を選んでみましょう。今度は、回数を重ねるほど元の画像とのちがいが大きくなり続けます。文字や輪郭のまわりのもやもやがだんだん広がり、色もにじんでいきます。</p>
-    <p>画像の端を少し切り抜いたり、回転させたりしてから保存すると、8×8のブロックの区切りの位置が変わります。すると、前の保存できれいに丸められていた成分が、別の区切り方で計算しなおされ、新しい丸めの誤差が加わります。それが毎回くり返されるので、傷みが積み重なっていくのです。このツールでは、保存するたびに区切りの位置を数画素ずつずらして、その様子を再現しています。</p>
-    <p>「毎回ちがう画質で保存」でも、割る数が毎回変わるため、変化が止まりません。ちがうアプリで開いて保存しなおすと、画質の設定が変わることがあります。</p>
+    <p>次に「区切りをずらして保存」を選んでみましょう。今度は、回数を重ねるほど元の画像との違いが大きくなり続けます。文字や輪郭の周りのもやもやがだんだん広がり、色もにじんでいきます。</p>
+    <p>画像の端を少し切り抜いたり、回転させたりしてから保存すると、8×8のブロックの区切りの位置が変わります。すると、前の保存できれいに丸められていた成分が、別の区切り方で計算しなおされ、新しい丸めの誤差が加わります。それが毎回繰り返されるので、傷みが積み重なっていくのです。このツールでは、保存する度に区切りの位置を数画素ずつずらして、その様子を再現しています。</p>
+    <p>「毎回違う画質で保存」でも、割る数が毎回変わるため、変化が止まりません。違うアプリで開いて保存し直すと、画質の設定が変わることがあります。</p>
 
     <h3>傷むほど、ファイルが大きくなることもある</h3>
     <p>「区切りをずらして保存」のファイルの大きさのグラフにも注目してください。画像の条件によっては、傷んでいくのに、ファイルがかえって大きくなっていくことがあります。もやもやしたノイズは「細かい変化」の成分なので、それが増えるほど、0にならずに残る成分が増えるからです。画質が悪いことと、ファイルが小さいことは、いつも一致するわけではありません。</p>
 
-    <h2>ツールで使っている「元とのちがい」</h2>
-    <p>グラフの「元とのちがい」は、すべての画素の赤・緑・青それぞれの値（0〜255）について、元の画像との差の大きさを求め、平均したものです。</p>
-    <div class="formula">元とのちがい ＝（各画素の赤・緑・青について｜保存後の値 − 元の値｜の合計）÷（画素の数 × 3）</div>
-    <p>0なら元の画像とまったく同じで、数が大きいほど元から離れていることを表します。「元とのちがい（8倍に強調）」の表示では、この差を8倍にして、黒いほど元とちがう場所として表しています。人の目では気づきにくい小さな差も、どこで起きているかが分かります。</p>
+    <h2>ツールで使っている「元との違い」</h2>
+    <p>グラフの「元との違い」は、全ての画素の赤・緑・青それぞれの値（0〜255）について、元の画像との差の大きさを求め、平均したものです。</p>
+    <div class="formula">元との違い ＝（各画素の赤・緑・青について｜保存後の値 − 元の値｜の合計）÷（画素の数 × 3）</div>
+    <p>0なら元の画像とまったく同じで、数が大きいほど元から離れていることを表します。「元との違い（8倍に強調）」の表示では、この差を8倍にして、黒いほど元と違う場所として表しています。人の目では気付きにくい小さな差も、どこで起きているかが分かります。</p>
 
     <h2>画像を傷めないためにできること</h2>
     <ul>
       <li><strong>元のデータを残しておく</strong>。編集するときは、元のファイルを上書きせず、コピーを作業に使う</li>
       <li>編集の途中で何度も保存するときは、PNGのような<strong>可逆圧縮</strong>の形式を使い、JPEGにするのは最後の1回だけにする</li>
-      <li>画像を受け取って使うときは、できるだけ元の画像に近いものを探す。何度も保存や転載がくり返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
+      <li>画像を受け取って使うときは、できるだけ元の画像に近いものを探す。何度も保存や転載が繰り返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
     </ul>
-    <p>可逆圧縮と非可逆圧縮のちがいや、画質とファイルの大きさの関係は、「<a href="/compress/">データ圧縮を体験しよう</a>」でも確かめられます。</p>
+    <p>可逆圧縮と非可逆圧縮の違いや、画質とファイルの大きさの関係は、「<a href="/compress/">データ圧縮を体験しよう</a>」でも確かめられます。</p>
 
     <h2>使い方</h2>
     <ol>
       <li><strong>画像を選ぶ</strong>：文字と図、風景、細かい模様の3つから選べます。自分の画像でも試せます。</li>
-      <li><strong>保存のしかたを選ぶ</strong>：「そのまま保存しなおす」「区切りをずらして保存」「毎回ちがう画質で保存」の3通りです。</li>
-      <li><strong>画質と回数を決める</strong>：画質は1〜100、回数は1〜200回です。「保存をくり返す」を押すと、1回ずつ保存しなおして記録します。</li>
-      <li><strong>見比べる</strong>：つまみを動かすか ▶ を押すと、何回目の画像かを切りかえられます。画像をタッチすると、その場所を拡大して元の画像と並べて見られます。</li>
-      <li><strong>グラフで比べる</strong>：条件を変えて何回か試すと、直近3回の結果が重ねて表示されます。保存のしかたによる傷み方のちがいを比べてみましょう。</li>
+      <li><strong>保存の仕方を選ぶ</strong>：「そのまま保存し直す」「区切りをずらして保存」「毎回違う画質で保存」の3通りです。</li>
+      <li><strong>画質と回数を決める</strong>：画質は1〜100、回数は1〜200回です。「保存を繰り返す」を押すと、1回ずつ保存し直して記録します。</li>
+      <li><strong>見比べる</strong>：つまみを動かすか ▶ を押すと、何回目の画像かを切り替えられます。画像をタッチすると、その場所を拡大して元の画像と並べて見られます。</li>
+      <li><strong>グラフで比べる</strong>：条件を変えて何回か試すと、直近3回の結果が重ねて表示されます。保存の仕方による傷み方の違いを比べてみましょう。</li>
     </ol>
   <!-- teach:start -->
     <h2>授業で使うときのポイント</h2>
     <h3>ねらい</h3>
-    <p>JPEG で保存し直すたびに画像が傷む（世代劣化）理由を、くり返し保存する実験から理解できるようにします。非可逆圧縮のしくみと、保存のしかたによって傷み方が大きく変わることを確かめ、画像を扱うときに元のデータを残しておく大切さを説明できることを目指します。</p>
+    <p>JPEG で保存し直す度に画像が傷む（世代劣化）理由を、繰り返し保存する実験から理解できるようにします。非可逆圧縮の仕組みと、保存の仕方によって傷み方が大きく変わることを確かめ、画像を扱うときに元のデータを残しておく大切さを説明できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「SNSで何度も転載された画像が、だんだん汚くなるのを見たことがあるか」と問いかけます。</li>
-      <li>展開1（12分）：「そのまま保存しなおす」で回数を増やし、何回目あたりから変化が止まるかを観察します。</li>
-      <li>展開2（13分）：「区切りをずらして保存」「毎回ちがう画質で保存」に切りかえ、グラフで傷み方を比べます。</li>
+      <li>展開1（12分）：「そのまま保存し直す」で回数を増やし、何回目あたりから変化が止まるかを観察します。</li>
+      <li>展開2（13分）：「区切りをずらして保存」「毎回違う画質で保存」に切り替え、グラフで傷み方を比べます。</li>
       <li>展開3（12分）：文字と図、風景、細かい模様の3つの画像で同じ条件を試し、どの画像が傷みやすいかを話し合います。</li>
-      <li>まとめ（8分）：画像を傷めないための保存のしかたを、理由とともにまとめます。</li>
+      <li>まとめ（8分）：画像を傷めないための保存の仕方を、理由とともにまとめます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>同じ画質で保存し直せば、毎回同じだけ傷むと考える。</strong>同じ条件で保存し直すと、やがて変化がほとんど止まります。傷みが積み重なるのは、区切りの位置や画質が毎回変わる場合です。</li>
       <li><strong>画質100なら劣化しないと考える。</strong>画質100でも JPEG は非可逆圧縮なので、元とまったく同じにはなりません。</li>
       <li><strong>傷むとファイルが小さくなると考える。</strong>傷み方によっては、かえってファイルが大きくなることもあります。ページ内の解説で確かめます。</li>
-      <li><strong>画像によって傷み方がちがう理由。</strong>文字のくっきりした輪郭や細かい模様は、JPEG が捨てやすい細かな変化を多く含んでいるため、傷みが目立ちやすくなります。</li>
+      <li><strong>画像によって傷み方が違う理由。</strong>文字のくっきりした輪郭や細かい模様は、JPEG が捨てやすい細かな変化を多く含んでいるため、傷みが目立ちやすくなります。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -335,24 +335,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -365,12 +365,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -422,7 +422,7 @@ function makeText(W,H){
   x.fillStyle='#C00000'; x.font=`bold ${Math.round(H*0.1)}px sans-serif`;
   x.fillText('JPEG 0101',W*0.06,H*0.38);
   x.fillStyle='#333333'; x.font=`${Math.round(H*0.05)}px sans-serif`;
-  x.fillText('小さな文字は、保存をくり返すと読みにくくなる。',W*0.06,H*0.5);
+  x.fillText('小さな文字は、保存を繰り返すと読みにくくなる。',W*0.06,H*0.5);
   x.fillText('The quick brown fox jumps over the lazy dog.',W*0.06,H*0.58);
   x.fillStyle='#2F5496'; x.fillRect(W*0.06,H*0.66,W*0.22,H*0.26);
   x.fillStyle='#F6D55C'; x.beginPath(); x.arc(W*0.45,H*0.79,H*0.13,0,Math.PI*2); x.fill();
@@ -449,9 +449,9 @@ function makeRing(W,H){
 const COLORS=['#2F5496','#C8661E','#9B4FB0'];
 const MODE_LABEL={same:'そのまま', crop:'区切りをずらす', vary:'画質を変える'};
 const MODE_HINT={
-  same:'画像を開いて、何も変えずに、同じ画質でJPEGに保存しなおします。',
-  crop:'保存するたびに、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存したときに起こることです。',
-  vary:'画質を「選んだ画質 → −5 → −10」の順にくり返し変えながら保存します。ちがうアプリで保存しなおしたときに起こることです。'
+  same:'画像を開いて、何も変えずに、同じ画質でJPEGに保存し直します。',
+  crop:'保存する度に、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存したときに起こることです。',
+  vary:'画質を「選んだ画質 → −5 → −10」の順に繰り返し変えながら保存します。違うアプリで保存し直したときに起こることです。'
 };
 let srcKind='text', userCanvas=null;
 let SRC=null, SRCD=null, W=480, H=320;
@@ -477,7 +477,7 @@ function setSource(){
   runs=[]; cache.clear(); K=0;
 }
 
-/* ===== JPEG で保存しなおす ===== */
+/* ===== JPEG で保存し直す ===== */
 function toBlobP(c,q){ return new Promise(r=>c.toBlob(r,'image/jpeg',q)); }
 async function decode(blob){
   if(window.createImageBitmap){ try{ return await createImageBitmap(blob); }catch(e){} }
@@ -517,7 +517,7 @@ async function runAll(){
     const o=offOf(run,g);
     let target=cur;
     if(run.mode==='crop'){
-      ex.drawImage(cur,0,0,W,H,0,0,W+8,H+8);   // はみ出す部分は近い色でうめる
+      ex.drawImage(cur,0,0,W,H,0,0,W+8,H+8);   // はみ出す部分は近い色で埋める
       ex.drawImage(cur,o,o);
       target=enc;
     }
@@ -548,7 +548,7 @@ async function runAll(){
   }
   if(my!==runToken) return;
   running=false;
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   $('progT').textContent=`${run.done} 回の保存が終わりました`;
   setK(run.done);
   drawStrip(); drawCharts(); drawTable(); explain();
@@ -556,7 +556,7 @@ async function runAll(){
 function stopRun(){
   runToken++; running=false;
   const run=runs[runs.length-1];
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   if(run){ run.n=run.done; $('progT').textContent=`${run.done} 回目で止めました`; drawStrip(); drawCharts(); drawTable(); explain(); }
 }
 
@@ -613,7 +613,7 @@ async function drawView(){
   const origShown = SRC;
   paint($('vOrig'),origShown); paint($('vGen'),shown);
   zoom($('zOrig'),origShown); zoom($('zGen'),shown);
-  $('vCap').innerHTML=`<b>${K}</b> 回目${showMode==='diff'?'（元とのちがい）':''}`;
+  $('vCap').innerHTML=`<b>${K}</b> 回目${showMode==='diff'?'（元との違い）':''}`;
   $('zCap').textContent=`${K} 回目（拡大）`;
 }
 function updateStats(){
@@ -622,7 +622,7 @@ function updateStats(){
   $('sKk').textContent = run ? `見ている回（全${run.done}回）` : '見ている回';
   $('sD').textContent = run ? fmt1(run.diffs[K]) : '–';
   $('sC').textContent = run && K>0 ? fmt1(run.chgs[K]) : '–';
-  $('sS').textContent = run && K>0 ? kb(run.sizes[K]) : 'もとの画像';
+  $('sS').textContent = run && K>0 ? kb(run.sizes[K]) : '元の画像';
   document.querySelectorAll('.thumb').forEach(t=>t.setAttribute('aria-current',String(+t.dataset.k===K)));
 }
 function setK(k){
@@ -740,7 +740,7 @@ function drawTable(){
   if(!runs.length){ $('tbl').innerHTML=''; return; }
   const maxN=Math.max(...runs.map(r=>r.done));
   const ks=[...new Set([1,2,3,5,10,20,30,50,75,100,150,200,maxN].filter(k=>k<=maxN))];
-  let h='<tr><th>回数</th>'+runs.map(r=>`<th>${r.label}<br>ちがい</th><th>大きさ</th>`).join('')+'</tr>';
+  let h='<tr><th>回数</th>'+runs.map(r=>`<th>${r.label}<br>違い</th><th>大きさ</th>`).join('')+'</tr>';
   ks.forEach(k=>{
     h+=`<tr><td>${k}</td>`+runs.map(r=>k<=r.done?`<td>${r.diffs[k].toFixed(2)}</td><td>${kb(r.sizes[k])}</td>`:'<td>–</td><td>–</td>').join('')+'</tr>';
   });
@@ -750,7 +750,7 @@ function drawTable(){
 /* ===== ふり返り ===== */
 function explain(){
   const run=runs[runs.length-1], m=$('msg');
-  if(!run || run.done<1){ m.innerHTML='<div class="t">「保存をくり返す」を押してください</div>'; return; }
+  if(!run || run.done<1){ m.innerHTML='<div class="t">「保存を繰り返す」を押してください</div>'; return; }
   const n=run.done, d1=run.diffs[1], dn=run.diffs[n];
   // 変化がほぼ止まった回
   let stop=null;
@@ -761,27 +761,27 @@ function explain(){
   const s1=run.sizes[1], sn=run.sizes[n];
   let t='', b='';
   if(n===1){
-    t=`1回保存して、元とのちがいは ${d1.toFixed(2)} になりました`;
+    t=`1回保存して、元との違いは ${d1.toFixed(2)} になりました`;
     b='回数を増やして、2回目からどう変わるかを確かめてみましょう。';
   }else if(run.mode==='same'){
     if(stop){
       t=`${stop}回目からは、ほとんど変わらなくなりました`;
-      b=`1回目で元とのちがいは <b>${d1.toFixed(2)}</b> になりましたが、その後はわずかしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
-        `同じ区切りで同じ数で割って丸めなおしても、ほぼ同じ値に戻るからです。`+
+      b=`1回目で元との違いは <b>${d1.toFixed(2)}</b> になりましたが、その後はわずかしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
+        `同じ区切りで同じ数で割って丸め直しても、ほぼ同じ値に戻るからです。`+
         `次は「区切りをずらして保存」を選んで、グラフの線を比べてみましょう。`;
     }else{
       t=`変化はだんだん小さくなっています`;
       b=`1回目で <b>${d1.toFixed(2)}</b>、${n}回目で <b>${dn.toFixed(2)}</b> です。回数を増やすと、変化が止まるところが見えてきます。`;
     }
   }else if(run.mode==='crop'){
-    t=`保存するたびに、ちがいが積み重なりました`;
-    b=`元とのちがいは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> まで大きくなりました（${(dn/d1).toFixed(1)}倍）。`+
-      `区切りの位置が毎回変わるので、そのたびに新しい丸めの誤差が加わるからです。拡大した画像で、輪郭や文字のまわりを見比べてみましょう。`;
+    t=`保存する度に、違いが積み重なりました`;
+    b=`元との違いは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> まで大きくなりました（${(dn/d1).toFixed(1)}倍）。`+
+      `区切りの位置が毎回変わるので、その度に新しい丸めの誤差が加わるからです。拡大した画像で、輪郭や文字の周りを見比べてみましょう。`;
     if(sn>s1*1.05) b+=`ファイルの大きさも <b>${kb(s1)} → ${kb(sn)}</b> と、傷んでいるのに大きくなっています。ノイズが細かい変化として記録されるからです。`;
   }else{
-    t=`画質が変わるたびに、少しずつ変わり続けます`;
-    b=`元とのちがいは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> になりました。`+
-      `割る数が毎回変わるので、丸め方が変わり、変化が止まりません。「そのまま保存しなおす」と比べてみましょう。`;
+    t=`画質が変わる度に、少しずつ変わり続けます`;
+    b=`元との違いは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> になりました。`+
+      `割る数が毎回変わるので、丸め方が変わり、変化が止まりません。「そのまま保存し直す」と比べてみましょう。`;
   }
   m.innerHTML=`<div class="t">${t}</div>${b}`;
 }
@@ -820,7 +820,7 @@ document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',(
 }));
 function newSource(){
   runToken++; running=false; stopPlay();
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   setSource();
   $('k').max=0; setK(0); drawStrip(); drawCharts(); drawTable();
   $('progFill').style.width='0'; $('progT').textContent='待機中';

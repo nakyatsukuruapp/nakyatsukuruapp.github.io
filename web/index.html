@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Webページが表示されるまで（URL・DNS・TCP・HTTPのしくみ）｜joholab（情報ラボ）</title>
+<title>Webページが表示されるまで（URL・DNS・TCP・HTTPの仕組み）｜joholab（情報ラボ）</title>
 <meta name="description" content="URLを入力してからWebページが表示されるまでに、ブラウザ・DNSサーバ・Webサーバの間でどんなやり取りが行われるかを1つずつ追える無料ツール。DNSの名前解決、TCPの接続、HTTPのリクエストとレスポンス、ステータスコードを体験できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/web/">
 <meta property="og:title" content="Webページが表示されるまで｜joholab（情報ラボ）">
@@ -220,7 +220,7 @@
         </div>
       </div>
     </div>
-    <div class="msg" id="dMsg"><div class="t">名前と種類を選んで「問い合わせる」を押してください</div>フルサービスリゾルバ（学校や家庭が使うDNSサーバ）が、ルート → 次の階層 → … と順にたずねて答えを見つけます。</div>
+    <div class="msg" id="dMsg"><div class="t">名前と種類を選んで「問い合わせる」を押してください</div>フルサービスリゾルバ（学校や家庭が使うDNSサーバ）が、ルート → 次の階層 → … と順に尋ねて答えを見付けます。</div>
     <h3 style="color:var(--ink);font-size:15px;margin:20px 0 8px;">リゾルバが覚えているキャッシュ</h3>
     <div class="scroll"><table class="tb" id="dCache"></table></div>
   </section>
@@ -271,38 +271,38 @@
       <li><strong>接続する</strong>：TCPで相手と接続し、https なら TLS で暗号化の準備をする</li>
       <li><strong>HTTPでやり取りする</strong>：ページを要求し（リクエスト）、HTMLや画像を受け取る（レスポンス）</li>
     </ol>
-    <p>これらはふつう1秒もかからずに終わるので、利用者が気づくことはありません。「表示までの流れ」では、この一瞬のやり取りを1つずつ止めて見られるようにしています。</p>
+    <p>これらは普通1秒もかからずに終わるので、利用者が気付くことはありません。「表示までの流れ」では、この一瞬のやり取りを1つずつ止めて見られるようにしています。</p>
 
-    <h2>URLのしくみ</h2>
+    <h2>URLの仕組み</h2>
     <p>URL（Uniform Resource Locator）は、インターネット上の情報の場所を表す書き方です。<code>https://www.example.com/news/index.html</code> なら、<code>https</code> がスキーム（やり取りの方法）、<code>www.example.com</code> がホスト名（相手のコンピュータの名前）、<code>/news/index.html</code> がパス（サーバの中の場所）です。</p>
     <p>ポート番号は、1台のコンピュータの中で、どのサービスと通信するかを表す番号です。省略したときは、http なら 80 番、https なら 443 番が使われます。<code>?</code> の後ろのクエリはサーバに渡す追加の情報、<code>#</code> の後ろのフラグメントはページの中の位置を表します。フラグメントはサーバには送られず、ブラウザの中だけで使われます。</p>
 
     <h2>DNS：名前からIPアドレスを調べる</h2>
-    <p>インターネットで相手にデータを届けるには、<strong>IPアドレス</strong>が必要です。しかし、数字の並びは人間には覚えにくいので、www.example.com のような<strong>ドメイン名</strong>が使われます。ドメイン名とIPアドレスを対応させるしくみが <strong>DNS</strong>（Domain Name System）です。</p>
+    <p>インターネットで相手にデータを届けるには、<strong>IPアドレス</strong>が必要です。しかし、数字の並びは人間には覚えにくいので、www.example.com のような<strong>ドメイン名</strong>が使われます。ドメイン名とIPアドレスを対応させる仕組みが <strong>DNS</strong>（Domain Name System）です。</p>
     <p>DNSの情報は、1か所にまとめて置かれているのではありません。ドメイン名は右から順に「ルート（.）→ com → example.com → www」という木のような<strong>階層</strong>になっていて、それぞれの階層を担当するDNSサーバが、自分の範囲だけを管理しています。これを<strong>分散データベース</strong>といいます。</p>
-    <p>名前を調べるとき、パソコンやスマートフォンは、まず決められた<strong>フルサービスリゾルバ</strong>（キャッシュDNSサーバ）にたずねます。リゾルバは、階層のいちばん上の<strong>ルートサーバ</strong>からたずね始め、「com のサーバに聞いて」「example.com のサーバに聞いて」と教えてもらいながら、最後にその名前を管理している<strong>権威DNSサーバ</strong>から答えを得ます。ルートサーバは13系列あり、そのうちの1つ（M ルート）は、日本の WIDE プロジェクトと JPRS が共同で運用しています。</p>
+    <p>名前を調べるとき、パソコンやスマートフォンは、まず決められた<strong>フルサービスリゾルバ</strong>（キャッシュDNSサーバ）に尋ねます。リゾルバは、階層の一番上の<strong>ルートサーバ</strong>から尋ね始め、「com のサーバに聞いて」「example.com のサーバに聞いて」と教えてもらいながら、最後にその名前を管理している<strong>権威DNSサーバ</strong>から答えを得ます。ルートサーバは13系列あり、そのうちの1つ（M ルート）は、日本の WIDE プロジェクトと JPRS が共同で運用しています。</p>
     <h3>キャッシュとTTL</h3>
-    <p>毎回ルートサーバからたずねていては、時間がかかり、ルートサーバにも負担が集中します。そこでリゾルバは、一度調べた答えを<strong>キャッシュ</strong>として一定時間覚えておきます。覚えておいてよい時間は、答えに付いている <strong>TTL</strong>（Time To Live）で決まります。「DNSで名前を調べる」で同じ名前を2回たずねると、2回目は問い合わせが0回になることを確かめられます。</p>
+    <p>毎回ルートサーバから尋ねていては、時間がかかり、ルートサーバにも負担が集中します。そこでリゾルバは、一度調べた答えを<strong>キャッシュ</strong>として一定時間覚えておきます。覚えておいてよい時間は、答えに付いている <strong>TTL</strong>（Time To Live）で決まります。「DNSで名前を調べる」で同じ名前を2回尋ねると、2回目は問い合わせが0回になることを確かめられます。</p>
     <h3>レコードの種類</h3>
     <table>
       <tr><th>種類</th><th>表す内容</th></tr>
       <tr><td>A</td><td>IPv4アドレス</td></tr>
       <tr><td>AAAA</td><td>IPv6アドレス</td></tr>
       <tr><td>MX</td><td>そのドメインあてのメールを受け取るサーバ</td></tr>
-      <tr><td>CNAME</td><td>別名（ほかの名前を指す）</td></tr>
+      <tr><td>CNAME</td><td>別名（他の名前を指す）</td></tr>
       <tr><td>NS</td><td>そのドメインを管理するDNSサーバ</td></tr>
     </table>
-    <p>電子メールを送るときも、DNSが使われます。送信側のメールサーバは、あて先のドメインの MX レコードを調べて、どのサーバに届ければよいかを知ります。<a href="/mail/">電子メールのしくみ</a>もあわせて確かめてみましょう。</p>
+    <p>電子メールを送るときも、DNSが使われます。送信側のメールサーバは、あて先のドメインの MX レコードを調べて、どのサーバに届ければよいかを知ります。<a href="/mail/">電子メールの仕組み</a>もあわせて確かめてみましょう。</p>
 
     <h2>TCP：確実に届けるための接続</h2>
     <p>IPアドレスが分かると、ブラウザはWebサーバと <strong>TCP</strong> の接続を作ります。TCP は、データが届いたかを確認し、届かなければ送り直し、順番を並べ直して、データを確実に届けるためのプロトコルです。接続を始めるときは、SYN → SYN＋ACK → ACK の3回のやり取りを行います。これを<strong>3ウェイハンドシェイク</strong>といいます。</p>
-    <p>https の場合は、続いて <strong>TLS</strong> の手順に入ります。ブラウザとサーバが暗号化の方式と鍵を決め、サーバは<strong>サーバ証明書</strong>を送ります。ブラウザは、信頼できる認証局の電子署名が付いているかを調べて、通信相手が本物かどうかを確かめます。ここから先の通信は暗号化されるので、途中で盗み見られても内容は読めません。暗号化のしくみは<a href="/crypto/">暗号のしくみ</a>で体験できます。</p>
+    <p>https の場合は、続いて <strong>TLS</strong> の手順に入ります。ブラウザとサーバが暗号化の方式と鍵を決め、サーバは<strong>サーバ証明書</strong>を送ります。ブラウザは、信頼できる認証局の電子署名が付いているかを調べて、通信相手が本物かどうかを確かめます。ここから先の通信は暗号化されるので、途中で盗み見られても内容は読めません。暗号化の仕組みは<a href="/crypto/">暗号の仕組み</a>で体験できます。</p>
 
     <h2>HTTP：リクエストとレスポンス</h2>
     <p><strong>HTTP</strong>（HyperText Transfer Protocol）は、ブラウザとWebサーバがやり取りするための決まりです。ブラウザは「GET /news/ HTTP/1.1」のような<strong>リクエスト</strong>を送り、サーバは「HTTP/1.1 200 OK」のような<strong>レスポンス</strong>を返します。レスポンスの本文には、ページの中身である HTML が入っています。</p>
     <p>HTMLの中には、見た目を決める CSS や画像のファイルの場所が書かれています。ブラウザは HTML を読みながら、必要なファイルを次々に要求します。1つのページを表示するために、何十回ものリクエストが送られることもめずらしくありません。</p>
     <h3>主なメソッドとステータスコード</h3>
-    <p>メソッドは、サーバに何をしてほしいかを表します。<code>GET</code> は情報を取得し、<code>POST</code> はフォームの入力内容などを送ります。ステータスコードは結果を表す3けたの数で、最初の数字で分類されます。</p>
+    <p>メソッドは、サーバに何をしてほしいかを表します。<code>GET</code> は情報を取得し、<code>POST</code> はフォームの入力内容などを送ります。ステータスコードは結果を表す3桁の数で、最初の数字で分類されます。</p>
     <table>
       <tr><th>分類</th><th>意味</th><th>例</th></tr>
       <tr><td>1xx</td><td>情報（処理の途中）</td><td>100 Continue</td></tr>
@@ -314,8 +314,8 @@
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>表示までの流れ</strong>：「次へ」で1つずつ進みます。「DNSのキャッシュがある」「暗号化しない http」を切りかえて、やり取りの回数がどう変わるかを比べましょう。</li>
-      <li><strong>DNSで名前を調べる</strong>：名前とレコードの種類を選んで問い合わせます。図の番号は、たずねた順番です。shop.example.com の A レコードをたずねると、別名（CNAME）をたどるようすが分かります。</li>
+      <li><strong>表示までの流れ</strong>：「次へ」で1つずつ進みます。「DNSのキャッシュがある」「暗号化しない http」を切り替えて、やり取りの回数がどう変わるかを比べましょう。</li>
+      <li><strong>DNSで名前を調べる</strong>：名前とレコードの種類を選んで問い合わせます。図の番号は、尋ねた順番です。shop.example.com の A レコードを尋ねると、別名（CNAME）をたどるようすが分かります。</li>
       <li><strong>URLとHTTP</strong>：URLを入力すると部分に分けて表示します。パスとメソッドを選んで送ると、リクエストとレスポンスの中身と、ステータスコードの意味を確かめられます。</li>
     </ul>
     <p>このページの www.example.com や 203.0.113.10 は、説明や例示のために予約されている名前とアドレスです。実際の通信は行っていません。</p>
@@ -357,24 +357,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/server/">負荷分散と冗長化</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -387,12 +387,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -433,38 +433,38 @@ function buildSteps(){
   const S=[];
   S.push({ph:'url',from:'pc',title:'URLを読み取る',desc:`ブラウザは、入力されたURLを「どの方法で（${scheme}）」「どのコンピュータに（${HOST}）」「どのファイルを（/news/）」に分けます。でも、ネットワークで相手に届けるには、名前ではなく<b>IPアドレス</b>が必要です。`,
     wire:`${scheme}://${HOST}/news/\n<span class="c">└ スキーム：${scheme}　ホスト名：${HOST}　パス：/news/</span>`});
-  S.push({ph:'dns',from:'pc',to:'res',title:'DNSサーバにたずねる',desc:`ブラウザ（OS）は、${HOST} のIPアドレスを、決められたDNSサーバ（フルサービスリゾルバ）にたずねます。DNSの問い合わせは、ふつう UDP の 53番ポートで送られます。`,
+  S.push({ph:'dns',from:'pc',to:'res',title:'DNSサーバに尋ねる',desc:`ブラウザ（OS）は、${HOST} のIPアドレスを、決められたDNSサーバ（フルサービスリゾルバ）に尋ねます。DNSの問い合わせは、普通 UDP の 53番ポートで送られます。`,
     wire:`問い合わせ：${HOST} の A レコード（IPv4アドレス）は？`});
   if(cache){
-    S.push({ph:'dns',from:'res',to:'pc',back:1,title:'キャッシュから答える',desc:`このDNSサーバは、少し前に同じ名前を調べていて、答えを<b>キャッシュ</b>（一時的な記憶）に残していました。だから、ほかのDNSサーバにたずねずに、すぐに答えられます。`,
+    S.push({ph:'dns',from:'res',to:'pc',back:1,title:'キャッシュから答える',desc:`このDNSサーバは、少し前に同じ名前を調べていて、答えを<b>キャッシュ</b>（一時的な記憶）に残していました。だから、他のDNSサーバにたずねずに、すぐに答えられます。`,
       wire:`回答：${HOST}.  A  ${IP}\n<span class="c">（キャッシュから。有効期限 TTL の残り時間だけ使える）</span>`});
   } else {
-    S.push({ph:'dns',from:'res',to:'root',title:'ルートサーバにたずねる',desc:`リゾルバは答えを知らないので、DNSの階層のいちばん上にある<b>ルートサーバ</b>にたずねます。`,wire:`問い合わせ：${HOST} の A レコードは？`});
+    S.push({ph:'dns',from:'res',to:'root',title:'ルートサーバに尋ねる',desc:`リゾルバは答えを知らないので、DNSの階層の一番上にある<b>ルートサーバ</b>に尋ねます。`,wire:`問い合わせ：${HOST} の A レコードは？`});
     S.push({ph:'dns',from:'root',to:'res',back:1,title:'「com のサーバに聞いて」',desc:'ルートサーバは答えそのものは知りませんが、「com」を担当するDNSサーバの場所を教えます。',wire:`回答：答えは知らない。com を担当するDNSサーバはこちら\n<span class="c">com.  NS  （com を担当するサーバの名前とIPアドレス）</span>`});
-    S.push({ph:'dns',from:'res',to:'tld',title:'com のDNSサーバにたずねる',desc:'次に、教えてもらった com のDNSサーバにたずねます。',wire:`問い合わせ：${HOST} の A レコードは？`});
+    S.push({ph:'dns',from:'res',to:'tld',title:'com のDNSサーバに尋ねる',desc:'次に、教えてもらった com のDNSサーバに尋ねます。',wire:`問い合わせ：${HOST} の A レコードは？`});
     S.push({ph:'dns',from:'tld',to:'res',back:1,title:'「example.com のサーバに聞いて」',desc:'com のDNSサーバは、example.com を管理しているDNSサーバの場所を教えます。',wire:`回答：答えは知らない。example.com を担当するDNSサーバはこちら\n<span class="c">example.com.  NS  （担当サーバの名前とIPアドレス）</span>`});
-    S.push({ph:'dns',from:'res',to:'auth',title:'example.com のDNSサーバにたずねる',desc:'最後に、example.com の情報を管理している<b>権威DNSサーバ</b>にたずねます。',wire:`問い合わせ：${HOST} の A レコードは？`});
+    S.push({ph:'dns',from:'res',to:'auth',title:'example.com のDNSサーバに尋ねる',desc:'最後に、example.com の情報を管理している<b>権威DNSサーバ</b>に尋ねます。',wire:`問い合わせ：${HOST} の A レコードは？`});
     S.push({ph:'dns',from:'auth',to:'res',back:1,title:'IPアドレスが分かる',desc:'権威DNSサーバは、自分が管理する名前の答えを持っています。答えには、キャッシュしてよい時間（TTL）も付いています。',wire:`回答：${HOST}.  3600  IN  A  ${IP}\n<span class="c">（3600秒＝1時間はキャッシュしてよい）</span>`});
-    S.push({ph:'dns',from:'res',to:'pc',back:1,title:'ブラウザに答えを返す',desc:'リゾルバは答えをキャッシュに残してから、ブラウザに返します。次に同じ名前をたずねられたら、すぐに答えられます。',wire:`回答：${HOST}  A  ${IP}`});
+    S.push({ph:'dns',from:'res',to:'pc',back:1,title:'ブラウザに答えを返す',desc:'リゾルバは答えをキャッシュに残してから、ブラウザに返します。次に同じ名前を尋ねられたら、すぐに答えられます。',wire:`回答：${HOST}  A  ${IP}`});
   }
-  S.push({ph:'tcp',from:'pc',to:'web',title:'接続を申し込む（SYN）',desc:`IPアドレスが分かったので、Webサーバ（${IP}）の ${port}番ポートに、TCPの接続を申し込みます。TCPは、届いたかどうかを確認しながら、データを順番どおりに確実に届けるためのプロトコルです。`,wire:`TCP  SYN\n送信先 ${IP}:${port}　送信元 192.168.1.20:52814`});
+  S.push({ph:'tcp',from:'pc',to:'web',title:'接続を申し込む（SYN）',desc:`IPアドレスが分かったので、Webサーバ（${IP}）の ${port}番ポートに、TCPの接続を申し込みます。TCPは、届いたかどうかを確認しながら、データを順番通りに確実に届けるためのプロトコルです。`,wire:`TCP  SYN\n送信先 ${IP}:${port}　送信元 192.168.1.20:52814`});
   S.push({ph:'tcp',from:'web',to:'pc',back:1,title:'受け付けの返事（SYN＋ACK）',desc:'Webサーバは「受け付けました（ACK）。こちらからも接続します（SYN）」と返します。',wire:`TCP  SYN, ACK`});
   S.push({ph:'tcp',from:'pc',to:'web',title:'確認（ACK）して接続完了',desc:'ブラウザが「確認しました（ACK）」と返して、接続ができあがります。この3回のやり取りを<b>3ウェイハンドシェイク</b>といいます。',wire:`TCP  ACK`});
   if(!http){
     S.push({ph:'tls',from:'pc',to:'web',title:'暗号化の準備（TLS）を始める',desc:'https では、やり取りを暗号化するために TLS という手順に入ります。ブラウザは、使える暗号の方式と、鍵を作るための材料を送ります。',wire:`TLS  ClientHello\n<span class="c">使える暗号の方式の一覧、鍵の材料</span>`});
     S.push({ph:'tls',from:'web',to:'pc',back:1,title:'証明書と鍵の材料を返す',desc:`サーバは、選んだ暗号の方式、鍵の材料、そして<b>サーバ証明書</b>を返します。ブラウザは証明書を調べて、相手が本当に ${HOST} なのかを確かめます。`,wire:`TLS  ServerHello, Certificate, Finished\n<span class="c">証明書：${HOST}（認証局の電子署名つき）</span>`});
-    S.push({ph:'tls',from:'pc',to:'web',title:'暗号化の準備ができた',desc:'両方が同じ鍵を持てたので、ここから先のやり取りはすべて暗号化されます。途中で盗み見られても、内容は読めません。',wire:`TLS  Finished\n<span class="c">ここから先は暗号化される</span>`});
+    S.push({ph:'tls',from:'pc',to:'web',title:'暗号化の準備ができた',desc:'両方が同じ鍵を持てたので、ここから先のやり取りは全て暗号化されます。途中で盗み見られても、内容は読めません。',wire:`TLS  Finished\n<span class="c">ここから先は暗号化される</span>`});
   }
   const enc=http?'':'\n<span class="c">（実際には暗号化されて送られる）</span>';
   S.push({ph:'http',from:'pc',to:'web',title:'HTTPでページを要求する',desc:'いよいよ、ページを送ってほしいと頼みます。この頼みを<b>HTTPリクエスト</b>といいます。',web:1,
     wire:`GET /news/ HTTP/1.1\nHost: ${HOST}\nUser-Agent: Mozilla/5.0 (…)\nAccept: text/html${enc}`});
   S.push({ph:'http',from:'web',to:'pc',back:1,title:'HTMLが返ってくる',desc:'サーバは、結果を表す<b>ステータスコード</b>（200 は成功）と、ページの中身であるHTMLを返します。これを<b>HTTPレスポンス</b>といいます。',web:1,
     wire:`HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 5120\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;&lt;link rel="stylesheet" href="/style.css"&gt;&lt;/head&gt;\n&lt;body&gt;&lt;h1&gt;お知らせ&lt;/h1&gt;&lt;img src="/img/top.jpg"&gt; …${enc}`});
-  S.push({ph:'http',from:'pc',to:'web',title:'デザイン（CSS）も要求する',desc:'ブラウザはHTMLを読みながら、見た目を決めるファイル（CSS）や画像が必要だと気づき、それらも1つずつ要求します。',web:1,wire:`GET /style.css HTTP/1.1\nHost: ${HOST}`});
+  S.push({ph:'http',from:'pc',to:'web',title:'デザイン（CSS）も要求する',desc:'ブラウザはHTMLを読みながら、見た目を決めるファイル（CSS）や画像が必要だと気付き、それらも1つずつ要求します。',web:1,wire:`GET /style.css HTTP/1.1\nHost: ${HOST}`});
   S.push({ph:'http',from:'web',to:'pc',back:1,title:'CSSが返ってくる',desc:'',web:1,wire:`HTTP/1.1 200 OK\nContent-Type: text/css\n\nh1 { color: #2F5496; } …`});
   S.push({ph:'http',from:'pc',to:'web',title:'画像も要求する',desc:'',web:1,wire:`GET /img/top.jpg HTTP/1.1\nHost: ${HOST}`});
   S.push({ph:'http',from:'web',to:'pc',back:1,title:'画像が返ってくる',desc:'',web:1,wire:`HTTP/1.1 200 OK\nContent-Type: image/jpeg\nContent-Length: 84213\n\n（画像のデータ）`});
-  S.push({ph:'view',from:'pc',title:'ページを表示する',desc:'HTML・CSS・画像がそろったので、ブラウザは文字の大きさや配置を計算して、画面に描きます。ここまでが、ふつうは1秒もかからないうちに行われています。',
+  S.push({ph:'view',from:'pc',title:'ページを表示する',desc:'HTML・CSS・画像がそろったので、ブラウザは文字の大きさや配置を計算して、画面に描きます。ここまでが、普通は1秒もかからないうちに行われています。',
     wire:`<span class="c">表示：お知らせ（www.example.com/news/）</span>`});
   // 補足の説明
   S.forEach(s=>{ if(!s.desc && s.ph==='http') s.desc= s.back? 'ファイルごとに、リクエストとレスポンスが1組ずつ行われます。' : '1つのページを表示するのに、たくさんのファイルを順に要求しています。'; });
@@ -600,9 +600,9 @@ $('dAsk').addEventListener('click',()=>{
   $('dOut').innerHTML=log.join('\n');
   $('dQ').textContent=asked.length+' 回';
   const m=$('dMsg');
-  if(asked.length===0){ m.className='msg ok'; m.innerHTML=`<div class="t">キャッシュから答えました（ほかのサーバへの問い合わせ 0 回）</div>少し前に同じ問い合わせをしていたので、DNSサーバが覚えていた答えをすぐに返しました。キャッシュの残り時間（TTL）が切れるまでは、この答えが使われます。`; }
-  else if(r.ok){ m.className='msg'; m.innerHTML=`<div class="t">答え：${esc(r.val)}（問い合わせ ${asked.length} 回）</div>番号の順に、上の階層から問い合わせました。上の階層のサーバは、答えそのものではなく「次にだれに聞けばよいか」を教えます。`+(asked[0]!=='.'?' 今回は、担当サーバの場所をキャッシュで覚えていたので、ルートサーバに聞かずに済みました。':''); }
-  else { m.className='msg ng'; m.innerHTML=`<div class="t">${r.nx?'その名前はありませんでした':'その種類の情報はありませんでした'}</div>`+(r.nx?'権威DNSサーバが「その名前は存在しない」と答えました。URLの打ちまちがいでは、このような答えが返ります。':'名前はありますが、たずねた種類のレコードは登録されていません。'); }
+  if(asked.length===0){ m.className='msg ok'; m.innerHTML=`<div class="t">キャッシュから答えました（他のサーバへの問い合わせ 0 回）</div>少し前に同じ問い合わせをしていたので、DNSサーバが覚えていた答えをすぐに返しました。キャッシュの残り時間（TTL）が切れるまでは、この答えが使われます。`; }
+  else if(r.ok){ m.className='msg'; m.innerHTML=`<div class="t">答え：${esc(r.val)}（問い合わせ ${asked.length} 回）</div>番号の順に、上の階層から問い合わせました。上の階層のサーバは、答えそのものではなく「次に誰に聞けばよいか」を教えます。`+(asked[0]!=='.'?' 今回は、担当サーバの場所をキャッシュで覚えていたので、ルートサーバに聞かずに済みました。':''); }
+  else { m.className='msg ng'; m.innerHTML=`<div class="t">${r.nx?'その名前はありませんでした':'その種類の情報はありませんでした'}</div>`+(r.nx?'権威DNSサーバが「その名前は存在しない」と答えました。URLの打ち間違いでは、このような答えが返ります。':'名前はありますが、尋ねた種類のレコードは登録されていません。'); }
 });
 $('dClear').addEventListener('click',()=>{ dcache={}; drawCache(); drawTree([],new Set()); $('dOut').textContent=''; $('dQ').textContent='–'; });
 
@@ -628,7 +628,7 @@ $('uIn').addEventListener('input',drawUrl);
 const PAGES={
   '/news/':{GET:[200,'OK',['Content-Type: text/html; charset=utf-8'],'&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt; … &lt;h1&gt;お知らせ&lt;/h1&gt; …'], POST:[405,'Method Not Allowed',['Allow: GET'],'']},
   '/old/':{GET:[301,'Moved Permanently',['Location: https://www.example.com/news/'],''], POST:[301,'Moved Permanently',['Location: https://www.example.com/news/'],'']},
-  '/nothing/':{GET:[404,'Not Found',['Content-Type: text/html; charset=utf-8'],'&lt;h1&gt;ページが見つかりません&lt;/h1&gt;'], POST:[404,'Not Found',[],'']},
+  '/nothing/':{GET:[404,'Not Found',['Content-Type: text/html; charset=utf-8'],'&lt;h1&gt;ページが見付かりません&lt;/h1&gt;'], POST:[404,'Not Found',[],'']},
   '/members/':{GET:[403,'Forbidden',['Content-Type: text/html; charset=utf-8'],'&lt;h1&gt;アクセスが許可されていません&lt;/h1&gt;'], POST:[403,'Forbidden',[],'']},
   '/broken/':{GET:[500,'Internal Server Error',['Content-Type: text/html; charset=utf-8'],'&lt;h1&gt;サーバでエラーが起きました&lt;/h1&gt;'], POST:[500,'Internal Server Error',[],'']},
   '/form/':{GET:[200,'OK',['Content-Type: text/html; charset=utf-8'],'&lt;form method="post" action="/form/"&gt;\n  &lt;input name="name"&gt; &lt;textarea name="message"&gt;&lt;/textarea&gt; …'], POST:[200,'OK',['Content-Type: text/html; charset=utf-8'],'&lt;p&gt;送信を受け付けました&lt;/p&gt;']},
@@ -637,7 +637,7 @@ const EXPLAIN={
   200:'<b>200 OK</b>：うまくいきました。頼んだもの（ページ）が本文に入っています。',
   301:'<b>301 Moved Permanently</b>：ページが別の場所へ引っ越しました。Location に書かれた新しいURLへ、ブラウザが自動でもう一度リクエストを送ります。',
   403:'<b>403 Forbidden</b>：ページはありますが、見ることが許可されていません。',
-  404:'<b>404 Not Found</b>：そのパスのページが見つかりません。URLのまちがいや、ページが削除されたときに返ります。',
+  404:'<b>404 Not Found</b>：そのパスのページが見付かりません。URLの間違いや、ページが削除されたときに返ります。',
   405:'<b>405 Method Not Allowed</b>：このページは POST（データを送る）を受け付けていません。Allow に使える方法が書かれています。',
   500:'<b>500 Internal Server Error</b>：サーバの中で問題が起きて、処理できませんでした。ブラウザ側では直せないエラーです。',
 };
@@ -650,7 +650,7 @@ function sendHttp(){
   document.querySelectorAll('#hCls .sc').forEach(x=>x.classList.toggle('on',x.dataset.c===String(code)[0]));
   const ok=code<400;
   const mm=$('hMsg'); mm.className='msg'+(code>=400?' ng':(code===200?' ok':''));
-  mm.innerHTML=`<div class="t">ステータスコード ${code}</div>${EXPLAIN[code]}`+(m==='POST'&&code===200?' POST では、フォームに入力した内容がリクエストの本文（空行の下）に入って送られます。':'')+(m==='GET'&&path==='/form/'?' 送信ボタンを押すと、POST で入力内容が送られます。「POST」に切りかえて送ってみましょう。':'');
+  mm.innerHTML=`<div class="t">ステータスコード ${code}</div>${EXPLAIN[code]}`+(m==='POST'&&code===200?' POST では、フォームに入力した内容がリクエストの本文（空行の下）に入って送られます。':'')+(m==='GET'&&path==='/form/'?' 送信ボタンを押すと、POST で入力内容が送られます。「POST」に切り替えて送ってみましょう。':'');
 }
 $('hSend').addEventListener('click',sendHttp);
 ['hMethod','hPath'].forEach(id=>$(id).addEventListener('change',sendHttp));

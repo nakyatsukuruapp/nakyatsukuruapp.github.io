@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebAPIを体験しよう（郵便番号検索・天気予報・JSON）｜joholab（情報ラボ）</title>
+<meta name="description" content="郵便番号から住所を調べるAPIと、気象庁の天気予報データに実際にリクエストを送り、返ってきたJSONを読んで必要な情報を取り出す体験教材。スマホでも動きます。">
+<link rel="canonical" href="https://joholab.net/webapi/">
+<meta property="og:title" content="WebAPIを体験しよう｜joholab（情報ラボ）">
+<meta property="og:description" content="郵便番号検索と気象庁の天気予報に実際にリクエストを送り、返ってきたJSONを読む無料教材。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/webapi/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+    --bg:var(--paper); --sub:var(--muted); --card:var(--panel); --pri:var(--navy); --acc:#8A6412;
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  h2{font-size:18px; color:var(--ink); margin:26px 0 8px;}
+  h3{font-size:16px; color:var(--ink); margin:20px 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article .src{font-size:13px; color:var(--muted); line-height:1.8;}
+  .src li{margin-bottom:2px; overflow-wrap:anywhere;}
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px;}
+  *{box-sizing:border-box;min-width:0}
+  a{color:var(--pri)}
+  pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  input,select,textarea,button{font:inherit;font-size:16px}
+  input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:120px;resize:vertical;line-height:1.5}
+  textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:260px;tab-size:2}
+  button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+  button.ghost{background:transparent;color:var(--pri)}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{background:transparent;color:var(--pri)}
+  .seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+  .note{font-size:14px;color:var(--sub)}
+  .msg{font-weight:700;min-height:1.6em}.msg.ng{color:var(--ng)}.msg.ok{color:var(--ok)}
+  .out{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;max-height:420px;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  .qa{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0}
+  .qa summary{cursor:pointer;font-weight:700}
+  @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .req{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}
+  .flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .flow b{display:block;color:var(--acc);font-size:14px}
+  .res{background:var(--bg);border:2px solid var(--pri);border-radius:12px;padding:12px;font-size:17px}
+  .res small{color:var(--sub)}
+  .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+  .wx>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .pops{display:flex;gap:4px;align-items:flex-end;height:70px;margin-top:6px}
+  .pops span{flex:1;background:var(--pri);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+  .pops span i{position:absolute;top:-18px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--ink)}
+  .sitefoot a{color:var(--muted);}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ WebAPIを体験しよう</p>
+    <h1>WebAPIを体験しよう</h1>
+    <p class="lead">WebAPI（ウェブエーピーアイ）は、プログラムからほかのサービスの機能やデータを使うための窓口です。決まった形のURLに<b>リクエスト</b>を送ると、データが<b>レスポンス</b>として返ってきます。ここでは郵便番号検索と気象庁の天気予報に、本物のリクエストを送ってみます。</p>
+  </header>
+
+<div class="flow">
+  <div><b>1 リクエスト</b>URLに「何がほしいか」を書いて送る</div>
+  <div><b>2 サーバーが処理</b>データベースなどから答えを探す</div>
+  <div><b>3 レスポンス</b>JSON形式のデータが返ってくる</div>
+  <div><b>4 取り出して表示</b>必要な項目だけ選んで画面に出す</div>
+</div>
+
+<h2>その1　郵便番号から住所を調べる</h2>
+<section class="tool">
+  <label for="zip">郵便番号（7けた、ハイフンなしでもOK）</label>
+  <div class="row"><input type="text" id="zip" inputmode="numeric" value="100-0001" style="max-width:220px"><button type="button" id="zip-go">リクエストを送る</button></div>
+  <p class="note">送るURL：</p>
+  <div class="req" id="zip-url"></div>
+  <p class="msg" id="zip-msg" aria-live="polite"></p>
+  <div class="grid2">
+    <div><label>取り出した結果</label><div class="res" id="zip-res">まだリクエストしていません</div>
+      <p class="note">住所は JSON の <code>results[0].address1</code>（都道府県）・<code>address2</code>（市区町村）・<code>address3</code>（町域）から取り出しています。</p></div>
+    <div><label>返ってきたJSON（レスポンスそのまま）</label><div class="out" id="zip-json">-</div></div>
+  </div>
+</section>
+
+<h2>その2　気象庁の天気予報データを読む</h2>
+<section class="tool">
+  <label for="office">地域</label>
+  <div class="row"><select id="office" style="max-width:320px"></select><button type="button" id="wx-go">リクエストを送る</button></div>
+  <p class="note">送るURL：</p>
+  <div class="req" id="wx-url"></div>
+  <p class="msg" id="wx-msg" aria-live="polite"></p>
+  <label>取り出した結果</label>
+  <div class="res" id="wx-res">まだリクエストしていません</div>
+  <p class="note">出典：気象庁ホームページ（https://www.jma.go.jp/bosai/forecast/）のデータを加工して作成</p>
+  <details><summary>返ってきたJSONを見る（長いです）</summary><div class="out" id="wx-json">-</div></details>
+  <p class="note">天気は <code>[0].timeSeries[0].areas[n].weathers</code>、降水確率は <code>[0].timeSeries[1].areas[n].pops</code> から取り出しています。地域の番号（130000＝東京都 など）を変えると、別の地域のデータが返ってきます。</p>
+</section>
+
+  <section class="article">
+<h2>JSONの読み方</h2>
+<p>返ってきたデータは <b>JSON</b>（ジェイソン）という形式で書かれています。<code>{ }</code> は「名前と値の組」のまとまり（オブジェクト）、<code>[ ]</code> は値を順番に並べたもの（配列）です。配列の番号は0から数えます。</p>
+<pre class="out">{
+  "status": 200,            ← 成功を表す番号
+  "results": [              ← 結果の配列
+    {
+      "address1": "東京都",  ← results[0].address1
+      "address2": "千代田区",
+      "address3": "千代田"
+    }
+  ]
+}</pre>
+<p>プログラムでは、この「場所」を指定して必要な値だけを取り出します。HTTPのステータスコード（200は成功、404は見つからない など）も、通信がうまくいったかを判断する手がかりになります。</p>
+
+<h2>プログラムで書くと</h2>
+<p>JavaScriptでは <code>fetch</code> という命令でリクエストを送ります。このページのボタンも、中では次のようなプログラムが動いています。</p>
+<pre class="out" id="sample"></pre>
+<div class="row"><button type="button" id="copy" class="ghost">プログラムをコピー</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+<p class="note">このプログラムは、<a href="/apps/">サンプルアプリ集</a>の「天気予報アプリ」で書きかえて動かせます。</p>
+
+<h2>Webページを見るのと何がちがう？</h2>
+<p>ブラウザでWebページを開くときも、WebAPIを使うときも、HTTPでリクエストを送りレスポンスを受け取る流れは同じです。ちがうのは、返ってくるものの使い道です。Webページでは、人が読む画面を作るための HTML が返ってきます。ここで使うWebAPIでは、プログラムがあつかいやすい JSON のデータだけが返ってきて、どう見せるかは受け取った側が決めます。同じ天気のデータから、文字の予報もグラフも地図も作れるのはこのためです。</p>
+
+<h2>利用するときの約束</h2>
+<ul>
+  <li><b>利用規約を読む</b>：提供元ごとに、使ってよい範囲や禁止されていることが決まっています。気象庁ホームページの情報は、出典を書くことが条件です。加工して使ったときは、加工したことも書きます。</li>
+  <li><b>送りすぎない</b>：短い間に何度もリクエストを送ると、相手のサーバーに負担がかかります。ボタンを連打したり、くり返しの中で送り続けたりしないようにします。</li>
+  <li><b>止まったときを考える</b>：相手の都合で、止まることも形が変わることもあります。通信に失敗したときや、データの形がちがったときの表示を用意しておきます。</li>
+  <li><b>送る情報に気をつける</b>：リクエストに書いた内容は相手に届きます。自分や友だちの住所など、個人が分かる情報を軽い気持ちで送らないようにします。</li>
+</ul>
+
+<h2>確認問題</h2>
+<details class="qa"><summary>問1　郵便番号検索で、存在しない番号（例：0000000）を送るとどうなりますか。実際に試して、JSONのどこが変わるか答えましょう。</summary><p><code>results</code> が <code>null</code> になります（該当する住所がない）。プログラムでは「結果がない場合」の処理も書いておく必要があります。</p></details>
+<details class="qa"><summary>問2　天気予報のJSONで、2番目の地域の明日の天気はどこに入っていますか。</summary><p><code>[0].timeSeries[0].areas[1].weathers[1]</code> です。配列は0から数えるので、2番目は1、明日（2つ目の時刻）も1になります。</p></details>
+<details class="qa"><summary>問3　WebAPIを使うと、自分でデータを集めなくてもアプリが作れます。使うときに気をつけることを1つあげましょう。</summary><p>提供元の利用規約を守る（出典の表示、アクセス回数の制限など）。また、サービスが止まったり仕様が変わったりすると、自分のアプリも動かなくなることがあります。</p></details>
+
+    <!-- teach:start -->
+    <h2>授業で使うときのポイント</h2>
+    <h3>ねらい</h3>
+    <p>Webの通信（リクエストとレスポンス）が、ページを見るときだけでなく、プログラムどうしのデータのやり取りにも使われていることを説明できるようにします。JSONの構造を読み取り、必要な値の場所を指定できることをめざします。</p>
+    <h3>進め方の例（50分）</h3>
+    <ul>
+      <li>導入（5分）：「天気アプリの会社は、全国の天気を自分で観測しているのだろうか」と問いかけます。</li>
+      <li>展開1（12分）：学校の郵便番号を送り、JSONの中から都道府県・市区町村・町域の場所を見つけます。</li>
+      <li>展開2（15分）：天気予報のJSONを開き、画面に出ている天気が JSON のどこにあるかをペアで探します。</li>
+      <li>展開3（10分）：「プログラムで書くと」を読み、送る・受け取る・取り出すの3つの部分に線を引きます。</li>
+      <li>まとめ（8分）：WebAPIを使って作れそうなアプリを1つ考え、必要なデータと提供元の候補を書きます。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li><strong>配列の番号のずれ。</strong>番号は0から数えます。「1番目の地域」は <code>areas[0]</code> です。</li>
+      <li><strong>ステータス200なら必ず結果があると考える。</strong>存在しない郵便番号でも通信は成功し、中身の <code>results</code> が <code>null</code> になります。通信の成功と、データがあることは別です。</li>
+      <li><strong>学校のネットワークで通信できない。</strong>フィルタリングで外部への通信が止められていることがあります。授業の前に、教室の端末で一度ボタンを押して確かめておきます。</li>
+      <li><strong>一斉に連打してしまう。</strong>クラス全員が同時に何度も送ると、相手の負担になります。1人数回までと決めておきます。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>郵便番号検索の返事が、HTMLではなくJSONだと、どんな点で便利ですか。</li>
+      <li>天気予報のデータの形が突然変わったら、このページの表示はどうなるでしょうか。</li>
+      <li>ふだん使っているアプリの中で、ほかのサービスのデータを使っていそうなものを挙げてみましょう。</li>
+    </ul>
+    <!-- teach:end -->
+
+    <!-- lessons:start -->
+    <h2>この教材を使う授業</h2>
+    <p><a href="/lessons/">情報Ⅰ 授業の進め方ガイド</a>では、この教材を次の授業で使います。ねらい・導入の問い・50分の流れ・確認問題をまとめています。</p>
+    <ul>
+      <li><a href="/lessons/#L35">35. Webページが表示されるまで</a></li>
+    </ul>
+    <!-- lessons:end -->
+
+    <h3>出典</h3>
+    <ul class="src">
+      <li>zipcloud「郵便番号検索API」（株式会社アイビス）https://zipcloud.ibsnet.co.jp/doc/api</li>
+      <li>zipcloud「郵便番号検索API利用規約」https://zipcloud.ibsnet.co.jp/rule/api</li>
+      <li>気象庁「気象庁ホームページについて」（利用規約・出典の記載）https://www.jma.go.jp/jma/kishou/info/coment.html</li>
+      <li>RFC 8259 "The JavaScript Object Notation (JSON) Data Interchange Format" https://www.rfc-editor.org/rfc/rfc8259</li>
+      <li>MDN Web Docs「フェッチ API の使用」https://developer.mozilla.org/ja/docs/Web/API/Fetch_API/Using_Fetch</li>
+      <li>どちらのAPIにも、このページを開いた人のブラウザから直接リクエストを送っています。</li>
+    </ul>
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データはすべて0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const OFFICES = [["011000","宗谷地方"],["012000","上川・留萌地方"],["013000","網走・北見・紋別地方"],["014100","釧路・根室・十勝地方"],["015000","胆振・日高地方"],["016000","石狩・空知・後志地方"],["017000","渡島・檜山地方"],["020000","青森県"],["030000","岩手県"],["040000","宮城県"],["050000","秋田県"],["060000","山形県"],["070000","福島県"],["080000","茨城県"],["090000","栃木県"],["100000","群馬県"],["110000","埼玉県"],["120000","千葉県"],["130000","東京都"],["140000","神奈川県"],["150000","新潟県"],["160000","富山県"],["170000","石川県"],["180000","福井県"],["190000","山梨県"],["200000","長野県"],["210000","岐阜県"],["220000","静岡県"],["230000","愛知県"],["240000","三重県"],["250000","滋賀県"],["260000","京都府"],["270000","大阪府"],["280000","兵庫県"],["290000","奈良県"],["300000","和歌山県"],["310000","鳥取県"],["320000","島根県"],["330000","岡山県"],["340000","広島県"],["350000","山口県"],["360000","徳島県"],["370000","香川県"],["380000","愛媛県"],["390000","高知県"],["400000","福岡県"],["410000","佐賀県"],["420000","長崎県"],["430000","熊本県"],["440000","大分県"],["450000","宮崎県"],["460100","鹿児島県"],["471000","沖縄本島地方"],["472000","大東島地方"],["473000","宮古島地方"],["474000","八重山地方"]];
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAMPLE = `const url = "https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json";
+
+fetch(url)                       // 1. リクエストを送る
+  .then(res => res.json())       // 2. レスポンスをJSONとして読む
+  .then(data => {
+    const area = data[0].timeSeries[0].areas[0];   // 3. 必要な場所を取り出す
+    console.log(area.area.name + "：" + area.weathers[0]);
+  })
+  .catch(err => console.log("通信できませんでした", err));`;
+$('sample').textContent = SAMPLE;
+
+async function call(url, msgEl){
+  msgEl.textContent = '通信中…'; msgEl.className = 'msg';
+  const t0 = performance.now();
+  try {
+    const res = await fetch(url);
+    const text = await res.text();
+    const ms = Math.round(performance.now() - t0);
+    msgEl.textContent = 'レスポンスが返ってきました（ステータス '+res.status+'、'+ms+'ミリ秒、'+text.length.toLocaleString()+'文字）';
+    msgEl.className = res.ok ? 'msg ok' : 'msg ng';
+    return JSON.parse(text);
+  } catch(e){
+    msgEl.textContent = '通信できませんでした。インターネットにつながっているか確かめてください（学校のネットワークの制限や、ページを開いている場所によっては外部と通信できないことがあります）。';
+    msgEl.className = 'msg ng';
+    return null;
+  }
+}
+
+// 郵便番号
+const zipUrl = () => 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + encodeURIComponent($('zip').value.replace(/[^0-9]/g,''));
+$('zip-url').textContent = zipUrl();
+$('zip').addEventListener('input', () => { $('zip-url').textContent = zipUrl(); });
+async function zip(){
+  const z = $('zip').value.replace(/[^0-9]/g,'');
+  if (z.length !== 7){ $('zip-msg').textContent='郵便番号は7けたの数字で入れてください。'; $('zip-msg').className='msg ng'; return; }
+  const d = await call(zipUrl(), $('zip-msg'));
+  if (!d) return;
+  $('zip-json').textContent = JSON.stringify(d, null, 2);
+  if (d.results && d.results.length){
+    $('zip-res').innerHTML = d.results.map(r => escH(r.address1+r.address2+r.address3)+'<br><small>'+escH(r.kana1+' '+r.kana2+' '+r.kana3)+'</small>').join('<hr>');
+  } else {
+    $('zip-res').textContent = '該当する住所がありません' + (d.message ? '（'+d.message+'）' : '');
+  }
+}
+$('zip-go').addEventListener('click', zip);
+$('zip').addEventListener('keydown', e => { if (e.key==='Enter') zip(); });
+
+// 天気予報
+$('office').innerHTML = OFFICES.map(([c,n]) => '<option value="'+c+'">'+escH(n)+'（'+c+'）</option>').join('');
+$('office').value = '130000';
+const wxUrl = () => 'https://www.jma.go.jp/bosai/forecast/data/forecast/' + $('office').value + '.json';
+$('wx-url').textContent = wxUrl();
+$('office').addEventListener('change', () => { $('wx-url').textContent = wxUrl(); });
+const day = s => { const d = new Date(s); return (d.getMonth()+1)+'/'+d.getDate(); };
+const hour = s => new Date(s).getHours()+'時';
+$('wx-go').addEventListener('click', async () => {
+  const d = await call(wxUrl(), $('wx-msg'));
+  if (!d) return;
+  $('wx-json').textContent = JSON.stringify(d, null, 2);
+  try {
+    const f = d[0], ts0 = f.timeSeries[0], ts1 = f.timeSeries[1];
+    const head = '<small>'+escH(f.publishingOffice)+' '+escH(f.reportDatetime.replace('T',' ').slice(0,16))+' 発表</small>';
+    const cards = ts0.areas.map((a, i) => {
+      const w = (a.weathers || []).map((x, k) => '<li>'+day(ts0.timeDefines[k])+'：'+escH(x.replace(/　/g,' '))+'</li>').join('');
+      const p = ts1 && ts1.areas[i] ? ts1.areas[i].pops.map((v, k) => '<span style="height:'+(+v||0)+'%"><i>'+escH(v)+'</i></span>').join('') : '';
+      const pl = ts1 ? ts1.timeDefines.map(t => hour(t)).join('・') : '';
+      return '<div><b>'+escH(a.area.name)+'</b><ul style="margin:4px 0;padding-left:1.2em">'+w+'</ul>'+(p ? '<small>降水確率（%）'+escH(pl)+'</small><div class="pops">'+p+'</div>' : '')+'</div>';
+    }).join('');
+    $('wx-res').innerHTML = head + '<div class="wx">'+cards+'</div>';
+  } catch(e){
+    $('wx-res').textContent = 'データの形が想定とちがったため、取り出せませんでした。下のJSONを見てみましょう。';
+  }
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(SAMPLE); $('copy-msg').textContent='コピーしました'; $('copy-msg').className='msg ok'; }
+  catch(e){ $('copy-msg').textContent='コピーできませんでした。プログラムを長押しして選んでください'; $('copy-msg').className='msg'; }
+});
+}
+</script>
+</body>
+</html>

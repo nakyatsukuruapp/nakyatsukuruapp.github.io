@@ -45,6 +45,11 @@ GitHub Pages で公開。`main` に push すると自動デプロイされる（
 ├── hash/index.html     ハッシュと電子署名（ハッシュ値を作る／改ざんを見つける／電子署名／パスワードの保存と二要素認証）
 ├── sheet/index.html    表計算のしくみ（表計算ソフトを動かす／相対参照と絶対参照／並べ替えと抽出／関数クイズ）
 ├── textmining/index.html テキストマイニング（ことばを数える／いっしょに出ることば／データを整える／オープンデータ）
+├── lan/index.html      LAN環境構築シミュレーター（本体は lan/simulator.html を iframe で表示）
+├── qr/index.html       QRコードとバーコード（QRコード／JANコード／CODE128。qrcode-generator を同梱）
+├── charref/index.html  文字参照を変換しよう（変換／表示の比較／1文字ずつ調べる）
+├── webapi/index.html   WebAPIを体験しよう（郵便番号検索 zipcloud／気象庁の天気予報。外部と通信する）
+├── apps/index.html     サンプルアプリ集（12本。データは同ファイル内の APPS 配列。天気予報アプリは気象庁と通信する）
 └── sensor/index.html   計測と制御（センサーの値を読む／条件で制御する／プログラムで制御する／身の回りの計測と制御）
 ```
 

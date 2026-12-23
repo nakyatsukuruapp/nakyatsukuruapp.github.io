@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文字参照を変換しよう（HTMLの特殊文字・エスケープ）｜joholab（情報ラボ）</title>
+<meta name="description" content="HTMLで「<」や「&」をそのまま書くとどうなるか、文字参照（&lt; &#12354; など）に変換するとどう表示されるかを体験する教材。文字コード（Unicode・UTF-8）も1文字ずつ調べられます。">
+<link rel="canonical" href="https://joholab.net/charref/">
+<meta property="og:title" content="文字参照を変換しよう｜joholab（情報ラボ）">
+<meta property="og:description" content="「&lt;」や「&amp;」を文字参照に変換し、ブラウザでの表示のちがいを確かめる無料教材。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/charref/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+    --bg:var(--paper); --sub:var(--muted); --card:var(--panel); --pri:var(--navy); --acc:#8A6412;
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  h2{font-size:18px; color:var(--ink); margin:26px 0 8px;}
+  h3{font-size:16px; color:var(--ink); margin:20px 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article .src{font-size:13px; color:var(--muted); line-height:1.8;}
+  .src li{margin-bottom:2px; overflow-wrap:anywhere;}
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 18px;}
+  *{box-sizing:border-box;min-width:0}
+  a{color:var(--pri)}
+  pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  input,select,textarea,button{font:inherit;font-size:16px}
+  input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:120px;resize:vertical;line-height:1.5}
+  textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:260px;tab-size:2}
+  button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+  button.ghost{background:transparent;color:var(--pri)}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{background:transparent;color:var(--pri)}
+  .seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+  .note{font-size:14px;color:var(--sub)}
+  .msg{font-weight:700;min-height:1.6em}.msg.ng{color:var(--ng)}.msg.ok{color:var(--ok)}
+  .out{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;max-height:420px;overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  .qa{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0}
+  .qa summary{cursor:pointer;font-weight:700}
+  @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .prev{width:100%;height:120px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+  .chars div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+  .chars b{display:block;font-size:30px;line-height:1.3}
+  .chars small{display:block;font-size:12px;color:var(--sub);font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+  .sitefoot a{color:var(--muted);}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ 文字参照を変換しよう</p>
+    <h1>文字参照を変換しよう</h1>
+    <p class="lead">HTMLでは「&lt;」「&amp;」などの記号に特別な意味があります。これらを画面にそのまま表示したいときは<b>文字参照</b>（例：<code>&amp;lt;</code>）に書きかえます。下のツールで、文字と文字参照を行ったり来たり変換してみましょう。</p>
+  </header>
+
+<section class="tool">
+  <div class="grid2">
+    <div>
+      <label for="src">もとの文字</label>
+      <textarea id="src"><b>情報</b> & "joholab" は 1 < 2 です 😀</textarea>
+      <label for="mode">変換のしかた</label>
+      <select id="mode">
+        <option value="min">HTMLの特殊文字だけ（& < > " '）</option>
+        <option value="dec">全部の文字を数値文字参照（10進数）</option>
+        <option value="hex">全部の文字を数値文字参照（16進数）</option>
+        <option value="nonascii">ASCII以外の文字を数値文字参照（10進数）</option>
+      </select>
+      <div class="row">
+        <button type="button" id="enc">文字参照に変換 ↓</button>
+        <button type="button" id="dec" class="ghost">もとの文字にもどす ↑</button>
+      </div>
+      <label for="ref">文字参照</label>
+      <textarea id="ref"></textarea>
+      <div class="row">
+        <button type="button" id="copy" class="ghost">文字参照をコピー</button>
+        <span class="msg" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+    <div>
+      <label>ブラウザでの表示：もとの文字をそのままHTMLに書いた場合</label>
+      <iframe class="prev" id="pv-raw" sandbox title="もとの文字をそのまま書いた表示"></iframe>
+      <label>ブラウザでの表示：文字参照に変換してから書いた場合</label>
+      <iframe class="prev" id="pv-ref" sandbox title="文字参照に変換した表示"></iframe>
+      <p class="note">上はタグとして解釈されて太字になったり、文字が消えたりします。下は書いたとおりの文字が表示されます。（表示枠の中ではプログラムは動かないようにしています）</p>
+    </div>
+  </div>
+  <h3>1文字ずつ調べる（文字コード）</h3>
+  <div class="chars" id="chars"></div>
+</section>
+
+  <section class="article">
+<h2>文字参照とは</h2>
+<p>HTMLでは、<code>&lt;</code> と <code>&gt;</code> はタグの始まりと終わり、<code>&amp;</code> は文字参照の始まりを表す記号です。そのため、これらの記号を「ただの文字」として表示したいときは、決められた書き方に置きかえます。これを<b>エスケープ</b>と言います。</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>表示したい文字</th><th>名前による文字参照</th><th>数値文字参照（10進）</th><th>数値文字参照（16進）</th></tr></thead>
+  <tbody id="tbl"></tbody>
+</table></div>
+<p><b>数値文字参照</b>は、文字の番号（Unicodeのコードポイント）で文字を指定する方法です。たとえば「あ」の番号は 12354（16進数で 3042）なので、<code>&amp;#12354;</code> または <code>&amp;#x3042;</code> と書くと「あ」が表示されます。キーボードで入力しにくい記号や絵文字も、番号がわかれば書けます。</p>
+
+<h2>なぜエスケープが大切なのか</h2>
+<p>掲示板やお問い合わせフォームのように、利用者が入力した文字をそのままWebページに表示するしくみでは、エスケープを忘れると大きな問題になります。悪意のある人がタグやプログラム（スクリプト）を入力すると、それがページの一部として動いてしまうからです。この攻撃を<b>クロスサイトスクリプティング（XSS）</b>と言います。</p>
+<p>入力された文字を、ページの本文に出す直前に文字参照へ変換すれば、タグもプログラムも「ただの文字」として表示されます。上のツールの2つの表示のちがいが、この対策の効果です。ただし、リンク先のURLやプログラムの中に入力を入れる場合は、文字参照だけでは防げず、別の対策も必要になります。</p>
+
+<h2>文字コードとのつながり</h2>
+<p>コンピュータの中では、文字はすべて番号（数値）で扱われています。「1文字ずつ調べる」の欄には、各文字の <b>Unicode のコードポイント</b>（U+の後ろが16進数の番号）と、<b>UTF-8</b> で保存したときのバイト列を表示しています。半角英数字は1バイト、ひらがな・漢字は3バイト、絵文字は4バイトになることを確かめてみましょう。</p>
+
+<h2>文字参照がいらない場面もある</h2>
+<p>「あ」や「情」のような日本語の文字は、文字参照にしなくてもそのまま書けます。今のWebページは UTF-8 という文字コードで保存するのがふつうで、UTF-8 は世界中の文字を表せるからです。文字参照に変えるとファイルが長くなり、人にも読みにくくなります。必要になるのは、<code>&lt;</code> や <code>&amp;</code> のように HTML の書き方とぶつかる記号と、キーボードで入力しにくい文字が中心です。</p>
+<p>変換を2回くり返すと、<code>&amp;lt;</code> がさらに <code>&amp;amp;lt;</code> になり、画面に「&amp;lt;」という文字がそのまま出てしまいます。これを二重エスケープといい、Webサイトで記号が化けて見える原因の1つです。「文字参照」の結果をコピーして「もとの文字」の欄に貼り、もう一度変換すると再現できます。</p>
+
+<h2>確認問題</h2>
+<details class="qa"><summary>問1　HTMLで「A&lt;B」と表示させたいとき、どう書けばよいですか。</summary><p><code>A&amp;lt;B</code> と書きます。「&lt;」をそのまま書くと、ブラウザがタグの始まりだと解釈しようとします。</p></details>
+<details class="qa"><summary>問2　「&amp;#x41;」はどの文字を表しますか。</summary><p>16進数の41は10進数の65で、Unicode（ASCII）の65番は大文字の「A」です。</p></details>
+<details class="qa"><summary>問3　入力フォームの文字をそのまま表示するWebページで、エスケープをしないと何が起こるおそれがありますか。</summary><p>入力されたタグやスクリプトがページの一部として動き、表示を書きかえられたり、閲覧者の情報をぬすまれたりするおそれがあります（クロスサイトスクリプティング）。</p></details>
+
+    <!-- teach:start -->
+    <h2>授業で使うときのポイント</h2>
+    <h3>ねらい</h3>
+    <p>HTMLでは一部の記号が特別な意味をもつことと、それを文字として表示するには書きかえ（エスケープ）が必要なことを説明できるようにします。さらに、入力をそのまま表示することの危険に気づき、文字コードの学習とも結びつけます。</p>
+    <h3>進め方の例（50分）</h3>
+    <ul>
+      <li>導入（5分）：「HTMLの説明ページは、タグそのものをどうやって画面に出しているのだろう」と問いかけます。</li>
+      <li>展開1（15分）：もとの文字に <code>&lt;b&gt;</code> や <code>&lt;h1&gt;</code> を入れ、2つの表示枠のちがいを観察して、理由をペアで説明します。</li>
+      <li>展開2（10分）：変換のしかたを10進数と16進数に切りかえ、同じ文字が2通りの番号で書けることを確かめます。</li>
+      <li>展開3（12分）：「1文字ずつ調べる」で、英字・ひらがな・絵文字の UTF-8 のバイト数を比べます。</li>
+      <li>まとめ（8分）：掲示板でエスケープを忘れると何が起こるかを、自分の言葉で書きます。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li><strong>文字参照と文字コードの混同。</strong>文字コードは文字に番号を付ける約束、文字参照はその番号や名前を使って HTML の中に文字を書く方法です。</li>
+      <li><strong>10進数と16進数の取りちがえ。</strong><code>&amp;#65;</code> と <code>&amp;#x41;</code> は同じ「A」です。x が付くと16進数として読まれます。</li>
+      <li><strong>最後のセミコロンの書き忘れ。</strong>文字参照は <code>&amp;</code> で始まり <code>;</code> で終わります。</li>
+      <li><strong>攻撃を試そうとする。</strong>このページの表示枠はプログラムが動かない設定です。ほかの人のサイトにスクリプトを入力して試すことは、不正な行為になるおそれがあると伝えます。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>「&amp;」という記号そのものにも文字参照が必要なのは、なぜでしょうか。</li>
+      <li>ひらがなだけの文章を全部数値文字参照にすると、ファイルの大きさはどう変わりますか。</li>
+      <li>入力欄のあるWebサービスを1つ選び、入力した文字がどこに表示されるかを挙げてみましょう。</li>
+    </ul>
+    <!-- teach:end -->
+
+    <!-- lessons:start -->
+    <h2>この教材を使う授業</h2>
+    <p><a href="/lessons/">情報Ⅰ 授業の進め方ガイド</a>では、この教材を次の授業で使います。ねらい・導入の問い・50分の流れ・確認問題をまとめています。</p>
+    <ul>
+      <li><a href="/lessons/#L20">20. Webページを作る（HTMLとCSS）</a></li>
+    </ul>
+    <!-- lessons:end -->
+
+    <h3>出典</h3>
+    <ul class="src">
+      <li>WHATWG "HTML Living Standard"（Character references、Named character references）https://html.spec.whatwg.org/multipage/named-characters.html</li>
+      <li>IPA「安全なウェブサイトの作り方 1.5 クロスサイト・スクリプティング」https://www.ipa.go.jp/security/vuln/websecurity/cross-site-scripting.html</li>
+      <li>RFC 3629 "UTF-8, a transformation format of ISO 10646" https://www.rfc-editor.org/rfc/rfc3629</li>
+    </ul>
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データはすべて0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const NAMED = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const TABLE = [['&','&amp;'],['<','&lt;'],['>','&gt;'],['"','&quot;'],["'",'&apos;'],['(空白)','&nbsp;'],['©','&copy;'],['×','&times;'],['÷','&divide;'],['→','&rarr;']];
+const esc = s => s.replace(/[&<>"']/g, c => NAMED[c]);
+
+function encode(s, mode){
+  if (mode==='min') return esc(s);
+  return [...s].map(ch => {
+    const cp = ch.codePointAt(0);
+    if (mode==='nonascii') return cp < 128 ? (NAMED[ch] || ch) : '&#'+cp+';';
+    if (ch === '\n') return '\n';
+    return mode==='hex' ? '&#x'+cp.toString(16).toUpperCase()+';' : '&#'+cp+';';
+  }).join('');
+}
+function decode(s){
+  const t = document.createElement('textarea'); t.innerHTML = s; return t.value;
+}
+const frame = (el, body) => { el.srcdoc = '<meta charset="utf-8"><body style="font:18px/1.6 sans-serif;margin:10px;color:#111;background:#fff">'+body; };
+
+function utf8(ch){ return [...new TextEncoder().encode(ch)].map(b => b.toString(16).toUpperCase().padStart(2,'0')).join(' '); }
+function inspect(s){
+  const list = [...s].slice(0, 60);
+  $('chars').innerHTML = list.map(ch => {
+    const cp = ch.codePointAt(0), shown = ch===' ' ? '␣' : ch==='\n' ? '↵' : ch;
+    return '<div><b>'+esc(shown)+'</b><small>U+'+cp.toString(16).toUpperCase().padStart(4,'0')+'</small><small>10進 '+cp+'</small><small>UTF-8 '+utf8(ch)+'</small></div>';
+  }).join('') + ([...s].length > 60 ? '<div><b>…</b><small>先頭60文字まで</small></div>' : '');
+}
+function update(from){
+  const msg = $('msg'); msg.textContent='';
+  if (from==='src') $('ref').value = encode($('src').value, $('mode').value);
+  else $('src').value = decode($('ref').value);
+  const s = $('src').value;
+  frame($('pv-raw'), s.replace(/\n/g,'<br>'));
+  frame($('pv-ref'), esc(s).replace(/\n/g,'<br>'));
+  inspect(s);
+}
+$('tbl').innerHTML = TABLE.map(([c,n]) => {
+  const ch = c==='(空白)' ? ' ' : c, cp = ch.codePointAt(0);
+  return '<tr><td data-l="表示したい文字">'+esc(c)+'</td><td data-l="名前"><code>'+esc(n)+'</code></td><td data-l="10進"><code>&amp;#'+cp+';</code></td><td data-l="16進"><code>&amp;#x'+cp.toString(16).toUpperCase()+';</code></td></tr>';
+}).join('');
+$('enc').addEventListener('click', () => update('src'));
+$('dec').addEventListener('click', () => update('ref'));
+$('src').addEventListener('input', () => update('src'));
+$('mode').addEventListener('change', () => update('src'));
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('ref').value); $('msg').textContent='コピーしました'; $('msg').className='msg ok'; }
+  catch(e){ $('ref').select(); $('msg').textContent='選択しました。長押しまたは Ctrl+C でコピーしてください'; $('msg').className='msg'; }
+});
+update('src');
+}
+</script>
+</body>
+</html>

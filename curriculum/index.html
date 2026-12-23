@@ -185,20 +185,24 @@
     <a href="/color/">色の表し方</a>
     <a href="/design/">情報デザイン</a>
     <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
     <a href="/bits/">データはすべて0と1</a>
     <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
     <a href="/computer/">コンピュータのしくみ</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/apps/">サンプルアプリ集</a>
     <a href="/network/">ネットワークのしくみ</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
     <a href="/mail/">電子メールのしくみ</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
     <a href="/sheet/">表計算のしくみ</a>
@@ -254,6 +258,9 @@ const M={
   charcode:{n:'文字コード',       ic:'🔤'},
   bits:    {n:'データはすべて0と1',ic:'💾'},
   parity:  {n:'パリティマジック', ic:'🎴'},
+  qr:      {n:'QRコードとバーコード', ic:'🔳'},
+  apps:    {n:'サンプルアプリ集', ic:'📱'},
+  webapi:  {n:'WebAPIを体験しよう', ic:'📡'},
   computer:{n:'コンピュータのしくみ',ic:'🖥️'},
   logic:   {n:'論理回路',         ic:'🔌'},
   algorithm:{n:'アルゴリズム',    ic:'🔎'},
@@ -270,6 +277,7 @@ const M={
   textmining:{n:'テキストマイニング',ic:'💬'},
   sensor:{n:'計測と制御',ic:'🌡️'},
   html:{n:'HTMLとCSS',ic:'🧱'},
+  charref:{n:'文字参照を変換しよう',ic:'🔣'},
   design:{n:'情報デザイン',ic:'🎨'},
   hash:{n:'ハッシュと電子署名',ic:'#️⃣'},
   personal:{n:'個人情報とプライバシー',ic:'🛡️'},
@@ -317,7 +325,7 @@ const C1=[
     {u:'情報デザインと表現', d:'目的に応じた表現、ユニバーサルデザイン',
      m:[['design','色の見え方のちがい'],['design','読みやすさを測る'],['design','レイアウトの4原則'],['design','伝え方を選ぶ'],['dataviz','グラフのわな'],['vector','使い分け']]},
     {u:'Webページとコンテンツの制作', d:'HTML・CSS、Webページの構造',
-     m:[['html','書いてすぐ見る'],['html','タグの構造を見る'],['html','CSSを試す']]},
+     m:[['html','書いてすぐ見る'],['html','タグの構造を見る'],['html','CSSを試す'],['charref',null]]},
     {u:'コミュニケーション手段', d:'メディアの特性、伝達の工夫',
      m:[['mail','届くまでの流れ']]}
   ]},
@@ -329,13 +337,13 @@ const C1=[
     {u:'外部装置との接続と計測・制御', d:'センサー、A/D変換、アクチュエータ、制御のプログラム',
      m:[['sensor','センサーの値を読む'],['sensor','条件で制御する'],['sensor','プログラムで制御する'],['sensor','身の回りの計測と制御']]},
     {u:'アルゴリズムとプログラミング', d:'探索、整列、順次・分岐・反復',
-     m:[['algorithm','探す（探索）'],['algorithm','並べる（整列）'],['program','プログラムを動かす'],['program','フローチャート']]},
+     m:[['algorithm','探す（探索）'],['algorithm','並べる（整列）'],['program','プログラムを動かす'],['program','フローチャート'],['apps',null]]},
     {u:'モデル化とシミュレーション', d:'モデルの種類、確定的モデル、乱数、確率的モデル',
      m:[['simulation','確定的モデル'],['simulation','乱数とサイコロ'],['simulation','レジの待ち行列']]}
   ]},
   {no:'(4)', t:'情報通信ネットワークとデータの活用', units:[
     {u:'ネットワークのしくみ', d:'プロトコル、IPアドレス、パケット通信',
-     m:[['network','IPアドレス'],['network','パケット通信'],['network','プロトコル'],['lan',null],['web','表示までの流れ'],['web','DNSで名前を調べる'],['web','URLとHTTP']]},
+     m:[['network','IPアドレス'],['network','パケット通信'],['network','プロトコル'],['lan',null],['web','表示までの流れ'],['web','DNSで名前を調べる'],['web','URLとHTTP'],['webapi',null]]},
     {u:'情報セキュリティの確保', d:'暗号化、認証、電子署名',
      m:[['crypto','鍵をどう渡すか'],['hash','ハッシュ値を作る'],['hash','改ざんを見つける'],['hash','電子署名'],['mail','なりすましと対策']]},
     {u:'情報システムとサービス', d:'データベース、クラウド、システムの流れ',
@@ -345,7 +353,7 @@ const C1=[
     {u:'データの表現と解釈', d:'グラフの選択、外れ値、誤った表現',
      m:[['dataviz','グラフのわな']]},
     {u:'誤りの検出', d:'パリティビット、チェックディジット',
-     m:[['parity','マジックをやってみる'],['parity','チェックディジット']]}
+     m:[['parity','マジックをやってみる'],['parity','チェックディジット'],['qr',null]]}
   ]}
 ];
 

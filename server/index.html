@@ -101,8 +101,7 @@
   .stage{border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff;}
   .clock{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-bottom:12px;}
   .clock b{font-family:ui-monospace,Consolas,monospace; font-size:16px; color:var(--ink); min-width:5.2em;}
-  .clock .tr{flex:1; height:8px; border-radius:4px; background:var(--panel2); position:relative; overflow:hidden;}
-  .clock .tr i{position:absolute; left:0; top:0; bottom:0; background:var(--navy);}
+  .clock input{flex:1; min-width:0; height:36px; accent-color:var(--navy);}
   .flow{display:flex; justify-content:center; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--ink);}
   .flow span{border:2px solid var(--navy); border-radius:10px; padding:7px 14px; background:var(--panel);}
   .flow span.off{border-style:dashed; border-color:#9AA6BC; color:var(--muted); background:#fff; font-weight:400;}
@@ -138,6 +137,15 @@
   .rec th:first-child,.rec td:first-child,.rec .l{text-align:left;}
   .rec td.bad{color:var(--ng); font-weight:700;}
 
+  /* 3Dの図 */
+  .seg{display:flex; gap:8px; margin-bottom:10px;}
+  .d3 canvas{display:block; width:100%; height:430px; border-radius:10px; background:linear-gradient(#EAF0FA,#D3DEF0); touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;}
+  .d3 canvas:active{cursor:grabbing;}
+  .d3b{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;} .d3b .chip{min-width:44px; padding-left:10px; padding-right:10px;}
+  .info{margin:10px 0 0; font-size:14.5px; min-height:4.8em;} .info p{margin:0;} .info b{color:var(--ink);} .info .good{color:#2E7D32;} .info .bad{color:var(--ng);}
+  .tapb{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px;} .tapb .gl{flex-basis:100%; font-size:13px;} .tapb .chip.off{background:#FBEFEE; color:var(--ng); border:1px dashed var(--ng);}
+  [hidden]{display:none !important;}
+
   /* 稼働率 */
   .chain{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; padding:18px;}
   .grpbox{border:2px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--panel); text-align:center;}
@@ -153,7 +161,8 @@
   .note{color:var(--muted); font-size:14px !important;}
   .src a{overflow-wrap:anywhere;}
   .article a{color:var(--navy);}
-  @media(max-width:600px){#toolRate .row .sl{flex-basis:100%;} .chain{flex-direction:column; gap:6px;} .chain .ar{transform:rotate(90deg); line-height:1;} .grpbox .w:empty{display:none;} .article th,.article td{padding:6px 8px;} .tab{padding:11px 10px; font-size:14px;} .stage{padding:12px;}}
+  .d2 .chain{border:0; padding:4px;}
+  @media(max-width:600px){.d3 canvas{height:330px;} #toolRate .row .sl{flex-basis:100%;} .chain{flex-direction:column; gap:6px;} .chain .ar{transform:rotate(90deg); line-height:1;} .grpbox .w:empty{display:none;} .article th,.article td{padding:6px 8px;} .tab{padding:11px 10px; font-size:14px;} .stage{padding:12px;}}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;}}</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
 </head>
@@ -162,7 +171,7 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ サーバの負荷分散と冗長化</p>
     <h1>アクセスが集中しても止まらないしくみ</h1>
-    <p class="lead">サーバの台数と振り分け方を変えて、待ち時間・エラー・故障への強さを確かめます。</p>
+    <p class="lead">3Dの図を回しながら、サーバの台数と振り分け方を変えて、待ち時間・エラー・故障への強さを確かめます。</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -265,7 +274,12 @@
       </div>
       <p class="hint">サーバは1台でも動いていれば使えます。データベースも同じです。ただし、サーバとデータベースの両方がそろわないと、サイトは使えません。</p>
     </div>
-    <div class="chain" id="cChain"></div>
+    <div class="stage" id="cStage">
+      <div class="seg" role="group" aria-label="図の見え方"><button class="chip" aria-pressed="true">3Dの図</button><button class="chip" aria-pressed="false">平面の図</button></div>
+      <div class="d3"></div>
+      <div class="info"><p id="cInfo" aria-live="polite"></p><div class="tapb" id="cTap"></div></div>
+      <div class="d2" hidden><div class="chain" id="cChain"></div></div>
+    </div>
     <div class="calc" id="cCalc"></div>
     <div class="stats" id="cStats"></div>
     <div class="msg" id="cMsg" aria-live="polite"></div>
@@ -332,8 +346,9 @@
     <h2>使い方</h2>
     <ul>
       <li><strong>負荷分散を試す：</strong>アクセスの量、サーバの台数、振り分け方を変えて「60秒ぶんを試す」を押します。結果は記録の表に残るので、条件を1つずつ変えて比べられます。</li>
-      <li><strong>1台止まったら：</strong>途中で1号機が止まる60秒間を試します。見張りの有無と、残りのサーバの余裕に注目してください。</li>
-      <li><strong>稼働率を計算する：</strong>サーバとデータベースの台数を変えて、全体の稼働率と1年に止まる時間を計算します。</li>
+      <li><strong>1台止まったら：</strong>途中で1号機が止まる60秒間を試します。見張りの有無と、残りのサーバの余裕に注目してください。試したあとに時刻のつまみを動かすと、止まった瞬間などを見直せます。</li>
+      <li><strong>稼働率を計算する：</strong>サーバとデータベースの台数を変えて、全体の稼働率と1年に止まる時間を計算します。3Dの図のサーバやデータベースを押すと止まり、サイトが使えるかどうかを試せます。</li>
+      <li><strong>3Dの図：</strong>横になぞる（パソコンではドラッグする）と回り、サーバなどを押すと説明が出ます。2本の指か「＋」「－」で大きさを変えられます。「平面の図」に切り替えると、同じ内容を数字で読めます。</li>
     </ul>
 
   <!-- teach:start -->
@@ -345,7 +360,7 @@
       <li>導入（5分）：「申込開始の時刻にサイトがつながらなかった経験はあるか。そのときサーバでは何が起きていたのだろう」と問いかけます。</li>
       <li>展開1（15分）：「負荷分散を試す」で、アクセスを18件に固定し、台数だけを増やした場合と、順番に振り分けた場合を比べます。</li>
       <li>展開2（15分）：「1台止まったら」で、アクセス8件・2台のまま見張りの有無を比べます。次にアクセスを15件に増やし、2台では足りなくなる理由を考えます。</li>
-      <li>展開3（10分）：「稼働率を計算する」でサーバだけを増やし、全体の稼働率が頭打ちになる理由を説明します。</li>
+      <li>展開3（10分）：「稼働率を計算する」でサーバだけを増やし、全体の稼働率が頭打ちになる理由を説明します。3Dの図でデータベースを止めると、理由を目で確かめられます。</li>
       <li>まとめ（5分）：可用性・負荷分散・冗長化という言葉を使って、学んだことを2文でまとめます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
@@ -493,30 +508,172 @@ const newSeed = () => Math.random() * 2 ** 31 | 0;
 
 /* ===== タブ ===== */
 const TABS = [['tabLoad', 'toolLoad'], ['tabFail', 'toolFail'], ['tabRate', 'toolRate']];
-const openTab = (tid, focus) => { TABS.forEach(([t, p]) => { const on = t === tid; $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; $(p).classList.toggle('show', on); }); if (focus) $(tid).focus(); views.forEach(v => v.draw()); };
+const openTab = (tid, focus) => { TABS.forEach(([t, p]) => { const on = t === tid; $(t).setAttribute('aria-selected', String(on)); $(t).tabIndex = on ? 0 : -1; $(p).classList.toggle('show', on); }); if (focus) $(tid).focus(); views.forEach(v => v.draw()); C3.kick(); };
 TABS.forEach(([t], i) => {
   $(t).addEventListener('click', () => openTab(t));
   $(t).addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); openTab(TABS[(i + d + TABS.length) % TABS.length][0], true); } });
 });
 
-/* ===== 模式図とグラフ（2つのタブで共通） ===== */
+/* ===== 3Dの図（外部の部品なし。箱・円柱・玉の位置を計算し、奥から順に塗る） ===== */
+const ink = (c, k) => `rgb(${[1, 3, 5].map(i => { const v = parseInt(c.slice(i, i + 2), 16); return Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1)); }).join()})`;
+/* conf: name=図の説明 yaw,pitch=最初の向き box=[x0,x1,h,z0,z1]を返す関数 scene=部品を置く関数 live=動き続けるか tap=部品が押されたとき */
+function make3D(host, conf) {
+  host.innerHTML = `<canvas tabindex="0" role="img" aria-label="${conf.name}"></canvas>
+    <div class="d3b" role="group" aria-label="3Dの図の向き"><button class="chip" data-k="l" aria-label="左へ回す">←</button><button class="chip" data-k="r" aria-label="右へ回す">→</button><button class="chip" data-k="+" aria-label="大きくする">＋</button><button class="chip" data-k="-" aria-label="小さくする">－</button><button class="chip" data-k="t">上から見る</button></div>`;
+  const cv = host.querySelector('canvas'), cx = cv.getContext('2d'), topB = host.querySelector('[data-k=t]');
+  const home = () => cv.clientWidth < 480 ? conf.yaw * .35 : conf.yaw;
+  const cam = {yaw: null, pitch: conf.pitch, zoom: 1}, goal = {yaw: 0, pitch: conf.pitch, zoom: 1};
+  let W = 0, H = 0, raf = 0, seen = true, objs = [], flat = [], tags = [], S = 1, ox = 0, oy = 0, sy = 0, cyw = 1, sp = 0, cp = 1, D = 40;
+  const view = (x, y, z) => { const a = x * cyw - z * sy, b = x * sy + z * cyw, d = y * sp + b * cp, k = D / (D - d); return [a * k, -(y * cp - b * sp) * k, d, k]; };
+  const P = (x, y, z) => { const v = view(x, y, z); return [ox + v[0] * S, oy + v[1] * S, v[2], v[3] * S]; };
+  const path = L => { const p = new Path2D(); L.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
+  const facing = L => { let a = 0; for (let i = 0; i < L.length; i++) { const p = L[i], q = L[(i + 1) % L.length]; a += p[0] * q[1] - q[0] * p[1]; } return a > 0; };
+  const fill = (L, c, line) => { const p = path(L); cx.fillStyle = c; cx.fill(p); if (line) { cx.strokeStyle = line; cx.lineWidth = 1; cx.stroke(p); } return p; };
+  const g = {
+    P, sel: null,
+    /* 床の上の四角。x,zは中心 */
+    pad(x, z, w, d, c, line, id) { flat.push(() => { const p = fill([P(x - w / 2, 0, z - d / 2), P(x + w / 2, 0, z - d / 2), P(x + w / 2, 0, z + d / 2), P(x - w / 2, 0, z + d / 2)], c, line); if (id) objs.push({d: -1e9, id, hits: [p], draw() {}}); }); },
+    ring(x, z, r, c, w = 3) { flat.push(() => { cx.beginPath(); for (let i = 0; i <= 36; i++) { const a = i / 18 * Math.PI, q = P(x + r * Math.cos(a), 0, z + r * Math.sin(a)); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); } cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); }); },
+    strip(x1, z1, x2, z2, w, c, dash) { flat.push(() => { const n = dash ? Math.max(2, Math.round(Math.hypot(x2 - x1, z2 - z1) / .5)) : 1, l = Math.hypot(x2 - x1, z2 - z1) || 1, nx = -(z2 - z1) / l * w / 2, nz = (x2 - x1) / l * w / 2;
+      for (let i = 0; i < n; i++) { const a = i / n, b = dash ? a + .55 / n : 1, X = t => x1 + (x2 - x1) * t, Z = t => z1 + (z2 - z1) * t; fill([P(X(a) + nx, 0, Z(a) + nz), P(X(b) + nx, 0, Z(b) + nz), P(X(b) - nx, 0, Z(b) - nz), P(X(a) - nx, 0, Z(a) - nz)], c); } }); },
+    /* 箱。face は正面（手前）に模様を描く関数 */
+    box(x, z, w, d, h, c, id, face) {
+      g.pad(x + .12, z - .1, w + .3, d + .3, 'rgba(31,45,77,.13)');
+      const a = x - w / 2, b = x + w / 2, e = z - d / 2, f = z + d / 2, v = (i, j, k) => P(i, j, k);
+      objs.push({d: view(x, h / 2, z)[2], id, hits: [], draw() {
+        const F = [[[v(a, h, f), v(b, h, f), v(b, 0, f), v(a, 0, f)], 1, 1], [[v(b, h, e), v(a, h, e), v(a, 0, e), v(b, 0, e)], .7], [[v(b, h, f), v(b, h, e), v(b, 0, e), v(b, 0, f)], .78], [[v(a, h, e), v(a, h, f), v(a, 0, f), v(a, 0, e)], .86], [[v(a, h, e), v(b, h, e), v(b, h, f), v(a, h, f)], 1.28]];
+        for (const [L, k, front] of F) if (facing(L)) { this.hits.push(fill(L, ink(c, k), ink(c, k * .82))); if (front && face) face((u, t) => P(a + (b - a) * u, h * (1 - t), f)); }
+        if (g.sel === id && id) { cx.strokeStyle = '#C49A2B'; cx.lineWidth = 3; for (const [L] of F) if (facing(L)) cx.stroke(path(L)); }
+      }});
+    },
+    cyl(x, z, r, h, c, id, bands) {
+      g.pad(x + .12, z - .1, r * 1.9, r * 1.9, 'rgba(31,45,77,.13)');
+      const N = 28, q = (i, y) => P(x + r * Math.cos(i / N * 2 * Math.PI), y, z + r * Math.sin(i / N * 2 * Math.PI)), rim = y => Array.from({length: N}, (_, i) => q(i, y));
+      objs.push({d: view(x, h / 2, z)[2], id, hits: [], draw() {
+        for (let i = 0; i < N; i++) { const L = [q(i + 1, h), q(i, h), q(i, 0), q(i + 1, 0)]; if (!facing(L)) continue; const k = .8 + .28 * Math.sin((i + .5) / N * 2 * Math.PI + .5), s = ink(c, k); this.hits.push(fill(L, s, s));
+          for (let b = 1; b < bands; b++) { const y = h * b / bands, m = q(i + 1, y), n = q(i, y); cx.beginPath(); cx.moveTo(m[0], m[1]); cx.lineTo(n[0], n[1]); cx.strokeStyle = 'rgba(255,255,255,.65)'; cx.lineWidth = 2; cx.stroke(); } }
+        this.hits.push(fill(rim(h), ink(c, 1.35), ink(c, .9)));
+        if (g.sel === id && id) { cx.strokeStyle = '#C49A2B'; cx.lineWidth = 3; cx.stroke(path(rim(h))); cx.stroke(path(rim(0))); }
+      }});
+    },
+    ball(x, y, z, r, c) { const p = P(x, y, z), R = Math.max(1.6, r * p[3]); objs.push({d: p[2], draw() { cx.beginPath(); cx.arc(p[0], p[1], R, 0, 7); cx.fillStyle = c; cx.fill(); if (R > 2.4) { cx.beginPath(); cx.arc(p[0] - R * .3, p[1] - R * .35, R * .32, 0, 7); cx.fillStyle = 'rgba(255,255,255,.6)'; cx.fill(); } }}); },
+    puff(x, y, z, r, a) { const p = P(x, y, z); objs.push({d: p[2] + 1, draw() { cx.beginPath(); cx.arc(p[0], p[1], r * p[3], 0, 7); cx.fillStyle = `rgba(110,114,124,${a})`; cx.fill(); }}); },
+    /* 人の駒 */
+    pawn(x, z, c, id) { const b = P(x, 0, z), n = P(x, .62, z), h = P(x, .78, z), u = b[3]; objs.push({d: b[2], id, hits: [], draw() {
+      const p = new Path2D(); p.moveTo(b[0] - .24 * u, b[1]); p.quadraticCurveTo(b[0] - .16 * u, n[1], n[0], n[1]); p.quadraticCurveTo(b[0] + .16 * u, n[1], b[0] + .24 * u, b[1]); p.ellipse(b[0], b[1], .24 * u, Math.max(.05, .24 * sp) * u, 0, 0, Math.PI); cx.fillStyle = c; cx.fill(p); this.hits.push(p);
+      const q = new Path2D(); q.arc(h[0], h[1], .19 * u, 0, 7); cx.fillStyle = ink(c, 1.25); cx.fill(q); this.hits.push(q); }}); },
+    tag(x, y, z, t, c = '#1F2D4D', bg = 'rgba(255,255,255,.92)', id) { tags.push({p: P(x, y, z), t, c, bg, id}); },
+    line(L, c, w = 1.5) { cx.beginPath(); L.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.strokeStyle = c; cx.lineWidth = w; cx.stroke(); },
+    quad(L, c) { fill(L, c); }
+  };
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w) return;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    W = w; H = h; cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, w, h);
+    sy = Math.sin(cam.yaw); cyw = Math.cos(cam.yaw); sp = Math.sin(cam.pitch); cp = Math.cos(cam.pitch);
+    const [x0, x1, hh, z0, z1] = conf.box(), M = .3; let a = 1e9, b = -1e9, c = 1e9, d = -1e9;   // どの向きでも全体が入る大きさにする
+    for (const x of [x0 - M, x1 + M]) for (const y of [0, hh]) for (const z of [z0 - M, z1 + M]) { const v = view(x, y, z); a = Math.min(a, v[0]); b = Math.max(b, v[0]); c = Math.min(c, v[1]); d = Math.max(d, v[1]); }
+    S = Math.min((w - 16) / (b - a), (h - 34) / (d - c)) * cam.zoom; ox = w / 2 - (a + b) / 2 * S; oy = h / 2 + 8 - (c + d) / 2 * S;
+    objs = []; flat = []; tags = []; conf.scene(g, now, w);
+    fill([P(x0 - M, 0, z0 - M), P(x1 + M, 0, z0 - M), P(x1 + M, 0, z1 + M), P(x0 - M, 0, z1 + M)], '#FBFCFE', '#C3CEE2');
+    flat.forEach(f => f()); objs.sort((p, q) => p.d - q.d); objs.forEach(o => o.draw());
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    for (const t of tags) { const L = t.t.split('\n'); cx.font = `700 ${w < 480 ? 11.5 : 13}px system-ui,"Hiragino Sans","Noto Sans JP",sans-serif`; const m = Math.max(...L.map(s => cx.measureText(s).width)) + 10, q = L.length * 15 + 4, X = Math.max(m / 2 + 1, Math.min(w - m / 2 - 1, t.p[0])), Y = Math.max(q / 2 + 1, Math.min(h - q / 2 - 1, t.p[1] - q / 2)); const p = new Path2D(); p.roundRect ? p.roundRect(X - m / 2, Y - q / 2, m, q, 6) : p.rect(X - m / 2, Y - q / 2, m, q); cx.fillStyle = t.bg; cx.fill(p); cx.fillStyle = t.c; L.forEach((s, i) => cx.fillText(s, X, Y + (i - (L.length - 1) / 2) * 15)); if (t.id) objs.push({id: t.id, hits: [p]}); }
+  };
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return;
+    if (cam.yaw === null) { goal.yaw = home(); cam.yaw = goal.yaw + (still ? 0 : .7); }
+    let move = false; for (const k of ['yaw', 'pitch', 'zoom']) { const e = goal[k] - cam[k]; if (still || Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * .16; move = true; } }
+    paint(now); if (move || (!still && conf.live())) kick();
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv);
+  const lim = () => { goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch)); goal.zoom = Math.max(.6, Math.min(3, goal.zoom)); topB.textContent = goal.pitch > 1.2 ? '元の向き' : '上から見る'; kick(); };
+  const act = { l: () => goal.yaw += .5, r: () => goal.yaw -= .5, '+': () => goal.zoom *= 1.3, '-': () => goal.zoom /= 1.3, t: () => { if (goal.pitch > 1.2) { goal.pitch = conf.pitch; goal.yaw = home(); goal.zoom = 1; } else { goal.pitch = 1.45; goal.yaw = 0; } } };
+  host.querySelectorAll('.d3b button').forEach(b => b.onclick = () => { act[b.dataset.k](); lim(); });
+  cv.onkeydown = e => { const k = {ArrowLeft: 'l', ArrowRight: 'r', '+': '+', '-': '-'}[e.key]; if (k) act[k](); else if (e.key === 'ArrowUp') goal.pitch += .15; else if (e.key === 'ArrowDown') goal.pitch -= .15; else return; e.preventDefault(); lim(); };
+  /* 横になぞると回る。スマホでは縦のスクロールを残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pinch = 0;
+  cv.onpointerdown = e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pinch = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    const o = pts.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [p, q] = [...pts.values()], n = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) goal.zoom = cam.zoom = Math.max(.6, Math.min(3, goal.zoom * n / pinch)); pinch = n; far = 99; }
+    else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { goal.yaw = cam.yaw = cam.yaw - dx * .009; if (e.pointerType === 'mouse') { goal.pitch = cam.pitch = Math.max(.12, Math.min(1.5, cam.pitch + dy * .006)); } } }
+    lim();
+  };
+  const up = e => { pts.delete(e.pointerId); pinch = 0; };
+  cv.onpointercancel = cv.onlostpointercapture = up;
+  cv.onpointerup = e => {
+    const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap) return;
+    const b = cv.getBoundingClientRect(), r = cv.width / b.width, X = (e.clientX - b.left) * r, Y = (e.clientY - b.top) * r; cx.save(); cx.lineWidth = 12;
+    const hit = [...objs].reverse().find(o => o.id && o.hits.some(p => cx.isPointInPath(p, X, Y))) || [...objs].reverse().find(o => o.id && o.hits.some(p => cx.isPointInStroke(p, X, Y))); cx.restore();
+    g.sel = hit ? hit.id : null; conf.tap(g.sel); kick();
+  };
+  return {kick, g};
+}
+/* サーバの箱の正面。段と、動作中を表すランプ */
+const rack = (g, on, busy, now) => m => {
+  for (let i = 0; i < 6; i++) { const a = .07 + i * .15; g.quad([m(.1, a), m(.9, a), m(.9, a + .1), m(.1, a + .1)], on ? '#1D2A47' : '#6A6F7A'); const lit = !on ? '#C00000' : busy > i / 6 ? (Math.floor(now / 160 + i * 1.7) % 3 ? '#8BE08F' : '#3F8F4A') : '#4B7F55'; g.quad([m(.16, a + .035), m(.26, a + .035), m(.26, a + .07), m(.16, a + .07)], lit); g.quad([m(.36, a + .045), m(.82, a + .045), m(.82, a + .06), m(.36, a + .06)], on ? '#4A5F8E' : '#858A94'); }
+};
+const smoke = (g, x, z, h, now) => { for (let i = 0; i < 4; i++) { const p = (now / 2200 + i / 4) % 1; g.puff(x + Math.sin(p * 5 + i) * .18, h + p * 1.1, z, .14 + p * .3, .42 * (1 - p)); } };
+/* 3Dの図と平面の図の切り替え */
+const SEG = '<div class="seg" role="group" aria-label="図の見え方"><button class="chip" aria-pressed="true">3Dの図</button><button class="chip" aria-pressed="false">平面の図</button></div>';
+const seg = (st, redraw) => { const [a, b] = st.querySelectorAll('.seg button'), f = d => { a.setAttribute('aria-pressed', String(d)); b.setAttribute('aria-pressed', String(!d)); st.querySelector('.d3').hidden = st.querySelector('.info').hidden = !d; st.querySelector('.d2').hidden = d; redraw(); }; a.onclick = () => f(true); b.onclick = () => f(false); };
+/* ===== 図とグラフ（2つのタブで共通） ===== */
 function makeView(p, conf) {
-  const st = $(p + 'Stage'), v = {i: 0, R: null, raf: 0};
-  let O = null;
+  const st = $(p + 'Stage'), v = {i: 0, R: null, raf: 0, on: false};
+  let O = null, sel = null;
+  st.innerHTML = `<div class="clock"><b></b><input type="range" min="0" max="${T / STEP}" step="1" value="0" disabled aria-label="見たい時刻"></div>
+    ${SEG}<div class="d3"></div><p class="info" aria-live="polite"></p><div class="d2" hidden></div>
+    <div class="cht"><p class="cap">待っている件数の合計<span></span></p><svg role="img" aria-label="待っている件数の合計の変化"></svg></div>`;
+  const seek = st.querySelector('.clock input');
+  seek.oninput = () => { const n = +seek.value; if (v.on) v.end(); v.i = n; v.draw(); };
   v.build = o => {
     O = o;
-    st.innerHTML = `<div class="clock"><b></b><div class="tr"><i style="width:0"></i></div></div>
-      <div class="flow"><span>利用者（1秒に${o.lam}件）</span></div>
+    st.querySelector('.d2').innerHTML = `<div class="flow"><span>利用者（1秒に${o.lam}件）</span></div>
       <svg class="wires" style="height:22px" aria-hidden="true"><line x1="50%" y1="0" x2="50%" y2="22" stroke="#2F5496" stroke-width="4"/></svg>
       <div class="flow">${o.rr ? '<span>ロードバランサ（振り分け）</span>' : '<span class="off">振り分けなし</span>'}</div>
       <svg class="wires" aria-hidden="true"></svg>
       <div class="svs" style="grid-template-columns:repeat(${o.c},minmax(0,1fr))">${Array.from({length: o.c}, (_, i) => `<div class="sv"><div class="h"><span>${i + 1}<span class="gou">号機</span></span><span class="st"></span></div><div class="dots" aria-hidden="true">${'<i></i>'.repeat(CAP)}</div><div class="vb" aria-hidden="true"><i></i></div><div class="n"><span class="gou">待ち </span><b>0</b><span class="gou">件</span></div></div>`).join('')}</div>
-      <p class="tl">上の数字は何号機か、下の数字は待っている件数です。</p>
-      <div class="cht"><p class="cap">待っている件数の合計<span></span></p><svg role="img" aria-label="待っている件数の合計の変化"></svg></div>`;
-    v.i = 0; v.R = null; v.draw();
+      <p class="tl">上の数字は何号機か、下の数字は待っている件数です。</p>`;
+    v.i = 0; v.R = null; v.on = false; seek.disabled = true; if (sel && +sel.slice(1) >= o.c) sel = d3.g.sel = null; v.draw();
   };
+  /* ----- 3Dの図：手前から 利用者 → ロードバランサ → 列 → サーバ ----- */
+  const X = i => (i - (O.c - 1) / 2) * 2.1, NAVY = '#2F5496', RED = '#C00000';
+  const now2 = () => { const sn = v.R && v.R.snaps[v.i]; return {sn, t: sn ? sn.t : 0, q: i => sn ? sn.q[i] : 0, up: i => !sn || sn.up[i], use: i => O.rr ? !sn || sn.use[i] : i === 0}; };
+  const scene = (g, now, w) => {
+    const s = now2(), run = s.sn && s.t > 0 && s.t < T, act = [...Array(O.c).keys()].filter(s.use), each = act.length ? O.lam / act.length : 0, small = w < 480 && O.c > 3;
+    const nU = Math.min(20, Math.max(2, Math.round(O.lam / 3)));
+    for (let i = 0; i < nU; i++) { const row = Math.floor(i / 7), n = Math.min(7, nU - row * 7); g.pawn((i - row * 7 - (n - 1) / 2) * .62 + (row % 2) * .2, 6.1 + row * .6, ['#5B7DB8', '#7A6BA8', '#3F8C8C'][i % 3], 'u'); }
+    g.tag(0, 0, 8, `利用者 1秒に${O.lam}件`, undefined, undefined, 'u');
+    if (O.rr) { g.strip(0, 5.8, 0, 4.4, .5, '#AFC0E0'); g.box(0, 3.9, 2.3, .8, .75, '#C49A2B', 'l', m => { for (const [a, b] of [[.5, .18], [.5, .5], [.5, .82]]) g.line([m(a, .85), m(b, .22)], '#fff', 2.5); }); g.tag(0, .95, 3.9, 'ロードバランサ', undefined, undefined, 'l'); }
+    for (let i = 0; i < O.c; i++) {
+      const x = X(i), q = s.q(i), up = s.up(i), use = s.use(i), full = up && q >= CAP * .9, id = 's' + i, zE = -1.95 + Math.ceil(q / 5) * .3;
+      g.strip(0, O.rr ? 3.5 : 5.8, x, 1.25, use ? .34 : .16, use ? up ? '#AFC0E0' : '#EBB5B1' : '#CBD3E1', !use);
+      g.pad(x, -.4, 1.5, 3.2, full ? '#F6D5D2' : up ? '#D9E2F1' : '#E4E5E9', full ? RED : '#B9C5DA', id);
+      for (let j = 0; j < q; j++) g.ball(x + (j % 5 - 2) * .28, .13, -1.8 + Math.floor(j / 5) * .3, .13, full ? RED : NAVY);
+      const busy = !up ? 0 : s.sn && s.t > 0 ? use ? Math.min(1, each / MU) : 0 : 0;
+      g.box(x, -2.8, 1.35, 1.1, 2.3, up ? use ? '#3F5788' : '#94A3C0' : '#9A9DA5', id, rack(g, up, busy, run ? now : 0));
+      if (!up) smoke(g, x, -2.8, 2.3, now);
+      const st = !up ? s.use(i) ? '停止' : '切り離し' : O.rr && !use ? '確認中' : full ? '満員' : '';
+      g.tag(x, 2.45, -2.8, `${i + 1}${small ? '' : '号機'}\n${st && !full ? st : small ? q : O.c > 3 ? q + '件' : `待ち ${q}件`}`, !up || full ? RED : undefined, undefined, id);
+      if (O.hc) for (let k = 1; k < 12; k++) { const a = k / 12; g.ball(x * a, .8 + (1.4) * a + Math.sin(a * Math.PI) * 1.3, 3.9 - 6.7 * a, .055, up ? '#2E7D32' : RED); }
+      if (run && use) { const n = Math.min(5, Math.max(1, Math.round(each / 3))), z0 = O.rr ? 3.5 : 5.8, bad = !up || q >= CAP - 1; for (let j = 0; j < n; j++) { const a = (now / 700 + j / n + i * .13) % 1, e = up ? Math.min(1.1, zE) : -2; const h = a < .7 ? a / .7 : 1, k = a < .7 ? 0 : (a - .7) / .3; g.ball(x * h, .3 + Math.sin(a * Math.PI) * .35, z0 + (1.25 - z0) * h + (e - 1.25) * k, .15, bad ? RED : '#E08A1E'); } }
+    }
+    if (run && O.rr) { const n = Math.min(9, Math.max(2, Math.round(O.lam / 5))); for (let j = 0; j < n; j++) { const a = (now / 600 + j / n) % 1; g.ball(((j * 7 % 5) - 2) * .3 * (1 - a), .35, 6 - 1.7 * a, .15, '#E08A1E'); } }
+  };
+  const info = () => {
+    const s = now2(), el = st.querySelector('.info'); let h = '図を横になぞると回ります。サーバなどを押すと、説明が出ます。床に並ぶ玉1つが、待っている1件です。' + (st.clientWidth < 510 && O.c > 3 ? '札の上の数字は何号機か、下の数字は待っている件数です。' : '') + (O.hc ? '緑の点線は見張りです。' : '');
+    if (sel === 'u') h = `<b>利用者</b>　1秒に平均${O.lam}件のアクセスを送ります。間隔は不規則なので、たまたま続けて来ることもあります。人の数は、件数のめやすです。`;
+    else if (sel === 'l') h = `<b>ロードバランサ</b>　アクセスを受け取り、1号機から順番に振り分けます。${O.fail ? O.hc ? '緑の点線は見張りです。返事がないサーバを、振り分け先から外します。' : 'いまは見張りがないので、サーバが止まっても気づかずに送り続けます。' : ''}`;
+    else if (sel) { const i = +sel.slice(1), q = s.q(i), up = s.up(i), use = s.use(i); h = `<b>${i + 1}号機</b>　${!up ? use ? '止まっています。それでもアクセスが送られてくるので、エラーになります。' : '止まっています。振り分け先から外れたので、新しいアクセスは来ません。' : !use ? O.rr ? '直りましたが、返事が2回続くのを確かめている間は、アクセスが来ません。' : '動いていますが、振り分けがないので、アクセスが来ません。' : `動いています。待っているのは${q}件です（50件まで）。${q >= CAP * .9 ? '列がほぼいっぱいで、入れないアクセスはエラーになります。' : ''}`}`; }
+    if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; }
+    el.setAttribute('aria-live', v.on ? 'off' : 'polite');
+  };
+  const d3 = make3D(st.querySelector('.d3'), {name: `利用者、${p === 'b' ? 'ロードバランサ、' : ''}サーバの並びを表す3Dの図。同じ内容は「平面の図」でも読めます`, yaw: .82, pitch: .52, box: () => { const h = Math.max(2.4, X(O.c - 1) + .95); return [-h, h, 2.9, -3.5, 7.8]; }, scene, live: () => v.on, tap: id => { sel = id; info(); }});
+  seg(st, () => v.draw());
   const wires = () => {   // 入口から各サーバへの線。太い線ほど多く流れる
-    const s = st.querySelectorAll('.wires')[1], w = s.clientWidth; if (!w) return;
+    const s = st.querySelectorAll('.wires')[1], w = s ? s.clientWidth : 0; if (!w) return;
     const sn = v.R && v.R.snaps[v.i], on = i => O.rr ? (!sn || sn.use[i]) : i === 0;
     s.innerHTML = Array.from({length: O.c}, (_, i) => { const x = w * (i + .5) / O.c, dead = sn && !sn.up[i]; return `<line x1="${w / 2}" y1="0" x2="${x}" y2="40" stroke="${on(i) ? dead ? '#C00000' : '#2F5496' : '#C9D2E0'}" stroke-width="${on(i) ? O.rr ? 3 : 5 : 1.5}" ${on(i) ? '' : 'stroke-dasharray="4 4"'}/>`; }).join('');
   };
@@ -543,7 +700,7 @@ function makeView(p, conf) {
     if (!O || !st.clientWidth) return;
     st.classList.toggle('tight', st.clientWidth / O.c < 105);
     const sn = v.R && v.R.snaps[v.i], t = sn ? sn.t : 0;
-    st.querySelector('.clock b').textContent = t.toFixed(1) + '秒'; st.querySelector('.clock i').style.width = t / T * 100 + '%';
+    st.querySelector('.clock b').textContent = t.toFixed(1) + '秒'; seek.value = sn ? v.i : 0; info(); d3.kick();
     st.querySelectorAll('.sv').forEach((e, i) => {
       const q = sn ? sn.q[i] : 0, up = !sn || sn.up[i], use = !sn || sn.use[i];
       e.classList.toggle('down', !up); e.classList.toggle('full', up && q >= CAP * .9);
@@ -553,19 +710,19 @@ function makeView(p, conf) {
     wires(); chart();
   };
   v.play = (R, done) => {
-    cancelAnimationFrame(v.raf); v.R = R; const last = R.snaps.length - 1, run = $(p + 'Run'), skip = $(p + 'Skip');
-    const end = () => { cancelAnimationFrame(v.raf); v.i = last; v.draw(); run.disabled = false; skip.hidden = true; done(); };
+    cancelAnimationFrame(v.raf); v.R = R; seek.disabled = false; v.on = true; const last = R.snaps.length - 1, run = $(p + 'Run'), skip = $(p + 'Skip');
+    const end = v.end = () => { v.on = false; cancelAnimationFrame(v.raf); v.i = last; v.draw(); run.disabled = false; skip.hidden = true; done(); };
     if (still) return end();
     if (st.getBoundingClientRect().top > innerHeight * .45) st.scrollIntoView({behavior: 'smooth', block: 'start'});
     run.disabled = true; skip.hidden = false; skip.onclick = end; let t0 = null;
-    const f = now => { t0 ??= now; const i = Math.floor((now - t0) / 1000 * 10 / STEP); if (i >= last) return end(); if (i !== v.i) { v.i = i; v.draw(); } v.raf = requestAnimationFrame(f); };
+    const f = now => { t0 ??= now; const i = Math.floor((now - t0) / 1000 * 6 / STEP); if (i >= last) return end(); if (i !== v.i) { v.i = i; v.draw(); } v.raf = requestAnimationFrame(f); };
     v.i = 0; v.draw(); v.raf = requestAnimationFrame(f);
   };
-  v.stop = () => { cancelAnimationFrame(v.raf); $(p + 'Run').disabled = false; $(p + 'Skip').hidden = true; };
+  v.stop = () => { v.on = false; cancelAnimationFrame(v.raf); $(p + 'Run').disabled = false; $(p + 'Skip').hidden = true; };
   return v;
 }
 const views = [makeView('a'), makeView('b')], [VA, VB] = views;
-new ResizeObserver(() => views.forEach(v => v.draw())).observe(document.querySelector('.wrap'));
+new ResizeObserver(() => { views.forEach(v => v.draw()); C3.kick(); }).observe(document.querySelector('.wrap'));
 
 const stat = (id, L) => $(id).innerHTML = L.map(([k, v, c]) => `<div class="stt"><div class="k">${k}</div><div class="v ${c || ''}">${v}</div></div>`).join('');
 const say = (id, cls, t, b) => { $(id).className = 'msg ' + cls; $(id).innerHTML = `<div class="t">${t}</div>${b}`; };
@@ -623,11 +780,42 @@ $('bRun').onclick = () => { const o = bOpt(); VB.build(o); const R = simulate({.
 $('bClear').onclick = () => { bRows = []; table('bRec', bHead, bRows); };
 
 /* ===== 稼働率 ===== */
+/* 3Dの図：手前から 利用者 → サーバ → データベース。押すと止まる */
+let cs = [], cd = [], cw = [0, 0, 0, 0];
+const cGap = i => 2.2 * i, cx0 = (i, n) => cGap(i - (n - 1) / 2);
+const cTog = (L, i) => { L[i] = !L[i]; cState(); };
+function cState() {
+  const [n, a, m, b] = cw, S = cs.filter(Boolean).length, B = cd.filter(Boolean).length, ok = S && B;
+  $('cTap').innerHTML = '<span class="gl">押すと止まります</span>' + cs.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-s="${i}" aria-pressed="${!u}">サーバ${i + 1}${u ? '' : '：停止'}</button>`).join('') + cd.map((u, i) => `<button class="chip ${u ? '' : 'off'}" data-d="${i}" aria-pressed="${!u}">データベース${i + 1}${u ? '' : '：停止'}</button>`).join('') + (S < n || B < m ? '<button class="chip" data-all="1">すべて動かす</button>' : '');
+  const all = (k, r) => k === 1 ? `1台が止まっている確率は ${+(1 - r).toFixed(3)} です。` : `${k}台が同時に止まる確率は ${Array(k).fill(+(1 - r).toFixed(3)).join('×')} ＝ ${+((1 - r) ** k).toFixed(12)} です。`;
+  $('cInfo').innerHTML = `<b class="${ok ? 'good' : 'bad'}">サイトは${ok ? '使えます' : '使えません'}</b>　` + (ok ? S === n && B === m ? 'サーバやデータベースを押すと止まります。何台止まると、サイトが使えなくなるでしょうか。' + (n === 1 || m === 1 ? '赤い輪は、代わりがないことを表します。' : '') : `サーバが${S}台、データベースが${B}台動いているので、アクセスを処理できます。` : `${!S ? `サーバがすべて止まりました。${all(n, a)}` : ''}${!B ? `データベースがすべて止まりました。${all(m, b)}` : ''}`);
+  C3.kick();
+}
+const C3 = make3D(document.querySelector('#cStage .d3'), {name: '利用者、サーバ、データベースの並びを表す3Dの図。下のボタンでも止めたり動かしたりできます', yaw: .82, pitch: .52,
+  box: () => { const h = Math.max(2.6, cx0(Math.max(cw[0], cw[2]) - 1, Math.max(cw[0], cw[2])) + 1.1); return [-h, h, 2.9, -4.6, 6.2]; },
+  live: () => true,
+  tap: id => { if (!id || id === 'u') return; C3.g.sel = null; cTog(id[0] === 's' ? cs : cd, +id.slice(1)); },
+  scene: (g, now, w) => {
+    const [n, , m] = cw, S = cs.flatMap((u, i) => u ? [i] : []), B = cd.flatMap((u, i) => u ? [i] : []);
+    for (let i = 0; i < 6; i++) g.pawn((i - 2.5) * .62, 5.1 + (i % 2) * .35, ['#5B7DB8', '#7A6BA8', '#3F8C8C'][i % 3], 'u');
+    g.tag(0, 0, 6.3, '利用者');
+    cs.forEach((u, i) => { const x = cx0(i, n); g.strip(0, 4.7, x, 1.3, u ? .3 : .16, u ? '#AFC0E0' : '#CBD3E1', !u); cd.forEach((e, j) => g.strip(x, -.1, cx0(j, m), -2.7, u && e ? .22 : .12, u && e ? '#AFC0E0' : '#CBD3E1', !(u && e)));
+      g.box(x, .6, 1.35, 1.1, 2.1, u ? '#3F5788' : '#9A9DA5', 's' + i, rack(g, u, S.length ? 1 : 0, B.length ? now : 0)); if (!u) smoke(g, x, .6, 2.1, now);
+      if (n === 1) g.ring(x, .6, 1.25, '#C00000'); g.tag(x, 2.25, .6, u ? w < 480 && n > 3 ? '' + (i + 1) : `サーバ${i + 1}` : '停止', u ? undefined : '#C00000', undefined, 's' + i); });
+    cd.forEach((u, j) => { const x = cx0(j, m); g.cyl(x, -3.4, .72, 1.6, u ? '#2F8A86' : '#9A9DA5', 'd' + j, 3); if (!u) smoke(g, x, -3.4, 1.6, now); if (m === 1) g.ring(x, -3.4, 1.15, '#C00000'); g.tag(x, 1.8, -3.4, u ? w < 480 && m > 1 ? 'データ\nベース' + (j + 1) : `データベース${m > 1 ? j + 1 : ''}` : '停止', u ? undefined : '#C00000', undefined, 'd' + j); });
+    for (let k = 0; k < 9; k++) { const p = now / 2400 + k / 9, a = p % 1, r = Math.floor(p) + k, i = S.length ? S[r % S.length] : r % n, x = cx0(i, n), y = B.length ? cx0(B[(r * 2 + k) % B.length], m) : 0;
+      if (a < .5) { const e = a * 2, bad = !S.length; g.ball(x * e, .3 + Math.sin(e * Math.PI) * .3, 4.8 - 3.5 * e, .16, bad && e > .5 ? '#C00000' : '#E08A1E'); }
+      else if (S.length && B.length) { const e = a * 2 - 1; g.ball(x + (y - x) * e, .3 + Math.sin(e * Math.PI) * .3, -.1 - 2.5 * e, .16, '#E08A1E'); }
+      else if (S.length) { const e = a * 2 - 1; g.ball(x, .3 + e * .6, -.1 - .7 * e, .16 * (1 - e * .5), '#C00000'); } }
+  }});
+$('cTap').onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.all) { cs = cs.map(() => true); cd = cd.map(() => true); cState(); } else cTog(d.s ? cs : cd, +(d.s || d.d)); const q = $('cTap').querySelector(d.s ? `[data-s="${d.s}"]` : d.d ? `[data-d="${d.d}"]` : 'button'); if (q) q.focus({preventScroll: true}); };
+seg($('cStage'), () => C3.kick());
 const RATE = [.9, .95, .99, .995, .999], rate = v => +(v * 100).toFixed(1) + '%', fine = v => { const s = (v * 100).toFixed(6).replace(/0+$/, '').replace(/\.$/, ''); return s + '%'; };
 const down = a => { const h = (1 - a) * 8760; return h >= 48 ? `約${(h / 24).toFixed(1)}日` : h >= 1 ? `約${h.toFixed(1)}時間` : h * 60 >= 1 ? `約${(h * 60).toFixed(1)}分` : `約${(h * 3600).toFixed(1)}秒`; };
 function cDraw() {
   const a = RATE[+$('cA').value], n = +$('cN').value, b = RATE[+$('cB').value], m = +$('cM').value, A = 1 - (1 - a) ** n, B = 1 - (1 - b) ** m, S = A * B;
   $('cAV').textContent = rate(a); $('cNV').textContent = n + ' 台'; $('cBV').textContent = rate(b); $('cMV').textContent = m + ' 台';
+  if (cw[0] !== n || cw[2] !== m) { cs = Array(n).fill(true); cd = Array(m).fill(true); } cw = [n, a, m, b]; cState();
   const box = (t, k, r, w) => `<div class="grpbox ${w ? 'weak' : ''}"><div class="t">${t}</div><div class="us">${`<i>${t}</i>`.repeat(k)}</div><div class="r">${fine(r)}</div><div class="w">${w ? '止まると全体が止まる' : ''}</div></div>`;
   $('cChain').innerHTML = `<b>利用者</b><span class="ar">→</span>${box('サーバ', n, A, n === 1)}<span class="ar">→</span>${box('データベース', m, B, m === 1)}`;
   const par = (x, k, r) => k === 1 ? `<code>${x}</code>` : `<code>1 −（1 − ${x}）<sup>${k}</sup> ＝ ${+r.toFixed(12)}</code>`;

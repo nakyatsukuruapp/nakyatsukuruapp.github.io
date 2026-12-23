@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>データベースとSQLを体験しよう（選択・射影・結合・正規化）｜joholab（情報ラボ）</title>
-<meta name="description" content="リレーショナルデータベースの仕組みを体験できる無料ツール。ブラウザでSQLのSELECT文を実行したり、選択・射影・結合をボタンで試したり、正規化で更新時の矛盾がなくなるようすを確かめたりできます。高校の情報Iに対応。">
+<meta name="description" content="リレーショナルデータベースの仕組みを体験できる無料ツール。ブラウザでSQLのSELECT文を実行したり、選択・射影・結合をボタンで試したり、正規化で更新時の矛盾がなくなる様子を確かめたりできます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/sql/">
 <meta property="og:title" content="データベースとSQLを体験しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="SQLの実行、選択・射影・結合、正規化。リレーショナルデータベースの仕組みを動かして学ぶ無料教材。">
@@ -163,7 +163,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -302,7 +302,7 @@
   <section class="article">
     <h2>データベースとは</h2>
     <p>たくさんのデータを、後から探したり、追加したり、書き換えたりしやすいように、決まった形で整理して蓄えたものを<strong>データベース</strong>といいます。学校の名簿や成績、図書館の蔵書、ネットショップの商品と注文、交通系ICカードの利用記録など、身の回りの情報システムの多くは、裏側でデータベースを使っています。</p>
-    <p>データベースを管理するソフトウェアを<strong>DBMS</strong>（データベース管理システム）といいます。DBMS は、データを決まった構造で蓄えるだけでなく、データの矛盾が起きないように保つこと（一貫性）、必要なデータを効率よく取り出すこと、たくさんの人が同時に使っても困らないようにすること、障害が起きたときに元に戻すことなどを受け持ちます。</p>
+    <p>データベースを管理するソフトウェアを<strong>DBMS</strong>（データベース管理システム）といいます。DBMS は、データを決まった構造で蓄えるだけでなく、データの矛盾が起きないように保つこと（一貫性）、必要なデータを効率よく取り出すこと、たくさんの人が同時に使っても困らないようにすること、障害が起きた時に元に戻すことなどを受け持ちます。</p>
 
     <h2>リレーショナルデータベース</h2>
     <p>データベースにはいくつかの種類がありますが、最も広く使われているのが<strong>リレーショナルデータベース</strong>（関係データベース）です。データを、行と列からなる<strong>表</strong>（テーブル）で管理します。</p>
@@ -325,7 +325,7 @@
     <p>「選択・射影・結合」のタブでは、これらをボタンで1つずつ試せます。操作をする度に、同じ結果を作る SQL 文が下に表示されます。例えば、生徒の表と部活の表を結合すると、部活IDが空の生徒（斎藤）は、相手の表に同じ値がないので結果に入りません。</p>
 
     <h2>SQL の基本</h2>
-    <p>リレーショナルデータベースを操作するための言語が <strong>SQL</strong> です。SQL は国際規格（ISO/IEC 9075）で定められていて、多くの DBMS で同じように使えます。データを取り出すときは <code>SELECT</code> 文を使い、次の順に書きます。</p>
+    <p>リレーショナルデータベースを操作するための言語が <strong>SQL</strong> です。SQL は国際規格（ISO/IEC 9075）で定められていて、多くの DBMS で同じように使えます。データを取り出す時は <code>SELECT</code> 文を使い、次の順に書きます。</p>
     <pre>SELECT 取り出す列
 FROM 表
 JOIN 別の表 ON つなぐ条件
@@ -342,23 +342,23 @@ LIMIT 件数;</pre>
     <p>SQL には、データを追加する <code>INSERT</code>、書き換える <code>UPDATE</code>、削除する <code>DELETE</code> などもあります。このページでは、データを壊さずに試せるよう、検索の <code>SELECT</code> 文だけを実行できるようにしています。</p>
 
     <h2>正規化と異常</h2>
-    <p>1枚の表に全てを書きこむと、同じ情報が何度も出てきます。例えば、部活の活動場所を生徒1人ずつの行に書くと、同じ部活の生徒の数だけ活動場所が繰り返されます。このとき、次のような困りごと（<strong>異常</strong>）が起きます。</p>
+    <p>1枚の表に全てを書きこむと、同じ情報が何度も出てきます。例えば、部活の活動場所を生徒1人ずつの行に書くと、同じ部活の生徒の数だけ活動場所が繰り返されます。この時、次のような困りごと（<strong>異常</strong>）が起きます。</p>
     <ul>
-      <li><strong>更新時異常</strong>：活動場所が変わったとき、全部の行を書き換えないと、古い場所と新しい場所が混ざって矛盾する</li>
+      <li><strong>更新時異常</strong>：活動場所が変わった時、全部の行を書き換えないと、古い場所と新しい場所が混ざって矛盾する</li>
       <li><strong>削除時異常</strong>：ある部活の最後の部員の行を消すと、部活があったことまで消えてしまう</li>
       <li><strong>挿入時異常</strong>：部員がまだいない部活を登録しようとしても、主キーの学籍番号が空になるので登録できない</li>
     </ul>
     <p>こうした問題が起きないように、表を適切に分けることを<strong>正規化</strong>といいます。繰り返しをなくして1つのセルに1つの値だけにした形を第1正規形、主キーの一部だけで決まる列を別の表に分けた形を第2正規形、主キー以外の列で決まる列を更に分けた形を第3正規形といいます。正規化を進めると、どの情報も1か所だけに書かれるようになり、書き換えは1回で済みます。「正規化」のタブで、表の形を変えながら同じ操作をして、結果を比べてください。</p>
 
-    <h2>たくさんの人が同時に使うとき</h2>
-    <p>銀行の口座や座席の予約のように、たくさんの人が同時に同じデータを書き換える場面では、処理の順番によっては残高や空き席の数が合わなくなるおそれがあります。DBMS は、一まとまりの処理（<strong>トランザクション</strong>）を、全て行うか、まったく行わないかのどちらかにしたり、誰かが書き換えている間は他の人が同じデータを書き換えられないようにしたり（<strong>排他制御</strong>）して、データの整合性を保っています。</p>
+    <h2>たくさんの人が同時に使う時</h2>
+    <p>銀行の口座や座席の予約のように、たくさんの人が同時に同じデータを書き換える場面では、処理の順番によっては残高や空き席の数が合わなくなるおそれがあります。DBMS は、一まとまりの処理（<strong>トランザクション</strong>）を、全て行うか、全く行わないかのどちらかにしたり、誰かが書き換えている間は他の人が同じデータを書き換えられないようにしたり（<strong>排他制御</strong>）して、データの整合性を保っています。</p>
 
     <h3>表の形ではないデータベース</h3>
     <p>データベースは表の形のものだけではありません。項目（キー）と値（バリュー）の組でデータを記録する<strong>キー・バリュー形式</strong>のデータベースなどもあり、こうした表以外の形式に対応したデータベースは、まとめて <strong>NoSQL</strong> と呼ばれます。大量のデータを扱う場面で使われています。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>SQLで検索する</strong>：見本のボタンを押すか、SELECT 文を書いて「実行」を押します。右の表の一覧で、表の名前を押すと中身が見られます。書き方が間違っているときは、どこがおかしいかを表示します。</li>
+      <li><strong>SQLで検索する</strong>：見本のボタンを押すか、SELECT 文を書いて「実行」を押します。右の表の一覧で、表の名前を押すと中身が見られます。書き方が間違っている時は、どこがおかしいかを表示します。</li>
       <li><strong>選択・射影・結合</strong>：表を選び、条件や列を決めてボタンを押します。条件に合う行や残る列が黄色になってから、結果の表に変わります。</li>
       <li><strong>正規化</strong>：非正規形から第3正規形までの表の形を切り替えて、活動場所の変更や部員の削除などを試します。</li>
     </ul>
@@ -646,7 +646,7 @@ function run(sql,db){
       case 'neg': { const v=ev(e.e,row,group); return v===null?null:-Number(v); }
       case 'not': { const v=ev(e.e,row,group); return v===null?null:!v; }
       case 'agg': {
-        if(!group) throw new SErr(e.f+'() は WHERE の中では使えません。集計した結果で絞り込むときは HAVING を使います',e.pos);
+        if(!group) throw new SErr(e.f+'() は WHERE の中では使えません。集計した結果で絞り込む時は HAVING を使います',e.pos);
         let vals= e.arg===null ? group.map(()=>1) : group.map(r=>ev(e.arg,r,null)).filter(v=>v!==null);
         if(e.distinct) vals=[...new Set(vals)];
         if(e.f==='COUNT') return vals.length;

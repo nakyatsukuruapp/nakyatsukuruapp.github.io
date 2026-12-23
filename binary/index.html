@@ -7,7 +7,7 @@
 <meta name="description" content="2進数・10進数・16進数の関係を、ビットを押しながら確かめられる無料ツール。変換の練習問題と、制限時間つきのビットゲームで反復練習できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/binary/">
 <meta property="og:title" content="2進数・16進数を体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="ビットを押して2進数の仕組みを確かめ、変換練習とゲームで身につける無料教材。">
+<meta property="og:description" content="ビットを押して2進数の仕組みを確かめ、変換練習とゲームで身に付ける無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/binary/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -179,7 +179,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -349,7 +349,7 @@
   <!-- ========== 解説記事 ========== -->
   <section class="article">
     <h2>2進数とは</h2>
-    <p>わたしたちが普段使っているのは10進数です。0から9までの10個の数字を使い、9の次で桁が上がって10になります。これに対してコンピュータが使うのが2進数です。使える数字は0と1の2個だけで、1の次で桁が上がって10（読み方は「イチゼロ」）になります。</p>
+    <p>私たちが普段使っているのは10進数です。0から9までの10個の数字を使い、9の次で桁が上がって10になります。これに対してコンピュータが使うのが2進数です。使える数字は0と1の2個だけで、1の次で桁が上がって10（読み方は「イチゼロ」）になります。</p>
     <p>コンピュータが2進数を使うのは、電気が流れているか・いないか、電圧が高いか・低いかという2つの状態が、機械にとって最も確実に区別できるからです。この0か1かの情報1つ分をビット（bit）といい、8ビットをまとめた単位をバイト（byte）といいます。</p>
 
     <h3>桁の重み</h3>
@@ -400,30 +400,30 @@
     <p>1が立っている桁の重みを足すだけです。この計算は上のツールで実際に確認できます。</p>
 
     <h3>2進数と16進数のあいだ</h3>
-    <p>4桁ずつ区切って、上の対応表に当てはめるだけです。2進数の「11010110」なら、1101 と 0110 に分けると、それぞれ D と 6 なので D6 になります。逆に16進数の「2F」を2進数に直すときは、2 が 0010、F が 1111 なので 00101111 です。左側の桁数が足りないときは0で埋めて4桁にそろえます。</p>
+    <p>4桁ずつ区切って、上の対応表に当てはめるだけです。2進数の「11010110」なら、1101 と 0110 に分けると、それぞれ D と 6 なので D6 になります。逆に16進数の「2F」を2進数に直す時は、2 が 0010、F が 1111 なので 00101111 です。左側の桁数が足りない時は0で埋めて4桁にそろえます。</p>
 
     <h2>16進数は身近なところで使われている</h2>
     <p>16進数は、コンピュータが扱う長い2進数を人間が読み書きするための表記として、色々な場面で使われています。</p>
     <p>ウェブサイトの色指定に使う「#FF6600」は、赤・緑・青の明るさをそれぞれ8ビット（0〜255）で表し、16進数2桁ずつ並べたものです。FF は255で最も明るく、00 は0で最も暗いことを表します。</p>
     <p>文字コードでも使われます。Unicodeでは、ひらがなの「あ」に U+3042 という番号が割り当てられています。この 3042 も16進数の表記です。</p>
     <p>ネットワーク機器を見分けるMACアドレスは、6バイト（48ビット）を16進数2桁ずつ、区切り記号をはさんで並べたものです。</p>
-    <p>ファイルの中身をのぞくときにも16進数が使われます。<a href="/bits/">データは全て0と1</a>では、実際のファイルの中身を2進数と16進数の両方で見ることができます。</p>
+    <p>ファイルの中身をのぞく時にも16進数が使われます。<a href="/bits/">データは全て0と1</a>では、実際のファイルの中身を2進数と16進数の両方で見ることができます。</p>
 
     <h2>使い方</h2>
     <ul>
       <li><strong>仕組みを確かめる</strong>：ビットを押してオン・オフを切り替えると、10進数・2進数・16進数が同時に変わります。どの重みが足されているかも表示されます。</li>
-      <li><strong>変換の練習</strong>：出題の種類を選んで、繰り返し練習できます。間違えたときは正解と考え方が表示されます。</li>
+      <li><strong>変換の練習</strong>：出題の種類を選んで、繰り返し練習できます。間違えた時は正解と考え方が表示されます。</li>
       <li><strong>ビットゲーム</strong>：制限時間内に、指定された数をビットで作ります。反射的に変換できるようになるまで練習しましょう。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>2進数の各桁が「重み」を持っていることを理解し、10進数・2進数・16進数を相互に変換できるようにします。nビットで2のn乗通りを表せることや、2進数4桁が16進数1桁にちょうど対応することを、ビットを操作しながら自分で見付けることがねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：指を使って、片手で31まで数える方法を考えさせます。指の上げ下げが2進数の0と1にあたることに気付かせます。</li>
       <li>展開1（12分）：「仕組みを確かめる」でビットを1つずつオンにし、どの重みが足されているかを記録します。8ビット全てをオンにすると255になることを確かめます。</li>
-      <li>展開2（15分）：「変換の練習」で、10進数→2進数、2進数→16進数などを選んで練習します。間違えたときに表示される考え方を、ノートに書き写します。</li>
+      <li>展開2（15分）：「変換の練習」で、10進数→2進数、2進数→16進数などを選んで練習します。間違えた時に表示される考え方を、ノートに書き写します。</li>
       <li>展開3（10分）：「ビットゲーム」で、指定された数を素早くビットで作ります。どの重みから考えると速いかを話し合います。</li>
       <li>まとめ（8分）：2進数と16進数がコンピュータの世界で使われる理由を、自分の言葉で説明します。</li>
     </ul>
@@ -436,7 +436,7 @@
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
-      <li>7ビットでは何通りの値を表せますか。そのときの最大値はいくつですか。</li>
+      <li>7ビットでは何通りの値を表せますか。その時の最大値はいくつですか。</li>
       <li>2進数 1011 0110 を16進数で表しましょう。4桁ずつ区切ると簡単になるのはなぜですか。</li>
       <li>色を表すカラーコード（#FF8800 など）で16進数が使われているのはなぜだと思いますか。</li>
     </ul>

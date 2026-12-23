@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>アクセスが集中しても止まらない仕組み（負荷分散・冗長化・稼働率）｜joholab（情報ラボ）</title>
-<meta name="description" content="サーバの台数と振り分け方を変えて、アクセスが集中したときの待ち時間とエラー、1台が故障したときの動き、稼働率の計算を体験できる無料ツール。負荷分散・冗長化・可用性を学べます。高校の情報Iに対応。">
+<meta name="description" content="サーバの台数と振り分け方を変えて、アクセスが集中した時の待ち時間とエラー、1台が故障した時の動き、稼働率の計算を体験できる無料ツール。負荷分散・冗長化・可用性を学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/server/">
 <meta property="og:title" content="アクセスが集中しても止まらない仕組み｜joholab（情報ラボ）">
 <meta property="og:description" content="サーバの負荷分散と冗長化を、台数を変えて確かめる無料教材。">
@@ -167,7 +167,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -182,7 +182,29 @@
   @media(max-width:480px){.zkh p:not(.zkt){display:none;} .zkb{gap:5px;} .zkb button{padding:0 10px;} .zkv{height:500px;} .tg{font-size:11px; padding:3px 7px 3px 4px;} .tg i{width:16px; height:16px; font-size:10px;}}
   .d3 .zkv{height:470px; border-radius:12px;} .d3 .tg i{width:auto; min-width:18px; padding:0 3px; border-radius:9px;}
   @media(max-width:600px){.d3 .zkv{height:400px;} .d3 .zkb{gap:4px; left:8px; bottom:8px; flex-wrap:nowrap;} .d3 .zkb button{min-width:36px; padding:0 8px; font-size:13px;}}
-  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}</style>
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+  /* zk:css 触れる3Dの図鑑（全ページ共通） */
+  /* 触れる3Dの図鑑 */
+  .zk{display:grid; grid-template-columns:minmax(0,1fr) 320px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin:16px 0 26px;}
+  .zkv{position:relative; background:#DAD8D4; height:600px; overflow:hidden;}
+  .zk .zkv canvas{position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; image-rendering:auto; display:block; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;} .zkv canvas:active{cursor:grabbing;}
+  .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
+  .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
+  .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
+  .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
+  .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
+  .zkp{padding:14px 16px; font-size:14.5px; line-height:1.75; max-height:600px; overflow-y:auto;} .zkp p{margin:0 0 10px;} .zkp ul{list-style:none; margin:0; padding:0;} .zkp li{margin:0;}
+  .zks{display:block; width:100%; min-height:46px; border:0; border-radius:10px; background:#17181C; color:#fff; font-size:15px; font-weight:700; cursor:pointer; margin:0 0 12px;} .zkc{font-size:12.5px; color:var(--muted); font-weight:700;}
+  .zki{display:flex; align-items:center; gap:8px; width:100%; min-height:50px; border:0; border-bottom:1px solid var(--line); background:none; text-align:left; cursor:pointer; color:var(--ink); padding:7px 2px; font:inherit;} .zki:hover{background:var(--panel);} .zki i{flex:none; width:24px; height:24px; font-size:13px; margin:0;} .zki span{flex:1; min-width:0;} .zki b{display:block; line-height:1.4;} .zki small{display:block; color:var(--muted); font-size:12.5px; line-height:1.45;} .zki em{color:var(--muted); font-style:normal;}
+  .zkl{border:0; background:none; color:var(--navy); font:700 14px/1 inherit; font-family:inherit; min-height:40px; padding:0; cursor:pointer;} .zkd{display:flex; align-items:center; gap:6px; font-size:19px; color:var(--ink);} .zkd i{width:28px; height:28px; font-size:15px;} .zk1{font-weight:700; color:var(--navy);}
+  .zkp button.chip{border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:22px; padding:8px 14px; min-height:44px; font:inherit; font-size:14px; line-height:1.5; cursor:pointer;} .zkp button.chip:hover{background:var(--panel);}
+  .zkm{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;} .zkq{font-size:17px; font-weight:800; color:var(--ink); line-height:1.5;} .zko{display:grid; gap:8px;} .zko button.chip{border-radius:10px; text-align:left; white-space:normal;} .zko button.hit{background:#E6F4EA; border-color:#2E7D32; color:#1B5E20; opacity:1;} .zkr{margin-top:12px;} .zkr.ok b{color:#2E7D32;} .zkr.ng b{color:var(--ng,#C00000);} .zkn{padding:120px 20px 20px;}
+  .zk.col{grid-template-columns:minmax(0,1fr);} .zk.col .zkv{height:480px;} .zk.col .zkp{max-height:none;}
+  @media(max-width:860px){.zk{grid-template-columns:minmax(0,1fr);} .zkv{height:480px;} .zkp{max-height:none;} .zkh{left:14px; top:10px;}}
+  @media(max-width:480px){.zkh p:not(.zkt){display:none;} .zkb{gap:5px;} .zkb button{padding:0 10px;} .zkv{height:500px;} .tg{font-size:11px; padding:3px 7px 3px 4px;} .tg i{width:16px; height:16px; font-size:10px;}}
+  /* zk:css:end */</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -310,14 +332,14 @@
   <section class="article">
     <h2>サーバにも「さばける量」がある</h2>
     <p>Webページを見たり申し込みをしたりすると、手元の端末（クライアント）がサーバに処理を頼み、サーバが結果を返します。このように、頼む側と応える側に分かれた形を<strong>クライアント・サーバ方式</strong>といいます。</p>
-    <p>サーバも1台のコンピュータなので、一定の時間に処理できる量には限りがあります。限りを超えるアクセスが来ると、処理を待つ列が伸び、やがて受け付けられなくなります。発売開始や申込開始のように、全員が同じ時刻に動く場面で起こりやすい現象です。このとき、サーバは「一時的に処理できない」ことを表すHTTPのステータスコード <strong>503</strong>（Service Unavailable）を返すことがあります。</p>
+    <p>サーバも1台のコンピュータなので、一定の時間に処理できる量には限りがあります。限りを超えるアクセスが来ると、処理を待つ列が伸び、やがて受け付けられなくなります。発売開始や申込開始のように、全員が同じ時刻に動く場面で起こりやすい現象です。この時、サーバは「一時的に処理できない」ことを表すHTTPのステータスコード <strong>503</strong>（Service Unavailable）を返すことがあります。</p>
 
     <h2>混み具合と待ち時間</h2>
     <p>サーバの混み具合は、<strong>使用率</strong>で表せます。</p>
     <div class="formula">使用率 ＝ 1秒あたりに来る件数 ÷ 1秒あたりに処理できる件数</div>
-    <p>使用率が100%より低ければ列はできない、と思うかもしれません。しかし実際には、アクセスは等間隔では来ません。たまたま続けて来たときに列ができ、使用率が高いほど、その列がなくなる前に次の波が来ます。1台のサーバに不規則にアクセスが来る場合を計算すると、待ち時間は次のようになります。</p>
+    <p>使用率が100%より低ければ列はできない、と思うかもしれません。しかし実際には、アクセスは等間隔では来ません。たまたま続けて来た時に列ができ、使用率が高いほど、その列がなくなる前に次の波が来ます。1台のサーバに不規則にアクセスが来る場合を計算すると、待ち時間は次のようになります。</p>
     <table>
-      <tr><th>使用率</th><th>平均の待ち時間（処理1件分の時間の何倍か）</th><th>1件0.1秒のとき</th></tr>
+      <tr><th>使用率</th><th>平均の待ち時間（処理1件分の時間の何倍か）</th><th>1件0.1秒の時</th></tr>
       <tr><td>50%</td><td>1倍</td><td>0.1秒</td></tr>
       <tr><td>80%</td><td>4倍</td><td>0.4秒</td></tr>
       <tr><td>90%</td><td>9倍</td><td>0.9秒</td></tr>
@@ -337,16 +359,16 @@
     <p>そこで、入口に<strong>ロードバランサ</strong>（負荷分散装置）を置きます。利用者はロードバランサにアクセスし、ロードバランサが後ろのサーバへ仕事を振り分けます。1号機、2号機、3号機と順番に回す方法を<strong>ラウンドロビン</strong>といいます。この他、処理中の件数が少ないサーバを選ぶ方法などもあります。このように仕事を複数のサーバに分けることを<strong>負荷分散</strong>といいます。</p>
 
     <h2>故障しても使い続けられるようにする</h2>
-    <p>情報セキュリティの3要素の1つに<strong>可用性</strong>があります。許可された人が、必要なときにいつでも情報を使える状態を保つことです。情報を守るというと、盗まれないことや書き換えられないことを思い浮かべがちですが、使いたいときに使えることも同じように大切です。</p>
+    <p>情報セキュリティの3要素の1つに<strong>可用性</strong>があります。許可された人が、必要な時にいつでも情報を使える状態を保つことです。情報を守るというと、盗まれないことや書き換えられないことを思い浮かべがちですが、使いたい時に使えることも同じように大切です。</p>
     <p>機械はいつか故障します。そこで、同じ役割の機器を余分に用意しておくことを<strong>冗長化</strong>といいます。ただし、2台あるだけでは十分ではありません。「1台止まったら」で確かめられるように、必要なことは3つあります。</p>
     <ul>
       <li><strong>代わりがあること：</strong>1台しかなければ、止まっている間は全員が使えません。</li>
       <li><strong>故障に気付くこと：</strong>気付かなければ、止まったサーバへ振り分け続け、その分が全てエラーになります。サーバが動いているかを定期的に確かめる仕組みを<strong>ヘルスチェック</strong>といいます。</li>
       <li><strong>残りの台数で足りること：</strong>1台が止まると、その分の仕事が残りのサーバにかかります。2台とも使用率75%で動いていたら、1台になったとき150%になり、残った方もさばききれなくなります。</li>
     </ul>
-    <p>3つ目は見落としやすい点です。普段の使用率が低いサーバは「無駄」に見えますが、その余裕が故障のときに役立ちます。</p>
+    <p>3つ目は見落としやすい点です。普段の使用率が低いサーバは「無駄」に見えますが、その余裕が故障の時に役立ちます。</p>
     <h3>確認の間隔はどう決めるか</h3>
-    <p>確認の間隔を短くすれば、早く故障に気付けます。しかし、通信の一時的な乱れを故障と間違えて、正常なサーバを外してしまうかもしれません。そのため、1回の失敗では外さず、続けて失敗したときに外すのが一般的です。このページでは変化を見やすくするために2秒ごとにしていますが、実際のサービスでは、例えば「30秒ごとに確認し、2回続けて失敗したら外し、5回続けて成功したら戻す」という初期設定のものがあります。</p>
+    <p>確認の間隔を短くすれば、早く故障に気付けます。しかし、通信の一時的な乱れを故障と間違えて、正常なサーバを外してしまうかもしれません。そのため、1回の失敗では外さず、続けて失敗した時に外すのが一般的です。このページでは変化を見やすくするために2秒ごとにしていますが、実際のサービスでは、例えば「30秒ごとに確認し、2回続けて失敗したら外し、5回続けて成功したら戻す」という初期設定のものがあります。</p>
 
     <h2>稼働率の計算</h2>
     <p>システムが使える時間の割合を<strong>稼働率</strong>といいます。稼働率99%は高く見えますが、1年は8,760時間なので、止まる時間は約88時間、つまり3日半以上になります。</p>
@@ -373,7 +395,7 @@
     </ul>
 
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>情報システムがサービスを提供し続けるために、負荷分散と冗長化がどのように働くかを理解します。使用率と待ち時間の関係を数値で確かめ、可用性を高める方法を、費用や余裕とのかね合いも含めて説明できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
@@ -394,7 +416,7 @@
     <h3>振り返りの問い</h3>
     <ul>
       <li>1秒に35件のアクセスが来るサイトで、1台が止まっても使い続けるには、最低何台のサーバが必要ですか。理由も説明しましょう。（1台は1秒に約10件を処理できます）</li>
-      <li>サーバを4台に増やしても、全体の稼働率がほとんど上がらないのはどんなときですか。</li>
+      <li>サーバを4台に増やしても、全体の稼働率がほとんど上がらないのはどんな時ですか。</li>
       <li>学校や地域のサービスで、止まると困る情報システムを1つ挙げ、どんな備えが必要か考えましょう。</li>
     </ul>
     <!-- teach:end -->
@@ -966,7 +988,7 @@ function cDraw() {
   if (n === 1 && m === 1) say('cMsg', '', 'どちらも1台だけです', `どちらか一方が止まると、サイトは使えません。サーバだけを増やすと、全体の稼働率はどこまで上がるでしょうか。`);
   else if (n > 1 && m === 1) say('cMsg', 'ng', 'データベースが単一障害点です', `サーバを${n}台にしても、全体の稼働率はデータベースの ${rate(b)} を超えられません。<b>一番弱いところ</b>から増やす必要があります。`);
   else if (n === 1) say('cMsg', 'ng', 'サーバが単一障害点です', `データベースを${m}台にしても、全体の稼働率はサーバの ${rate(a)} を超えられません。`);
-  else say('cMsg', 'ok', '1台ずつ止まっても、使い続けられます', `1年に止まる時間は ${down(S)} です。${dA > dB * 1.01 ? 'サーバが原因の分の方が大きいので、次に増やすならサーバです。' : dB > dA * 1.01 ? 'データベースが原因の分の方が大きいので、次に増やすならデータベースです。' : 'サーバが原因の分とデータベースが原因の分は、同じくらいです。'}これは、別々に故障すると考えたときの計算です。`);
+  else say('cMsg', 'ok', '1台ずつ止まっても、使い続けられます', `1年に止まる時間は ${down(S)} です。${dA > dB * 1.01 ? 'サーバが原因の分の方が大きいので、次に増やすならサーバです。' : dB > dA * 1.01 ? 'データベースが原因の分の方が大きいので、次に増やすならデータベースです。' : 'サーバが原因の分とデータベースが原因の分は、同じくらいです。'}これは、別々に故障すると考えた時の計算です。`);
 }
 ['cA', 'cN', 'cB', 'cM'].forEach(i => $(i).oninput = cDraw);
 

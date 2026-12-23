@@ -130,7 +130,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -284,7 +284,7 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>暗号とは何か</h2>
-    <p>手紙を誰かに届けたいとき、途中で誰かに読まれては困る内容があります。そこで、決まった規則で文章を別の形に変え、規則を知らない人には意味が分からなくします。これが暗号です。</p>
+    <p>手紙を誰かに届けたい時、途中で誰かに読まれては困る内容があります。そこで、決まった規則で文章を別の形に変え、規則を知らない人には意味が分からなくします。これが暗号です。</p>
     <p>元の文章を平文、変換したものを暗号文、変換の規則で使う情報を鍵といいます。暗号文から平文に戻すことを復号といいます。</p>
 
     <h2>シーザー暗号 ― 最も古い暗号の一つ</h2>
@@ -321,13 +321,13 @@
     <p>大きな素数を2つ掛け合わせるのは簡単です。しかし、その積から元の2つの素数を求めるのは、桁数が大きくなると現実的な時間では不可能になります。この非対称性が、公開鍵と秘密鍵の関係を支えています。</p>
 
     <h2>実際のインターネットでは</h2>
-    <p>公開鍵暗号には欠点があります。計算が遅いのです。ウェブページの全てのデータをこの方式で暗号化すると、通信に時間がかかりすぎます。</p>
+    <p>公開鍵暗号には欠点があります。計算が遅いのです。ウェブページの全てのデータをこの方式で暗号化すると、通信に時間が掛かりすぎます。</p>
     <p>そこでHTTPS（TLS）では、両方の良いところを組み合わせています。</p>
     <ol style="font-size:15.5px;line-height:1.9;padding-left:1.3em;">
       <li>最初に、公開鍵暗号を使って共通鍵を安全に共有する</li>
       <li>そのあとの通信は、速い共通鍵暗号でやり取りする</li>
     </ol>
-    <p>これをハイブリッド暗号方式といいます。ブラウザのアドレスバーに鍵マークが表示されているとき、裏側でこの仕組みが動いています。</p>
+    <p>これをハイブリッド暗号方式といいます。ブラウザのアドレスバーに鍵マークが表示されている時、裏側でこの仕組みが動いています。</p>
     <p>更にTLSでは、通信相手が本物かを確かめる認証と、途中で書き換えられていないかを確かめる改ざん検知も同時に行っています。暗号化だけでは「相手が偽物」という問題は防げないためです。</p>
 
     <h2>電子署名 ― 暗号のもう一つの使い方</h2>
@@ -338,17 +338,17 @@
     <h2>ハッシュ関数</h2>
     <p>暗号と関係の深い技術に、ハッシュ関数があります。任意の長さのデータから、決まった長さの値を計算する関数です。</p>
     <p>特徴は3つあります。同じデータからは必ず同じ値が出ること、少しでもデータが違えば全く違う値になること、そして値から元のデータを求められないことです。</p>
-    <p>この性質から、パスワードの保存やファイルの改ざん検出に使われます。パスワードそのものを保存せず、ハッシュ値だけを保存しておけば、流出しても直接は悪用されません。暗号と違い、もとに戻すことを目的としていないのが大きな違いです。</p>
+    <p>この性質から、パスワードの保存やファイルの改ざん検出に使われます。パスワードそのものを保存せず、ハッシュ値だけを保存しておけば、流出しても直接は悪用されません。暗号と違い、元に戻すことを目的としていないのが大きな違いです。</p>
 
     <h2>使い方</h2>
     <ul>
       <li><strong>シーザー暗号</strong>：文章を入力し、ずらす数を変えると暗号文が変わります。文字の対応表も表示されます。</li>
       <li><strong>暗号を解読する</strong>：鍵を知らない暗号文を、25通り全て試して解読できます。総当たりの手軽さが体感できます。</li>
-      <li><strong>鍵をどう渡すか</strong>：共通鍵と公開鍵で、盗み見する人がいたときに何が起きるかを比べられます。</li>
+      <li><strong>鍵をどう渡すか</strong>：共通鍵と公開鍵で、盗み見する人がいた時に何が起きるかを比べられます。</li>
     </ul>
     <p>受け取ったデータが途中で書き換えられていないかを確かめるハッシュ値や、送り手を確かめる電子署名は、<a href="/hash/">ハッシュと電子署名の仕組み</a>で体験できます。</p>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>暗号の基本的な考え方を、シーザー暗号の体験から理解し、共通鍵暗号と公開鍵暗号の違い、鍵配送問題とその解決の仕方を説明できるようにします。鍵の種類が少ない暗号は総当たりで簡単に解読されることにも気付かせます。</p>
     <h3>進め方の例（50分）</h3>
@@ -356,7 +356,7 @@
       <li>導入（5分）：「友達にだけ読めるメモを渡すにはどうすればよいか」を考えさせます。</li>
       <li>展開1（10分）：「シーザー暗号」で文を暗号化し、隣の人と交換して、ずらす数を伝えて復号します。</li>
       <li>展開2（10分）：「暗号を解読する」で、鍵を知らない暗号文を25通り全て試して解読します。鍵の種類が少ないと安全でないことを実感させます。</li>
-      <li>展開3（15分）：「鍵をどう渡すか」で、盗み見する人がいるときに、共通鍵と公開鍵でそれぞれ何が起きるかを比べます。</li>
+      <li>展開3（15分）：「鍵をどう渡すか」で、盗み見する人がいる時に、共通鍵と公開鍵でそれぞれ何が起きるかを比べます。</li>
       <li>まとめ（10分）：Webサイトで鍵マークが付いた通信が、どちらの暗号をどう組み合わせて使っているかを確かめます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
@@ -364,7 +364,7 @@
       <li><strong>暗号化と符号化の混同。</strong>符号化は誰でも元に戻せる変換、暗号化は鍵を知っている人だけが元に戻せる変換です。</li>
       <li><strong>公開鍵を公開して大丈夫なのか。</strong>公開鍵で暗号化したものは、対になる秘密鍵でしか復号できません。公開鍵だけを知っていても復号はできないことを、ツールの流れで確かめます。</li>
       <li><strong>共通鍵暗号は古くて使われていないと考える。</strong>共通鍵暗号は処理が速いので、実際の通信では公開鍵暗号で共通鍵を安全に渡し、本文は共通鍵暗号で送る組み合わせが使われています。</li>
-      <li><strong>鍵の長さと安全性。</strong>鍵の種類が多いほど総当たりに時間がかかります。シーザー暗号の25通りと比べると、その差が実感できます。</li>
+      <li><strong>鍵の長さと安全性。</strong>鍵の種類が多いほど総当たりに時間が掛かります。シーザー暗号の25通りと比べると、その差が実感できます。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -485,7 +485,7 @@ function caesar(){
   const v=document.getElementById('cVerdict');
   if(n===0){
     v.className='verdict warn';
-    v.innerHTML='<b>鍵が0です。</b>　まったく変換されていないので、暗号になっていません。';
+    v.innerHTML='<b>鍵が0です。</b>　全く変換されていないので、暗号になっていません。';
   }else{
     v.className='verdict';
     v.innerHTML=`鍵は <b>${n}</b> です。受け取った人が同じ「${n}」を知っていれば、逆に${n}だけ戻して読めます。`+

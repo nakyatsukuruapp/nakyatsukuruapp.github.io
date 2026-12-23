@@ -234,7 +234,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -256,7 +256,7 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ 表計算の仕組み</p>
     <h1>表計算の仕組みを体験しよう</h1>
-    <p class="lead">セルに「計算の仕方（式）」を書いておくと、元の数を変えたときに結果が自動で計算し直されます。ブラウザの中で動く小さな表計算で、式・関数・セルの参照・並べ替えと抽出を確かめましょう。</p>
+    <p class="lead">セルに「計算の仕方（式）」を書いておくと、元の数を変えた時に結果が自動で計算し直されます。ブラウザの中で動く小さな表計算で、式・関数・セルの参照・並べ替えと抽出を確かめましょう。</p>
   </header>
 
   <!-- zk:start -->
@@ -349,7 +349,7 @@
   <!-- ===== 相対参照と絶対参照 ===== -->
   <section class="tool" id="toolRef" role="tabpanel" aria-labelledby="tabRef">
     <div class="panel">
-      <h2>式をコピーすると、式の中のセル番地は、コピーした方向へ同じだけずれます（相対参照）。$ をつけた列や行は動きません（絶対参照）</h2>
+      <h2>式をコピーすると、式の中のセル番地は、コピーした方向へ同じだけずれます（相対参照）。$ を付けた列や行は動きません（絶対参照）</h2>
       <div class="exps" id="rList">
         <button class="exp" data-sc="ratio" aria-pressed="true"><b>割合を求める</b><span>よくある間違いを体験</span></button>
         <button class="exp" data-sc="tax" aria-pressed="false"><b>税込み価格</b><span>エラーが出ない間違い</span></button>
@@ -443,7 +443,7 @@
 
     <h2>セル・セル番地・範囲</h2>
     <p>マス目の1つ一つを<strong>セル</strong>といいます。横の並びを<strong>行</strong>（1, 2, 3 …）、縦の並びを<strong>列</strong>（A, B, C …）といい、セルの位置は列と行を組み合わせた<strong>セル番地</strong>で表します。<code>B3</code> は「B列の3行目」のセルです。</p>
-    <p>いくつかのセルをまとめて指定するときは、長方形の左上と右下のセル番地を「:」でつないだ<strong>範囲</strong>を使います。<code>B2:D5</code> は、B2 を左上、D5 を右下とする 3列 × 4行 ＝ 12 個のセルです。</p>
+    <p>いくつかのセルをまとめて指定する時は、長方形の左上と右下のセル番地を「:」でつないだ<strong>範囲</strong>を使います。<code>B2:D5</code> は、B2 を左上、D5 を右下とする 3列 × 4行 ＝ 12 個のセルです。</p>
 
     <h2>式と演算子</h2>
     <p>セルに「=」から始まる内容を入れると<strong>式</strong>になります。<code>=B2+C2</code> のようにセル番地を書くと、そのセルに入っている値を使って計算します。このように、式の中で他のセルを指定することを<strong>参照</strong>といいます。式で使う主な演算子と、計算される順番（優先順位）は次の通りです。上にあるものほど先に計算されます。</p>
@@ -461,8 +461,8 @@
     <p>同じ順番の演算子は、左から順に計算されます。かっこ ( ) の中は先に計算されるので、<code>=2+3*4</code> は 14、<code>=(2+3)*4</code> は 20 です。比較の結果は TRUE（真）か FALSE（偽）の<strong>論理値</strong>になり、IF 関数の条件などに使います。</p>
 
     <h2>相対参照・絶対参照・複合参照</h2>
-    <p>表計算では、1つのセルに作った式を他のセルへコピーして使い回します。このとき、式の中のセル番地は、コピーした方向へ同じだけずれます。C2 の <code>=B2/B7</code> を1つ下の C3 へコピーすると <code>=B3/B8</code> になります。このように、コピーするとずれる参照を<strong>相対参照</strong>といいます。式は「B2 というセル」ではなく、「この式のあるセルから見て、左に1つのセル」という<strong>位置の関係</strong>を覚えている、と考えると分かりやすくなります。だから、1行目に作った「その行の合計」の式を下へコピーするだけで、どの行でも正しくその行の合計が求められるのです。</p>
-    <p>コピーしてもずれては困るときは、列や行の前に <code>$</code> をつけて固定します。これを<strong>絶対参照</strong>といいます。列か行の片方だけを固定する書き方は<strong>複合参照</strong>といいます。A1 のセルにある式を、2行下・2列右の C3 へコピーしたとき、参照は次のように変わります。</p>
+    <p>表計算では、1つのセルに作った式を他のセルへコピーして使い回します。この時、式の中のセル番地は、コピーした方向へ同じだけずれます。C2 の <code>=B2/B7</code> を1つ下の C3 へコピーすると <code>=B3/B8</code> になります。このように、コピーするとずれる参照を<strong>相対参照</strong>といいます。式は「B2 というセル」ではなく、「この式のあるセルから見て、左に1つのセル」という<strong>位置の関係</strong>を覚えている、と考えると分かりやすくなります。だから、1行目に作った「その行の合計」の式を下へコピーするだけで、どの行でも正しくその行の合計が求められるのです。</p>
+    <p>コピーしてもずれては困る時は、列や行の前に <code>$</code> を付けて固定します。これを<strong>絶対参照</strong>といいます。列か行の片方だけを固定する書き方は<strong>複合参照</strong>といいます。A1 のセルにある式を、2行下・2列右の C3 へコピーした時、参照は次のように変わります。</p>
     <div class="atw"><table>
       <tr><th>元の参照</th><th>種類</th><th>C3 へコピーすると</th></tr>
       <tr><td><code>$A$1</code></td><td>列も行も固定（絶対参照）</td><td><code>$A$1</code>（変わらない）</td></tr>
@@ -470,13 +470,13 @@
       <tr><td><code>$A1</code></td><td>列だけ固定（複合参照）</td><td><code>$A3</code></td></tr>
       <tr><td><code>A1</code></td><td>どちらも固定しない（相対参照）</td><td><code>C3</code></td></tr>
     </table></div>
-    <p>Excel では、式を編集しているときに F4 キーを押すと、参照の種類を切り替えられます。</p>
+    <p>Excel では、式を編集している時に F4 キーを押すと、参照の種類を切り替えられます。</p>
     <h3>よくある間違い：合計に対する割合</h3>
-    <p>割合を <code>=B2/B7</code> で求めて下へコピーすると、売上の B2 だけでなく、合計の B7 まで B8、B9 …とずれてしまいます。B8 は空のセルなので 0 として扱われ、0 で割ることになって <code>#DIV/0!</code> になります。合計のセルは動いてほしくないので <code>=B2/$B$7</code> と書きます。下へコピーするときに変わるのは行だけなので、行だけを固定した <code>=B2/B$7</code> でも正しく計算できます。</p>
-    <p>もっと気をつけたいのは、エラーが出ない間違いです。税率を1つのセルに入れて <code>=A2*(1+E1)</code> と書き、$ をつけずに下へコピーすると、参照先の E2、E3 …は空のセルなので、エラーにならずに「税抜価格のまま」という誤った値が出ます。式をコピーしたら、いくつかのセルを選んで、参照しているセルが正しいかを確かめる習慣をつけましょう。</p>
+    <p>割合を <code>=B2/B7</code> で求めて下へコピーすると、売上の B2 だけでなく、合計の B7 まで B8、B9 …とずれてしまいます。B8 は空のセルなので 0 として扱われ、0 で割ることになって <code>#DIV/0!</code> になります。合計のセルは動いてほしくないので <code>=B2/$B$7</code> と書きます。下へコピーする時に変わるのは行だけなので、行だけを固定した <code>=B2/B$7</code> でも正しく計算できます。</p>
+    <p>もっと気を付けたいのは、エラーが出ない間違いです。税率を1つのセルに入れて <code>=A2*(1+E1)</code> と書き、$ を付けずに下へコピーすると、参照先の E2、E3 …は空のセルなので、エラーにならずに「税抜価格のまま」という誤った値が出ます。式をコピーしたら、いくつかのセルを選んで、参照しているセルが正しいかを確かめる習慣をつけましょう。</p>
 
     <h2>よく使う関数</h2>
-    <p><strong>関数</strong>は、よく使う計算を一まとめにした仕組みで、<code>=関数名(引数)</code> の形で書きます。かっこの中に渡す値を<strong>引数</strong>といい、複数あるときは「,」で区切ります。</p>
+    <p><strong>関数</strong>は、よく使う計算を一まとめにした仕組みで、<code>=関数名(引数)</code> の形で書きます。かっこの中に渡す値を<strong>引数</strong>といい、複数ある時は「,」で区切ります。</p>
     <div class="atw"><table>
       <tr><th>関数</th><th>例</th><th>はたらきと注意</th></tr>
       <tr><td>SUM</td><td><code>=SUM(B2:B9)</code></td><td>数値の合計。</td></tr>
@@ -490,19 +490,19 @@
       <tr><td>RANK.EQ</td><td><code>=RANK.EQ(E2,$E$2:$E$9)</code></td><td>範囲の中での順位。3つ目の順序を省くか 0 なら大きい順、0 以外なら小さい順です。</td></tr>
       <tr><td>VLOOKUP</td><td><code>=VLOOKUP(A2,$F$2:$H$6,3,FALSE)</code></td><td>範囲の左端の列から検索値を探し、同じ行の、左から数えて「列番号」列目の値を返します。</td></tr>
     </table></div>
-    <h3>RANK.EQ：同じ値があるときの順位</h3>
+    <h3>RANK.EQ：同じ値がある時の順位</h3>
     <p>RANK.EQ は、同じ値に同じ順位をつけます。その分、次の順位は飛ばされます。2位が2人いれば、その次は4位になり、3位の人はいません。範囲の中の数値以外の値は無視されます。並べ替えをしなくても順位が求められ、点数を直すと順位も自動で計算し直されます。</p>
     <h3>VLOOKUP：検索の型</h3>
-    <p>4つ目の引数「検索の型」に FALSE を指定すると、検索値と<strong>完全に一致</strong>する値を探し、見付からなければ <code>#N/A</code> になります。TRUE を指定するか、4つ目を省くと<strong>近似一致</strong>になります。近似一致では、範囲の左端の列が小さい順に並べてあることが前提で、検索値を超える値が出てくる手前の行、つまり検索値以下で一番近い値の行が使われます。「3000円以上なら送料300円」のような料金表を引くときに便利です。</p>
-    <p>4つ目を省くと近似一致になるので、商品コードのように完全に一致するものを探すときは、FALSE を書き忘れないことが大切です。また、列番号が範囲の列数より大きいと <code>#REF!</code> になります。検索値の 101（数値）と、表の中の「101」（文字列）は別のものとして扱われる点にも注意しましょう。</p>
+    <p>4つ目の引数「検索の型」に FALSE を指定すると、検索値と<strong>完全に一致</strong>する値を探し、見付からなければ <code>#N/A</code> になります。TRUE を指定するか、4つ目を省くと<strong>近似一致</strong>になります。近似一致では、範囲の左端の列が小さい順に並べてあることが前提で、検索値を超える値が出てくる手前の行、つまり検索値以下で一番近い値の行が使われます。「3000円以上なら送料300円」のような料金表を引く時に便利です。</p>
+    <p>4つ目を省くと近似一致になるので、商品コードのように完全に一致するものを探す時は、FALSE を書き忘れないことが大切です。また、列番号が範囲の列数より大きいと <code>#REF!</code> になります。検索値の 101（数値）と、表の中の「101」（文字列）は別のものとして扱われる点にも注意しましょう。</p>
     <h3>IF の入れ子と条件の順番</h3>
-    <p>IF の中に IF を入れる（<strong>入れ子</strong>にする）と、3つ以上に分けられます。<code>=IF(F2&gt;=80,"A",IF(F2&gt;=65,"B","C"))</code> は、80以上なら A、65以上なら B、それ以外は C です。条件は外側から順に調べられ、TRUE になった時点で結果が決まります。そのため <code>=IF(F2&gt;=65,"B",IF(F2&gt;=80,"A","C"))</code> のように、ゆるい条件を先に書くと、80点以上の人も先に B に決まってしまい、A が1人も出ません。Excel では IF を64個まで入れ子にできますが、入れ子が深い式は読みにくく、間違いの原因になるのですすめられていません。</p>
+    <p>IF の中に IF を入れる（<strong>入れ子</strong>にする）と、3つ以上に分けられます。<code>=IF(F2&gt;=80,"A",IF(F2&gt;=65,"B","C"))</code> は、80以上なら A、65以上なら B、それ以外は C です。条件は外側から順に調べられ、TRUE になった時点で結果が決まります。そのため <code>=IF(F2&gt;=65,"B",IF(F2&gt;=80,"A","C"))</code> のように、ゆるい条件を先に書くと、80点以上の人も先に B に決まってしまい、A が1人も出ません。Excel では IF を64個まで入れ子にできますが、入れ子が深い式は読みにくく、間違いの原因になるので勧められていません。</p>
 
     <h2>エラー値の意味</h2>
-    <p>式がうまく計算できないとき、セルには<strong>エラー値</strong>が表示されます。エラー値は、どこがおかしいかを知らせる手がかりです。</p>
+    <p>式がうまく計算できない時、セルには<strong>エラー値</strong>が表示されます。エラー値は、どこがおかしいかを知らせる手がかりです。</p>
     <div class="atw"><table>
       <tr><th>エラー値</th><th>主な原因</th><th>直し方の例</th></tr>
-      <tr><td><code>#DIV/0!</code></td><td>0 や空のセルで割った</td><td>割る数を確かめる。<code>=IF(B7=0,"",B2/B7)</code> のように、0 のときは割り算をしないようにする</td></tr>
+      <tr><td><code>#DIV/0!</code></td><td>0 や空のセルで割った</td><td>割る数を確かめる。<code>=IF(B7=0,"",B2/B7)</code> のように、0 の時は割り算をしないようにする</td></tr>
       <tr><td><code>#NAME?</code></td><td>関数名のつづりの間違い、文字列を " で囲んでいない、範囲の「:」が抜けている</td><td>関数名と " を確かめる</td></tr>
       <tr><td><code>#VALUE!</code></td><td>計算に使うセルに文字や空白が入っている</td><td>数値を入れ直す。「80点」のように単位をつけない</td></tr>
       <tr><td><code>#REF!</code></td><td>参照しているセルが正しくない（参照していたセルを削除した、VLOOKUP の列番号が大きすぎるなど）</td><td>参照先を指定し直す</td></tr>
@@ -513,7 +513,7 @@
     <p>式が、直接または間接に自分自身のセルを参照している状態を<strong>循環参照</strong>といいます。B9 に <code>=B10+1</code>、B10 に <code>=B9*2</code> と入れると、B9 を求めるには B10 が、B10 を求めるには B9 が必要になり、計算の順番が決まりません。Excel では、循環参照が見付かると警告のメッセージが表示され、セルには 0 や最後に計算された値が表示されることがあります。このページの表計算では「循環参照」と表示します。</p>
 
     <h2>再計算の仕組み</h2>
-    <p>表計算ソフトは、どのセルがどのセルを参照しているかという関係を記録しています。Microsoft の開発者向けの説明によると、Excel はこの関係（依存関係のツリー）から、式を計算する順番の一覧（計算チェーン）を作ります。新しいデータや式が入力されると、そのセルに直接・間接に依存するセル全てに「計算し直しが必要」という印をつけ、計算チェーンの順に計算し直します。A1 を変えたとき、A1 を使う B1、B1 を使う C1 の順に計算すれば、どのセルも新しい値を基に計算できるからです。「表計算ソフトを動かす」のタブでは、値を変えたときに計算し直したセルを、その順番通りに光らせて表示します。</p>
+    <p>表計算ソフトは、どのセルがどのセルを参照しているかという関係を記録しています。Microsoft の開発者向けの説明によると、Excel はこの関係（依存関係のツリー）から、式を計算する順番の一覧（計算チェーン）を作ります。新しいデータや式が入力されると、そのセルに直接・間接に依存するセル全てに「計算し直しが必要」という印を付け、計算チェーンの順に計算し直します。A1 を変えた時、A1 を使う B1、B1 を使う C1 の順に計算すれば、どのセルも新しい値を基に計算できるからです。「表計算ソフトを動かす」のタブでは、値を変えた時に計算し直したセルを、その順番通りに光らせて表示します。</p>
 
     <h2>データベース機能（並べ替え・フィルタ・集計）</h2>
     <p>1行に1件のデータ、1列に1つの項目を入れた表は、データベースのように扱えます。表計算ソフトには、そのための機能があります。</p>
@@ -539,16 +539,16 @@
       <li>同じものは同じ書き方でそろえます。「1組」「１組」「1-組」が混ざると、COUNTIF やフィルタで別のものとして扱われます。</li>
     </ul>
 
-    <h2>グラフにするときの注意</h2>
+    <h2>グラフにする時の注意</h2>
     <p>集計した結果は、グラフにすると比べやすくなります。ただし、グラフの種類は目的に合わせて選びます。量の大小を比べるなら棒グラフ、時間による変化なら折れ線グラフ、全体に対する割合なら円グラフや帯グラフが向いています。縦軸を 0 から始めないと小さな差が大きく見えるなど、同じデータでも見せ方で印象が変わることにも注意が必要です。詳しくは「<a href="/dataviz/">データを分析しよう</a>」で確かめられます。</p>
 
     <h2>このページの表計算について</h2>
-    <p>このページの表計算は、学習のために作った小さなもので、Excel や Google スプレッドシートと同じ書き方で式を書けますが、細かい動きが違うことがあります。日付・時刻、セルの書式、範囲をまとめて返す式には対応していません。文字列の大小は文字の番号（文字コード）の順で比べます。セルの中の数値は、セルの幅に入るように有効数字を減らして表示します（<code>=0.1+0.2</code> は 0.3 と表示）。式の書き方そのものが間違っているときは <code>#ERROR!</code> と表示します。</p>
+    <p>このページの表計算は、学習のために作った小さなもので、Excel や Google スプレッドシートと同じ書き方で式を書けますが、細かい動きが違うことがあります。日付・時刻、セルの書式、範囲をまとめて返す式には対応していません。文字列の大小は文字の番号（文字コード）の順で比べます。セルの中の数値は、セルの幅に入るように有効数字を減らして表示します（<code>=0.1+0.2</code> は 0.3 と表示）。式の書き方そのものが間違っている時は <code>#ERROR!</code> と表示します。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>表計算ソフトを動かす</strong>：見本を選び、セルを押して数式バーで中身を書き換えます。Enter で確定すると、そのセルを使っている式だけが、参照される側から順に計算し直され、黄色く光ります。選んだセルが参照しているセルは青、そのセルを参照しているセルはオレンジで表示されます。範囲を選んでコピー・貼り付け・フィルをすると、相対参照がずれるようすも確かめられます。「CSVで保存（値）」は計算結果を、「CSVで保存（式）」は式のままを保存します。CSV はただの文字の並びなので、値で保存したファイルには式が残らないことも確かめてみましょう。</li>
-      <li><strong>相対参照と絶対参照</strong>：元の式のセル番地を押して $ のつけ方を変え、「コピーする」を押します。コピー先のセルが順に埋まり、参照しているセル（同じ色の枠）がずれていくようすが見られます。割合・税込み価格・かけ算の表では、正しくできたかどうかを判定します。</li>
+      <li><strong>表計算ソフトを動かす</strong>：見本を選び、セルを押して数式バーで中身を書き換えます。Enter で確定すると、そのセルを使っている式だけが、参照される側から順に計算し直され、黄色く光ります。選んだセルが参照しているセルは青、そのセルを参照しているセルはオレンジで表示されます。範囲を選んでコピー・貼り付け・フィルをすると、相対参照がずれる様子も確かめられます。「CSVで保存（値）」は計算結果を、「CSVで保存（式）」は式のままを保存します。CSV はただの文字の並びなので、値で保存したファイルには式が残らないことも確かめてみましょう。</li>
+      <li><strong>相対参照と絶対参照</strong>：元の式のセル番地を押して $ の付け方を変え、「コピーする」を押します。コピー先のセルが順に埋まり、参照しているセル（同じ色の枠）がずれていく様子が見られます。割合・税込み価格・かけ算の表では、正しくできたかどうかを判定します。</li>
       <li><strong>並べ替えと抽出</strong>：キー・条件・集計の方法を選ぶと、すぐに結果と SQL 文が変わります。「この結果を表計算ソフトを動かすで開く」で、結果の表を表計算で続けて使えます。</li>
       <li><strong>関数クイズ</strong>：表と式を見て、表示される値やコピーした後の式を選びます。答えた後に、このページの表計算で実際に計算した結果と解説が表示されます。</li>
     </ul>
@@ -767,7 +767,7 @@ function parseFormula(src){
     }
     if(tk.t==='('){ const e=expr(); const c=next(); if(!c||c.t!==')') throw new SynErr('「(」に対応する「)」が足りません。'); return {t:'paren',a:e}; }
     if(tk.t===')') throw new SynErr('「)」が多すぎるか、「)」の前に値がありません。');
-    if(tk.t===',') throw new SynErr('「,」は関数のかっこの中で、引数を区切るときに使います。');
+    if(tk.t===',') throw new SynErr('「,」は関数のかっこの中で、引数を区切る時に使います。');
     throw new SynErr(`「${tk.v||tk.t}」の前に値が必要です。`);
   }
   if(!T.length) throw new SynErr('「=」の後ろに式を書きます。');
@@ -917,7 +917,7 @@ const FN={
     const cv=evalNode(a[1],sh); if(isErr(cv)) return cv; const m=makeCrit(cv); let s=0, e=null;
     eachArea(ar,(v,i,j)=>{ if(isErr(v)||!m(v)) return; const c=sr.c1+j, r=sr.r1+i; if(c>=sh.cols||r>=sh.rows) return; const w=sh.value(keyOf(c,r)); if(isErr(w)){ e=w; return false; } if(typeof w==='number') s+=w; });
     return e||s; }},
-  'IF':{min:2,max:3,syn:'IF(条件, 真のときの値, [偽のときの値])',desc:'条件が TRUE なら2つ目、FALSE なら3つ目の値になります。',f(a,sh){
+  'IF':{min:2,max:3,syn:'IF(条件, 真の時の値, [偽の時の値])',desc:'条件が TRUE なら2つ目、FALSE なら3つ目の値になります。',f(a,sh){
     const t=evalNode(a[0],sh); if(isErr(t)) return t; const b=bool(t); if(isErr(b)) return b;
     if(b) return evalNode(a[1],sh); return a.length>2? evalNode(a[2],sh) : false; }},
   'ROUND':{min:2,max:2,syn:'ROUND(数値, 桁数)',desc:'数値を指定した桁数に四捨五入します。桁数が負なら整数部分で丸めます。',f(a,sh){
@@ -1113,7 +1113,7 @@ const SAMPLES=(()=>{
   er.push(["'=B9*2",'=B9*2','おたがいを参照']);
   er.push(["'=(1+2",'=(1+2','かっこが閉じていない']);
   er.push(["'=SUM(E2E3)",'=SUM(E2E3)','範囲の : が抜けた']);
-  S.errors={cells:gridCells(er),act:'B2',note:'B列のセルを1つずつ選んで、下の説明を読みましょう。A列は、B列に入っている式を文字として表示したものです（先頭に \' をつけると、= から始まっていても文字列になります）。直し方が分かったら、B列の式を正しく書き直してみましょう。'};
+  S.errors={cells:gridCells(er),act:'B2',note:'B列のセルを1つずつ選んで、下の説明を読みましょう。A列は、B列に入っている式を文字として表示したものです（先頭に \' を付けると、= から始まっていても文字列になります）。直し方が分かったら、B列の式を正しく書き直してみましょう。'};
   S.blank={cells:{},act:'A1',note:'空の表です。A1 に 10、A2 に 20 を入れてから、A3 に <code>=A1+A2</code> と入れてみましょう。そのあと A1 を書き換えると、A3 が自動で計算し直されます。'};
   return S;
 })();
@@ -1181,7 +1181,7 @@ function renderInfo(k){
     m.className='msg';
     if(typeof v==='number') m.innerHTML='<div class="t">数値</div>数値は、セルの中で右寄せで表示されます。式の計算に使えます。';
     else if(typeof v==='boolean') m.innerHTML='<div class="t">論理値</div>TRUE（真）か FALSE（偽）です。比較の式の結果も論理値になります。';
-    else m.innerHTML='<div class="t">文字列</div>文字列は、セルの中で左寄せで表示されます。'+(/[0-9０-９]/.test(v)?'数字をふくんでいても、「80点」のように単位などがつくと文字列になり、計算に使えません（SUM や COUNT では数えられません）。':'式の中で文字列を書くときは、"合格" のように " で囲みます。');
+    else m.innerHTML='<div class="t">文字列</div>文字列は、セルの中で左寄せで表示されます。'+(/[0-9０-９]/.test(v)?'数字をふくんでいても、「80点」のように単位などがつくと文字列になり、計算に使えません（SUM や COUNT では数えられません）。':'式の中で文字列を書く時は、"合格" のように " で囲みます。');
   } else {
     m.className='msg';
     m.innerHTML='<div class="t">空のセル</div>式で参照すると、数値の計算では 0 として扱われます（AVERAGE や COUNT では数に入りません）。';
@@ -1349,7 +1349,7 @@ document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click'
 const RS=new Sheet(7,11);
 const kukuCells=(()=>{ const o={A1:'×'}; for(let i=1;i<=6;i++){ o[keyOf(i,0)]=String(i); o[keyOf(0,i)]=String(i); } return o; })();
 const RSC={
-  ratio:{title:'割合を求める：C2 の式を C3〜C6 にコピーします',desc:'C2 には「その品の売上 ÷ 合計」の式が入っています。そのまま下へコピーすると、どうなるでしょうか。$ のつけ方を変えて、正しく求められるようにしましょう。',
+  ratio:{title:'割合を求める：C2 の式を C3〜C6 にコピーします',desc:'C2 には「その品の売上 ÷ 合計」の式が入っています。そのまま下へコピーすると、どうなるでしょうか。$ の付け方を変えて、正しく求められるようにしましょう。',
     cells:{A1:'品名',B1:'売上',C1:'割合',A2:'焼きそば',B2:'32000',A3:'フランクフルト',B3:'18000',A4:'ジュース',B4:'12500',A5:'クレープ',B5:'26000',A6:'わたあめ',B6:'11500',A7:'合計',B7:'=SUM(B2:B6)'},
     src:'C2',f:'=B2/B7',targets:()=>['C3','C4','C5','C6']},
   tax:{title:'税込み価格：B2 の式を B3〜B6 にコピーします',desc:'税率（10％＝0.1）は E1 の1つのセルに入れてあります。B2 の式を下へコピーして、全ての税込み価格を求めます。',
@@ -1450,25 +1450,25 @@ function rDone(){
   if(R.sc==='ratio'){
     const ok=sc.targets().concat(['C2']).every(k=>{ const p=parseKey(k), v=vals(k), want=Number(RS.raw[keyOf(1,p.r)])/100000; return typeof v==='number'&&Math.abs(v-want)<1e-12; });
     const b2=refs[0], b7=refs[1];
-    if(ok){ m.className='msg ok'; m.innerHTML=`<div class="t">正しく求められました</div>合計の ${b7?refText(b7):'B7'} を $ で固定したので、どの行でも合計で割っています。下へコピーするときに変わるのは行だけなので、<code>$B$7</code> でも、行だけを固定した <code>B$7</code> でも正しく計算できます。`; }
+    if(ok){ m.className='msg ok'; m.innerHTML=`<div class="t">正しく求められました</div>合計の ${b7?refText(b7):'B7'} を $ で固定したので、どの行でも合計で割っています。下へコピーする時に変わるのは行だけなので、<code>$B$7</code> でも、行だけを固定した <code>B$7</code> でも正しく計算できます。`; }
     else if(b7&&!b7.ar){ m.className='msg ng'; m.innerHTML=`<div class="t">C3 から下が #DIV/0! になりました</div>C3 の式は <code>${esc(RS.raw.C3)}</code> です。下へ1つコピーしたので、売上の B2 だけでなく、合計の B7 まで1つ下の B8（空のセル＝0）にずれ、0 で割ってしまいました。合計のセルは動いてほしくないので、B7 を押して <code>$B$7</code> にしてから、もう一度コピーしてみましょう。`; }
-    else if(b2&&b2.ar){ m.className='msg ng'; m.innerHTML='<div class="t">エラーは出ませんが、全て同じ割合になりました</div>売上の B2 の行まで $ で固定したので、どの行でも焼きそばの売上を使っています。売上は行ごとに変わってほしいので、B2 は相対参照（$ をつけない）にします。'; }
+    else if(b2&&b2.ar){ m.className='msg ng'; m.innerHTML='<div class="t">エラーは出ませんが、全て同じ割合になりました</div>売上の B2 の行まで $ で固定したので、どの行でも焼きそばの売上を使っています。売上は行ごとに変わってほしいので、B2 は相対参照（$ を付けない）にします。'; }
     else { m.className='msg ng'; m.innerHTML='<div class="t">正しくない値があります</div>表のセルを押して、どのセルを参照しているかを確かめましょう。'; }
   } else if(R.sc==='tax'){
     const ok=['B2',...sc.targets()].every(k=>{ const p=parseKey(k), v=vals(k), want=Number(RS.raw[keyOf(0,p.r)])*1.1; return typeof v==='number'&&Math.abs(v-want)<1e-6; });
     const e1=refs[1];
     if(ok){ m.className='msg ok'; m.innerHTML=`<div class="t">正しく求められました</div>税率の E1 を ${e1?refText(e1):''} と固定したので、どの行でも E1 の税率を使っています。`; }
-    else if(e1&&!e1.ar){ m.className='msg ng'; m.innerHTML=`<div class="t">エラーは出ていないのに、B3 から下が間違っています</div>B3 の式は <code>${esc(RS.raw.B3)}</code> です。税率の E1 が E2、E3 …（空のセル）にずれたため、1＋0＝1 をかけることになり、税抜価格のままになりました。<b>エラーが出ない間違いは、とくに気付きにくい</b>ので、コピーした後は式を確かめましょう。E1 を押して <code>$E$1</code> にしてみましょう。`; }
+    else if(e1&&!e1.ar){ m.className='msg ng'; m.innerHTML=`<div class="t">エラーは出ていないのに、B3 から下が間違っています</div>B3 の式は <code>${esc(RS.raw.B3)}</code> です。税率の E1 が E2、E3 …（空のセル）にずれたため、1＋0＝1 をかけることになり、税抜価格のままになりました。<b>エラーが出ない間違いは、特に気付きにくい</b>ので、コピーした後は式を確かめましょう。E1 を押して <code>$E$1</code> にしてみましょう。`; }
     else { m.className='msg ng'; m.innerHTML='<div class="t">正しくない値があります</div>表のセルを押して、どのセルを参照しているかを確かめましょう。'; }
   } else if(R.sc==='kuku'){
     const all=['B2',...sc.targets()], good=all.filter(kukuOk).length;
     if(good===all.length){ m.className='msg ok'; m.innerHTML=`<div class="t">36 マス全て正しくできました</div>左端の数は A 列にあるので、列だけを固定して <code>$A2</code>、上端の数は1行目にあるので、行だけを固定して <code>B$1</code> にします。このように、列か行の片方だけを固定する参照を<b>複合参照</b>といいます。`; }
     else { const tips=[]; const a=refs[0], b=refs[1];
-      if(a){ if(!a.ac) tips.push(`左端の数（A列）を指す ${refText(a)} は、右へコピーすると列が B、C …とずれます。列の前に $ をつけます。`); if(a.ar) tips.push(`${refText(a)} は行に $ がついているので、下の行へコピーしても2行目の数を使い続けます。行の $ ははずします。`); }
-      if(b){ if(!b.ar) tips.push(`上端の数（1行目）を指す ${refText(b)} は、下へコピーすると行が 2、3 …とずれます。行の前に $ をつけます。`); if(b.ac) tips.push(`${refText(b)} は列に $ がついているので、右の列へコピーしても B 列の数を使い続けます。列の $ ははずします。`); }
+      if(a){ if(!a.ac) tips.push(`左端の数（A列）を指す ${refText(a)} は、右へコピーすると列が B、C …とずれます。列の前に $ を付けます。`); if(a.ar) tips.push(`${refText(a)} は行に $ がついているので、下の行へコピーしても2行目の数を使い続けます。行の $ ははずします。`); }
+      if(b){ if(!b.ar) tips.push(`上端の数（1行目）を指す ${refText(b)} は、下へコピーすると行が 2、3 …とずれます。行の前に $ を付けます。`); if(b.ac) tips.push(`${refText(b)} は列に $ がついているので、右の列へコピーしても B 列の数を使い続けます。列の $ ははずします。`); }
       m.className='msg ng'; m.innerHTML=`<div class="t">36 マス中 ${good} マスが正しい値です（赤いマスが間違い）</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`; }
   } else {
-    m.className='msg'; m.innerHTML=`<div class="t">${R.filled.length} 個のセルにコピーしました</div>表のセルを押すと、元の式からどれだけずれた位置にあり、参照がどうずれたかが表示されます。$ をつけた列や行だけは、どこへコピーしても変わりません。`;
+    m.className='msg'; m.innerHTML=`<div class="t">${R.filled.length} 個のセルにコピーしました</div>表のセルを押すと、元の式からどれだけずれた位置にあり、参照がどうずれたかが表示されます。$ を付けた列や行だけは、どこへコピーしても変わりません。`;
   }
   // 一覧
   const list=R.filled.slice(0,10);
@@ -1582,7 +1582,7 @@ function dRun(){
     const k0=[...new Set(DROWS.map(r=>r[DCOLS.indexOf(D.grp)]))].sort((a,b)=>a<b?-1:a>b?1:0)[0]; const ct= typeof k0==='number'?String(k0):`"${k0}"`;
     fx= D.agg==='COUNT'?`=COUNTIF(${rng(D.grp)},${ct})` : `=SUMIF(${rng(D.grp)},${ct},${rng(D.aggCol)})`; fx+=`（${D.grp}が ${k0} の場合）`;
   }
-  if(D.agg) t+=`${t?'<br>':''}<b>集計</b>：${D.grp?`${D.grp}ごとにまとめて（GROUP BY）`:'抽出した行全体で'}${D.agg==='COUNT'?'件数':D.aggCol+'の'+{SUM:'合計',AVG:'平均',MAX:'最大',MIN:'最小'}[D.agg]}を求めています。`+(fx?`表計算の関数なら <code>${esc(fx)}</code> で求められます（データが A1:H19 にあるとき）。`:'');
+  if(D.agg) t+=`${t?'<br>':''}<b>集計</b>：${D.grp?`${D.grp}ごとにまとめて（GROUP BY）`:'抽出した行全体で'}${D.agg==='COUNT'?'件数':D.aggCol+'の'+{SUM:'合計',AVG:'平均',MAX:'最大',MIN:'最小'}[D.agg]}を求めています。`+(fx?`表計算の関数なら <code>${esc(fx)}</code> で求められます（データが A1:H19 にある時）。`:'');
   if(!t) t='<div class="t">並べ替え・抽出・集計の方法を選んでみましょう</div>上の「例」のボタンを押すと、よく使う操作をすぐに試せます。';
   m.innerHTML=t;
 }
@@ -1614,7 +1614,7 @@ const QZ=[
   {t:'IF の条件の順番',cells:{A1:'点数',B1:'判定',A2:'92'},cell:'B2',f:'=IF(A2>=60,"合格",IF(A2>=90,"優秀","不合格"))',q:'B2 に表示されるのはどれでしょう。',ch:['優秀','合格','不合格','FALSE'],a:1,
     exp:'1つ目の条件 A2>=60 が TRUE になった時点で "合格" に決まり、2つ目の IF は調べられません。この式では、90点以上の人も "優秀" になりません。厳しい条件（A2>=90）を先に調べるように書く必要があります。'},
   {t:'COUNTIF（比較の条件）',cells:{A1:'点数',C1:'結果',A2:'68',A3:'80',A4:'74',A5:'91',A6:'80',A7:'55'},cell:'C2',f:'=COUNTIF(A2:A7,">=80")',q:'C2 に表示されるのはどれでしょう。',ch:['4','251','3','2'],a:2,
-    exp:'">=80" は「80以上」という条件です。80、91、80 の3つが当てはまります。80 ちょうども「以上」にふくまれます。251 は当てはまる数の合計で、それを求めるのは SUMIF です。'},
+    exp:'">=80" は「80以上」という条件です。80、91、80 の3つが当てはまります。80 ちょうども「以上」に含まれます。251 は当てはまる数の合計で、それを求めるのは SUMIF です。'},
   {t:'SUMIF',cells:{A1:'区分',B1:'売上',D1:'結果',A2:'食べ物',B2:'300',A3:'飲み物',B3:'150',A4:'食べ物',B4:'450',A5:'飲み物',B5:'200',A6:'食べ物',B6:'500'},cell:'D2',f:'=SUMIF(A2:A6,"飲み物",B2:B6)',q:'D2 に表示されるのはどれでしょう。',ch:['350','2','1600','1250'],a:0,
     exp:'A2:A6 が "飲み物" なのは3行目と5行目です。その行の B 列（150 と 200）を足して 350 になります。2 は件数（COUNTIF で求める値）です。'},
   {t:'AVERAGE と空のセル',cells:{A1:'点数',C1:'結果',A2:'80',A4:'0',A5:'70'},cell:'C2',f:'=AVERAGE(A2:A5)',q:'A3 は空のセルです。C2 に表示されるのはどれでしょう。',ch:['37.5','75','#DIV/0!','50'],a:3,

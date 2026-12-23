@@ -141,7 +141,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -237,7 +237,7 @@
   <section class="tool" id="toolI2S" role="tabpanel" aria-labelledby="tabI2S">
     <div class="warn">
       <b>音量に注意。</b> 画像のデータをそのまま音にするので、ノイズのような音が鳴ります。
-      イヤホンを使うときは、必ず音量を下げてから再生してください。
+      イヤホンを使う時は、必ず音量を下げてから再生してください。
     </div>
 
     <div class="panel">
@@ -326,7 +326,7 @@
 
     <h2>ではなぜ、写真は写真として見えるのか</h2>
     <p>違いを生んでいるのは、データそのものではなく<strong>解釈の仕方</strong>です。同じ0と1の列でも、「4バイトごとに赤・緑・青・透明度の値だ」と解釈すれば画像になり、「2バイトごとに空気の振動の強さだ」と解釈すれば音になります。</p>
-    <p>この教材の「画像を音で聴く」と「音を画像で見る」は、その解釈をわざと入れ替えるものです。画像のデータを音として再生すれば、意味のある音楽にはならず、ノイズが聞こえます。しかしまったくのでたらめではありません。</p>
+    <p>この教材の「画像を音で聴く」と「音を画像で見る」は、その解釈をわざと入れ替えるものです。画像のデータを音として再生すれば、意味のある音楽にはならず、ノイズが聞こえます。しかし全くのでたらめではありません。</p>
 
     <h3>画像を音にすると、何が聞こえるか</h3>
     <p>空や壁のように色が一様な部分は、似た数値が続きます。数値の変化が小さいので、低くこもった音になります。逆に、模様が細かい部分や輪郭の部分では数値が激しく上下するので、高くざらついた音になります。<strong>画像の「見た目の複雑さ」が、そのまま音の「にぎやかさ」として聞こえる</strong>わけです。</p>
@@ -335,12 +335,12 @@
     <h3>画像はどの順で読まれるのか</h3>
     <p>画像を1列の数値の並びにするには、2次元に並んだ画素をどの順で読むかを決める必要があります。標準は<strong>左上から右へ1行ずつ読み、行が終わったら1つ下の行の左端へ戻る</strong>という順序です。文章を読むのと同じ動きで、ラスタスキャン順といいます。</p>
     <p>この順序は、画像ファイルの中でも、ディスプレイへの表示でも共通して使われています。上のツールでは、再生中に黄色い線が上から下へ進みますが、これが「今どの行を読んでいるか」を示しています。</p>
-    <p>順序を変えると、同じ画像でもまったく違う音になります。上下に読む設定に切り替えると確かめられます。<strong>データそのものは同じでも、並べる順が変われば別のものになる</strong>ということです。</p>
+    <p>順序を変えると、同じ画像でも全く違う音になります。上下に読む設定に切り替えると確かめられます。<strong>データそのものは同じでも、並べる順が変われば別のものになる</strong>ということです。</p>
 
     <h3>しまの細かさが、音の高さになる</h3>
-    <p>画像を音にしたとき、何が音の高さを決めるのでしょうか。答えは<strong>明暗が入れ替わる間隔</strong>です。</p>
+    <p>画像を音にした時、何が音の高さを決めるのでしょうか。答えは<strong>明暗が入れ替わる間隔</strong>です。</p>
     <p>1秒間に7200画素を読む設定なら、36画素ごとに明暗が繰り返す模様は、1秒間に200回の振動になります。つまり200ヘルツの音です。</p>
-    <div class="formula">音の高さ（Hz） ＝ 1秒あたりに読む画素数 ÷ しまの間隔（画素）</div>
+    <div class="formula">音の高さ（Hz） ＝ 1秒当たりに読む画素数 ÷ しまの間隔（画素）</div>
     <p>しまが細かいほど、明暗の入れ替わりが速くなり、音は高くなります。上のツールの「低い音」（36画素間隔＝200Hz）と「高い音」（9画素間隔＝800Hz）を聴き比べると、この関係がはっきり分かります。</p>
     <p>写真のこまかい部分がザラついた高い音になるのも、同じ理由です。細部は画素ごとの明暗の変化が激しく、高い周波数の成分を多く含むためです。</p>
 
@@ -378,7 +378,7 @@
     </ul>
     <p>マイクを使う機能では、音声はこの画面の中だけで処理され、どこにも保存も送信もされません。</p>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>文章・画像・音など、あらゆるデータがコンピュータの中では0と1の並びとして記録されていることを、実際のファイルの中身を見て確かめます。同じ0と1でも「どう読むか」によって画像にも音にもなることを体験し、データとその解釈の関係を説明できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
@@ -491,7 +491,7 @@
 })();
 
 let sharedCtx=null;
-// マイクが使えないときの案内を、原因別に組み立てる
+// マイクが使えない時の案内を、原因別に組み立てる
 function micErrorMessage(err){
   const name=(err && err.name) ? err.name : '';
   if(name==='NotAllowedError' || name==='SecurityError'){
@@ -830,9 +830,9 @@ function sampleImageCanvas(w=256,h=256){
   function updateOrderNote(){
     document.getElementById('iOrderNote').innerHTML = iOrder==='row'
       ? '画像を左上から<strong>右へ1行ずつ</strong>読み、行が終わったら1つ下の行の左端へ戻ります。'+
-        'コンピュータが画像を扱うときの標準の順序で、文章を読むのと同じです。'
+        'コンピュータが画像を扱う時の標準の順序で、文章を読むのと同じです。'
       : '画像を左上から<strong>下へ1列ずつ</strong>読み、列が終わったら1つ右の列の上端へ戻ります。'+
-        '順序を変えると、同じ画像でもまったく違う音になります。';
+        '順序を変えると、同じ画像でも全く違う音になります。';
     document.getElementById('iWaveCap').textContent = iOrder==='row'
       ? 'その画素の値を、左から右へ1行ずつ読み取って並べたもの'
       : 'その画素の値を、上から下へ1列ずつ読み取って並べたもの';
@@ -967,7 +967,7 @@ function sampleImageCanvas(w=256,h=256){
   /* --- 周波数・振幅を確かめる模様 --- */
   // 読み取る順に沿った通し番号から明るさを決めるので、
   // 「しまの細かさ＝音の高さ」「しまの濃さ＝音の大きさ」がそのまま対応する
-  const I_SQ=Math.round(Math.sqrt(I_RATE*I_SEC));   // 正方形のときの1辺（=179）
+  const I_SQ=Math.round(Math.sqrt(I_RATE*I_SEC));   // 正方形の時の1辺（=179）
   function patternCanvas(fn){
     const c=document.createElement('canvas');
     c.width=I_SQ; c.height=I_SQ;

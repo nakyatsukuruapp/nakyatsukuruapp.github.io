@@ -147,6 +147,7 @@
   .sitefoot a{color:var(--muted);}
   :focus-visible{outline:3px solid #7FA3E0; outline-offset:2px;}
   @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important;}}
+  code,.c{overflow-wrap:anywhere;} pre.wire{overflow-x:auto;}
   /* zk:css 触れる3Dの図鑑（全ページ共通） */
   /* 触れる3Dの図鑑 */
   .zk{display:grid; grid-template-columns:minmax(0,1fr) 320px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin:16px 0 26px;}
@@ -155,7 +156,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -193,7 +194,7 @@
   <!-- ===== 表示までの流れ ===== -->
   <section class="tool show" id="toolFlow" role="tabpanel" aria-labelledby="tabFlow">
     <div class="panel">
-      <h2>ブラウザに https://www.example.com/news/ と入力したときのやり取り</h2>
+      <h2>ブラウザに https://www.example.com/news/ と入力した時のやり取り</h2>
       <div class="row">
         <label class="ck"><input type="checkbox" id="optCache">DNSのキャッシュがある（少し前に同じサイトを見た）</label>
         <label class="ck"><input type="checkbox" id="optHttp">暗号化しない http:// で接続する</label>
@@ -297,18 +298,18 @@
       <li><strong>接続する</strong>：TCPで相手と接続し、https なら TLS で暗号化の準備をする</li>
       <li><strong>HTTPでやり取りする</strong>：ページを要求し（リクエスト）、HTMLや画像を受け取る（レスポンス）</li>
     </ol>
-    <p>これらは普通1秒もかからずに終わるので、利用者が気付くことはありません。「表示までの流れ」では、この一瞬のやり取りを1つずつ止めて見られるようにしています。</p>
+    <p>これらは普通1秒も掛からずに終わるので、利用者が気付くことはありません。「表示までの流れ」では、この一瞬のやり取りを1つずつ止めて見られるようにしています。</p>
 
     <h2>URLの仕組み</h2>
     <p>URL（Uniform Resource Locator）は、インターネット上の情報の場所を表す書き方です。<code>https://www.example.com/news/index.html</code> なら、<code>https</code> がスキーム（やり取りの方法）、<code>www.example.com</code> がホスト名（相手のコンピュータの名前）、<code>/news/index.html</code> がパス（サーバの中の場所）です。</p>
-    <p>ポート番号は、1台のコンピュータの中で、どのサービスと通信するかを表す番号です。省略したときは、http なら 80 番、https なら 443 番が使われます。<code>?</code> の後ろのクエリはサーバに渡す追加の情報、<code>#</code> の後ろのフラグメントはページの中の位置を表します。フラグメントはサーバには送られず、ブラウザの中だけで使われます。</p>
+    <p>ポート番号は、1台のコンピュータの中で、どのサービスと通信するかを表す番号です。省略した時は、http なら 80 番、https なら 443 番が使われます。<code>?</code> の後ろのクエリはサーバに渡す追加の情報、<code>#</code> の後ろのフラグメントはページの中の位置を表します。フラグメントはサーバには送られず、ブラウザの中だけで使われます。</p>
 
     <h2>DNS：名前からIPアドレスを調べる</h2>
     <p>インターネットで相手にデータを届けるには、<strong>IPアドレス</strong>が必要です。しかし、数字の並びは人間には覚えにくいので、www.example.com のような<strong>ドメイン名</strong>が使われます。ドメイン名とIPアドレスを対応させる仕組みが <strong>DNS</strong>（Domain Name System）です。</p>
     <p>DNSの情報は、1か所にまとめて置かれているのではありません。ドメイン名は右から順に「ルート（.）→ com → example.com → www」という木のような<strong>階層</strong>になっていて、それぞれの階層を担当するDNSサーバが、自分の範囲だけを管理しています。これを<strong>分散データベース</strong>といいます。</p>
-    <p>名前を調べるとき、パソコンやスマートフォンは、まず決められた<strong>フルサービスリゾルバ</strong>（キャッシュDNSサーバ）に尋ねます。リゾルバは、階層の一番上の<strong>ルートサーバ</strong>から尋ね始め、「com のサーバに聞いて」「example.com のサーバに聞いて」と教えてもらいながら、最後にその名前を管理している<strong>権威DNSサーバ</strong>から答えを得ます。ルートサーバは13系列あり、そのうちの1つ（M ルート）は、日本の WIDE プロジェクトと JPRS が共同で運用しています。</p>
+    <p>名前を調べる時、パソコンやスマートフォンは、まず決められた<strong>フルサービスリゾルバ</strong>（キャッシュDNSサーバ）に尋ねます。リゾルバは、階層の一番上の<strong>ルートサーバ</strong>から尋ね始め、「com のサーバに聞いて」「example.com のサーバに聞いて」と教えてもらいながら、最後にその名前を管理している<strong>権威DNSサーバ</strong>から答えを得ます。ルートサーバは13系列あり、そのうちの1つ（M ルート）は、日本の WIDE プロジェクトと JPRS が共同で運用しています。</p>
     <h3>キャッシュとTTL</h3>
-    <p>毎回ルートサーバから尋ねていては、時間がかかり、ルートサーバにも負担が集中します。そこでリゾルバは、一度調べた答えを<strong>キャッシュ</strong>として一定時間覚えておきます。覚えておいてよい時間は、答えに付いている <strong>TTL</strong>（Time To Live）で決まります。「DNSで名前を調べる」で同じ名前を2回尋ねると、2回目は問い合わせが0回になることを確かめられます。</p>
+    <p>毎回ルートサーバから尋ねていては、時間が掛かり、ルートサーバにも負担が集中します。そこでリゾルバは、一度調べた答えを<strong>キャッシュ</strong>として一定時間覚えておきます。覚えておいてよい時間は、答えに付いている <strong>TTL</strong>（Time To Live）で決まります。「DNSで名前を調べる」で同じ名前を2回尋ねると、2回目は問い合わせが0回になることを確かめられます。</p>
     <h3>レコードの種類</h3>
     <table>
       <tr><th>種類</th><th>表す内容</th></tr>
@@ -318,10 +319,10 @@
       <tr><td>CNAME</td><td>別名（他の名前を指す）</td></tr>
       <tr><td>NS</td><td>そのドメインを管理するDNSサーバ</td></tr>
     </table>
-    <p>電子メールを送るときも、DNSが使われます。送信側のメールサーバは、あて先のドメインの MX レコードを調べて、どのサーバに届ければよいかを知ります。<a href="/mail/">電子メールの仕組み</a>もあわせて確かめてみましょう。</p>
+    <p>電子メールを送る時も、DNSが使われます。送信側のメールサーバは、あて先のドメインの MX レコードを調べて、どのサーバに届ければよいかを知ります。<a href="/mail/">電子メールの仕組み</a>もあわせて確かめてみましょう。</p>
 
     <h2>TCP：確実に届けるための接続</h2>
-    <p>IPアドレスが分かると、ブラウザはWebサーバと <strong>TCP</strong> の接続を作ります。TCP は、データが届いたかを確認し、届かなければ送り直し、順番を並べ直して、データを確実に届けるためのプロトコルです。接続を始めるときは、SYN → SYN＋ACK → ACK の3回のやり取りを行います。これを<strong>3ウェイハンドシェイク</strong>といいます。</p>
+    <p>IPアドレスが分かると、ブラウザはWebサーバと <strong>TCP</strong> の接続を作ります。TCP は、データが届いたかを確認し、届かなければ送り直し、順番を並べ直して、データを確実に届けるためのプロトコルです。接続を始める時は、SYN → SYN＋ACK → ACK の3回のやり取りを行います。これを<strong>3ウェイハンドシェイク</strong>といいます。</p>
     <p>https の場合は、続いて <strong>TLS</strong> の手順に入ります。ブラウザとサーバが暗号化の方式と鍵を決め、サーバは<strong>サーバ証明書</strong>を送ります。ブラウザは、信頼できる認証局の電子署名が付いているかを調べて、通信相手が本物かどうかを確かめます。ここから先の通信は暗号化されるので、途中で盗み見られても内容は読めません。暗号化の仕組みは<a href="/crypto/">暗号の仕組み</a>で体験できます。</p>
 
     <h2>HTTP：リクエストとレスポンス</h2>
@@ -341,7 +342,7 @@
     <h2>使い方</h2>
     <ul>
       <li><strong>表示までの流れ</strong>：「次へ」で1つずつ進みます。「DNSのキャッシュがある」「暗号化しない http」を切り替えて、やり取りの回数がどう変わるかを比べましょう。</li>
-      <li><strong>DNSで名前を調べる</strong>：名前とレコードの種類を選んで問い合わせます。図の番号は、尋ねた順番です。shop.example.com の A レコードを尋ねると、別名（CNAME）をたどるようすが分かります。</li>
+      <li><strong>DNSで名前を調べる</strong>：名前とレコードの種類を選んで問い合わせます。図の番号は、尋ねた順番です。shop.example.com の A レコードを尋ねると、別名（CNAME）をたどる様子が分かります。</li>
       <li><strong>URLとHTTP</strong>：URLを入力すると部分に分けて表示します。パスとメソッドを選んで送ると、リクエストとレスポンスの中身と、ステータスコードの意味を確かめられます。</li>
     </ul>
     <p>このページの www.example.com や 203.0.113.10 は、説明や例示のために予約されている名前とアドレスです。実際の通信は行っていません。</p>
@@ -490,7 +491,7 @@ function buildSteps(){
   S.push({ph:'http',from:'web',to:'pc',back:1,title:'CSSが返ってくる',desc:'',web:1,wire:`HTTP/1.1 200 OK\nContent-Type: text/css\n\nh1 { color: #2F5496; } …`});
   S.push({ph:'http',from:'pc',to:'web',title:'画像も要求する',desc:'',web:1,wire:`GET /img/top.jpg HTTP/1.1\nHost: ${HOST}`});
   S.push({ph:'http',from:'web',to:'pc',back:1,title:'画像が返ってくる',desc:'',web:1,wire:`HTTP/1.1 200 OK\nContent-Type: image/jpeg\nContent-Length: 84213\n\n（画像のデータ）`});
-  S.push({ph:'view',from:'pc',title:'ページを表示する',desc:'HTML・CSS・画像がそろったので、ブラウザは文字の大きさや配置を計算して、画面に描きます。ここまでが、普通は1秒もかからないうちに行われています。',
+  S.push({ph:'view',from:'pc',title:'ページを表示する',desc:'HTML・CSS・画像がそろったので、ブラウザは文字の大きさや配置を計算して、画面に描きます。ここまでが、普通は1秒も掛からないうちに行われています。',
     wire:`<span class="c">表示：お知らせ（www.example.com/news/）</span>`});
   // 補足の説明
   S.forEach(s=>{ if(!s.desc && s.ph==='http') s.desc= s.back? 'ファイルごとに、リクエストとレスポンスが1組ずつ行われます。' : '1つのページを表示するのに、たくさんのファイルを順に要求しています。'; });
@@ -663,7 +664,7 @@ const EXPLAIN={
   200:'<b>200 OK</b>：うまくいきました。頼んだもの（ページ）が本文に入っています。',
   301:'<b>301 Moved Permanently</b>：ページが別の場所へ引っ越しました。Location に書かれた新しいURLへ、ブラウザが自動でもう一度リクエストを送ります。',
   403:'<b>403 Forbidden</b>：ページはありますが、見ることが許可されていません。',
-  404:'<b>404 Not Found</b>：そのパスのページが見付かりません。URLの間違いや、ページが削除されたときに返ります。',
+  404:'<b>404 Not Found</b>：そのパスのページが見付かりません。URLの間違いや、ページが削除された時に返ります。',
   405:'<b>405 Method Not Allowed</b>：このページは POST（データを送る）を受け付けていません。Allow に使える方法が書かれています。',
   500:'<b>500 Internal Server Error</b>：サーバの中で問題が起きて、処理できませんでした。ブラウザ側では直せないエラーです。',
 };

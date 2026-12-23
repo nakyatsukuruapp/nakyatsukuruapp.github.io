@@ -142,7 +142,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -273,12 +273,12 @@
       <li>それぞれの成分を決まった数で割り、<strong>整数に丸める</strong>（量子化）。割る数を大きくするほど、細かい成分は0になって消える</li>
       <li>0が多く並んだデータを、ハフマン符号化などで更に短くする</li>
     </ol>
-    <p>情報が捨てられるのは、3の「丸める」ところです。保存するときに選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字の周りにもやもやしたノイズが出たりします。</p>
+    <p>情報が捨てられるのは、3の「丸める」ところです。保存する時に選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字の周りにもやもやしたノイズが出たりします。</p>
     <p class="src">出典：CCITT Recommendation T.81（ISO/IEC 10918-1）"Digital Compression and Coding of Continuous-tone Still Images"（1992年）</p>
 
     <h2>そのまま保存し直すと、やがて変わらなくなる</h2>
     <p>「そのまま保存し直す」を選んで試すと、1回目の保存で画像は少し変わりますが、2回目からの変化はとても小さく、何回か保存するうちに、ほとんど変わらなくなることが多いはずです。グラフの線が、途中から横にまっすぐになります。</p>
-    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分はすでに整数に丸められています。同じ区切り方で、同じ数で割って丸め直しても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開くときにも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
+    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分は既に整数に丸められています。同じ区切り方で、同じ数で割って丸め直しても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開く時にも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
 
     <h2>区切りがずれると、傷みが積み重なる</h2>
     <p>次に「区切りをずらして保存」を選んでみましょう。今度は、回数を重ねるほど元の画像との違いが大きくなり続けます。文字や輪郭の周りのもやもやがだんだん広がり、色もにじんでいきます。</p>
@@ -291,13 +291,13 @@
     <h2>ツールで使っている「元との違い」</h2>
     <p>グラフの「元との違い」は、全ての画素の赤・緑・青それぞれの値（0〜255）について、元の画像との差の大きさを求め、平均したものです。</p>
     <div class="formula">元との違い ＝（各画素の赤・緑・青について｜保存後の値 − 元の値｜の合計）÷（画素の数 × 3）</div>
-    <p>0なら元の画像とまったく同じで、数が大きいほど元から離れていることを表します。「元との違い（8倍に強調）」の表示では、この差を8倍にして、黒いほど元と違う場所として表しています。人の目では気付きにくい小さな差も、どこで起きているかが分かります。</p>
+    <p>0なら元の画像と全く同じで、数が大きいほど元から離れていることを表します。「元との違い（8倍に強調）」の表示では、この差を8倍にして、黒いほど元と違う場所として表しています。人の目では気付きにくい小さな差も、どこで起きているかが分かります。</p>
 
     <h2>画像を傷めないためにできること</h2>
     <ul>
-      <li><strong>元のデータを残しておく</strong>。編集するときは、元のファイルを上書きせず、コピーを作業に使う</li>
-      <li>編集の途中で何度も保存するときは、PNGのような<strong>可逆圧縮</strong>の形式を使い、JPEGにするのは最後の1回だけにする</li>
-      <li>画像を受け取って使うときは、できるだけ元の画像に近いものを探す。何度も保存や転載が繰り返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
+      <li><strong>元のデータを残しておく</strong>。編集する時は、元のファイルを上書きせず、コピーを作業に使う</li>
+      <li>編集の途中で何度も保存する時は、PNGのような<strong>可逆圧縮</strong>の形式を使い、JPEGにするのは最後の1回だけにする</li>
+      <li>画像を受け取って使う時は、できるだけ元の画像に近いものを探す。何度も保存や転載が繰り返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
     </ul>
     <p>可逆圧縮と非可逆圧縮の違いや、画質とファイルの大きさの関係は、「<a href="/compress/">データ圧縮を体験しよう</a>」でも確かめられます。</p>
 
@@ -310,9 +310,9 @@
       <li><strong>グラフで比べる</strong>：条件を変えて何回か試すと、直近3回の結果が重ねて表示されます。保存の仕方による傷み方の違いを比べてみましょう。</li>
     </ol>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>JPEG で保存し直す度に画像が傷む（世代劣化）理由を、繰り返し保存する実験から理解できるようにします。非可逆圧縮の仕組みと、保存の仕方によって傷み方が大きく変わることを確かめ、画像を扱うときに元のデータを残しておく大切さを説明できることを目指します。</p>
+    <p>JPEG で保存し直す度に画像が傷む（世代劣化）理由を、繰り返し保存する実験から理解できるようにします。非可逆圧縮の仕組みと、保存の仕方によって傷み方が大きく変わることを確かめ、画像を扱う時に元のデータを残しておく大切さを説明できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「SNSで何度も転載された画像が、だんだん汚くなるのを見たことがあるか」と問いかけます。</li>
@@ -324,14 +324,14 @@
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>同じ画質で保存し直せば、毎回同じだけ傷むと考える。</strong>同じ条件で保存し直すと、やがて変化がほとんど止まります。傷みが積み重なるのは、区切りの位置や画質が毎回変わる場合です。</li>
-      <li><strong>画質100なら劣化しないと考える。</strong>画質100でも JPEG は非可逆圧縮なので、元とまったく同じにはなりません。</li>
+      <li><strong>画質100なら劣化しないと考える。</strong>画質100でも JPEG は非可逆圧縮なので、元と全く同じにはなりません。</li>
       <li><strong>傷むとファイルが小さくなると考える。</strong>傷み方によっては、かえってファイルが大きくなることもあります。ページ内の解説で確かめます。</li>
       <li><strong>画像によって傷み方が違う理由。</strong>文字のくっきりした輪郭や細かい模様は、JPEG が捨てやすい細かな変化を多く含んでいるため、傷みが目立ちやすくなります。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
       <li>同じ画質で何度も保存し直すと、なぜやがて変化が止まるのでしょうか。</li>
-      <li>画像を編集するとき、元の画像を別に残しておくべき理由を説明しましょう。</li>
+      <li>画像を編集する時、元の画像を別に残しておくべき理由を説明しましょう。</li>
       <li>文字の多い図を保存するなら、JPEG 以外にどんな形式が向いていると思いますか。</li>
     </ul>
     <!-- teach:end -->
@@ -476,8 +476,8 @@ const COLORS=['#2F5496','#C8661E','#9B4FB0'];
 const MODE_LABEL={same:'そのまま', crop:'区切りをずらす', vary:'画質を変える'};
 const MODE_HINT={
   same:'画像を開いて、何も変えずに、同じ画質でJPEGに保存し直します。',
-  crop:'保存する度に、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存したときに起こることです。',
-  vary:'画質を「選んだ画質 → −5 → −10」の順に繰り返し変えながら保存します。違うアプリで保存し直したときに起こることです。'
+  crop:'保存する度に、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存した時に起こることです。',
+  vary:'画質を「選んだ画質 → −5 → −10」の順に繰り返し変えながら保存します。違うアプリで保存し直した時に起こることです。'
 };
 let srcKind='text', userCanvas=null;
 let SRC=null, SRCD=null, W=480, H=320;
@@ -792,7 +792,7 @@ function explain(){
   }else if(run.mode==='same'){
     if(stop){
       t=`${stop}回目からは、ほとんど変わらなくなりました`;
-      b=`1回目で元との違いは <b>${d1.toFixed(2)}</b> になりましたが、その後はわずかしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
+      b=`1回目で元との違いは <b>${d1.toFixed(2)}</b> になりましたが、その後は僅かしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
         `同じ区切りで同じ数で割って丸め直しても、ほぼ同じ値に戻るからです。`+
         `次は「区切りをずらして保存」を選んで、グラフの線を比べてみましょう。`;
     }else{

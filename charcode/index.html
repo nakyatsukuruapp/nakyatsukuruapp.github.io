@@ -130,7 +130,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -261,7 +261,7 @@
     <h2>文字も数値で表されている</h2>
     <p>コンピュータが扱えるのは0と1だけです。では、文字はどうやって扱っているのでしょうか。答えは単純で、<strong>文字の一つ一つに番号をふっている</strong>のです。</p>
     <p>「A」は65番、「B」は66番、というように、あらかじめ対応表を決めておきます。この対応表を文字コードといいます。コンピュータは65という数値を受け取ると、対応表を見て「A」という形を画面に描きます。</p>
-    <p>大切なのは、書き手と読み手が<strong>同じ対応表を使っている必要がある</strong>という点です。違う表を使うと、まったく別の文字として解釈されてしまいます。</p>
+    <p>大切なのは、書き手と読み手が<strong>同じ対応表を使っている必要がある</strong>という点です。違う表を使うと、全く別の文字として解釈されてしまいます。</p>
 
     <h2>ASCII ― 最初の共通ルール</h2>
     <p>1963年にアメリカで定められたのがASCII（アスキー）です。アルファベット、数字、記号など128種類の文字に、0から127までの番号をふりました。</p>
@@ -277,7 +277,7 @@
     <p>更に、大文字と小文字はちょうど32だけ離れています。32は2進数で100000なので、6桁目のビットを切り替えるだけで大文字と小文字を変換できます。</p>
 
     <h2>日本語をどう扱うか</h2>
-    <p>ASCIIは128文字しか表せません。ひらがな、カタカナ、漢字を含む日本語には、まったく足りません。常用漢字だけでも2000字以上あります。</p>
+    <p>ASCIIは128文字しか表せません。ひらがな、カタカナ、漢字を含む日本語には、全く足りません。常用漢字だけでも2000字以上あります。</p>
     <p>そこで日本では、1文字に2バイト（16ビット）使う方式が作られました。2バイトあれば65,536種類を表せるので、漢字も収まります。ただし、複数の方式が並行して使われたことが、のちの混乱の原因になりました。</p>
     <table>
       <tr><th>方式</th><th>特徴</th></tr>
@@ -305,9 +305,9 @@
     <p>英数字は1バイトのまま扱えるので、ASCIIで書かれた古いデータをそのまま読めます。この互換性が、UTF-8が広く普及した理由の一つです。一方で日本語は3バイト必要なので、同じ文字数でも英語よりデータ量が大きくなります。</p>
 
     <h2>文字化けはなぜ起きるのか</h2>
-    <p>文字化けの原因は、単純です。<strong>書いたときのルールと、読むときのルールが違う</strong>からです。</p>
+    <p>文字化けの原因は、単純です。<strong>書いた時のルールと、読む時のルールが違う</strong>からです。</p>
     <p>例えば「情報」をUTF-8で書くと、6バイトの数値の並びになります。この数値を受け取った側が「1バイトが1文字だ」というルールで読むと、6文字の意味不明な記号として表示されます。データ自体は壊れていません。読み方が違うだけです。</p>
-    <p>上のツールで実際に確かめられます。同じ数値の並びが、読み方によってまったく違う見た目になることが分かります。</p>
+    <p>上のツールで実際に確かめられます。同じ数値の並びが、読み方によって全く違う見た目になることが分かります。</p>
     <p>この問題を避けるため、HTMLファイルの先頭には必ず文字コードの宣言を書きます。</p>
     <div class="formula">&lt;meta charset="UTF-8"&gt;</div>
     <p>この1行が「このページはUTF-8で書かれています」とブラウザに伝えています。これがないと、ブラウザが推測で判断するため、文字化けが起きることがあります。</p>
@@ -319,9 +319,9 @@
       <li><strong>文字化けの仕組み</strong>：正しく読んだ場合と、違うルールで読んだ場合を並べて比較できます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>文字がそれぞれ番号（文字コード）で表されていることを確かめ、ASCII・Unicode・UTF-8 の役割の違いを説明できるようにします。文字化けが「データが壊れた」のではなく、「書いたときのルールと読むときのルールが食い違った」ことで起きると理解することがねらいです。</p>
+    <p>文字がそれぞれ番号（文字コード）で表されていることを確かめ、ASCII・Unicode・UTF-8 の役割の違いを説明できるようにします。文字化けが「データが壊れた」のではなく、「書いた時のルールと読む時のルールが食い違った」ことで起きると理解することがねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：文字化けした画面の例を見せ、「データが壊れたのだろうか」と問いかけます。</li>
@@ -340,8 +340,8 @@
     <h3>振り返りの問い</h3>
     <ul>
       <li>「ABC」と「あいう」を UTF-8 で保存すると、それぞれ何バイトになるでしょうか（3バイトと9バイト）。</li>
-      <li>ファイルを人に渡すとき、文字化けを防ぐために決めておくことは何ですか。</li>
-      <li>なぜ世界共通の文字コードが必要になったのか、インターネットの広がりと結びつけて説明しましょう。</li>
+      <li>ファイルを人に渡す時、文字化けを防ぐために決めておくことは何ですか。</li>
+      <li>なぜ世界共通の文字コードが必要になったのか、インターネットの広がりと結び付けて説明しましょう。</li>
     </ul>
     <!-- teach:end -->
   <!-- lessons:start -->

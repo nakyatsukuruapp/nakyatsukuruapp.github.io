@@ -142,7 +142,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -180,7 +180,7 @@
   <!-- ===== ランレングス圧縮 ===== -->
   <section class="tool show" id="toolRl" role="tabpanel" aria-labelledby="tabRl">
     <div class="panel">
-      <h2>白黒の絵を「何色が何個つづくか」で記録します</h2>
+      <h2>白黒の絵を「何色が何個続くか」で記録します</h2>
       <div class="row">
         <button class="chip" id="rlPenB" aria-pressed="true">黒でぬる</button>
         <button class="chip" id="rlPenW" aria-pressed="false">白でぬる</button>
@@ -281,7 +281,7 @@
   <section class="article">
     <h2>データ圧縮とは</h2>
     <p>写真や音楽、動画は、そのままではデータ量がとても大きくなります。そこで、同じ内容をもっと少ないビットで表す工夫をします。これがデータ圧縮です。</p>
-    <p>圧縮すると、保存に必要な容量が減り、送るのにかかる時間も短くなります。インターネットで写真や動画を気軽にやり取りできるのは、ほぼ全てのデータが圧縮されているからです。</p>
+    <p>圧縮すると、保存に必要な容量が減り、送るのに掛かる時間も短くなります。インターネットで写真や動画を気軽にやり取りできるのは、ほぼ全てのデータが圧縮されているからです。</p>
     <p>圧縮後のデータ量が元の何％になったかを、圧縮率といいます。</p>
     <div class="formula">圧縮率（％） ＝ 圧縮後のデータ量 ÷ 圧縮前のデータ量 × 100</div>
     <p>数字が小さいほど、よく縮んだことを表します。</p>
@@ -304,7 +304,7 @@
     <p>上のツールで「山」と「にこちゃん」を比べると、同じ白黒の絵でも結果が大きく変わることが分かります。山は1行の中で色の切り替わりが少ないのでよく縮みますが、にこちゃんは目や口で切り替わりが増えるため、この小さなマス目ではかえって大きくなります。圧縮の効果は、データの中身によって決まるのです。</p>
 
     <h2>ハフマン符号化</h2>
-    <p>文字をビットで表すとき、普通は全ての文字に同じ長さの符号を割り当てます。4種類の文字なら、どれも2ビットです。</p>
+    <p>文字をビットで表す時、普通は全ての文字に同じ長さの符号を割り当てます。4種類の文字なら、どれも2ビットです。</p>
     <p>しかし実際の文章では、文字の出てくる回数に偏りがあります。そこで、<strong>よく出る文字には短い符号、めったに出ない文字には長い符号</strong>を割り当てれば、全体を短くできます。これがハフマン符号化の考え方です。</p>
 
     <h3>符号の作り方</h3>
@@ -320,17 +320,17 @@
     <p>符号の長さがばらばらだと、どこで区切ればよいか分からなくなりそうです。しかしハフマン符号では、<strong>ある文字の符号が、他の文字の符号の始まりの部分になることがありません</strong>。そのため、先頭から読んでいけば、区切りを入れなくても1通りに元に戻せます。</p>
 
     <h3>効果が出ない場合</h3>
-    <p>どの文字も同じ回数ずつ出てくる場合は、符号の長さに差をつける意味がなく、ほとんど縮みません。上のツールの「偏りがない」で確かめられます。圧縮の効果は、データの偏りの大きさで決まります。</p>
+    <p>どの文字も同じ回数ずつ出てくる場合は、符号の長さに差を付ける意味がなく、ほとんど縮みません。上のツールの「偏りがない」で確かめられます。圧縮の効果は、データの偏りの大きさで決まります。</p>
 
     <h2>画質と容量の関係</h2>
     <p>JPEGは、写真のための非可逆圧縮の形式です。画像を小さなブロックに分け、人の目が気付きにくい細かい変化を捨てることで、データ量を大きく減らします。</p>
-    <p>保存するときに画質を選べるのは、どれだけ情報を捨てるかを決めているからです。画質を下げるほどファイルは小さくなりますが、ブロック状のノイズや、輪郭の周りのもやもやが目立つようになります。上のツールで画質を変えながら、拡大した部分を見比べてください。</p>
+    <p>保存する時に画質を選べるのは、どれだけ情報を捨てるかを決めているからです。画質を下げるほどファイルは小さくなりますが、ブロック状のノイズや、輪郭の周りのもやもやが目立つようになります。上のツールで画質を変えながら、拡大した部分を見比べてください。</p>
     <p>写真は細かい色の変化が多く、PNGのような可逆圧縮ではあまり縮みません。反対に、色数が少ないイラストや図はPNGでよく縮み、JPEGにすると輪郭がにじみやすくなります。目的に合わせて形式を選ぶことが大切です。</p>
-    <p>JPEGの画像を開いて、もう一度JPEGで保存すると、その度に少しずつ情報が捨てられます。何回も保存し直したときの変わり方は、「<a href="/jpeg/">JPEGを繰り返し保存すると</a>」で確かめられます。</p>
+    <p>JPEGの画像を開いて、もう一度JPEGで保存すると、その度に少しずつ情報が捨てられます。何回も保存し直した時の変わり方は、「<a href="/jpeg/">JPEGを繰り返し保存すると</a>」で確かめられます。</p>
 
     <h2>圧縮できないデータ</h2>
-    <p>どんなデータでも圧縮できるわけではありません。まったくでたらめなデータには、繰り返しや偏りがないので、縮めようがありません。</p>
-    <p>また、すでに圧縮されたデータを、更に圧縮してもほとんど縮みません。JPEGの写真やMP3の音楽をZIPでまとめても、大きさがあまり変わらないのはこのためです。圧縮によって、偏りがすでに取り除かれているからです。</p>
+    <p>どんなデータでも圧縮できるわけではありません。全くでたらめなデータには、繰り返しや偏りがないので、縮めようがありません。</p>
+    <p>また、既に圧縮されたデータを、更に圧縮してもほとんど縮みません。JPEGの写真やMP3の音楽をZIPでまとめても、大きさがあまり変わらないのはこのためです。圧縮によって、偏りが既に取り除かれているからです。</p>
 
     <h2>使い方</h2>
     <ul>
@@ -339,7 +339,7 @@
       <li><strong>画質と容量</strong>：JPEGの画質を変えると、ファイルの大きさと見た目がどう変わるかを確かめられます。自分の画像でも試せます。画像はこの画面の中だけで処理され、どこにも送信されません。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>可逆圧縮と非可逆圧縮の違いを理解し、ランレングス圧縮とハフマン符号化がそれぞれ「何をうまく利用して」データを短くしているかを説明できるようにします。データの性質によって圧縮の効き目が変わること、用途に応じて方式を選ぶ必要があることに気付かせます。</p>
     <h3>進め方の例（50分）</h3>
@@ -347,7 +347,7 @@
       <li>導入（5分）：「同じ大きさの画像なのに、ファイルの大きさが違うのはなぜだろう」と問いかけます。</li>
       <li>展開1（13分）：「ランレングス圧縮」で、よく縮む模様と逆に大きくなる模様を探します。横じま・縦じま・市松模様などを試します。</li>
       <li>展開2（14分）：「ハフマン符号化」で、同じ文字が多い文とばらばらな文を入力し、短くなる割合を比べます。ハフマン木をたどって、1文字の符号を読み取ります。</li>
-      <li>展開3（10分）：「画質と容量」で JPEG の画質を下げ、どこから見た目が気になるかと、そのときのファイルの大きさを記録します。</li>
+      <li>展開3（10分）：「画質と容量」で JPEG の画質を下げ、どこから見た目が気になるかと、その時のファイルの大きさを記録します。</li>
       <li>まとめ（8分）：身の回りのファイルを、可逆圧縮でなければ困るものと、非可逆圧縮でもよいものに分けます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
@@ -523,7 +523,7 @@ function drawRl(){
   const rate=total/orig*100;
   document.getElementById('rlBars').innerHTML=barsHTML([
     {n:'そのまま（1マス1ビット）', v:orig, label:orig+' ビット'},
-    {n:`ランレングス圧縮（${runCount}個のつづき × 5ビット）`, v:total, label:total+' ビット', cls: total>orig?'ng':'gold'}
+    {n:`ランレングス圧縮（${runCount}個の続き × 5ビット）`, v:total, label:total+' ビット', cls: total>orig?'ng':'gold'}
   ]);
   const m=document.getElementById('rlMsg');
   if(total<orig*0.5){
@@ -559,7 +559,7 @@ function huffman(text){
   const chars=[...text];
   const freq=new Map();
   chars.forEach(c=>freq.set(c,(freq.get(c)||0)+1));
-  // 出てくる順で並べておき、同じ回数のときの並びを一定にする
+  // 出てくる順で並べておき、同じ回数の時の並びを一定にする
   let order=0;
   let nodes=[...freq.entries()].map(([ch,f])=>({ch,f,id:order++}));
   if(nodes.length===1){
@@ -669,7 +669,7 @@ function drawHf(){
   }else{
     m.className='msg ng';
     m.innerHTML=`<div class="t">圧縮率 ${rate.toFixed(0)}%　—　ほとんど縮みません</div>`+
-      `文字の出てくる回数に<b>偏りが少ない</b>ため、符号の長さに差をつける意味がありません。`+
+      `文字の出てくる回数に<b>偏りが少ない</b>ため、符号の長さに差を付ける意味がありません。`+
       `ハフマン符号化の効果は、偏りの大きさで決まります。`;
   }
 }

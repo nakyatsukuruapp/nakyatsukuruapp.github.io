@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ネットワークの仕組みを体験しよう（IPアドレス・パケット・プロトコル）｜joholab（情報ラボ）</title>
-<meta name="description" content="IPアドレスの構造、パケット通信のようす、データが届くまでの流れを動かして確かめられる無料ツール。サブネットやプロトコルの役割も学べます。高校の情報Iに対応。">
+<meta name="description" content="IPアドレスの構造、パケット通信の様子、データが届くまでの流れを動かして確かめられる無料ツール。サブネットやプロトコルの役割も学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/network/">
 <meta property="og:title" content="ネットワークの仕組みを体験しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="IPアドレス、パケット、プロトコル。データが届く仕組みを体験する無料教材。">
@@ -143,7 +143,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -269,7 +269,7 @@
     <div class="layers" id="prLayers"></div>
 
     <div class="panel" style="margin-top:16px;">
-      <h2>データが包まれていくようす</h2>
+      <h2>データが包まれていく様子</h2>
       <div class="row">
         <button class="primary" id="prStep">次の層へ進む</button>
         <button class="chip" id="prReset">最初から</button>
@@ -301,7 +301,7 @@
     <p>この区切りが重要なのは、<strong>同じネットワークかどうかで通信の方法が変わる</strong>からです。同じなら直接届けられますが、違うならルーターに渡して外へ送ってもらう必要があります。上のツールで、相手のアドレスを変えて確かめられます。</p>
 
     <h3>アドレスが足りない</h3>
-    <p>IPv4で表せるのは、2の32乗、約43億通りです。膨大に思えますが、世界の人口とスマートフォンやパソコンの数を考えると、まったく足りません。実際、新規の割り当ては2011年に枯渇しています。</p>
+    <p>IPv4で表せるのは、2の32乗、約43億通りです。膨大に思えますが、世界の人口とスマートフォンやパソコンの数を考えると、全く足りません。実際、新規の割り当ては2011年に枯渇しています。</p>
     <p>そこで登場したのがIPv6です。128ビットを使うため、表せる数は2の128乗、約340澗（かん）通りになります。地球上の砂粒全てに割り当ててもなお余る規模です。</p>
     <table>
       <tr><th></th><th>IPv4</th><th>IPv6</th></tr>
@@ -313,7 +313,7 @@
     <p>IPv6は16進数で表記します。桁が長いため、連続する0は「::」で省略できる決まりになっています。</p>
 
     <h2>パケット通信</h2>
-    <p>データを送るとき、一度にまとめて送るわけではありません。小さな塊に分割して送ります。この塊をパケットといいます。</p>
+    <p>データを送る時、一度にまとめて送るわけではありません。小さな塊に分割して送ります。この塊をパケットといいます。</p>
     <p>なぜわざわざ分けるのでしょうか。理由は3つあります。</p>
     <ol>
       <li><strong>回線を共有できる</strong>：大きなデータが回線を占領せず、複数の通信が交互に流れられます</li>
@@ -323,7 +323,7 @@
     <p>それぞれのパケットには、宛先のアドレスと順番の番号が付けられます。バラバラの経路を通って届いても、番号を見て元の順序に組み立て直せるのです。</p>
 
     <h3>届かなかったら</h3>
-    <p>パケットが途中で失われることは、実際に起こります。そのとき、受け取った側は「○番が来ていない」と気付き、送り直しを要求します。この確認と再送を担当しているのがTCPというプロトコルです。</p>
+    <p>パケットが途中で失われることは、実際に起こります。その時、受け取った側は「○番が来ていない」と気付き、送り直しを要求します。この確認と再送を担当しているのがTCPというプロトコルです。</p>
     <p>一方、動画配信や通話では、少しくらい欠けても再送を待つより流し続けたほうがよい場合があります。そうした用途にはUDPという、確認を省いた方式が使われます。</p>
 
     <h2>プロトコル ― 通信の約束ごと</h2>
@@ -339,13 +339,13 @@
     <p>階層に分ける利点は、それぞれを独立して交換できることです。有線から無線に変えても、上の層は何も変えなくてすみます。IPv4からIPv6に移行しても、アプリはそのまま動きます。</p>
 
     <h3>カプセル化</h3>
-    <p>データは上の層から下へ渡されるとき、各層で必要な情報が付け加えられていきます。手紙を封筒に入れ、それを更に箱に入れて送るようなものです。これをカプセル化といいます。</p>
+    <p>データは上の層から下へ渡される時、各層で必要な情報が付け加えられていきます。手紙を封筒に入れ、それを更に箱に入れて送るようなものです。これをカプセル化といいます。</p>
     <p>受け取った側は、逆に外側から順に開けていき、最終的に元のデータを取り出します。上のツールで、この様子を段階的に確認できます。</p>
 
     <h2>ドメイン名とDNS</h2>
     <p>私たちがブラウザに入力するのは、IPアドレスではなく「joholab.net」のようなドメイン名です。数字の羅列より覚えやすいからです。</p>
     <p>しかし、実際の通信にはIPアドレスが必要です。そこで、ドメイン名からIPアドレスを調べる仕組みが用意されています。それがDNS（Domain Name System）です。電話帳のような役割を果たしています。</p>
-    <p>ウェブページを見るとき、裏側では必ずこの変換が行われています。DNSが止まると、サーバー自体は動いていてもアクセスできなくなります。</p>
+    <p>ウェブページを見る時、裏側では必ずこの変換が行われています。DNSが止まると、サーバー自体は動いていてもアクセスできなくなります。</p>
 
     <h2>使い方</h2>
     <ul>
@@ -354,12 +354,12 @@
       <li><strong>プロトコル</strong>：4つの層と、データが包まれていくカプセル化の流れを段階的に見られます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>インターネットが、IPアドレスで相手を区別し、データをパケットに分けて送り、層ごとに役割を分けたプロトコルで成り立っていることを説明できるようにします。サブネットマスクによるネットワーク部とホスト部の区切りや、カプセル化の考え方を、操作しながら理解することがねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
-      <li>導入（5分）：「動画を送るとき、データは1本の線でまとめて流れるのだろうか」と問いかけます。</li>
+      <li>導入（5分）：「動画を送る時、データは1本の線でまとめて流れるのだろうか」と問いかけます。</li>
       <li>展開1（14分）：「IPアドレス」でサブネットマスクを動かし、ネットワーク部とホスト部の区切りを確かめます。相手のアドレスを選び、同じネットワークかどうかを判定します。</li>
       <li>展開2（12分）：「パケット通信」で、データが分割され、順番を並べ直して復元される様子を観察します。パケットが失われる場合も試します。</li>
       <li>展開3（11分）：「プロトコル」で4つの層を順に見て、データが包まれていくカプセル化の流れを、手紙を封筒に入れる例えで説明します。</li>
@@ -376,7 +376,7 @@
     <ul>
       <li>IPアドレス 192.168.1.10 と 192.168.1.200 は、サブネットマスク 255.255.255.0 のとき同じネットワークにありますか。</li>
       <li>データをパケットに分けて送ると、回線を共有する上でどんな良いことがありますか。</li>
-      <li>通信の仕組みを層に分けておくと、新しい技術が出てきたときにどんな利点がありますか。</li>
+      <li>通信の仕組みを層に分けておくと、新しい技術が出てきた時にどんな利点がありますか。</li>
     </ul>
     <!-- teach:end -->
   <!-- lessons:start -->

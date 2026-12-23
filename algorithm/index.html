@@ -127,7 +127,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -149,7 +149,7 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ アルゴリズム</p>
     <h1>アルゴリズムを体験しよう</h1>
-    <p class="lead">同じ答えにたどり着くのでも、手順が違えば速さがまったく変わります。</p>
+    <p class="lead">同じ答えにたどり着くのでも、手順が違えば速さが全く変わります。</p>
   </header>
 
   <!-- zk:start -->
@@ -227,7 +227,7 @@
   <!-- ===== 計算量 ===== -->
   <section class="tool" id="toolCost" role="tabpanel" aria-labelledby="tabCost">
     <div class="panel">
-      <h2>データが増えると、どれだけ時間がかかるか</h2>
+      <h2>データが増えると、どれだけ時間が掛かるか</h2>
       <div class="sl">
         <div class="top"><label for="coN">データの個数</label><span class="val" id="coNv">1,000</span></div>
         <input type="range" id="coN" min="0" max="6" step="1" value="3">
@@ -244,7 +244,7 @@
     <div class="panel">
       <h2>オーダー記法</h2>
       <p style="margin:0;font-size:15px;">
-        データの個数を n としたとき、処理にかかる回数がどう増えるかを表す書き方を
+        データの個数を n とした時、処理にかかる回数がどう増えるかを表す書き方を
         <strong>オーダー記法</strong>といい、O(n) のように書きます。
         細かい係数は無視して、増え方の性質だけを見るのが特徴です。
         データが少ないうちは差が出なくても、大きくなると決定的な違いになります。
@@ -263,10 +263,10 @@
 
     <h3>線形探索</h3>
     <p>最も素直な方法です。先頭から順に、1つずつ調べていきます。見付かったら終了、最後まで見付からなければ「ない」と答えます。</p>
-    <p>単純で、どんなデータにも使えるのが利点です。並んでいなくても構いません。ただし、データが多いと時間がかかります。1000個のデータなら、最悪1000回調べることになります。</p>
+    <p>単純で、どんなデータにも使えるのが利点です。並んでいなくても構いません。ただし、データが多いと時間が掛かります。1000個のデータなら、最悪1000回調べることになります。</p>
 
     <h3>二分探索</h3>
-    <p>データが小さい順に並んでいるとき使える方法です。手順はこうです。</p>
+    <p>データが小さい順に並んでいる時使える方法です。手順はこうです。</p>
     <ol>
       <li>まん中を調べる</li>
       <li>目的の数より大きければ、後ろ半分は捨てる</li>
@@ -275,7 +275,7 @@
     </ol>
     <p>1回調べるごとに、探す範囲が半分になります。これが決定的な差を生みます。</p>
     <div class="formula">1000個 → 500 → 250 → 125 → 63 → 32 → 16 → 8 → 4 → 2 → 1（10回）</div>
-    <p>1000個のデータでも、たった10回で見付かります。線形探索なら最悪1000回かかるところです。データが100万個になると、線形探索は100万回、二分探索は20回。差は歴然です。</p>
+    <p>1000個のデータでも、たった10回で見付かります。線形探索なら最悪1000回掛かるところです。データが100万個になると、線形探索は100万回、二分探索は20回。差は歴然です。</p>
     <p>ただし条件があります。<strong>あらかじめ並んでいること</strong>です。並んでいないデータには使えません。辞書や電話帳で目的の項目をすぐ探せるのは、五十音順に並んでいるからです。</p>
 
     <h2>整列 ― 順番に並べ替える</h2>
@@ -283,22 +283,22 @@
 
     <h3>交換法（バブルソート）</h3>
     <p>隣り合う2つを比べ、順序が逆なら入れ替えます。これを繰り返すと、大きい数が泡のように後ろへ移動していきます。</p>
-    <p>仕組みが分かりやすい反面、効率はよくありません。n個のデータに対して、比較の回数はおよそ n² に比例します。</p>
+    <p>仕組みが分かりやすい反面、効率はよくありません。n個のデータに対して、比較の回数は約 n² に比例します。</p>
 
     <h3>選択法</h3>
     <p>まだ並んでいない範囲から最小のものを探し、先頭と交換します。次は2番目から同じことを繰り返します。</p>
     <p>入れ替えの回数が少ないのが特徴です。比較は多いものの、交換は最大でもn回で済みます。</p>
 
     <h3>挿入法</h3>
-    <p>トランプを手札に並べるときの動きに似ています。左から順に、すでに並んでいる部分の適切な位置へ差し込んでいきます。</p>
-    <p>すでにある程度並んでいるデータに対しては、非常に速く動きます。</p>
+    <p>トランプを手札に並べる時の動きに似ています。左から順に、既に並んでいる部分の適切な位置へ差し込んでいきます。</p>
+    <p>既にある程度並んでいるデータに対しては、非常に速く動きます。</p>
 
     <h3>もっと速い方法</h3>
     <p>実用的なプログラムでは、クイックソートやマージソートといった方法が使われます。データを分割して個別に処理する考え方（分割統治法）を使い、n log n に比例する回数で並べられます。</p>
-    <p>データが100万個のとき、n² なら1兆回ですが、n log n なら約2000万回です。5万倍の差になります。</p>
+    <p>データが100万個の時、n² なら1兆回ですが、n log n なら約2000万回です。5万倍の差になります。</p>
 
     <h2>計算量という考え方</h2>
-    <p>アルゴリズムの効率を表すのに、計算量という概念を使います。データの個数 n が増えたとき、必要な処理回数がどう増えるかを見ます。</p>
+    <p>アルゴリズムの効率を表すのに、計算量という概念を使います。データの個数 n が増えた時、必要な処理回数がどう増えるかを見ます。</p>
     <table>
       <tr><th>記法</th><th>増え方</th><th>例</th></tr>
       <tr><td class="mono">O(1)</td><td>データが増えても変わらない</td><td>配列の何番目かを取り出す</td></tr>
@@ -307,7 +307,7 @@
       <tr><td class="mono">O(n log n)</td><td>やや速く増える</td><td>クイックソート</td></tr>
       <tr><td class="mono">O(n²)</td><td>急激に増える</td><td>バブルソート</td></tr>
     </table>
-    <p>大切なのは、<strong>データが少ないうちは差が出ない</strong>という点です。10個程度なら、どのアルゴリズムでも一瞬で終わります。違いが表れるのは、データが大きくなったときです。</p>
+    <p>大切なのは、<strong>データが少ないうちは差が出ない</strong>という点です。10個程度なら、どのアルゴリズムでも一瞬で終わります。違いが表れるのは、データが大きくなった時です。</p>
     <p>現代では、扱うデータが膨大になっています。検索エンジンは数百億のページを、SNSは数十億の利用者を扱います。この規模になると、アルゴリズムの選択が実現できるかどうかを決めてしまいます。</p>
 
     <h2>身近なアルゴリズム</h2>
@@ -346,23 +346,23 @@
       <li><strong>計算量を比べる</strong>：データの個数を変えると、処理回数がどう増えるかが分かります。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>探索と整列の代表的なアルゴリズムを動かし、同じ目的でも手順によって処理の回数が大きく変わることを体験します。線形探索と二分探索、交換法・選択法・挿入法の手順を説明でき、データの個数が増えたときの処理回数の増え方（計算量）を比べられることを目指します。</p>
+    <p>探索と整列の代表的なアルゴリズムを動かし、同じ目的でも手順によって処理の回数が大きく変わることを体験します。線形探索と二分探索、交換法・選択法・挿入法の手順を説明でき、データの個数が増えた時の処理回数の増え方（計算量）を比べられることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「1から100までの数を当てるゲームで、一番少ない質問で当てるにはどう聞けばよいか」を考えます。</li>
       <li>展開1（12分）：「探す」で線形探索と二分探索を切り替え、「1回ずつ進める」で手順を追いながら、調べた回数を記録します。</li>
       <li>展開2（15分）：「並べる」で3つの整列方法を動かし、比較回数と交換回数を表にまとめます。カードを使って同じ手順を手で再現するのも効果的です。</li>
       <li>展開3（10分）：「計算量を比べる」でデータの個数を増やし、処理回数がどう増えるかを確かめます。</li>
-      <li>まとめ（8分）：「速いアルゴリズム」を選ぶときに考える条件を話し合います。</li>
+      <li>まとめ（8分）：「速いアルゴリズム」を選ぶ時に考える条件を話し合います。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>二分探索の前提。</strong>二分探索は、データが並べ替えられていることが前提です。並んでいないデータでは使えないことを、ツールで確かめます。</li>
       <li><strong>比較回数と交換回数の区別。</strong>比べる回数と入れ替える回数は、方法によって多い少ないが違います。両方を記録して比べます。</li>
       <li><strong>「いつでも速い方法」があると考える。</strong>データの個数や、最初からどれくらい並んでいるかによって、向いている方法が変わります。</li>
-      <li><strong>計算量の考え方。</strong>データが2倍になったときに処理回数が何倍になるか、という増え方に注目します。</li>
+      <li><strong>計算量の考え方。</strong>データが2倍になった時に処理回数が何倍になるか、という増え方に注目します。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -531,7 +531,7 @@ function seStepOnce(){
       m.innerHTML=`<div class="t">見付けました。${seCount}回で発見です</div>`+
         `${seFound}番目にありました。`+
         (seMode==='linear'
-          ? `線形探索では、平均すると ${Math.round(SE_N/2)}回、最悪 ${SE_N}回かかります。`
+          ? `線形探索では、平均すると ${Math.round(SE_N/2)}回、最悪 ${SE_N}回掛かります。`
           : `二分探索では、最悪でも <b>${Math.ceil(Math.log2(SE_N))}回</b>で終わります。`+
             `1回調べるごとに、範囲が<b>半分</b>になるからです。`);
     }else{
@@ -574,7 +574,7 @@ let soData=[], soKind='bubble', soCmp=0, soSwap=0, soRunning=false,
 const SORT_DESC={
   bubble:'隣り合う2つを比べ、逆なら入れ替えます。大きい数が泡のように後ろへ移動していきます。',
   select:'まだ並んでいない範囲から最小の数を探し、先頭と交換します。交換の回数が少ないのが特徴です。',
-  insert:'左から順に、すでに並んでいる部分の正しい位置へ差し込みます。トランプを手札に並べる動きに似ています。'
+  insert:'左から順に、既に並んでいる部分の正しい位置へ差し込みます。トランプを手札に並べる動きに似ています。'
 };
 function soInit(){
   soData=Array.from({length:SO_N},(_,i)=>i+1);
@@ -669,7 +669,7 @@ async function soRun(){
   m.className='msg ok';
   m.innerHTML=`<div class="t">並べ替え完了　—　${names[soKind]}</div>`+
     `比べた回数 <b>${soCmp}回</b>、入れ替えた回数 <b>${soSwap}回</b>。`+
-    `　データが${SO_N}個なので、比較はおよそ ${SO_N}×${SO_N}÷2 ＝ ${SO_N*SO_N/2}回が目安です。`+
+    `　データが${SO_N}個なので、比較は約 ${SO_N}×${SO_N}÷2 ＝ ${SO_N*SO_N/2}回が目安です。`+
     `他の方法にも切り替えて、回数を比べてみてください。`;
 }
 document.getElementById('soRun').addEventListener('click',soRun);
@@ -712,7 +712,7 @@ function drawCost(){
     ['O(n log n)','クイックソート',n*Math.log2(n)],
     ['O(n²)','バブルソート',n*n]
   ];
-  let h='<thead><tr><th>計算量</th><th>例</th><th>必要な回数</th><th>かかる時間の目安</th></tr></thead><tbody>';
+  let h='<thead><tr><th>計算量</th><th>例</th><th>必要な回数</th><th>掛かる時間の目安</th></tr></thead><tbody>';
   rows.forEach(([o,ex,v],i)=>{
     const cls = i<=1 ? 'good' : (i>=4 ? 'bad' : '');
     h+=`<tr><th>${o}</th><td style="font-family:inherit;">${ex}</td>`+
@@ -724,7 +724,7 @@ function drawCost(){
   const lin=n, bin=Math.ceil(Math.log2(n));
   const m=document.getElementById('coMsg');
   m.className='msg';
-  m.innerHTML=`<div class="t">データが ${n.toLocaleString()}個 のとき</div>`+
+  m.innerHTML=`<div class="t">データが ${n.toLocaleString()}個 の時</div>`+
     `線形探索は最悪 <b>${lin.toLocaleString()}回</b>、二分探索は <b>${bin}回</b>。`+
     `その差は約 <b>${Math.round(lin/bin).toLocaleString()}倍</b>です。`+
     `　バブルソート（${fmtNum(n*n)}回）と クイックソート（${fmtNum(n*Math.log2(n))}回）の差も、`+

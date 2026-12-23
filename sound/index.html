@@ -170,7 +170,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -211,9 +211,9 @@
   <!-- ===== 波を数値にする ===== -->
   <section class="tool show" id="toolWave" role="tabpanel" aria-labelledby="tabWave">
     <div class="panel">
-      <h2>標本化と量子化のようすを見る</h2>
+      <h2>標本化と量子化の様子を見る</h2>
       <div class="sl">
-        <div class="top"><label for="wRate">標本化：1秒あたり何回測るか</label>
+        <div class="top"><label for="wRate">標本化：1秒当たり何回測るか</label>
           <span class="val" id="wRateV">16 回</span></div>
         <input type="range" id="wRate" min="4" max="64" step="1" value="16">
         <div class="note">この画面では、波1つ分（1周期）を何点で拾うかとして表示しています。</div>
@@ -246,7 +246,7 @@
   <!-- ===== 聴き比べ ===== -->
   <section class="tool" id="toolNyq" role="tabpanel" aria-labelledby="tabNyq">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
     </div>
     <div class="panel">
       <h2>測る回数が足りないと、別の音になってしまう</h2>
@@ -267,7 +267,7 @@
     </div>
 
     <canvas id="nqCv" width="1000" height="300"></canvas>
-    <p class="cap">うすい線：元の音　赤い点：はかった値　金色の線：点から復元される音</p>
+    <p class="cap">うすい線：元の音　赤い点：測った値　金色の線：点から復元される音</p>
 
     <div class="nq-read">
       <div class="b"><div class="k">元の音</div><div class="v" id="nqR1">–</div></div>
@@ -286,7 +286,7 @@
 
   <section class="tool" id="toolListen" role="tabpanel" aria-labelledby="tabListen">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
       設定を粗くすると、ざらついた音になります。
     </div>
 
@@ -335,7 +335,7 @@
   <!-- ===== 自分の音で試す ===== -->
   <section class="tool" id="toolMy" role="tabpanel" aria-labelledby="tabMy">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
     </div>
 
     <div class="panel">
@@ -456,13 +456,13 @@
     <div class="panel">
       <h2>ハイレゾの違いを、このページで聴けない理由</h2>
       <p style="margin:0 0 10px;font-size:15px;">
-        ブラウザが音を出すときは、パソコンやスマートフォンの再生装置の設定（多くは 44,100Hz か 48,000Hz）に合わせて変換されます。
+        ブラウザが音を出す時は、パソコンやスマートフォンの再生装置の設定（多くは 44,100Hz か 48,000Hz）に合わせて変換されます。
         そのため、96,000Hz や 192,000Hz のデータを用意しても、ここでは同じ音になってしまいます。
       </p>
       <p style="margin:0;font-size:15px;">
         また、CD の 44,100Hz でも、人の耳の上限を超える 22,050Hz まで再現できます。
-        ハイレゾの違いを聞き分けられるかどうかは、わずかに聞き分けられるとする研究もあれば、差はほとんどないとする研究もあり、
-        はっきりした結論は出ていません。ハイレゾには、録音や編集のときに余裕をもたせられるという利点もあります。
+        ハイレゾの違いを聞き分けられるかどうかは、僅かに聞き分けられるとする研究もあれば、差はほとんどないとする研究もあり、
+        はっきりした結論は出ていません。ハイレゾには、録音や編集の時に余裕をもたせられるという利点もあります。
       </p>
     </div>
   </section>
@@ -489,7 +489,7 @@
     </div>
 
     <div class="readout">
-      <div class="ro"><div class="k">1秒あたり</div><div class="v" id="dPerSec">–</div></div>
+      <div class="ro"><div class="k">1秒当たり</div><div class="v" id="dPerSec">–</div></div>
       <div class="ro"><div class="k">全体のビット数</div><div class="v" id="dBitsTotal">–</div></div>
       <div class="ro"><div class="k">ファイルの大きさ</div><div class="v gold" id="dSize">–</div></div>
       <div class="calc" id="dCalc"></div>
@@ -505,25 +505,25 @@
   <section class="article">
     <h2>音とは何か</h2>
     <p>音の正体は、空気の振動です。太鼓の皮が震えると、周りの空気が押されたり引かれたりして、その変化が波となって耳に届きます。この空気の圧力の変化を、時間とともに描いたものが波形です。</p>
-    <p>波形の上下は空気の圧力の強さ、つまり音の大きさを表します。波が細かく振動していれば高い音、ゆっくり振動していれば低い音です。1秒あたりに何回振動するかを周波数といい、単位はヘルツ（Hz）です。ピアノの中央のラの音は440Hz、つまり1秒間に440回振動しています。</p>
+    <p>波形の上下は空気の圧力の強さ、つまり音の大きさを表します。波が細かく振動していれば高い音、ゆっくり振動していれば低い音です。1秒当たりに何回振動するかを周波数といい、単位はヘルツ（Hz）です。ピアノの中央のラの音は440Hz、つまり1秒間に440回振動しています。</p>
     <p>この波は、時間的にも大きさ的にも切れ目なく連続しています。つまりアナログの量です。コンピュータで扱うには、0と1に置き換える必要があります。</p>
 
     <h2>音のデジタル化の3ステップ</h2>
-    <p>画像のときと同じで、標本化・量子化・符号化の順に進みます。</p>
+    <p>画像の時と同じで、標本化・量子化・符号化の順に進みます。</p>
 
     <h3>1. 標本化（サンプリング）</h3>
     <p>連続している波を、一定の時間間隔で区切り、その瞬間の値を取り出します。1秒間に何回測るかを標本化周波数（サンプリング周波数）といいます。</p>
-    <p>CDでは44,100Hz、つまり1秒間に44,100回測っています。1回あたり約0.0000227秒という細かさです。</p>
+    <p>CDでは44,100Hz、つまり1秒間に44,100回測っています。1回当たり約0.0000227秒という細かさです。</p>
     <p>この回数が少ないと、波の細かい変化を拾いきれません。特に高い音は波が細かいので、先に失われます。上のツールで標本化周波数を下げていくと、シャリシャリした高音成分が消えて、こもった音になるのが確かめられます。</p>
 
     <h3>標本化定理という決まり</h3>
     <p>どこまで下げてよいかには、はっきりした基準があります。<strong>再現したい音の最も高い周波数の、2倍より高い周波数で標本化する必要がある</strong>というものです。これを標本化定理（サンプリング定理）といいます。</p>
     <div class="formula">標本化周波数 ＞ 再現したい最高周波数 × 2</div>
-    <p>人が聞き取れる音は、およそ20Hzから20,000Hzまでといわれます。その上限の20,000Hzを再現するには40,000Hzより高い標本化周波数が必要です。CDの44,100Hzという数字は、この条件を満たすように決められています。</p>
+    <p>人が聞き取れる音は、約20Hzから20,000Hzまでといわれます。その上限の20,000Hzを再現するには40,000Hzより高い標本化周波数が必要です。CDの44,100Hzという数字は、この条件を満たすように決められています。</p>
     <p>逆に、電話は約8,000Hzで標本化しています。再現できるのは4,000Hzまでですが、人の話し声を聞き分けるにはこれで足ります。電話の声が少しこもって聞こえるのは、このためです。</p>
 
     <h3>回数が足りないと、別の音に化ける</h3>
-    <p>標本化周波数が元の音の2倍に届かないと、どうなるのでしょうか。音が少し粗くなるだけではありません。<strong>まったく別の、低い音に化けてしまいます</strong>。</p>
+    <p>標本化周波数が元の音の2倍に届かないと、どうなるのでしょうか。音が少し粗くなるだけではありません。<strong>全く別の、低い音に化けてしまいます</strong>。</p>
     <p>例えば1秒に1,000回測る設定で900Hzの音を記録すると、測った点をつなぐと100Hzの波になります。900Hzの音は記録から消え、代わりに元の音には含まれていなかった100Hzの音が現れます。この現象をエイリアシング（折り返し）といいます。</p>
     <p>映画で走る車のタイヤが、止まって見えたり逆回転して見えたりすることがあります。これも同じ現象です。1秒に24コマという撮影の回数が、タイヤの回転に対して足りないために起こります。</p>
     <p>実際の録音機器では、標本化する前に、上限を超える高い音をあらかじめ取り除いておきます。そうしないと、聞こえないはずの高い音が、聞こえる低い音に化けて混ざってしまうからです。</p>
@@ -551,13 +551,13 @@
 
     <h2>圧縮という工夫</h2>
     <p>実際に配信されている音楽ファイルは、これよりずっと小さくなっています。MP3やAACといった形式で圧縮されているからです。</p>
-    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削っても分からない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。もとに完全には戻せないので、非可逆圧縮と呼ばれます。</p>
-    <p>一方、ZIPのようにもとに完全に戻せる圧縮を可逆圧縮といいます。音楽ではFLACなどがこれにあたり、CD品質のまま6割程度まで小さくできます。</p>
+    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削っても分からない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。元に完全には戻せないので、非可逆圧縮と呼ばれます。</p>
+    <p>一方、ZIPのように元に完全に戻せる圧縮を可逆圧縮といいます。音楽ではFLACなどがこれにあたり、CD品質のまま6割程度まで小さくできます。</p>
 
     <h2>ハイレゾという言葉</h2>
     <p>音楽配信サービスで「ハイレゾ」と表示されているものがあります。これは高解像度（High-Resolution）の略で、CDを超える品質という意味です。</p>
     <p>具体的には、標本化周波数が96,000Hz以上、量子化ビット数が24ビット以上といった規格が使われます。CDの44,100Hz・16ビットと比べると、時間方向にも音の大きさ方向にも、より細かく記録していることになります。</p>
-    <p>ただし、人が聞き取れる音の上限は約20,000Hzです。標本化定理からすると、CDの44,100Hzでその範囲は十分カバーできています。それでもハイレゾが使われるのは、標本化するときに必要な処理の余裕が生まれることや、量子化ビット数を増やすことで小さな音の表現が細かくなることに理由があります。データ量はCDの3倍以上になるので、音質と容量のどちらを優先するかという判断になります。</p>
+    <p>ただし、人が聞き取れる音の上限は約20,000Hzです。標本化定理からすると、CDの44,100Hzでその範囲は十分カバーできています。それでもハイレゾが使われるのは、標本化する時に必要な処理の余裕が生まれることや、量子化ビット数を増やすことで小さな音の表現が細かくなることに理由があります。データ量はCDの3倍以上になるので、音質と容量のどちらを優先するかという判断になります。</p>
 
     <h2>アナログとデジタルの使い分け</h2>
     <p>デジタル化には、はっきりした利点があります。何度コピーしても劣化しないこと、ノイズが混入しにくいこと、コンピュータで加工や検索ができることです。カセットテープは再生やダビングを重ねると音が悪くなりますが、デジタルデータは何度コピーしても同じです。</p>
@@ -570,7 +570,7 @@
     <h3>何が聞こえなくなるのか</h3>
     <p>標本化周波数を下げると、まず<strong>高い音</strong>から失われます。シンバルやハイハットのシャリシャリした音、歯擦音（サ行の子音）などが最初に消えます。全体がこもった印象になります。</p>
     <p>量子化ビット数を下げると、<strong>小さい音</strong>の表現が粗くなります。静かな部分にザラザラした雑音が乗り、音の余韻が不自然に途切れます。</p>
-    <p>どちらも、大きな音が鳴っているときは気付きにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べるときは、曲の静かな部分に注目してみてください。</p>
+    <p>どちらも、大きな音が鳴っている時は気付きにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べる時は、曲の静かな部分に注目してみてください。</p>
 
     <h3>波形でも見える</h3>
     <p>ツールでは、元の波形と設定を落とした波形を上下に並べて表示しています。標本化周波数を下げると波形が階段状に粗くなり、ビット数を下げると縦方向の段差が大きくなります。耳で感じる違いが、目でも確認できます。</p>
@@ -582,7 +582,7 @@
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>波を数値にする</strong>：スライダーを動かすと、標本化と量子化のようすが図で確かめられます。粗くすると、元の波から離れていくのが見えます。</li>
+      <li><strong>波を数値にする</strong>：スライダーを動かすと、標本化と量子化の様子が図で確かめられます。粗くすると、元の波から離れていくのが見えます。</li>
       <li><strong>音質を聴き比べる</strong>：実際に音を鳴らします。設定を変えて聴き、CD品質と比べてみてください。</li>
       <li><strong>自分の音で試す</strong>：手持ちの音楽ファイルを読み込むか、マイクで録音して、音質を落とした音と聴き比べられます。「交互に聴き比べる」を使うと違いが分かりやすくなります。</li>
       <li><strong>標本化定理</strong>：元の音の高さと、測る回数を変えて、エイリアシング（別の音に化ける現象）を確かめられます。化けた音を実際に聴くこともできます。</li>
@@ -682,7 +682,7 @@
 })();
 
 let ctxA=null;
-// マイクが使えないときの案内を、原因別に組み立てる
+// マイクが使えない時の案内を、原因別に組み立てる
 function micErrorMessage(err){
   const name=(err && err.name) ? err.name : '';
   if(name==='NotAllowedError' || name==='SecurityError'){
@@ -998,7 +998,7 @@ function myFmtBytes(b){
 }
 function myRateNote(r){
   if(r>=44100) return 'CDと同じ品質です。';
-  if(r>=32000) return '高音がわずかに失われます。';
+  if(r>=32000) return '高音が僅かに失われます。';
   if(r>=22050) return 'FMラジオ程度。シャリシャリした高音が減ります。';
   if(r>=11025) return '昔のパソコンの音声程度。こもって聞こえます。';
   if(r>=8000) return '電話とほぼ同じ。話し声は分かりますが音楽は厳しいです。';

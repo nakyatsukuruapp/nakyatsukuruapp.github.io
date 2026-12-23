@@ -141,7 +141,7 @@
   .zkh{position:absolute; left:18px; top:14px; right:18px; pointer-events:none; color:#17181C;} .zkh p{margin:0; font-size:12.5px; line-height:1.5;} .zkh .zkt{font-size:clamp(20px,3vw,30px); line-height:1.25; font-weight:900; letter-spacing:.01em; margin-bottom:4px; word-break:auto-phrase;}
   .zkh{transition:opacity .25s;} .near .zkh{opacity:0;}
   .tags{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
+  .tg{position:absolute; left:0; top:0; border:0; border-radius:999px; background:#17181C; color:#fff; font:700 12px/1.3 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif; padding:4px 9px 4px 5px; white-space:nowrap; pointer-events:auto; cursor:pointer; touch-action:pan-y;} .zk .tg{min-height:0; min-width:0; margin:0; width:auto;} span.tg{padding:4px 9px; cursor:default;} .tg.p{background:#fff; color:#17181C; padding:3px 8px; font-weight:600; pointer-events:none;} .tg.bad{background:#C00000;}
   .tg.t{background:none; color:#17181C; font-size:17px; font-weight:800; padding:0; pointer-events:none; line-height:1;} .tg.t.w{color:#fff;} .tg.t.b{font-size:24px;} .tg.t.s{font-size:9px;} .tg.t.b.s{font-size:13px;}
   .tg i,.zki i,.zkd i{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; color:#fff; font:800 11px/1 system-ui,sans-serif; margin-right:5px;}
   .zkb{position:absolute; left:12px; bottom:12px; display:flex; gap:6px; flex-wrap:wrap;} .zkb button{min-width:40px; height:40px; border:0; border-radius:20px; background:rgba(23,24,28,.86); color:#fff; font-size:14px; font-weight:700; padding:0 11px; cursor:pointer; touch-action:manipulation;}
@@ -297,8 +297,8 @@
     <p>論理回路の基本は、AND・OR・NOT の3種類です。この3つを組み合わせれば、どんな複雑な処理も作れることが知られています。</p>
 
     <h3>AND（論理積）</h3>
-    <p>入力が<strong>両方とも1のときだけ</strong>、出力が1になります。「AもBも」という条件です。</p>
-    <p>身近な例では、電子レンジがあります。「スタートボタンが押されている」かつ「扉が閉まっている」の両方が満たされたときだけ動きます。</p>
+    <p>入力が<strong>両方とも1の時だけ</strong>、出力が1になります。「AもBも」という条件です。</p>
+    <p>身近な例では、電子レンジがあります。「スタートボタンが押されている」かつ「扉が閉まっている」の両方が満たされた時だけ動きます。</p>
 
     <h3>OR（論理和）</h3>
     <p>入力の<strong>どちらか一方でも1なら</strong>、出力が1になります。「AまたはB」という条件です。</p>
@@ -309,9 +309,9 @@
 
     <h3>組み合わせた回路</h3>
     <table>
-      <tr><th>名前</th><th>意味</th><th>出力が1になるとき</th></tr>
-      <tr><td>NAND</td><td>ANDの否定</td><td>両方が1のとき<strong>以外</strong></td></tr>
-      <tr><td>NOR</td><td>ORの否定</td><td>両方が0のときだけ</td></tr>
+      <tr><th>名前</th><th>意味</th><th>出力が1になる時</th></tr>
+      <tr><td>NAND</td><td>ANDの否定</td><td>両方が1の時<strong>以外</strong></td></tr>
+      <tr><td>NOR</td><td>ORの否定</td><td>両方が0の時だけ</td></tr>
       <tr><td>XOR（排他的論理和）</td><td>どちらか一方だけ</td><td>2つが<strong>異なる</strong>とき</td></tr>
     </table>
     <p>XORは「違っていれば1」という回路で、誤り検出や暗号でよく使われます。2つの値が同じかどうかを調べるのに便利だからです。</p>
@@ -330,8 +330,8 @@
       <tr><td class="mono">1 + 0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td></tr>
       <tr><td class="mono">1 + 1</td><td class="mono">10</td><td class="mono">0</td><td class="mono">1</td></tr>
     </table>
-    <p>ここで、和（S）の列をよく見てください。<strong>2つが異なるときだけ1</strong>になっています。これはXORとまったく同じです。</p>
-    <p>次に、繰り上がり（C）の列を見ます。<strong>両方が1のときだけ1</strong>です。これはANDそのものです。</p>
+    <p>ここで、和（S）の列をよく見てください。<strong>2つが異なる時だけ1</strong>になっています。これはXORと全く同じです。</p>
+    <p>次に、繰り上がり（C）の列を見ます。<strong>両方が1の時だけ1</strong>です。これはANDそのものです。</p>
     <p>つまり、XORとANDを1つずつ並べるだけで、1桁の足し算ができる回路になります。これを半加算器といいます。上のツールで実際に動かせます。</p>
 
     <h3>全加算器</h3>
@@ -358,7 +358,7 @@
     <div class="formula">「AかつB」でない　＝　「Aでない」または「Bでない」<br>
     「AまたはB」でない　＝　「Aでない」かつ「Bでない」</div>
     <p>言葉で確かめてみましょう。「雨でも雪でもない」は「雨でない、かつ、雪でない」と同じです。逆に「雨と雪が両方ではない」は「雨でない、または、雪でない」になります。</p>
-    <p>この法則は、条件式を書き換えるときに役立ちます。プログラムの条件が複雑になったとき、より読みやすい形に整理できるのです。回路の設計でも、使う部品の種類を減らすために使われます。</p>
+    <p>この法則は、条件式を書き換える時に役立ちます。プログラムの条件が複雑になった時、より読みやすい形に整理できるのです。回路の設計でも、使う部品の種類を減らすために使われます。</p>
 
     <h2>記憶する回路</h2>
     <p>ここまでの回路には、共通する性質があります。入力が決まれば出力が決まり、それ以前の状態は関係ありません。こうした回路を組み合わせ回路といいます。</p>
@@ -368,28 +368,28 @@
     <h2>使い方</h2>
     <ul>
       <li><strong>基本の回路</strong>：回路を選び、スイッチを押すと出力が変わります。真理値表の該当する行が光ります。</li>
-      <li><strong>足し算する回路</strong>：半加算器を動かせます。1+1のときに繰り上がりが出る様子を確認してください。</li>
+      <li><strong>足し算する回路</strong>：半加算器を動かせます。1+1の時に繰り上がりが出る様子を確認してください。</li>
       <li><strong>4ビットの足し算</strong>：全加算器の動きと、それを4つ並べた回路で4桁の2進数を足す様子を確認できます。15+1で桁あふれも確かめられます。</li>
       <li><strong>真理値表クイズ</strong>：表を見て、どの回路かを当てる練習ができます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
     <p>コンピュータの計算が、AND・OR・NOT という単純な回路の組み合わせでできていることを理解し、真理値表を使って回路の動きを説明できるようにします。半加算器と全加算器で2進数の足し算ができる仕組みを確かめ、「スイッチの集まりがなぜ計算できるのか」という疑問に答えられることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「電気のオンとオフしかないのに、コンピュータはどうやって足し算をしているのだろう」と問いかけます。</li>
       <li>展開1（12分）：「基本の回路」で AND・OR・NOT のスイッチを押し、真理値表を自分で書いてから、光る行と照らし合わせます。</li>
-      <li>展開2（12分）：「足し算する回路」で半加算器を動かし、1＋1のときに和が0、繰り上がりが1になることを確かめます。</li>
+      <li>展開2（12分）：「足し算する回路」で半加算器を動かし、1＋1の時に和が0、繰り上がりが1になることを確かめます。</li>
       <li>展開3（13分）：「4ビットの足し算」で全加算器を4つ並べた回路を動かし、15＋1で桁あふれが起きることを確かめます。</li>
       <li>まとめ（8分）：「真理値表クイズ」で回路を当てたあと、身近な機器の動きを AND や OR で言い表します。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
-      <li><strong>AND と OR の取り違え。</strong>日常の「または」は「どちらか一方だけ」の意味で使うこともありますが、OR は「両方とも1」のときも1になります。真理値表の最後の行で確かめます。</li>
+      <li><strong>AND と OR の取り違え。</strong>日常の「または」は「どちらか一方だけ」の意味で使うこともありますが、OR は「両方とも1」の時も1になります。真理値表の最後の行で確かめます。</li>
       <li><strong>半加算器と全加算器の違い。</strong>半加算器は2つの桁だけを足し、全加算器は下の桁からの繰り上がりも合わせて3つを足します。2桁目以降に全加算器が必要な理由を、筆算と対応させます。</li>
       <li><strong>桁あふれ。</strong>4ビットで表せるのは0〜15までなので、15＋1の答えの16は表せず、繰り上がりがはみ出します。</li>
-      <li><strong>回路図の記号。</strong>記号の形を覚えるよりも、真理値表と結びつけて理解することを優先します。</li>
+      <li><strong>回路図の記号。</strong>記号の形を覚えるよりも、真理値表と結び付けて理解することを優先します。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -492,17 +492,17 @@ const ON='#E8342A', OFF='#8892A4', WIRE='#5B6472';
 /* ===== 基本ゲート ===== */
 const GATES={
   AND:{n:'AND', jp:'論理積', two:true, f:(a,b)=>a&&b?1:0,
-    d:'入力が両方とも1のときだけ、出力が1になります。「AもBも」という条件です。'},
+    d:'入力が両方とも1の時だけ、出力が1になります。「AもBも」という条件です。'},
   OR:{n:'OR', jp:'論理和', two:true, f:(a,b)=>a||b?1:0,
     d:'入力のどちらか一方でも1なら、出力が1になります。「AまたはB」という条件です。'},
   NOT:{n:'NOT', jp:'否定', two:false, f:(a)=>a?0:1,
     d:'入力を逆にします。1なら0、0なら1。入力は1つだけです。'},
   NAND:{n:'NAND', jp:'ANDの否定', two:true, f:(a,b)=>a&&b?0:1,
-    d:'ANDの結果を逆にします。両方が1のとき以外、出力は1です。'},
+    d:'ANDの結果を逆にします。両方が1の時以外、出力は1です。'},
   NOR:{n:'NOR', jp:'ORの否定', two:true, f:(a,b)=>a||b?0:1,
-    d:'ORの結果を逆にします。両方が0のときだけ、出力は1です。'},
+    d:'ORの結果を逆にします。両方が0の時だけ、出力は1です。'},
   XOR:{n:'XOR', jp:'排他的論理和', two:true, f:(a,b)=>a!==b?1:0,
-    d:'2つの入力が異なるときだけ、出力が1になります。同じなら0です。'}
+    d:'2つの入力が異なる時だけ、出力が1になります。同じなら0です。'}
 };
 let gKind='AND', gA=0, gB=0;
 

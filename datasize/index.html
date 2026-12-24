@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>データ量を計算しよう（画像・音声・動画・通信時間）｜joholab（情報ラボ）</title>
-<meta name="description" content="画像・音声・動画のデータ量を条件から計算し、保存できる数や転送にかかる時間まで確かめられる無料ツール。ビットとバイトの関係も学べます。高校の情報Iに対応。">
+<meta name="description" content="画像・音声・動画のデータ量を条件から計算し、保存できる数や転送に掛かる時間まで確かめられる無料ツール。ビットとバイトの関係も学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/datasize/">
 <meta property="og:title" content="データ量を計算しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="画像・音声・動画のデータ量と、保存数・転送時間を計算できる無料教材。">
@@ -137,6 +137,10 @@
     <p class="lead">写真1枚、曲1つ、動画1本。それぞれどれくらいの大きさになるのでしょうか。</p>
   </header>
 
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
+
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabImg" aria-selected="true" aria-controls="toolImg">画像</button>
     <button class="tab" role="tab" id="tabSnd" aria-selected="false" aria-controls="toolSnd">音声</button>
@@ -155,7 +159,7 @@
             <input type="range" id="iW" min="0" max="6" step="1" value="3">
           </div>
           <div class="sl">
-            <div class="top"><label for="iBit">1画素あたりのビット数</label><span class="val" id="iBitv">24 ビット</span></div>
+            <div class="top"><label for="iBit">1画素当たりのビット数</label><span class="val" id="iBitv">24 ビット</span></div>
             <input type="range" id="iBit" min="0" max="4" step="1" value="3">
             <div class="hint" id="iBitN" style="margin-top:2px;"></div>
           </div>
@@ -226,7 +230,7 @@
             <input type="range" id="mW" min="0" max="4" step="1" value="2">
           </div>
           <div class="sl">
-            <div class="top"><label for="mF">1秒あたりのコマ数</label><span class="val" id="mFv">30 fps</span></div>
+            <div class="top"><label for="mF">1秒当たりのコマ数</label><span class="val" id="mFv">30 fps</span></div>
             <input type="range" id="mF" min="0" max="3" step="1" value="1">
           </div>
         </div>
@@ -316,7 +320,7 @@
       </div>
       <div class="row">
         <span style="font-size:13.5px;font-weight:700;color:var(--ink);">使う文字</span>
-        <button class="chip" id="sgAll" aria-pressed="true">7本すべての組み合わせ</button>
+        <button class="chip" id="sgAll" aria-pressed="true">7本全ての組み合わせ</button>
         <button class="chip" id="sgCode" aria-pressed="false">エラーコード形式</button>
       </div>
       <p class="hint" id="sgCodeHint"></p>
@@ -328,10 +332,10 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>ビットとバイト</h2>
-    <p>データ量を考えるとき、まず単位を正しく理解しておく必要があります。</p>
+    <p>データ量を考える時、まず単位を正しく理解しておく必要があります。</p>
     <p>0か1かの情報1つ分をビット（bit）といいます。これがデータの最小単位です。そして8ビットをまとめたものをバイト（byte）といいます。</p>
     <div class="formula">8 ビット ＝ 1 バイト</div>
-    <p>ファイルの大きさは通常バイトで、通信速度は通常ビットで表されます。ここを混同すると8倍の差が出るので注意が必要です。100Mbps（メガビット毎秒）の回線は、1秒あたり約12.5MB（メガバイト）を送れる計算になります。</p>
+    <p>ファイルの大きさは通常バイトで、通信速度は通常ビットで表されます。ここを混同すると8倍の差が出るので注意が必要です。100Mbps（メガビット毎秒）の回線は、1秒当たり約12.5MB（メガバイト）を送れる計算になります。</p>
 
     <h3>大きな単位</h3>
     <table>
@@ -344,7 +348,7 @@
     <p>厳密には、コンピュータの世界では1024倍ずつ大きくなる数え方（KiB、MiB など）も使われます。1024は2の10乗で、2進数と相性がよいためです。文脈によって使い分けられているため、多少の差が出ることがあります。</p>
 
     <h2>画像のデータ量</h2>
-    <div class="formula">データ量 ＝ 縦の画素数 × 横の画素数 × 1画素あたりのビット数</div>
+    <div class="formula">データ量 ＝ 縦の画素数 × 横の画素数 × 1画素当たりのビット数</div>
     <p>フルHD（1920×1080）のフルカラー（24ビット）写真を計算してみます。</p>
     <div class="formula">1920 × 1080 × 24 ＝ 49,766,400 ビット ＝ 約5.9 MB</div>
     <p>これは圧縮しない場合の値です。実際のJPEG写真が1〜3MB程度で済むのは、圧縮されているからです。</p>
@@ -358,88 +362,88 @@
     <div class="formula">データ量 ＝ 1コマの画像のデータ量 × コマ数（fps） × 秒数</div>
     <p>フルHDで30fpsの動画を1分間、圧縮せずに記録すると、次のようになります。</p>
     <div class="formula">5.9 MB × 30 × 60 ＝ 約10.6 GB</div>
-    <p>1分でDVD2枚分を超えます。この大きさでは扱えないため、動画には必ず圧縮が使われます。実際のスマートフォンの動画は、1分あたり100MB程度です。100分の1ほどに圧縮されている計算になります。</p>
+    <p>1分でDVD2枚分を超えます。この大きさでは扱えないため、動画には必ず圧縮が使われます。実際のスマートフォンの動画は、1分当たり100MB程度です。100分の1ほどに圧縮されている計算になります。</p>
 
     <h3>なぜそこまで圧縮できるのか</h3>
     <p>動画には、大量の無駄があるためです。連続するコマの多くは、前のコマとほとんど同じです。背景が動かない場面なら、変化した部分だけを記録すれば済みます。</p>
     <p>この考え方をフレーム間予測といい、動画圧縮の中心的な技術です。動きの少ない映像ほどよく圧縮でき、激しく動く映像は圧縮しにくくなります。</p>
 
-    <h2>通信にかかる時間</h2>
+    <h2>通信に掛かる時間</h2>
     <div class="formula">時間 ＝ データ量（ビット） ÷ 通信速度（bps）</div>
     <p>ここでもビットとバイトの区別が重要です。ファイルの大きさはバイト、通信速度はビットなので、8倍して揃える必要があります。</p>
-    <p>100MBのファイルを100Mbpsの回線で送る場合、100MB＝800Mビットなので、800 ÷ 100 ＝ 8秒です。実際には通信の効率や混雑があるため、これより時間がかかります。</p>
+    <p>100MBのファイルを100Mbpsの回線で送る場合、100MB＝800Mビットなので、800 ÷ 100 ＝ 8秒です。実際には通信の効率や混雑があるため、これより時間が掛かります。</p>
 
     <h2>圧縮という考え方</h2>
-    <p>ここまでの計算はすべて、圧縮しない場合の値です。実際のファイルはほぼ必ず圧縮されています。</p>
+    <p>ここまでの計算は全て、圧縮しない場合の値です。実際のファイルはほぼ必ず圧縮されています。</p>
     <table>
-      <tr><th>種類</th><th>もとに戻せるか</th><th>例</th></tr>
+      <tr><th>種類</th><th>元に戻せるか</th><th>例</th></tr>
       <tr><td>可逆圧縮</td><td>完全に戻せる</td><td class="mono">ZIP、PNG、FLAC</td></tr>
       <tr><td>非可逆圧縮</td><td>完全には戻せない</td><td class="mono">JPEG、MP3、MP4</td></tr>
     </table>
-    <p>写真や音楽、動画では、人が気づきにくい情報を捨てることで大幅にデータ量を減らしています。文書やプログラムでは1ビットの違いが致命的なので、可逆圧縮しか使えません。</p>
+    <p>写真や音楽、動画では、人が気付きにくい情報を捨てることで大幅にデータ量を減らしています。文書やプログラムでは1ビットの違いが致命的なので、可逆圧縮しか使えません。</p>
 
     <h2>なぜ通信量を意識するのか</h2>
     <p>スマートフォンの契約には、月に使える通信量の上限が決められていることがあります。上限を超えると速度が大幅に制限されるため、何にどれだけ使っているかを知っておくと役立ちます。</p>
     <table>
-      <tr><th>内容</th><th>1時間あたりの目安</th></tr>
+      <tr><th>内容</th><th>1時間当たりの目安</th></tr>
       <tr><td>音楽のストリーミング</td><td class="mono">約 60〜150 MB</td></tr>
       <tr><td>動画（標準画質）</td><td class="mono">約 0.5〜1 GB</td></tr>
       <tr><td>動画（高画質・フルHD）</td><td class="mono">約 2〜3 GB</td></tr>
       <tr><td>ビデオ通話</td><td class="mono">約 0.5〜1 GB</td></tr>
     </table>
-    <p>動画が突出して大きいことが分かります。月3GBの契約なら、高画質の動画を1〜2時間見ただけで使い切ってしまう計算です。画質を落とすだけで通信量が数分の1になるのは、この教材で計算したとおりの理由によります。</p>
+    <p>動画が突出して大きいことが分かります。月3GBの契約なら、高画質の動画を1〜2時間見ただけで使い切ってしまう計算です。画質を落とすだけで通信量が数分の1になるのは、この教材で計算した通りの理由によります。</p>
 
     <h2>単位の混乱に注意</h2>
     <p>データ量の単位には、まぎらわしい点が2つあります。</p>
-    <p>1つは、<strong>ビットとバイト</strong>です。通信速度は bps（ビット毎秒）、ファイルの大きさはバイトで表されるのが慣例です。8倍の違いがあるので、「100Mbpsだから100MBのファイルが1秒」ではありません。正しくは8秒かかります。</p>
+    <p>1つは、<strong>ビットとバイト</strong>です。通信速度は bps（ビット毎秒）、ファイルの大きさはバイトで表されるのが慣例です。8倍の違いがあるので、「100Mbpsだから100MBのファイルが1秒」ではありません。正しくは8秒掛かります。</p>
     <p>もう1つは、<strong>1000倍か1024倍か</strong>という問題です。記録媒体の容量表示は1000倍で計算されることが多く、パソコンの表示は1024倍で計算されます。そのため「1TBのハードディスク」をパソコンにつなぐと、931GBと表示されます。壊れているわけでも、だまされているわけでもありません。</p>
 
     <h2>表示できる種類の数</h2>
     <p>データ量の考え方は、「何通り表せるか」という問いにも使えます。</p>
     <p>デジタル時計や電卓の数字は、7本の棒を組み合わせて作られています。これを7セグメントLEDといい、それぞれの棒に a から g までの名前がついています。</p>
     <p>1本の棒は、点灯か消灯かの2通り。それが7本あるので、組み合わせの総数は次のようになります。</p>
-    <div class="formula">2<sup>7</sup> ＝ 128通り（すべて消灯している状態を含む）</div>
+    <div class="formula">2<sup>7</sup> ＝ 128通り（全て消灯している状態を含む）</div>
     <p>このうち、数字の0から9として意味があるのはたった10通りです。残りの118通りは、意味のない形か、一部のアルファベットに使われています。</p>
 
     <h3>何個あれば足りるか</h3>
-    <p>複数の桁を並べるときは、掛け算で考えます。使える文字の種類が桁ごとに違う場合も同じです。</p>
-    <p>たとえば、1桁目に大文字8種類、2桁目に小文字5種類、3桁目以降に数字10種類を使ってエラーコードを作るとします。5,000種類を表示するには何桁必要でしょうか。</p>
+    <p>複数の桁を並べる時は、掛け算で考えます。使える文字の種類が桁ごとに違う場合も同じです。</p>
+    <p>例えば、1桁目に大文字8種類、2桁目に小文字5種類、3桁目以降に数字10種類を使ってエラーコードを作るとします。5,000種類を表示するには何桁必要でしょうか。</p>
     <div class="formula">2桁：8 × 5 ＝ 40<br>
     3桁：8 × 5 × 10 ＝ 400<br>
     4桁：8 × 5 × 10 × 10 ＝ 4,000<br>
     5桁：8 × 5 × 10 × 10 × 10 ＝ 40,000 ＞ 5,000</div>
     <p>4桁では4,000通りで足りず、5桁で初めて5,000を超えます。したがって、7セグメントLEDが5個必要です。</p>
-    <p>この「何通り表せるか」という考え方は、色数を決めるとき、文字コードの設計、パスワードの強さの計算まで、あらゆる場面で共通しています。上のツールで、条件を変えながら確かめられます。</p>
+    <p>この「何通り表せるか」という考え方は、色数を決める時、文字コードの設計、パスワードの強さの計算まで、あらゆる場面で共通しています。上のツールで、条件を変えながら確かめられます。</p>
 
     <h2>使い方</h2>
     <ul>
       <li><strong>画像・音声・動画</strong>：条件を変えると、データ量が自動で計算されます。身近なファイルとの比較も表示されます。</li>
-      <li><strong>保存と転送</strong>：データの大きさから、保存できる数と転送にかかる時間を計算できます。</li>
+      <li><strong>保存と転送</strong>：データの大きさから、保存できる数と転送に掛かる時間を計算できます。</li>
       <li><strong>表示できる数</strong>：7セグメントLEDの棒をクリックして数字を作れます。何個あれば必要な種類を表示できるかも計算できます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>画像・音声・動画のデータ量を、条件から式で求められるようにし、単位（ビット・バイト・K・M・G）を正しく換算できることを目指します。保存できる枚数や転送にかかる時間を計算することで、データ量を意識して情報を扱う感覚を身につけることもねらいです。</p>
+    <p>画像・音声・動画のデータ量を、条件から式で求められるようにし、単位（ビット・バイト・K・M・G）を正しく換算できることを目指します。保存できる枚数や転送に掛かる時間を計算することで、データ量を意識して情報を扱う感覚を身に付けることもねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「スマートフォンの写真1枚と、1分の動画では、どちらがどれくらい大きいだろう」と予想させます。</li>
       <li>展開1（15分）：「画像・音声・動画」で条件を変え、データ量の式に数値を入れて自分で計算してから、ツールの表示と照らし合わせます。</li>
-      <li>展開2（12分）：「保存と転送」で、決まった容量に何枚保存できるか、決まった速さの回線で何秒かかるかを計算します。</li>
+      <li>展開2（12分）：「保存と転送」で、決まった容量に何枚保存できるか、決まった速さの回線で何秒掛かるかを計算します。</li>
       <li>展開3（10分）：「表示できる数」で7セグメントの数字を作り、表したい種類の数から必要なビット数を考えます。</li>
       <li>まとめ（8分）：データ量を減らす方法を、式のどの値を小さくするかで説明します。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
-      <li><strong>ビットとバイトの取りちがえ。</strong>回線の速さはビット毎秒（bps）、ファイルの大きさはバイトで表すことが多く、転送時間の計算では8倍の差に注意します。</li>
+      <li><strong>ビットとバイトの取り違え。</strong>回線の速さはビット毎秒（bps）、ファイルの大きさはバイトで表すことが多く、転送時間の計算では8倍の差に注意します。</li>
       <li><strong>K・M・G の換算。</strong>1000倍ずつ進む表し方と、1024倍ずつ進む表し方があります。授業や問題で、どちらを使うかを最初に確かめます。</li>
-      <li><strong>動画のデータ量の大きさ。</strong>動画は「画像1枚のデータ量 × 1秒あたりのコマ数 × 秒数」で、圧縮しないととても大きくなります。実際の動画が小さいのは圧縮しているからです。</li>
+      <li><strong>動画のデータ量の大きさ。</strong>動画は「画像1枚のデータ量 × 1秒当たりのコマ数 × 秒数」で、圧縮しないととても大きくなります。実際の動画が小さいのは圧縮しているからです。</li>
       <li><strong>必要なビット数の求め方。</strong>表したい種類の数以上になるまで2を掛けていき、何回掛けたかがビット数になります。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
       <li>縦1000画素・横1000画素・1画素24ビットの画像のデータ量は、何メガバイトでしょうか（1MB＝100万バイトとする）。</li>
-      <li>100メガビット毎秒の回線で、100メガバイトのファイルを送るのに、理論上何秒かかりますか。</li>
+      <li>100メガビット毎秒の回線で、100メガバイトのファイルを送るのに、理論上何秒掛かりますか。</li>
       <li>50種類の記号を区別するには、最低何ビットあればよいでしょうか。</li>
     </ul>
     <!-- teach:end -->
@@ -471,23 +475,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -500,12 +505,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -579,7 +584,7 @@ function calcImg(){
        → 8で割って <b>${fmtBytes(bytesOne)}</b>${n>1?` → ×${n}枚 で <b>${fmtBytes(total)}</b>`:''}</div>`;
 
   bars(document.getElementById('iCmp'),[
-    {n:'いまの設定',b:total},
+    {n:'今の設定',b:total},
     {n:'JPEG写真（実際・約1/10）',b:total/10},
     {n:'フロッピーディスク1枚',b:1.44*1024*1024},
     {n:'CD-ROM 1枚',b:700*1024*1024}
@@ -609,7 +614,7 @@ function calcSnd(){
     `<div class="lab">この条件で録音した場合（圧縮しない場合）</div>
      <div class="big">${fmtBytes(bytes)}</div>
      <div class="grid">
-       <div class="g"><div class="k">1秒あたり</div><div class="v">${fmtBytes(r*b*c/8)}</div></div>
+       <div class="g"><div class="k">1秒当たり</div><div class="v">${fmtBytes(r*b*c/8)}</div></div>
        <div class="g"><div class="k">全体のビット数</div><div class="v">${fmtBits(bits)}</div></div>
        <div class="g"><div class="k">MP3なら（約1/10）</div><div class="v">${fmtBytes(bytes/10)}</div></div>
      </div>
@@ -617,7 +622,7 @@ function calcSnd(){
        → 8で割って <b>${fmtBytes(bytes)}</b></div>`;
 
   bars(document.getElementById('sCmp'),[
-    {n:'いまの設定',b:bytes},
+    {n:'今の設定',b:bytes},
     {n:'MP3で圧縮（約1/10）',b:bytes/10},
     {n:'CD 1枚（74分・CD品質）',b:44100*16*2*74*60/8},
     {n:'CD-ROM 1枚の容量',b:700*1024*1024}
@@ -655,14 +660,14 @@ function calcMov(){
      <div class="grid">
        <div class="g"><div class="k">1コマあたり</div><div class="v">${fmtBytes(oneFrame)}</div></div>
        <div class="g"><div class="k">総コマ数</div><div class="v">${(fps*t).toLocaleString()}</div></div>
-       <div class="g"><div class="k">1秒あたり</div><div class="v">${fmtBytes(size/t)}</div></div>
+       <div class="g"><div class="k">1秒当たり</div><div class="v">${fmtBytes(size/t)}</div></div>
      </div>
      <div class="calc">${fmtBytes(oneFrame)} × ${fps}コマ × ${t}秒 ＝ <b>${fmtBytes(raw)}</b>
        ${z>1?` → ${zn}に圧縮して <b>${fmtBytes(size)}</b>`:''}</div>`;
 
   bars(document.getElementById('mCmp'),[
     {n:'圧縮しない場合',b:raw},
-    {n:'いまの設定',b:size},
+    {n:'今の設定',b:size},
     {n:'DVD 1枚',b:4.7*1000**3},
     {n:'ブルーレイ 1枚',b:25*1000**3}
   ],1);
@@ -689,15 +694,15 @@ function calcNet(){
   const bits=bytes*8;
   const sec=bits/(spd*1e6);
   document.getElementById('nResult').innerHTML=
-    `<div class="lab">この大きさのデータを送るのにかかる時間</div>
+    `<div class="lab">この大きさのデータを送るのに掛かる時間</div>
      <div class="big">${fmtSec(sec)}</div>
      <div class="grid">
        <div class="g"><div class="k">データ量（ビット）</div><div class="v">${fmtBits(bits)}</div></div>
-       <div class="g"><div class="k">1秒あたりに送れる量</div><div class="v">${fmtBytes(spd*1e6/8)}</div></div>
+       <div class="g"><div class="k">1秒当たりに送れる量</div><div class="v">${fmtBytes(spd*1e6/8)}</div></div>
        <div class="g"><div class="k">通信速度</div><div class="v">${spdN}</div></div>
      </div>
      <div class="calc">${bits.toLocaleString()} ビット ÷ ${(spd*1e6).toLocaleString()} bps ＝ <b>${fmtSec(sec)}</b>
-       　※理論上の値です。実際は混雑などでこれより時間がかかります。</div>`;
+       　※理論上の値です。実際は混雑などでこれより時間が掛かります。</div>`;
 
   const MEDIA=[['USBメモリ',32*1000**3],['DVD',4.7*1000**3],['ブルーレイ',25*1000**3],
                ['スマホ（128GB）',128*1000**3],['ハードディスク（1TB）',1000**4]];
@@ -796,7 +801,7 @@ function calcSeg(){
     let n=1, total=128;
     while(total<need){ n++; total*=128; }
     document.getElementById('sgCodeHint').textContent=
-      '7本のセグメントを自由に点灯させる場合、1個あたり128通りを表せます。';
+      '7本のセグメントを自由に点灯させる場合、1個当たり128通りを表せます。';
     el.innerHTML=
       `<div class="lab">${need.toLocaleString()}種類 を表示するのに必要な個数</div>
        <div class="big">${n} 個</div>
@@ -837,5 +842,194 @@ document.getElementById('sgCode').addEventListener('click',()=>{
 calcImg(); calcSnd(); calcMov(); calcNet();
 drawSeg(); calcSeg();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* データの体積：横×縦×色のビット数を、積み木の数で見る */
+function labVolume(host) {
+  host.className = 'lab lk';
+  host.innerHTML = `<div class="lv tall"><canvas tabindex="0" role="img" aria-label="画像のデータ量を、横・縦・色の3方向に積んだ積み木で表した図"></canvas><div class="tags"></div></div><div class="lp"><p class="ask"></p><div class="row op"></div><p class="say" aria-live="polite"></p><label class="sl">横<input type="range" min="1" max="4" value="1"><output></output></label><label class="sl">縦<input type="range" min="1" max="4" value="1"><output></output></label><label class="sl">色<input type="range" min="1" max="3" value="1"><output></output></label><p class="cal"></p><p class="sm">積み木1個は、400×300画素・8ビットで12万バイトです。</p></div>`;
+  const q = s => host.querySelector(s), I = [...host.querySelectorAll('input')], O = [...host.querySelectorAll('output')]; let v = [1, 1, 1], st = 0; const C = ['#E0533D', '#2E9E63', '#2F6FED'];
+  const B = () => { const w = Math.max(2, v[0]) * .55, h = Math.max(2, v[1]) * .84 + .2; return [-w - .3, w + .3, h, -1.2, 1.5]; };
+  const E = J3D(q('canvas'), {yaw: .55, pitch: .42, fix: 1, tags: q('.tags'), box: B, pad: () => [.05, .06, .05, .05], scene(g) { const lim = st === 2; for (let z = 0; z < v[2]; z++) for (let y = 0; y < v[1]; y++) for (let x = 0; x < v[0]; x++) { const k = z * v[0] * v[1] + y * v[0] + x; g.box((x - (v[0] - 1) / 2) * 1.02, y * .82, (1 - z) * .82 - .2, .98, .78, .78, x + y + z === 0 ? '#F2A51F' : lim && k >= 16 ? '#B0B0B0' : v[2] === 1 ? '#8D94A3' : C[z], {r: .05}); } g.tag('w', 0, v[1] * .82 + .1, 1, `横 ${v[0] * 400}画素`, ''); g.tag('h', -v[0] * .51 - .35, v[1] * .41, .7, `縦 ${v[1] * 300}画素`, ''); g.tag('d', v[0] * .51 + .3, .15, .3 - v[2] * .3, `色 ${v[2] * 8}ビット`, ''); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, ask = (t, L) => { q('.ask').textContent = t; q('.op').innerHTML = ''; L.forEach(([a, f, go]) => { const b = document.createElement('button'); b.textContent = a; if (go) b.className = 'go'; b.onclick = () => f(b); q('.op').append(b); }); }, set = a => { v = a; I.forEach((r, i) => r.value = v[i]); show(); };
+  const show = () => { const n = v[0] * v[1] * v[2]; [400, 300, 8].forEach((u, i) => O[i].textContent = u * v[i]); q('.cal').innerHTML = `${v[0] * 400}×${v[1] * 300}×${v[2] * 8}ビット÷8<br>＝<span class="num">${(n * .12).toFixed(2)}MB</span>（積み木${n}個分）`; if (st === 2) { if (n > 16) say(`<b>${n}個で、はみ出しました。</b>灰色の部分は入りません。`, 'ng'); else if (v[2] === 3 && v[0] * v[1] === 4 && v[0] === 2) say('<b>これが一番大きい形です。</b>800×600画素のフルカラーで12個分です。もう一回り大きい1200×900は27個分で、入りません。圧縮が欲しくなる訳です。', 'ok'); else say(v[2] < 3 ? '色を24ビット（フルカラー）にしてください。' : `${n}個分です。横と縦を同じ倍率のまま、もっと大きくできるか試しましょう。`); } E && E.aim(B()); };
+  const q1 = () => { st = 0; set([1, 1, 1]); say('先に予想してから、確かめます。'); ask('横も縦も2倍にすると、データ量は何倍でしょうか', ['2倍', '4倍', '8倍'].map(t => [t, () => { set([2, 2, 1]); say(t === '4倍' ? '<b>4倍です。</b>横に2個、縦に2個、2×2で4個になりました。' : '<b>4倍です。</b>横に2個、縦に2個と増えるので、足し算ではなく掛け算になります。', t === '4倍' ? 'ok' : 'ng'); ask('次は、色を増やします', [['次へ', q2, 1]]); }])); }, q2 = () => { st = 1; set([2, 2, 1]); say('今は8ビット、256段階の灰色です。'); ask('白黒の濃淡8ビットを、フルカラー24ビットにすると何倍でしょうか', ['2倍', '3倍', '16倍'].map(t => [t, () => { set([2, 2, 3]); say(t === '3倍' ? '<b>3倍です。</b>赤・緑・青の層が、8ビットずつ重なりました。' : '<b>3倍です。</b>赤・緑・青に8ビットずつ使うので、奥へ3枚重なります。', t === '3倍' ? 'ok' : 'ng'); ask('最後は、入れ物に詰めます', [['次へ', q3, 1]]); }])); }, q3 = () => { st = 2; set([1, 1, 3]); ask('16個分（1.92MB）に収まる、一番大きいフルカラー写真は？', [['最初から', q1]]); show(); };
+  I.forEach((r, i) => r.oninput = () => { v[i] = +r.value; show(); }); q1();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labVolume(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HTMLとCSSでWebページを作ろう（タグ・セレクタ・ボックスモデル）｜joholab（情報ラボ）</title>
-<meta name="description" content="HTMLとCSSを書くと、その場で結果が表示される無料のWebページ作成ツール。見本を書きかえて試し、タグの入れ子を木の形で確かめ、セレクタやボックスモデル、display:flex をスライダーで体験できます。HTMLファイルとして保存も可能。高校の情報Iに対応。">
+<meta name="description" content="HTMLとCSSを書くと、その場で結果が表示される無料のWebページ作成ツール。見本を書き換えて試し、タグの入れ子を木の形で確かめ、セレクタやボックスモデル、display:flex をスライダーで体験できます。HTMLファイルとして保存も可能。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/html/">
 <meta property="og:title" content="HTMLとCSSでWebページを作ろう｜joholab（情報ラボ）">
-<meta property="og:description" content="書いてすぐ見る、タグの構造を見る、CSSを試す。HTMLとCSSのしくみを手を動かして学べる無料教材。">
+<meta property="og:description" content="書いてすぐ見る、タグの構造を見る、CSSを試す。HTMLとCSSの仕組みを手を動かして学べる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/html/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -209,8 +209,12 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ HTMLとCSSでWebページを作ろう</p>
     <h1>HTMLとCSSでWebページを作ろう</h1>
-    <p class="lead">Webページは、文書の組み立てを表す HTML と、見た目を決める CSS でできています。書いたらすぐに結果を見ながら、そのしくみを確かめましょう。</p>
+    <p class="lead">Webページは、文書の組み立てを表す HTML と、見た目を決める CSS でできています。書いたらすぐに結果を見ながら、その仕組みを確かめましょう。</p>
   </header>
+
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabEdit" aria-selected="true" aria-controls="toolEdit">書いてすぐ見る</button>
@@ -222,7 +226,7 @@
   <!-- ===== 書いてすぐ見る ===== -->
   <section class="tool show" id="toolEdit" role="tabpanel" aria-labelledby="tabEdit">
     <div class="panel">
-      <h2>見本を選んで書きかえるか、自分で書いてみましょう。書くと、少し待ってからプレビューが変わります</h2>
+      <h2>見本を選んで書き換えるか、自分で書いてみましょう。書くと、少し待ってからプレビューが変わります</h2>
       <div class="row" id="samples" aria-label="見本"></div>
       <div class="row" style="margin-top:12px;">
         <label class="ck"><input type="checkbox" id="optAuto" checked>自動で更新</label>
@@ -233,7 +237,7 @@
         <button class="chip" id="btnSaveHtml">index.html を保存</button>
         <button class="chip" id="btnSaveCss">style.css を保存</button>
       </div>
-      <p class="hint">見本の学校・人物・町などは、すべて説明のための架空のものです。書いた内容はこのページの中だけで使われ、どこにも送られません（ページを閉じると消えるので、残したいときは保存してください）。</p>
+      <p class="hint">見本の学校・人物・町などは、全て説明のための架空のものです。書いた内容はこのページの中だけで使われ、どこにも送られません（ページを閉じると消えるので、残したい時は保存してください）。</p>
     </div>
 
     <div class="ide">
@@ -254,7 +258,7 @@
           <button data-ins=": ">:</button><button data-ins=";">;</button><button data-ins="#">#</button><button data-ins=".">.</button>
           <button data-ins="  ">字下げ</button>
         </div>
-        <p class="hint">Tab キーで字下げできます。エディタの外へ移るときは Esc を押してから Tab を押します。</p>
+        <p class="hint">Tab キーで字下げできます。エディタの外へ移る時は Esc を押してから Tab を押します。</p>
       </div>
       <div>
         <div class="pvhead"><b>プレビュー</b><span id="pvState">表示しました</span></div>
@@ -281,10 +285,10 @@
   <!-- ===== タグの構造を見る ===== -->
   <section class="tool" id="toolTree" role="tabpanel" aria-labelledby="tabTree">
     <div class="panel">
-      <h2>「書いてすぐ見る」の index.html を、ブラウザと同じしくみで解析し、要素の入れ子を木の形で表します</h2>
+      <h2>「書いてすぐ見る」の index.html を、ブラウザと同じ仕組みで解析し、要素の入れ子を木の形で表します</h2>
       <div class="row">
-        <button class="primary" id="btnParse">いまの内容で解析する</button>
-        <button class="chip" id="btnBuggy">まちがいをふくむ見本で試す</button>
+        <button class="primary" id="btnParse">今の内容で解析する</button>
+        <button class="chip" id="btnBuggy">間違いをふくむ見本で試す</button>
       </div>
       <p class="hint">木の中の要素を押すと、下のプレビューでその要素に金色の枠がつきます（head の中は画面に表示されない部分です）。注意点の「〜行目」を押すと、エディタのその行へ移ります。</p>
     </div>
@@ -294,20 +298,20 @@
         <div class="treebox" id="tree" aria-label="要素の木"></div>
         <div class="stats">
           <div class="stt"><div class="k">要素の数</div><div class="v" id="tCount">0</div></div>
-          <div class="stt"><div class="k">いちばん深い入れ子</div><div class="v" id="tDepth">0</div></div>
-          <div class="stt"><div class="k">見つかった注意点</div><div class="v" id="tIssues">0</div></div>
+          <div class="stt"><div class="k">一番深い入れ子</div><div class="v" id="tDepth">0</div></div>
+          <div class="stt"><div class="k">見付かった注意点</div><div class="v" id="tIssues">0</div></div>
         </div>
       </div>
       <div>
-        <h3 style="color:var(--ink);font-size:15px;margin:0 0 8px;">よくあるまちがいのチェック</h3>
+        <h3 style="color:var(--ink);font-size:15px;margin:0 0 8px;">よくある間違いのチェック</h3>
         <ul class="issues" id="issues"></ul>
         <h3 style="color:var(--ink);font-size:15px;margin:16px 0 8px;">style.css のチェック</h3>
         <ul class="issues" id="cssIssues"></ul>
-        <p class="hint">このチェックは、授業でよく見かける間違いを簡単に調べるだけのものです。HTMLの仕様にそっているかを正式に確かめる W3C の <a href="https://validator.w3.org/nu/" target="_blank" rel="noopener">Nu Html Checker</a> の代わりにはなりません。公開する前には、そちらでも確かめましょう。</p>
+        <p class="hint">このチェックは、授業でよく見掛ける間違いを簡単に調べるだけのものです。HTMLの仕様に沿っているかを正式に確かめる W3C の <a href="https://validator.w3.org/nu/" target="_blank" rel="noopener">Nu Html Checker</a> の代わりにはなりません。公開する前には、そちらでも確かめましょう。</p>
       </div>
     </div>
     <div class="pvhead" style="margin-top:16px;"><b>プレビュー</b><span id="treeSel">要素を選ぶと枠がつきます</span></div>
-    <iframe class="pv sm" id="pvTree" sandbox="" title="選んだ要素に枠をつけたプレビュー"></iframe>
+    <iframe class="pv sm" id="pvTree" sandbox="" title="選んだ要素に枠を付けたプレビュー"></iframe>
   </section>
 
   <!-- ===== CSSを試す ===== -->
@@ -316,7 +320,7 @@
       <h2>① セレクタを選びます（CSSを当てる相手を決める）</h2>
       <div class="row" id="c3Sels"></div>
       <div class="msg" id="c3SelMsg" style="margin-top:12px;"></div>
-      <label class="ck" style="margin-top:10px;"><input type="checkbox" id="c3Mark" checked>選ばれた要素に赤い点線の印をつける（印は outline で描くので、大きさは変わりません）</label>
+      <label class="ck" style="margin-top:10px;"><input type="checkbox" id="c3Mark" checked>選ばれた要素に赤い点線の印を付ける（印は outline で描くので、大きさは変わりません）</label>
     </div>
     <div class="c3">
       <div>
@@ -340,21 +344,21 @@
         <iframe class="pv sm" id="pvCss" sandbox="" title="CSSを試すプレビュー"></iframe>
         <div class="pvhead" style="margin-top:12px;"><b>HTML</b><span>選ばれる要素の行は赤</span></div>
         <pre class="code" id="c3Html"></pre>
-        <details class="base"><summary>もとから書いてある CSS を見る</summary><pre class="code" id="c3Base" style="margin-top:6px;"></pre></details>
+        <details class="base"><summary>元から書いてある CSS を見る</summary><pre class="code" id="c3Base" style="margin-top:6px;"></pre></details>
       </div>
     </div>
     <div class="panel" style="margin-top:16px;">
-      <h2>④ ボックスモデル：選んでいる要素の大きさの内わけ（左右方向）</h2>
+      <h2>④ ボックスモデル：選んでいる要素の大きさの内訳（左右方向）</h2>
       <div class="boxsvg"><svg id="c3Svg" viewBox="0 0 600 270" role="img" aria-label="margin、border、padding、content の関係を表す図"></svg></div>
       <div class="stats">
         <div class="stt"><div class="k">内容（content）の幅</div><div class="v" id="bxC">–</div></div>
         <div class="stt"><div class="k">枠線の外側までの幅</div><div class="v" id="bxB">–</div></div>
-        <div class="stt"><div class="k">外側の余白までふくめた幅</div><div class="v" id="bxM">–</div></div>
+        <div class="stt"><div class="k">外側の余白まで含めた幅</div><div class="v" id="bxM">–</div></div>
       </div>
       <p class="hint" id="bxNote"></p>
       <div class="row" style="margin-top:12px;">
         <button class="primary" id="c3Open">この HTML と CSS を「書いてすぐ見る」で開く</button>
-        <button class="chip" id="c3Reset">すべて元に戻す</button>
+        <button class="chip" id="c3Reset">全て元に戻す</button>
       </div>
     </div>
   </section>
@@ -379,28 +383,28 @@
   </section>
 
   <section class="article">
-    <h2>Webページのしくみ：HTML・CSS・JavaScript の役割分担</h2>
-    <p>ふだん見ているWebページは、ほとんどが3種類の言語を組み合わせて作られています。</p>
+    <h2>Webページの仕組み：HTML・CSS・JavaScript の役割分担</h2>
+    <p>普段見ているWebページは、ほとんどが3種類の言語を組み合わせて作られています。</p>
     <table>
       <tr><th>言語</th><th>受け持つこと</th><th>例</th></tr>
       <tr><td>HTML</td><td>文書の組み立て（どこが見出しで、どこが段落か）</td><td>見出し、段落、リスト、表、画像、リンク</td></tr>
       <tr><td>CSS</td><td>見た目（色・大きさ・余白・配置）</td><td>文字を紺色にする、カードを横に並べる</td></tr>
       <tr><td>JavaScript</td><td>動き（操作に応じて内容を変える処理）</td><td>ボタンを押したらメニューを開く</td></tr>
     </table>
-    <p><strong>HTML</strong>（HyperText Markup Language）は、文章に「ここは見出し」「ここは段落」といった<strong>意味の印</strong>をつける言語です。印をつけることを<strong>マークアップ</strong>といいます。<strong>CSS</strong>（Cascading Style Sheets）は、その印を手がかりに「見出しは紺色で大きく」と見た目を指定する言語です。<strong>JavaScript</strong> は、ブラウザの中で動くプログラミング言語です。</p>
-    <p>役割を分けておくと、同じHTMLのままCSSだけを取りかえてデザインを変えたり、画面の大きなパソコンと小さなスマートフォンで並べ方を変えたりできます。また、文書の組み立てがHTMLに正しく書かれていれば、画面を見られない人が使う読み上げソフトなども、ページの内容を正しく伝えやすくなります。</p>
+    <p><strong>HTML</strong>（HyperText Markup Language）は、文章に「ここは見出し」「ここは段落」といった<strong>意味の印</strong>を付ける言語です。印を付けることを<strong>マークアップ</strong>といいます。<strong>CSS</strong>（Cascading Style Sheets）は、その印を手がかりに「見出しは紺色で大きく」と見た目を指定する言語です。<strong>JavaScript</strong> は、ブラウザの中で動くプログラミング言語です。</p>
+    <p>役割を分けておくと、同じHTMLのままCSSだけを取り替えてデザインを変えたり、画面の大きなパソコンと小さなスマートフォンで並べ方を変えたりできます。また、文書の組み立てがHTMLに正しく書かれていれば、画面を見られない人が使う読み上げソフトなども、ページの内容を正しく伝えやすくなります。</p>
     <p>HTMLの仕様は、WHATWG という団体が「HTML Living Standard」として公開し、いつも最新の状態に更新しています。2019年に W3C（World Wide Web Consortium）と WHATWG が結んだ覚え書きで、HTMLは主に WHATWG で作っていくことが決まりました。CSSの仕様は、W3C がボックスモデル、色、セレクタなどの<strong>モジュール</strong>（部品）ごとに作っています。JavaScript の中心となる言語仕様は、Ecma International という団体が ECMA-262（ECMAScript）として定めています。作ったページがサーバからブラウザに届くまでの流れは、<a href="/web/">Webページが表示されるまで</a>で確かめられます。</p>
 
     <h2>HTMLの基本</h2>
     <h3>要素・タグ・属性</h3>
-    <p>HTMLでは、内容を<strong>開始タグ</strong> <code>&lt;p&gt;</code> と<strong>終了タグ</strong> <code>&lt;/p&gt;</code> ではさみます。開始タグから終了タグまでのまとまりを<strong>要素</strong>といいます。<code>&lt;p&gt;ようこそ&lt;/p&gt;</code> は「ようこそ」という内容をもつ p 要素（段落）です。</p>
-    <p>開始タグの中には、要素についての追加の情報である<strong>属性</strong>を「属性名="値"」の形で書けます。たとえば <code>&lt;a href="https://www.example.com/"&gt;</code> の href はリンク先、<code>&lt;img src="images/ball.svg" alt="バスケットボール"&gt;</code> の src は画像ファイルの場所、alt は画像の代わりになる文章です。</p>
-    <p>改行の <code>&lt;br&gt;</code> や画像の <code>&lt;img&gt;</code> のように、内容をもたず、終了タグを書かない要素もあります。仕様ではこれを<strong>空要素</strong>（void elements）とよび、area、base、br、col、embed、hr、img、input、link、meta、source、track、wbr が決められています。空要素に <code>&lt;/br&gt;</code> のような終了タグを書いてはいけません。</p>
-    <h3>入れ子は「あとから開いたものを先に閉じる」</h3>
-    <p>要素の中には、別の要素を入れられます。これを<strong>入れ子</strong>といいます。入れ子にしたときは、あとから開いたタグを先に閉じます。</p>
+    <p>HTMLでは、内容を<strong>開始タグ</strong> <code>&lt;p&gt;</code> と<strong>終了タグ</strong> <code>&lt;/p&gt;</code> ではさみます。開始タグから終了タグまでのまとまりを<strong>要素</strong>といいます。<code>&lt;p&gt;ようこそ&lt;/p&gt;</code> は「ようこそ」という内容を持つ p 要素（段落）です。</p>
+    <p>開始タグの中には、要素についての追加の情報である<strong>属性</strong>を「属性名="値"」の形で書けます。例えば <code>&lt;a href="https://www.example.com/"&gt;</code> の href はリンク先、<code>&lt;img src="images/ball.svg" alt="バスケットボール"&gt;</code> の src は画像ファイルの場所、alt は画像の代わりになる文章です。</p>
+    <p>改行の <code>&lt;br&gt;</code> や画像の <code>&lt;img&gt;</code> のように、内容をもたず、終了タグを書かない要素もあります。仕様ではこれを<strong>空要素</strong>（void elements）と呼び、area、base、br、col、embed、hr、img、input、link、meta、source、track、wbr が決められています。空要素に <code>&lt;/br&gt;</code> のような終了タグを書いてはいけません。</p>
+    <h3>入れ子は「後から開いたものを先に閉じる」</h3>
+    <p>要素の中には、別の要素を入れられます。これを<strong>入れ子</strong>といいます。入れ子にした時は、後から開いたタグを先に閉じます。</p>
     <pre>&lt;p&gt;集合は &lt;b&gt;8時30分&lt;/b&gt; です。&lt;/p&gt;   <span class="cm">← 正しい</span>
 &lt;p&gt;集合は &lt;b&gt;8時30分&lt;/p&gt;&lt;/b&gt; です。   <span class="cm">← b を閉じる前に p を閉じている</span></pre>
-    <p>ブラウザは、間違いがあってもできるだけ表示しようとして、決められた手順で自動的に直します。そのため、見た目では気づきにくいのですが、直された結果が書いた人の意図とちがうことがあります。たとえば p 要素の中に ul 要素（リスト）は入れられないので、<code>&lt;p&gt;</code> のあとに <code>&lt;ul&gt;</code> を書くと、その時点で段落は終わったものとして扱われます。「タグの構造を見る」では、ブラウザが実際に作った入れ子の形（<strong>DOMツリー</strong>）を木の形で確かめられます。</p>
+    <p>ブラウザは、間違いがあってもできるだけ表示しようとして、決められた手順で自動的に直します。そのため、見た目では気付きにくいのですが、直された結果が書いた人の意図と違うことがあります。例えば p 要素の中に ul 要素（リスト）は入れられないので、<code>&lt;p&gt;</code> のあとに <code>&lt;ul&gt;</code> を書くと、その時点で段落は終わったものとして扱われます。「タグの構造を見る」では、ブラウザが実際に作った入れ子の形（<strong>DOMツリー</strong>）を木の形で確かめられます。</p>
     <h3>文書の基本の形</h3>
     <pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
@@ -416,11 +420,11 @@
     <p>1行目の <code>&lt;!DOCTYPE html&gt;</code> は、このファイルが今のHTMLの決まりで書かれていることを示します。仕様には、DOCTYPE を省くとブラウザが一部の仕様と合わない別の表示方式を使うことがあると書かれています。html 要素の <code>lang="ja"</code> はページの言語が日本語であることを表し、読み上げソフトなどが正しい読み方を選ぶ手がかりになります。<strong>head</strong> には、文字コードや題名など、ページについての情報を書きます。<strong>body</strong> には、画面に表示する内容を書きます。</p>
     <h3>見出しは順番に使う</h3>
     <p>見出しには h1 から h6 までの6段階があり、数字が小さいほど上の階層です。仕様では、見出しの次に来る見出しは「同じ階層」「より上の階層」「1段だけ下の階層」のどれかでなければならないとされています。h1 の次にいきなり h3 を使うのは、この決まりに反します。</p>
-    <p>見出しを選ぶときは、文字の大きさではなく文書の階層で決めます。大きな文字にしたいだけなら、CSSで font-size を指定します。見出しの並びは、ページの目次を作るのにも使われます。</p>
+    <p>見出しを選ぶ時は、文字の大きさではなく文書の階層で決めます。大きな文字にしたいだけなら、CSSで font-size を指定します。見出しの並びは、ページの目次を作るのにも使われます。</p>
     <h3>alt 属性とアクセシビリティ</h3>
-    <p><strong>アクセシビリティ</strong>とは、障害の有無や年齢、使っている機器にかかわらず、だれもが情報を利用できることです。W3C の「Web Content Accessibility Guidelines（WCAG）2.2」は、画像のような文字でない内容には、同じ目的を果たす代わりの文章（テキストによる代替）を用意することを求めています。</p>
-    <p>img 要素では、その代わりの文章を <strong>alt 属性</strong>に書きます。alt の文章は、読み上げソフトで読まれるほか、画像が読みこめなかったときに画像の代わりに表示されます。見本の「画像」では、わざとファイル名を間違えた画像の場所に alt の文章が出ることを確かめられます。</p>
-    <p>alt には「画像」「写真」と書くのではなく、その画像が伝えている内容を書きます。一方、飾りのための画像で、なくても情報が減らないものは、仕様で <code>alt=""</code>（空の文字列）と書くことになっています。alt 属性そのものを省くのとはちがう、という点に注意しましょう。</p>
+    <p><strong>アクセシビリティ</strong>とは、障害の有無や年齢、使っている機器にかかわらず、誰もが情報を利用できることです。W3C の「Web Content Accessibility Guidelines（WCAG）2.2」は、画像のような文字でない内容には、同じ目的を果たす代わりの文章（テキストによる代替）を用意することを求めています。</p>
+    <p>img 要素では、その代わりの文章を <strong>alt 属性</strong>に書きます。alt の文章は、読み上げソフトで読まれる他、画像が読みこめなかった時に画像の代わりに表示されます。見本の「画像」では、わざとファイル名を間違えた画像の場所に alt の文章が出ることを確かめられます。</p>
+    <p>alt には「画像」「写真」と書くのではなく、その画像が伝えている内容を書きます。一方、飾りのための画像で、なくても情報が減らないものは、仕様で <code>alt=""</code>（空の文字列）と書くことになっています。alt 属性そのものを省くのとは違う、という点に注意しましょう。</p>
 
     <h2>CSSの基本</h2>
     <h3>セレクタ・プロパティ・値</h3>
@@ -428,30 +432,30 @@
   color: #2F5496;       <span class="cm">← プロパティ: 値;（何を・どうする）</span>
   font-size: 28px;
 }</pre>
-    <p>CSSは「どの要素に」「何を」「どうする」を書いたルールの集まりです。<strong>セレクタ</strong>で相手を選び、<code>{ }</code> の中に「<strong>プロパティ</strong>: <strong>値</strong>;」を並べます。1つの指定（宣言）の終わりにはセミコロン「;」をつけます。「;」を忘れると、次の行の指定までまとめて読めなくなることがあります。</p>
+    <p>CSSは「どの要素に」「何を」「どうする」を書いたルールの集まりです。<strong>セレクタ</strong>で相手を選び、<code>{ }</code> の中に「<strong>プロパティ</strong>: <strong>値</strong>;」を並べます。1つの指定（宣言）の終わりにはセミコロン「;」を付けます。「;」を忘れると、次の行の指定までまとめて読めなくなることがあります。</p>
     <h3>セレクタの種類</h3>
     <table>
       <tr><th>種類</th><th>書き方</th><th>選ばれる要素</th></tr>
-      <tr><td>要素（型）セレクタ</td><td><code>p</code></td><td>すべての p 要素</td></tr>
+      <tr><td>要素（型）セレクタ</td><td><code>p</code></td><td>全ての p 要素</td></tr>
       <tr><td>クラスセレクタ</td><td><code>.note</code></td><td>class="note" がついた要素（いくつあってもよい）</td></tr>
       <tr><td>IDセレクタ</td><td><code>#title</code></td><td>id="title" がついた要素</td></tr>
     </table>
-    <p>class は同じ名前をいくつの要素につけてもかまいません。id は、HTMLの仕様で文書の中で重ならない名前（ただ1つの名前）にすることになっています。「CSSを試す」で、セレクタを切りかえると選ばれる要素の数が変わることを確かめましょう。</p>
+    <p>class は同じ名前をいくつの要素につけてもかまいません。id は、HTMLの仕様で文書の中で重ならない名前（ただ1つの名前）にすることになっています。「CSSを試す」で、セレクタを切り替えると選ばれる要素の数が変わることを確かめましょう。</p>
     <h3>どの指定が使われるか（カスケード）</h3>
-    <p>1つの要素に、いくつかのルールが同時に当てはまることがあります。そのときどれを使うかを決めるしくみを<strong>カスケード</strong>といい、CSSの名前の由来にもなっています。セレクタには<strong>詳細度</strong>という強さがあり、IDセレクタの数、クラスセレクタなどの数、要素セレクタの数の順に比べて、強いほうが使われます。詳細度が同じなら、あとに書いたほうが使われます。</p>
+    <p>1つの要素に、いくつかのルールが同時に当てはまることがあります。そのときどれを使うかを決める仕組みを<strong>カスケード</strong>といい、CSSの名前の由来にもなっています。セレクタには<strong>詳細度</strong>という強さがあり、IDセレクタの数、クラスセレクタなどの数、要素セレクタの数の順に比べて、強いほうが使われます。詳細度が同じなら、後に書いたほうが使われます。</p>
     <h3>ボックスモデル</h3>
-    <p>CSSでは、すべての要素を四角い箱（ボックス）として扱います。箱は内側から順に、内容（<strong>content</strong>）、内側の余白（<strong>padding</strong>）、枠線（<strong>border</strong>）、外側の余白（<strong>margin</strong>）の4つの領域でできています。背景の色は content・padding・border の部分に塗られ、margin には塗られません。</p>
-    <p>width で指定した幅は、初期の設定（<code>box-sizing: content-box</code>）では content の幅を表します。たとえば <code>width: 200px; padding: 10px; border: 2px solid;</code> のとき、枠線の外側までの幅は 200＋10×2＋2×2＝224px になり、<code>margin: 20px;</code> も加えると、まわりの余白をふくめて 264px の場所を使います。<code>box-sizing: border-box</code> にすると、width は枠線の外側までの幅を表すようになり、content の幅は 200−10×2−2×2＝176px になります。「CSSを試す」の④で、数字を変えて計算を確かめられます。</p>
+    <p>CSSでは、全ての要素を四角い箱（ボックス）として扱います。箱は内側から順に、内容（<strong>content</strong>）、内側の余白（<strong>padding</strong>）、枠線（<strong>border</strong>）、外側の余白（<strong>margin</strong>）の4つの領域でできています。背景の色は content・padding・border の部分に塗られ、margin には塗られません。</p>
+    <p>width で指定した幅は、初期の設定（<code>box-sizing: content-box</code>）では content の幅を表します。例えば <code>width: 200px; padding: 10px; border: 2px solid;</code> の時、枠線の外側までの幅は 200＋10×2＋2×2＝224px になり、<code>margin: 20px;</code> も加えると、周りの余白を含めて 264px の場所を使います。<code>box-sizing: border-box</code> にすると、width は枠線の外側までの幅を表すようになり、content の幅は 200−10×2−2×2＝176px になります。「CSSを試す」の④で、数字を変えて計算を確かめられます。</p>
     <h3>色の指定</h3>
-    <p>色は、<code>red</code> のような色の名前、<code>#FF0000</code> のような16進数、<code>rgb(255 0 0)</code> のような数値で指定できます。16進数の書き方では、# のあとの6けたを2けたずつ区切り、赤・緑・青の強さを 00〜FF（0〜255）で表します。3けたの <code>#F00</code> は、各けたを2回くり返した <code>#FF0000</code> と同じ意味です。英字は大文字でも小文字でもかまいません。光の三原色と16進数のしくみは<a href="/color/">色の表し方</a>でくわしく体験できます。</p>
+    <p>色は、<code>red</code> のような色の名前、<code>#FF0000</code> のような16進数、<code>rgb(255 0 0)</code> のような数値で指定できます。16進数の書き方では、# のあとの6桁を2桁ずつ区切り、赤・緑・青の強さを 00〜FF（0〜255）で表します。3桁の <code>#F00</code> は、各桁を2回繰り返した <code>#FF0000</code> と同じ意味です。英字は大文字でも小文字でもかまいません。光の三原色と16進数の仕組みは<a href="/color/">色の表し方</a>で詳しく体験できます。</p>
     <h3>横に並べる（display: flex）</h3>
-    <p>親の要素に <code>display: flex</code> を指定すると、その子の要素が<strong>フレックスアイテム</strong>として、ふつうは横一列に並びます。並ぶ向き（主軸）にそったそろえ方を <code>justify-content</code>、それと直角の向きのそろえ方を <code>align-items</code> で指定します。部活紹介のカードのように、同じ形のものを並べるときに便利です。</p>
+    <p>親の要素に <code>display: flex</code> を指定すると、その子の要素が<strong>フレックスアイテム</strong>として、普通は横一列に並びます。並ぶ向き（主軸）に沿ったそろえ方を <code>justify-content</code>、それと直角の向きのそろえ方を <code>align-items</code> で指定します。部活紹介のカードのように、同じ形のものを並べる時に便利です。</p>
 
     <h2>相対パスと絶対パス</h2>
     <p>リンク先や画像の場所の書き方には、大きく2つあります。</p>
     <ul>
       <li><strong>絶対パス（絶対URL）</strong>：<code>https://www.example.com/images/ball.svg</code> のように、スキームやホスト名から全部書く方法。どのページから使っても同じ場所を指します。</li>
-      <li><strong>相対パス</strong>：<code>images/ball.svg</code> のように、<strong>いま書いているファイルのある場所</strong>を基準にして書く方法。</li>
+      <li><strong>相対パス</strong>：<code>images/ball.svg</code> のように、<strong>今書いているファイルのある場所</strong>を基準にして書く方法。</li>
     </ul>
     <pre>mysite/
 ├─ index.html          <span class="cm">← ここから見ると images/ball.svg</span>
@@ -459,29 +463,29 @@
 │   └─ ball.svg
 └─ club/
     └─ photo.html      <span class="cm">← ここから見ると ../images/ball.svg</span></pre>
-    <p><code>../</code> は「1つ上のフォルダ」を表します。相対パスを使うと、フォルダごとほかのサーバへ移しても、ファイルどうしのつながりがそのまま保たれます。一方、<code>C:\Users\…</code> のような自分のパソコンの中の場所を書くと、ほかの人のパソコンやWebサーバには同じ場所がないので、画像が表示されません。また、URLのパスは大文字と小文字を区別するものとして扱われるので、<code>Images/Ball.svg</code> と <code>images/ball.svg</code> は別のファイルを指すことがあります。ファイル名は半角の小文字・数字でそろえておくと安全です。</p>
+    <p><code>../</code> は「1つ上のフォルダ」を表します。相対パスを使うと、フォルダごと他のサーバへ移しても、ファイル同士のつながりがそのまま保たれます。一方、<code>C:\Users\…</code> のような自分のパソコンの中の場所を書くと、他の人のパソコンやWebサーバには同じ場所がないので、画像が表示されません。また、URLのパスは大文字と小文字を区別するものとして扱われるので、<code>Images/Ball.svg</code> と <code>images/ball.svg</code> は別のファイルを指すことがあります。ファイル名は半角の小文字・数字でそろえておくと安全です。</p>
 
     <h2>文字コードと meta charset</h2>
-    <p>コンピュータの中では、文字は番号（数値）として記録されています。どの文字に何番を割り当てるかの決まりが<strong>文字コード</strong>です。ブラウザが、ファイルを作ったときとちがう文字コードで読んでしまうと、意味のない文字の並びが表示されます。これが<strong>文字化け</strong>です。文字と番号の対応は<a href="/charcode/">文字コード</a>で確かめられます。</p>
-    <p>HTMLの仕様では、文書の文字コードは UTF-8 でなければならないとされています。また、<code>&lt;meta charset="UTF-8"&gt;</code> の宣言は、ファイルの先頭から 1024 バイト以内に書き終わっていなければなりません。そのため、head の中のいちばん最初に書くのが一般的です。テキストエディタで保存するときも、文字コードに UTF-8 を選びましょう。このページの「保存」ボタンは UTF-8 でファイルを作ります。</p>
+    <p>コンピュータの中では、文字は番号（数値）として記録されています。どの文字に何番を割り当てるかの決まりが<strong>文字コード</strong>です。ブラウザが、ファイルを作った時と違う文字コードで読んでしまうと、意味のない文字の並びが表示されます。これが<strong>文字化け</strong>です。文字と番号の対応は<a href="/charcode/">文字コード</a>で確かめられます。</p>
+    <p>HTMLの仕様では、文書の文字コードは UTF-8 でなければならないとされています。また、<code>&lt;meta charset="UTF-8"&gt;</code> の宣言は、ファイルの先頭から 1024 バイト以内に書き終わっていなければなりません。そのため、head の中の一番最初に書くのが一般的です。テキストエディタで保存する時も、文字コードに UTF-8 を選びましょう。このページの「保存」ボタンは UTF-8 でファイルを作ります。</p>
 
-    <h2>Webページを公開するときの注意</h2>
+    <h2>Webページを公開する時の注意</h2>
     <p>作ったページをインターネットに公開すると、世界中のだれでも見られるようになります。公開する前に、次のことを確かめましょう。</p>
     <ul>
-      <li><strong>著作権</strong>：他人が作った写真・イラスト・文章・音楽は、作った人の許可なく載せられないのが原則です。引用などの例外にも守るべき条件があります。くわしくは<a href="/copyright/">著作権と知的財産</a>で確かめましょう。</li>
+      <li><strong>著作権</strong>：他人が作った写真・イラスト・文章・音楽は、作った人の許可なく載せられないのが原則です。引用などの例外にも守るべき条件があります。詳しくは<a href="/copyright/">著作権と知的財産</a>で確かめましょう。</li>
       <li><strong>個人情報</strong>：氏名・住所・学校名・顔写真などは、組み合わせると個人を特定できます。一度公開した情報は、コピーされて広がると完全に消すことが難しくなります。</li>
-      <li><strong>肖像権</strong>：人が写っている写真を載せるときは、写っている人に載せてよいかを確かめます。</li>
+      <li><strong>肖像権</strong>：人が写っている写真を載せる時は、写っている人に載せてよいかを確かめます。</li>
     </ul>
-    <p>見本の「自己紹介ページ」が架空の名前と学校で作ってあるのは、このためです。授業で作ったページを公開するときは、先生の指示にしたがいましょう。</p>
+    <p>見本の「自己紹介ページ」が架空の名前と学校で作ってあるのは、このためです。授業で作ったページを公開する時は、先生の指示にしたがいましょう。</p>
 
-    <h2>このページのプレビューのしくみ</h2>
+    <h2>このページのプレビューの仕組み</h2>
     <p>プレビューは、ページの中に別のページを表示する <strong>iframe</strong> 要素の中に、書いたHTMLを表示しています。iframe には <strong>sandbox</strong> 属性をつけてあり、仕様では、sandbox に allow-scripts の指定がないとスクリプトは動かず、allow-forms の指定がないとフォームの送信もできません。また、iframe の中の文書は、このページとは別の出所（オリジン）として扱われ、このページの中身にさわれません。そのため、JavaScript（<code>&lt;script&gt;</code> や onclick など）を書いても、プレビューでは実行されません。</p>
-    <p>あわせて、プレビューでは外部のサイトから画像やCSSを読みこまないようにしてあり、プレビューの中のリンクを押してもページは移動しません。使える画像は images フォルダの4つの画像だけです。保存したファイルをブラウザで直接開くと、リンクも動きます。</p>
+    <p>併せて、プレビューでは外部のサイトから画像やCSSを読みこまないようにしてあり、プレビューの中のリンクを押してもページは移動しません。使える画像は images フォルダの4つの画像だけです。保存したファイルをブラウザで直接開くと、リンクも動きます。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>書いてすぐ見る</strong>：見本を選ぶと、index.html と style.css に例が入ります。書きかえると、少し待ってからプレビューが変わります。HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> があるときだけ style.css が使われるのは、実際のWebページと同じです。自分のパソコンにあるHTMLファイルやCSSファイルを読みこんだり、作ったページをファイルとして保存したりできます。</li>
-      <li><strong>タグの構造を見る</strong>：書いたHTMLを解析して、要素の入れ子を木の形で表示します。閉じ忘れ・入れ子の誤り・alt 属性の書き忘れ・見出しの順序など、よくある間違いを日本語で知らせます。「まちがいをふくむ見本で試す」で、どんな間違いがどう知らされるかを確かめましょう。</li>
+      <li><strong>書いてすぐ見る</strong>：見本を選ぶと、index.html と style.css に例が入ります。書き換えると、少し待ってからプレビューが変わります。HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> がある時だけ style.css が使われるのは、実際のWebページと同じです。自分のパソコンにあるHTMLファイルやCSSファイルを読みこんだり、作ったページをファイルとして保存したりできます。</li>
+      <li><strong>タグの構造を見る</strong>：書いたHTMLを解析して、要素の入れ子を木の形で表示します。閉じ忘れ・入れ子の誤り・alt 属性の書き忘れ・見出しの順序など、よくある間違いを日本語で知らせます。「間違いをふくむ見本で試す」で、どんな間違いがどう知らされるかを確かめましょう。</li>
       <li><strong>CSSを試す</strong>：セレクタを選び、色・文字の大きさ・余白・枠線をスライダーなどで変えると、CSSの文とプレビューが同時に変わります。④の図と数字で、ボックスモデルの幅の計算を確かめられます。</li>
       <li><strong>クイズ</strong>：タグとCSSの基本を12問で確かめます。</li>
     </ul>
@@ -531,23 +535,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -560,12 +565,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -598,7 +603,7 @@ const SVG={
 const ASSET={}; for(const k in SVG) ASSET[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVG[k]);
 const IMG_ALT={'ball.svg':'バスケットボールの絵','flower.svg':'ピンクの花の絵','camera.svg':'カメラの絵','star.svg':'青い丸に金色の星のマーク'};
 
-/* ===================== 見本（すべて架空） ===================== */
+/* ===================== 見本（全て架空） ===================== */
 const HEAD=(title,extra)=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -609,13 +614,13 @@ const HEAD=(title,extra)=>`<!DOCTYPE html>
 <body>
 `;
 const SAMPLES=[
- {name:'見出しと段落', html:HEAD('わたしの町の紹介')+`  <h1>わたしの町の紹介</h1>
+ {name:'見出しと段落', html:HEAD('私の町の紹介')+`  <h1>私の町の紹介</h1>
   <p>この町は、川と山にかこまれた静かな町です。</p>
 
   <h2>町の自まん</h2>
   <p>春には川ぞいに桜がさきます。<strong>4月の第1日曜日</strong>には桜まつりが開かれます。</p>
 
-  <h2>おすすめの食べ物</h2>
+  <h2>お勧めの食べ物</h2>
   <p>名物は「川魚の塩焼き」です。<br>駅前の店で食べられます。</p>
 
   <p><small>※この町は説明のための架空の町です。</small></p>
@@ -659,7 +664,7 @@ strong {
     <li>8時30分　校庭に集合</li>
     <li>9時　バスで出発</li>
     <li>12時　昼食</li>
-    <li>15時　学校にもどる</li>
+    <li>15時　学校に戻る</li>
   </ol>
 </body>
 </html>
@@ -721,7 +726,7 @@ a {
     <figcaption>図1　花の絵（figcaption は図の説明）</figcaption>
   </figure>
 
-  <p>次の画像は、ファイル名をまちがえているので表示されず、代わりに alt の文章が出ます。</p>
+  <p>次の画像は、ファイル名を間違えているので表示されず、代わりに alt の文章が出ます。</p>
   <img src="images/flowr.svg" alt="（ここに花の絵が入るはず）" width="140">
 </body>
 </html>
@@ -817,7 +822,7 @@ caption {
       <h2>好きなこと</h2>
       <ul>
         <li>バスケットボール</li>
-        <li>写真をとること</li>
+        <li>写真を撮ること</li>
       </ul>
     </section>
 
@@ -1061,7 +1066,7 @@ function buildDoc(html,css,extra,forSave){
   h=h.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,(m,a,b,c)=>a+b.replace(/url\(\s*(["']?)([^"')]*)\1\s*\)/gi,(mm,q,u)=>`url("${mapUrl(u,forSave,notes)}")`)+c);
   notes.script=/<script\b/i.test(html) || /<[a-z][^>]*\son[a-z]+\s*=/i.test(html);
   if(!forSave){
-    // プレビューでは script を中身のない template 要素に置きかえ、on〜 属性も無効にする（sandbox で止まるが、念のため二重に止める）。
+    // プレビューでは script を中身のない template 要素に置き換え、on〜 属性も無効にする（sandbox で止まるが、念のため二重に止める）。
     // 要素の数と順番は変わらないので、「タグの構造を見る」の位置の指定はずれない
     h=h.replace(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi,(m,c)=>'<template>'+c.replace(/</g,'&lt;')+'</template>');
     let prev; do{ prev=h; h=h.replace(/(<[a-zA-Z][^>]*?\s)on([a-z]+\s*=)/gi,'$1data-off-on$2'); }while(h!==prev);
@@ -1074,7 +1079,7 @@ function buildDoc(html,css,extra,forSave){
 function drawNotes(n,css){
   const li=[];
   if(css.trim() && !n.linked) li.push(['w',`HTMLに <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> がないので、style.css は使われていません（実際のWebページでも同じです）。head の中に書き加えましょう。`]);
-  if(n.missing.size) li.push(['w',`見つからない画像：${[...n.missing].slice(0,5).map(x=>'<code>'+esc(x||'（空）')+'</code>').join('、')}。このページで使える画像は <code>images/ball.svg</code> など images フォルダの4つだけです（外部のサイトの画像は読みこみません）。ファイル名やフォルダ名のつづり、大文字・小文字を確かめましょう。`]);
+  if(n.missing.size) li.push(['w',`見付からない画像：${[...n.missing].slice(0,5).map(x=>'<code>'+esc(x||'（空）')+'</code>').join('、')}。このページで使える画像は <code>images/ball.svg</code> など images フォルダの4つだけです（外部のサイトの画像は読みこみません）。ファイル名やフォルダ名のつづり、大文字・小文字を確かめましょう。`]);
   if(n.extCss.size) li.push(['w',`style.css 以外のCSSファイル ${[...n.extCss].slice(0,3).map(x=>'<code>'+esc(x)+'</code>').join('、')} は読みこめません。`]);
   if(n.script) li.push(['',`このプレビューでは、安全のため JavaScript（<code>&lt;script&gt;</code> や onclick など）は実行しません。`]);
   li.push(['',`プレビューの中のリンクは、安全のため押しても移動しません。`]);
@@ -1122,7 +1127,7 @@ const HEAD_OK=new Set('base link meta noscript script style template title'.spli
 const P_CLOSE=new Set('address article aside blockquote details dialog div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr main menu nav ol p pre search section table ul'.split(' '));
 const P_SCOPE=new Set('button table td th caption html template object'.split(' '));
 const KNOWN=new Set(('a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q rp rt ruby s samp script search section select selectedcontent slot small source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var video wbr svg math').split(' '));
-const OBSOLETE={center:'CSS の text-align',font:'CSS の color や font-size',marquee:'CSS',big:'CSS の font-size',tt:'code 要素や kbd 要素',strike:'del 要素（削除を表すとき）か s 要素',blink:'CSS',acronym:'abbr 要素',dir:'ul 要素',frame:'iframe 要素',frameset:'iframe 要素',basefont:'CSS',nobr:'CSS',applet:'embed 要素や object 要素',spacer:'CSS',multicol:'CSS'};
+const OBSOLETE={center:'CSS の text-align',font:'CSS の color や font-size',marquee:'CSS',big:'CSS の font-size',tt:'code 要素や kbd 要素',strike:'del 要素（削除を表す時）か s 要素',blink:'CSS',acronym:'abbr 要素',dir:'ul 要素',frame:'iframe 要素',frameset:'iframe 要素',basefont:'CSS',nobr:'CSS',applet:'embed 要素や object 要素',spacer:'CSS',multicol:'CSS'};
 const T=s=>'<code>'+esc(s)+'</code>';
 
 function readTag(src,lt){
@@ -1212,24 +1217,24 @@ function lintHtml(src){
     let k=-1; for(let j=stack.length-1;j>=0;j--) if(stack[j].name===n){ k=j; break; }
     if(k<0){
       const f=forced.lastIndexOf(n); if(f>=0){ forced.splice(f,1); return; }
-      if(n==='p' && lastAutoP){ add('ng',line,`${T('</p>')} に対応する ${T('<p>')} がありません。${lastAutoP.line}行目の ${T('<p>')} は、${lastAutoP.byLine}行目の ${T('<'+lastAutoP.by+'>')} が始まったところで自動的に終わっています（${T('<p>')} の中に ${T('<'+lastAutoP.by+'>')} は入れられません）。このとき、ブラウザは中身のない p 要素を1つ作ります。`); lastAutoP=null; return; }
+      if(n==='p' && lastAutoP){ add('ng',line,`${T('</p>')} に対応する ${T('<p>')} がありません。${lastAutoP.line}行目の ${T('<p>')} は、${lastAutoP.byLine}行目の ${T('<'+lastAutoP.by+'>')} が始まったところで自動的に終わっています（${T('<p>')} の中に ${T('<'+lastAutoP.by+'>')} は入れられません）。この時、ブラウザは中身のない p 要素を1つ作ります。`); lastAutoP=null; return; }
       if(n==='head'||n==='body'||n==='html') return;
       add('ng',line,`${T('</'+n+'>')} に対応する開始タグ ${T('<'+n+'>')} がありません。`); return;
     }
     const above=stack.slice(k+1).filter(e=>!OPT_END.has(e.name));
     if(above.length){
       if(n==='body'||n==='html'){ above.forEach(e=>add('ng',e.line,`${e.line}行目の ${T('<'+e.name+'>')} が閉じられていません（${T('</'+e.name+'>')} がありません）。`)); }
-      else { const e=above[above.length-1]; add('ng',line,`入れ子のまちがい：${e.line}行目の ${T('<'+e.name+'>')} を閉じる前に ${T('</'+n+'>')} が来ています。あとから開いたタグを先に閉じます（例：${T('<p><b>…</b></p>')}）。`); above.forEach(x=>forced.push(x.name)); }
+      else { const e=above[above.length-1]; add('ng',line,`入れ子の間違い：${e.line}行目の ${T('<'+e.name+'>')} を閉じる前に ${T('</'+n+'>')} が来ています。後から開いたタグを先に閉じます（例：${T('<p><b>…</b></p>')}）。`); above.forEach(x=>forced.push(x.name)); }
     }
     stack.length=k;
   }
   let i=0;
   while(i<src.length){
     const lt=src.indexOf('<',i); if(lt<0) break;
-    if(src.startsWith(CMT_OPEN,lt)){ const e=src.indexOf('--\x3E',lt+4); if(e<0){ add('ng',lineOf(lt),`コメントの始まり ${T(CMT_OPEN)} が ${T('--\x3E')} で閉じられていません。ここから後ろがすべてコメントになり、表示されません。`); break; } i=e+3; continue; }
-    if(/^<!doctype/i.test(src.substr(lt,9))){ if(firstTag) add('warn',lineOf(lt),`${T('<!DOCTYPE html>')} は、ファイルのいちばん最初に書きます。`); sawDoctype=true; firstTag=true; const e=src.indexOf('>',lt); i=e<0?src.length:e+1; continue; }
+    if(src.startsWith(CMT_OPEN,lt)){ const e=src.indexOf('--\x3E',lt+4); if(e<0){ add('ng',lineOf(lt),`コメントの始まり ${T(CMT_OPEN)} が ${T('--\x3E')} で閉じられていません。ここから後ろが全てコメントになり、表示されません。`); break; } i=e+3; continue; }
+    if(/^<!doctype/i.test(src.substr(lt,9))){ if(firstTag) add('warn',lineOf(lt),`${T('<!DOCTYPE html>')} は、ファイルの一番最初に書きます。`); sawDoctype=true; firstTag=true; const e=src.indexOf('>',lt); i=e<0?src.length:e+1; continue; }
     const t=readTag(src,lt);
-    if(!t){ if(src[lt+1]===' ' && /[a-zA-Z\/]/.test(src[lt+2]||'')) add('info',lineOf(lt),`「&lt; 」のように ${T('<')} のすぐ後ろに空白があると、タグではなく文字として扱われます。文字として「&lt;」を表示したいときは ${T('&lt;')} と書くのが正式な書き方です。`); i=lt+1; continue; }
+    if(!t){ if(src[lt+1]===' ' && /[a-zA-Z\/]/.test(src[lt+2]||'')) add('info',lineOf(lt),`「&lt; 」のように ${T('<')} のすぐ後ろに空白があると、タグではなく文字として扱われます。文字として「&lt;」を表示したい時は ${T('&lt;')} と書くのが正式な書き方です。`); i=lt+1; continue; }
     firstTag=true;
     const line=lineOf(lt);
     if(t.unclosed) add('ng',line,`${T('<'+(t.end?'/':'')+t.name)} のタグが「&gt;」で閉じられていません。`);
@@ -1264,7 +1269,7 @@ const KNOWN_PROPS=new Set(('color background background-color background-image b
  'transition transition-property transition-duration transform transform-origin rotate scale translate animation animation-name animation-duration animation-delay animation-iteration-count animation-timing-function cursor content quotes table-layout caption-side empty-cells object-fit object-position filter backdrop-filter clip-path user-select pointer-events resize scroll-behavior accent-color caret-color columns column-count column-width column-rule hyphens tab-size counter-reset counter-increment font-feature-settings appearance mix-blend-mode isolation will-change src font-display unicode-range all image-rendering text-wrap').split(' '));
 function lintCss(css,htmlDoc){
   const out=[]; const add=(lv,line,msg)=>out.push({lv,line,msg});
-  // コメントを同じ長さの空白に置きかえる（行番号を保つ）
+  // コメントを同じ長さの空白に置き換える（行番号を保つ）
   let s=css.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' '));
   const oc=s.indexOf('/*'); if(oc>=0){ add('ng',css.slice(0,oc).split('\n').length,`コメント ${T('/*')} が ${T('*/')} で閉じられていません。`); s=s.slice(0,oc); }
   { const ls=new Set(); s.split('\n').forEach((L,i)=>{ if(/[：；｛｝]/.test(L)) ls.add(i+1); });
@@ -1273,7 +1278,7 @@ function lintCss(css,htmlDoc){
   const checkSel=(pre,ln)=>{
     pre.split(',').map(x=>x.trim()).filter(Boolean).forEach(sel=>{
       const bare=sel.replace(/::?[a-zA-Z-]+(\([^)]*\))?/g,'').trim()||'*';
-      try{ if(htmlDoc && htmlDoc.querySelectorAll(bare).length===0) add('info',ln,`セレクタ ${T(sel)} に当てはまる要素が index.html にありません（つづりや、. と # のつけ忘れ・つけすぎを確かめましょう）。`); }
+      try{ if(htmlDoc && htmlDoc.querySelectorAll(bare).length===0) add('info',ln,`セレクタ ${T(sel)} に当てはまる要素が index.html にありません（つづりや、. と # の付け忘れ・付け過ぎを確かめましょう）。`); }
       catch(e){ add('ng',ln,`セレクタ ${T(sel)} の書き方が正しくありません。`); }
     });
   };
@@ -1355,8 +1360,8 @@ function buildTree(el,depth,inHead,stat){
   return h+'</li>';
 }
 function issueList(list){
-  if(!list.length) return `<li class="okline">よくある間違いは見つかりませんでした。</li>`;
-  const L={ng:'まちがい',warn:'注意',info:'ヒント'};
+  if(!list.length) return `<li class="okline">よくある間違いは見付かりませんでした。</li>`;
+  const L={ng:'間違い',warn:'注意',info:'ヒント'};
   return list.map(x=>`<li><span class="lv ${x.lv}">${L[x.lv]}</span><span><button class="lnk" data-line="${x.line}">${x.line}行目</button>：${x.msg}</span></li>`).join('');
 }
 function drawTreePreview(){
@@ -1400,8 +1405,8 @@ const C3_BASE=`body { font-family: sans-serif; margin: 16px; line-height: 1.6; }
 .cards { list-style: none; padding: 0; margin: 0; }
 .card { background-color: #E7ECF5; }`;
 const C3_SELS=[
-  {s:'h1',kind:'要素セレクタ',d:'h1 要素すべて'},
-  {s:'p',kind:'要素セレクタ',d:'p 要素すべて'},
+  {s:'h1',kind:'要素セレクタ',d:'h1 要素全て'},
+  {s:'p',kind:'要素セレクタ',d:'p 要素全て'},
   {s:'.note',kind:'クラスセレクタ',d:'class="note" がついた要素'},
   {s:'#title',kind:'IDセレクタ',d:'id="title" がついた要素'},
   {s:'.card',kind:'クラスセレクタ',d:'class="card" がついた要素'},
@@ -1445,7 +1450,7 @@ function ctlHtml(p){
 }
 $('c3Text').innerHTML=PDEF.filter(p=>p.g==='text').map(ctlHtml).join('');
 $('c3Box').innerHTML=PDEF.filter(p=>p.g==='box').map(ctlHtml).join('');
-$('c3Flex').innerHTML=`<div class="prow"><div class="pname">display<small>表示のしかた</small></div><div class="pctl"><button class="chip" data-fon="0">block（初期）</button><button class="chip" data-fon="1">flex</button></div></div>`+
+$('c3Flex').innerHTML=`<div class="prow"><div class="pname">display<small>表示の仕方</small></div><div class="pctl"><button class="chip" data-fon="0">block（初期）</button><button class="chip" data-fon="1">flex</button></div></div>`+
   FDEF.map(f=>`<div class="prow"><div class="pname">${f.k}<small>${f.lab}</small></div><div class="pctl">${f.o.map(v=>`<button class="chip" data-fk="${f.k}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')+
   `<div class="prow"><div class="pname">gap<small>アイテムの間</small></div><div class="pctl"><input type="range" id="fGap" min="0" max="30" step="1" aria-label="gap"><output id="fGapO"></output></div></div>`+
   `<p class="hint" id="fHint"></p>`;
@@ -1495,7 +1500,7 @@ function c3Controls(){
   document.querySelectorAll('[data-fon]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fon==='1')===F.on)));
   FDEF.forEach(f=>document.querySelectorAll(`[data-fk="${f.k}"]`).forEach(b=>{ b.setAttribute('aria-pressed',String(b.dataset.v===F[f.k])); b.disabled=!F.on; }));
   $('fGap').value=F.gap; $('fGap').disabled=!F.on; $('fGapO').textContent=F.gap+'px';
-  $('fHint').textContent= F.on? 'display: flex にすると、.cards の子（3つの .card）が横に並びます。justify-content は並ぶ向き、align-items はそれと直角の向きのそろえ方です（「展示会」のカードだけ2行なので、align-items のちがいが分かります）。' : '「flex」を押すと、.cards の中の .card が横に並びます。';
+  $('fHint').textContent= F.on? 'display: flex にすると、.cards の子（3つの .card）が横に並びます。justify-content は並ぶ向き、align-items はそれと直角の向きのそろえ方です（「展示会」のカードだけ2行なので、align-items の違いが分かります）。' : '「flex」を押すと、.cards の中の .card が横に並びます。';
 }
 function hexToRgb(h){ const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h); return m? `= rgb(${parseInt(m[1],16)} ${parseInt(m[2],16)} ${parseInt(m[3],16)})` : ''; }
 function boxCalc(){
@@ -1503,12 +1508,12 @@ function boxCalc(){
   const m=r.margin??0, p=r.padding??0, b=r.border? r.border.w : 0, w=r.width??null, bs=r['box-sizing']||'content-box';
   let cw=null, bw=null, mw=null, formula='';
   if(w!=null){
-    if(bs==='border-box'){ bw=Math.max(w,2*p+2*b); cw=bw-2*p-2*b; formula=`box-sizing: border-box なので、width ${w}px が枠線の外側までの幅です。内容の幅 ＝ ${w} − ${p}×2 − ${b}×2 ＝ ${cw}px、外側の余白をふくめると ${bw} ＋ ${m}×2 ＝ ${bw+2*m}px。`+(w<2*p+2*b?' ※padding と border の合計が width より大きいので、内容の幅は 0 になります。':''); }
-    else { cw=w; bw=w+2*p+2*b; formula=`box-sizing が content-box（初期の値）なので、width ${w}px は内容の幅です。枠線の外側までの幅 ＝ ${w} ＋ ${p}×2 ＋ ${b}×2 ＝ ${bw}px、外側の余白をふくめると ${bw} ＋ ${m}×2 ＝ ${bw+2*m}px。`; }
+    if(bs==='border-box'){ bw=Math.max(w,2*p+2*b); cw=bw-2*p-2*b; formula=`box-sizing: border-box なので、width ${w}px が枠線の外側までの幅です。内容の幅 ＝ ${w} − ${p}×2 − ${b}×2 ＝ ${cw}px、外側の余白を含めると ${bw} ＋ ${m}×2 ＝ ${bw+2*m}px。`+(w<2*p+2*b?' ※padding と border の合計が width より大きいので、内容の幅は 0 になります。':''); }
+    else { cw=w; bw=w+2*p+2*b; formula=`box-sizing が content-box（初期の値）なので、width ${w}px は内容の幅です。枠線の外側までの幅 ＝ ${w} ＋ ${p}×2 ＋ ${b}×2 ＝ ${bw}px、外側の余白を含めると ${bw} ＋ ${m}×2 ＝ ${bw+2*m}px。`; }
     mw=bw+2*m;
   } else formula=`width が未指定（auto）なので、幅は親の要素の幅に合わせて決まります。「width」にチェックを入れると、幅の計算を確かめられます。`;
-  if(r.margin==null) formula+=' margin が未指定のとき、h1・p・li の左右の margin は 0 です（上下にはブラウザが初めから余白をつけます）。';
-  if(F.on && c3cur==='.card') formula+=' ※flex のときは、幅が足りないと .card が縮むことがあります。';
+  if(r.margin==null) formula+=' margin が未指定の時、h1・p・li の左右の margin は 0 です（上下にはブラウザが初めから余白をつけます）。';
+  if(F.on && c3cur==='.card') formula+=' ※flex の時は、幅が足りないと .card が縮むことがあります。';
   return {m,p,b,w,cw,bw,mw,bs,formula};
 }
 function drawBox(){
@@ -1549,9 +1554,9 @@ function c3Draw(){
   const n=new DOMParser().parseFromString(C3_HTML,'text/html').querySelectorAll(c3cur).length;
   $('c3SelMsg').innerHTML=`<div class="t"><code>${esc(c3cur)}</code>（${info.kind}）で ${n} 個の要素が選ばれます</div>${esc(info.d)}を選びます。`+
     (c3cur==='#title'?' id は文書の中で1つだけなので、IDセレクタで選ばれるのは1つです。':'')+
-    (c3cur==='p'?' 要素セレクタは、その種類の要素をすべて選びます。class="note" の p も選ばれます。':'')+
+    (c3cur==='p'?' 要素セレクタは、その種類の要素を全て選びます。class="note" の p も選ばれます。':'')+
     (c3cur==='.note'?' 同じ p 要素でも、class="note" がついたものだけが選ばれます。':'')+
-    (c3cur==='h1'?' この h1 には id="title" もついているので、#title でも同じ要素を選べます。両方で同じプロパティを指定すると、詳細度の高い #title のほうが使われます。':'');
+    (c3cur==='h1'?' この h1 には id="title" もついているので、#title でも同じ要素を選べます。両方で同じプロパティを指定すると、詳細度の高い #title の方が使われます。':'');
   drawBox();
 }
 $('c3Sels').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(!b) return; c3cur=b.dataset.s; c3Draw(); });
@@ -1591,16 +1596,16 @@ $('c3Open').addEventListener('click',()=>{
 const QUIZ=[
  {q:'Webページの「見た目」（文字の色や大きさ、余白、並べ方）を主に受け持つ言語はどれでしょう。',c:['HTML','CSS','JavaScript','HTTP'],a:1,why:'CSS（Cascading Style Sheets）は見た目を指定する言語です。HTMLは文書の組み立て、JavaScriptは動き（処理）を受け持ちます。HTTPは言語ではなく、ブラウザとサーバのやり取りの決まり（プロトコル）です。'},
  {q:'次のうち、終了タグを書かない要素（空要素）はどれでしょう。',c:['<code>&lt;p&gt;</code>','<code>&lt;li&gt;</code>','<code>&lt;br&gt;</code>','<code>&lt;div&gt;</code>'],a:2,why:'br（改行）は内容をもたない空要素で、終了タグ &lt;/br&gt; は書きません。img、meta、link、input なども空要素です。'},
- {q:'次のHTMLのうち、入れ子が正しいものはどれでしょう。',c:['<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;&lt;/b&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;b&gt;&lt;p&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;</code>'],a:1,why:'あとから開いたタグ（b）を先に閉じてから、外側のタグ（p）を閉じます。閉じる順番が逆になると、ブラウザが自動で直すため、意図とちがう形になることがあります。'},
- {q:'画像の内容を文章で表し、読み上げソフトで読まれたり、画像が表示できないときに代わりに出たりする属性はどれでしょう。',c:['src','alt','href','width'],a:1,why:'alt 属性には画像が伝えている内容を書きます。飾りだけの画像なら alt=""（空）と書きます。src は画像ファイルの場所、href はリンク先です。'},
- {q:'見出しの使い方として、HTMLの仕様にそっているものはどれでしょう。',c:['文字を大きくしたいので、短い文を h1 にする','h1 の次の見出しに、いきなり h3 を使う','章の見出しに h2、その中の節の見出しに h3 を使う','見出しはすべて h6 にそろえる'],a:2,why:'見出しは文書の階層を表します。見出しの次の見出しは、同じ階層か、より上か、1段だけ下にします。文字の大きさはCSSの font-size で指定します。'},
+ {q:'次のHTMLのうち、入れ子が正しいものはどれでしょう。',c:['<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;&lt;/b&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;b&gt;&lt;p&gt;注意&lt;/b&gt;&lt;/p&gt;</code>','<code>&lt;p&gt;&lt;b&gt;注意&lt;/p&gt;</code>'],a:1,why:'後から開いたタグ（b）を先に閉じてから、外側のタグ（p）を閉じます。閉じる順番が逆になると、ブラウザが自動で直すため、意図と違う形になることがあります。'},
+ {q:'画像の内容を文章で表し、読み上げソフトで読まれたり、画像が表示できない時に代わりに出たりする属性はどれでしょう。',c:['src','alt','href','width'],a:1,why:'alt 属性には画像が伝えている内容を書きます。飾りだけの画像なら alt=""（空）と書きます。src は画像ファイルの場所、href はリンク先です。'},
+ {q:'見出しの使い方として、HTMLの仕様に沿っているものはどれでしょう。',c:['文字を大きくしたいので、短い文を h1 にする','h1 の次の見出しに、いきなり h3 を使う','章の見出しに h2、その中の節の見出しに h3 を使う','見出しは全て h6 にそろえる'],a:2,why:'見出しは文書の階層を表します。見出しの次の見出しは、同じ階層か、より上か、1段だけ下にします。文字の大きさはCSSの font-size で指定します。'},
  {q:'CSS の <code>.note { color: red; }</code> の <code>.note</code> は、どの種類のセレクタでしょう。',c:['要素（型）セレクタ','クラスセレクタ','IDセレクタ','プロパティ'],a:1,why:'「.」で始まるのはクラスセレクタで、class="note" がついた要素を選びます。「#」で始まるのが IDセレクタ、p や h1 のように要素名だけを書くのが要素セレクタです。'},
- {q:'<code>&lt;h2 id="contact"&gt;</code> の要素だけを選ぶ CSS のセレクタはどれでしょう。',c:['<code>contact</code>','<code>.contact</code>','<code>#contact</code>','<code>id=contact</code>'],a:2,why:'id 属性で選ぶときは「#」をつけます。id は文書の中で1つだけにするので、#contact で選ばれるのはその1つの要素です。'},
- {q:'ボックスモデルで、枠線（border）の内側にあって、内容（content）とのすきまを作る余白はどれでしょう。',c:['margin','padding','border','outline'],a:1,why:'内側から content → padding → border → margin の順です。padding は枠線の内側の余白、margin は枠線の外側の余白です。'},
+ {q:'<code>&lt;h2 id="contact"&gt;</code> の要素だけを選ぶ CSS のセレクタはどれでしょう。',c:['<code>contact</code>','<code>.contact</code>','<code>#contact</code>','<code>id=contact</code>'],a:2,why:'id 属性で選ぶ時は「#」を付けます。id は文書の中で1つだけにするので、#contact で選ばれるのはその1つの要素です。'},
+ {q:'ボックスモデルで、枠線（border）の内側にあって、内容（content）との隙間を作る余白はどれでしょう。',c:['margin','padding','border','outline'],a:1,why:'内側から content → padding → border → margin の順です。padding は枠線の内側の余白、margin は枠線の外側の余白です。'},
  {q:'<code>width: 200px; padding: 10px; border: 2px solid; margin: 20px;</code> の要素（box-sizing は初期の content-box）で、枠線の外側までの幅は何pxでしょう。',c:['200px','224px','244px','264px'],a:1,why:'content-box では width は内容の幅です。200 ＋ 10×2（左右の padding）＋ 2×2（左右の border）＝ 224px。margin まで入れると 264px になります。「CSSを試す」の④で確かめられます。'},
- {q:'CSSで <code>color: #FF0000;</code> と書いたときの文字の色はどれでしょう。',c:['赤','緑','青','黒'],a:0,why:'# のあとの6けたは、2けたずつ赤・緑・青の強さを表します。FF0000 は赤が最大（FF＝255）、緑と青が 0 なので赤です。'},
- {q:'index.html と同じフォルダにある images フォルダの中の cat.png を、index.html に表示したいとき、src に書く相対パスはどれでしょう。',c:['<code>images/cat.png</code>','<code>../images/cat.png</code>','<code>cat.png</code>','<code>C:\\Users\\taro\\images\\cat.png</code>'],a:0,why:'相対パスは、いま書いているファイル（index.html）のある場所が基準です。同じ場所の images フォルダの中なので images/cat.png です。../ は1つ上のフォルダを表します。自分のパソコンの中の場所を書くと、ほかのコンピュータでは表示されません。'},
- {q:'部活紹介のページに、部員みんなが写った写真を載せて公開したいと考えています。まずすべきことはどれでしょう。',c:['写っている人に、載せてよいかを確かめる','写真を白黒にする','写真の画質を下げてファイルを小さくする','とくに何もしなくてよい'],a:0,why:'人が写っている写真を公開するときは、写っている人の許可を取ります（肖像権）。顔と学校名などの組み合わせで個人が特定されることもあるので、公開する範囲にも気をつけましょう。'},
+ {q:'CSSで <code>color: #FF0000;</code> と書いた時の文字の色はどれでしょう。',c:['赤','緑','青','黒'],a:0,why:'# のあとの6桁は、2桁ずつ赤・緑・青の強さを表します。FF0000 は赤が最大（FF＝255）、緑と青が 0 なので赤です。'},
+ {q:'index.html と同じフォルダにある images フォルダの中の cat.png を、index.html に表示したい時、src に書く相対パスはどれでしょう。',c:['<code>images/cat.png</code>','<code>../images/cat.png</code>','<code>cat.png</code>','<code>C:\\Users\\taro\\images\\cat.png</code>'],a:0,why:'相対パスは、今書いているファイル（index.html）のある場所が基準です。同じ場所の images フォルダの中なので images/cat.png です。../ は1つ上のフォルダを表します。自分のパソコンの中の場所を書くと、他のコンピュータでは表示されません。'},
+ {q:'部活紹介のページに、部員みんなが写った写真を載せて公開したいと考えています。まずすべきことはどれでしょう。',c:['写っている人に、載せてよいかを確かめる','写真を白黒にする','写真の画質を下げてファイルを小さくする','特に何もしなくてよい'],a:0,why:'人が写っている写真を公開する時は、写っている人の許可を取ります（肖像権）。顔と学校名などの組み合わせで個人が特定されることもあるので、公開する範囲にも気を付けましょう。'},
 ];
 let qi=0; const qAns=QUIZ.map(()=>null);
 function qDraw(){
@@ -1633,5 +1638,193 @@ $('qReset').addEventListener('click',()=>{ qAns.fill(null); qi=0; qDraw(); });
 drawSamples(); setEditors(SAMPLES[0].html,SAMPLES[0].css);
 c3Init(); c3Draw(); qDraw();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 横から見るページ：要素の入れ子を、高さで表す。消すと中身も一緒に消える */
+function labLayers(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><div class="row op"></div><p class="say" aria-live="polite"></p></div><div class="two hh"><div class="lv"><canvas tabindex="0" role="img" aria-label="Webページの要素を、入れ子の深さごとに浮かせた図"></canvas><div class="tags"></div></div><div class="rt"><label class="sl">浮かせる<input type="range" min="0" max="1" step=".02" value="0.7"><output></output></label><pre class="tr"></pre><div class="row"><button class="go" id="htD" disabled>選んだ要素を消す</button><button id="htR">元に戻す</button></div></div></div>`;
+  const q = s => host.querySelector(s), T = {body: [null, 0, 0, 4, 5, '#FFFFFF', 'ページ全体'], header: ['body', 0, -1.95, 3.7, .85, '#BFD3FA', 'ページの上の部分'], h1: ['header', -.75, -2.05, 1.9, .42, '#2F6FED', '見出し'], nav: ['header', .95, -1.95, 1.55, .6, '#F9D58D', '移動用のリンクの集まり'], a1: ['nav', .52, -1.95, .55, .36, '#E08A1E', 'リンク「予定」'], a2: ['nav', 1.36, -1.95, .55, .36, '#E08A1E', 'リンク「写真」'], main: ['body', 0, .3, 3.7, 3.35, '#CBE8D3', 'ページの主な内容'], h2: ['main', -.6, -1, 2.1, .4, '#1F8A4C', '小見出し「お知らせ」'], img: ['main', -.9, .25, 1.6, 1.5, '#8A5BD1', '写真'], ul: ['main', .92, .25, 1.55, 1.7, '#F6C2BB', '箇条書き'], li1: ['ul', .92, -.18, 1.3, .5, '#D94A38', '項目1'], li2: ['ul', .92, .55, 1.3, .5, '#D94A38', '項目2']}, dep = k => T[k][0] ? 1 + dep(T[k][0]) : 0, up = k => T[k][0] ? [...up(T[k][0]), k] : [k], nm = k => k.replace(/(?<=a|li)\d$/, ''); let h = .7, sel = null, gone = new Set(), stage = 0; const live = k => !up(k).some(p => gone.has(p)), kids = k => Object.keys(T).filter(c => c !== k && up(c).includes(k));
+  const E = J3D(q('canvas'), {yaw: .5, pitch: .62, fix: 1, tags: q('.tags'), box: () => [-2.1, 2.1, 2.3, -2.6, 2.6], pad: () => [.05, .05, .05, .05], tap: id => { if (id == null) return; pick(id); }, scene(g) { Object.keys(T).forEach(k => { if (!live(k)) return; const [p, x, z, w, d, c] = T[k], y = .05 + dep(k) * (.07 + h * .62), on = sel && (k === sel || kids(sel).includes(k)), par = sel && up(sel).includes(k); g.box(x, y, z, w, .06, d, c, {r: .02, g: on ? .55 : .1}); if (k === 'img') { g.box(x, y + .06, z + .35, 1.3, .015, .5, '#59C98A', {r: .003}); g.ball(x + .4, y + .08, z - .35, .15, '#FFD84A'); } if (['h1', 'h2', 'a1', 'a2', 'li1', 'li2'].includes(k)) g.box(x, y + .06, z, w * .75, .015, .09, '#FFFFFF', {r: .003, g: .5}); g.hit(k, x, y - .02, z, w, .12, d); if (k === sel) for (const [a, b, u, v] of [[0, -d / 2, w, .07], [0, d / 2, w, .07], [-w / 2, 0, .07, d], [w / 2, 0, .07, d]]) g.box(x + a, y + .02, z + b, u, .09, v, '#17181C', {r: .01}); if (k === sel || (h > .35 && (par || dep(k) === 1))) g.tag(k, x - w / 2 + .3, y + .14, z + d / 2, `&lt;${nm(k)}&gt;`, k === sel ? '' : 'p'); }); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, ask = (t, L) => { q('.ask').textContent = t; q('.op').innerHTML = ''; L.forEach(([a, f]) => { const b = document.createElement('button'); b.textContent = a; b.onclick = () => f(b); q('.op').append(b); }); }, show = () => { q('output').textContent = Math.round(h * 100) + '％'; q('.tr').innerHTML = Object.keys(T).filter(live).map(k => { const s = '  '.repeat(dep(k)) + `&lt;${nm(k)}&gt;`; return k === sel ? `<mark>${s}</mark>` : sel && kids(sel).includes(k) ? `<b>${s}</b>` : s; }).join('\n'); q('#htD').disabled = !sel || sel === 'body'; E && E.kick(); };
+  const pick = k => { if (!T[k] || !live(k)) return; sel = k; const p = up(k), c = kids(k).filter(live); say(`<b>&lt;${nm(k)}&gt;</b> ${T[k][6]}です。${p.length > 1 ? `外側から順に ${p.map(nm).join(' ＞ ')} と入っています。` : ''}${c.length ? `中に${c.length}個の要素があります。` : 'これより中に、要素はありません。'}`); show(); };
+  const an = (n, b) => { const ok = n === 3; stage = 1; sel = 'ul'; gone.add('ul'); say(ok ? '<b>正解です。</b>ulの中にあるliが2つ、一緒に消えました。中の要素は、外側の要素に付いて動きます。' : '<b>3つ消えました。</b>ulの中にあるliも、一緒に消えます。中の要素は、外側の要素に付いて動きます。', ok ? 'ok' : 'ng'); sel = null; ask('他の要素も押して、消したり戻したりしてみましょう', []); show(); };
+  q('input').oninput = e => { h = +e.target.value; show(); }; q('#htD').onclick = () => { const n = 1 + kids(sel).filter(live).length; gone.add(sel); say(`&lt;${nm(sel)}&gt;を消すと、合わせて<b>${n}個</b>の要素が消えました。`); sel = null; show(); }; q('#htR').onclick = () => { gone.clear(); sel = null; say('元に戻しました。板を押すと、どの要素の中にあるかが分かります。'); show(); }; ask('ピンク色の <ul> を消すと、板は全部で何枚消えるでしょうか', [['1枚', b => an(1, b)], ['2枚', b => an(2, b)], ['3枚', b => an(3, b)]]); say('Webページは、板を重ねたような入れ子でできています。「浮かせる」を0にすると、普段見ているページになります。'); show();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labLayers(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

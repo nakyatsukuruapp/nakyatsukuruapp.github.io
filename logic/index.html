@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>論理回路を体験しよう（AND・OR・NOT・真理値表・加算器）｜joholab（情報ラボ）</title>
-<meta name="description" content="AND・OR・NOTのスイッチを実際に動かして、論理回路のしくみと真理値表を体験できる無料ツール。半加算器で2進数の足し算まで確かめられます。高校の情報Iに対応。">
+<meta name="description" content="AND・OR・NOTのスイッチを実際に動かして、論理回路の仕組みと真理値表を体験できる無料ツール。半加算器で2進数の足し算まで確かめられます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/logic/">
 <meta property="og:title" content="論理回路を体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="スイッチを動かして、論理回路と真理値表のしくみを体験する無料教材。">
+<meta property="og:description" content="スイッチを動かして、論理回路と真理値表の仕組みを体験する無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/logic/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -168,7 +168,7 @@
     </div>
 
     <div class="panel" style="margin-top:16px;">
-      <h2>真理値表（すべての組み合わせ）</h2>
+      <h2>真理値表（全ての組み合わせ）</h2>
       <table class="tt" id="gTT"></table>
       <p class="hint">いま選んでいる状態の行が、黄色く光っています。</p>
     </div>
@@ -191,7 +191,7 @@
       <div class="iobox"><div class="k">入力 A</div><div class="v" id="aA">0</div></div>
       <div class="iobox"><div class="k">入力 B</div><div class="v" id="aB">0</div></div>
       <div class="iobox"><div class="k">S（和）</div><div class="v" id="aS">0</div></div>
-      <div class="iobox"><div class="k">C（くり上がり）</div><div class="v" id="aC">0</div></div>
+      <div class="iobox"><div class="k">C（繰り上がり）</div><div class="v" id="aC">0</div></div>
     </div>
 
     <div class="msg" id="aMsg"></div>
@@ -200,7 +200,7 @@
       <h2>真理値表</h2>
       <table class="tt" id="aTT"></table>
       <p class="hint">
-        2進数では 1 + 1 = 10 です。下の桁が S、上の桁（くり上がり）が C にあたります。
+        2進数では 1 + 1 = 10 です。下の桁が S、上の桁（繰り上がり）が C にあたります。
       </p>
     </div>
   </section>
@@ -227,22 +227,22 @@
   <!-- ===== 4ビットの足し算 ===== -->
   <section class="tool" id="toolFull" role="tabpanel" aria-labelledby="tabFull">
     <div class="panel">
-      <h2>下の桁からのくり上がりも足す回路（全加算器）</h2>
+      <h2>下の桁からの繰り上がりも足す回路（全加算器）</h2>
       <p class="hint" style="margin-top:0;">
-        半加算器は、下の桁からのくり上がりを受け取れません。入力を3つにしたものが全加算器です。
+        半加算器は、下の桁からの繰り上がりを受け取れません。入力を3つにしたものが全加算器です。
         中身は、半加算器2つとOR回路1つでできています。
       </p>
       <div class="fa-io" id="fIn"></div>
       <div class="io">
         <div class="iobox"><div class="k">S（和）</div><div class="v" id="fS">0</div></div>
-        <div class="iobox"><div class="k">C（上の桁へのくり上がり）</div><div class="v" id="fC">0</div></div>
+        <div class="iobox"><div class="k">C（上の桁への繰り上がり）</div><div class="v" id="fC">0</div></div>
       </div>
       <table class="tt" id="fTT" style="margin-top:14px;"></table>
     </div>
 
     <div class="panel">
       <h2>全加算器を4つ並べると、4桁の2進数が足せる</h2>
-      <p class="hint" style="margin-top:0;">数字をクリックして、2つの4ビットの数を決めてください。くり上がりが右から左へ伝わっていく様子が見えます。</p>
+      <p class="hint" style="margin-top:0;">数字をクリックして、2つの4ビットの数を決めてください。繰り上がりが右から左へ伝わっていく様子が見えます。</p>
       <div class="adder" id="adder"></div>
       <div class="result-row">
         <div class="res"><div class="k">A（10進）</div><div class="v" id="rA">0</div></div>
@@ -252,7 +252,7 @@
       </div>
       <div class="row" style="justify-content:center;margin-top:12px;">
         <button class="chip" data-ex="5,3">5 + 3</button>
-        <button class="chip" data-ex="7,1">7 + 1（くり上がりが続く）</button>
+        <button class="chip" data-ex="7,1">7 + 1（繰り上がりが続く）</button>
         <button class="chip" data-ex="9,6">9 + 6</button>
         <button class="chip" data-ex="15,1">15 + 1（桁あふれ）</button>
       </div>
@@ -271,8 +271,8 @@
     <p>論理回路の基本は、AND・OR・NOT の3種類です。この3つを組み合わせれば、どんな複雑な処理も作れることが知られています。</p>
 
     <h3>AND（論理積）</h3>
-    <p>入力が<strong>両方とも1のときだけ</strong>、出力が1になります。「AもBも」という条件です。</p>
-    <p>身近な例では、電子レンジがあります。「スタートボタンが押されている」かつ「扉が閉まっている」の両方が満たされたときだけ動きます。</p>
+    <p>入力が<strong>両方とも1の時だけ</strong>、出力が1になります。「AもBも」という条件です。</p>
+    <p>身近な例では、電子レンジがあります。「スタートボタンが押されている」かつ「扉が閉まっている」の両方が満たされた時だけ動きます。</p>
 
     <h3>OR（論理和）</h3>
     <p>入力の<strong>どちらか一方でも1なら</strong>、出力が1になります。「AまたはB」という条件です。</p>
@@ -283,44 +283,44 @@
 
     <h3>組み合わせた回路</h3>
     <table>
-      <tr><th>名前</th><th>意味</th><th>出力が1になるとき</th></tr>
-      <tr><td>NAND</td><td>ANDの否定</td><td>両方が1のとき<strong>以外</strong></td></tr>
-      <tr><td>NOR</td><td>ORの否定</td><td>両方が0のときだけ</td></tr>
+      <tr><th>名前</th><th>意味</th><th>出力が1になる時</th></tr>
+      <tr><td>NAND</td><td>ANDの否定</td><td>両方が1の時<strong>以外</strong></td></tr>
+      <tr><td>NOR</td><td>ORの否定</td><td>両方が0の時だけ</td></tr>
       <tr><td>XOR（排他的論理和）</td><td>どちらか一方だけ</td><td>2つが<strong>異なる</strong>とき</td></tr>
     </table>
     <p>XORは「違っていれば1」という回路で、誤り検出や暗号でよく使われます。2つの値が同じかどうかを調べるのに便利だからです。</p>
 
     <h2>真理値表</h2>
-    <p>入力のすべての組み合わせに対して、出力がどうなるかを一覧にした表を真理値表といいます。</p>
+    <p>入力の全ての組み合わせに対して、出力がどうなるかを一覧にした表を真理値表といいます。</p>
     <p>入力が2つなら、組み合わせは 00・01・10・11 の4通りです。入力が3つなら8通り、n個なら2のn乗通りになります。真理値表を作れば、その回路の動きを完全に説明できます。</p>
     <div class="formula">入力が n 個 → 組み合わせは 2<sup>n</sup> 通り</div>
 
     <h2>足し算をする回路</h2>
     <p>論理回路で本当に計算ができるのか。実際に確かめてみましょう。1桁の2進数の足し算を考えます。</p>
     <table>
-      <tr><th>計算</th><th>結果</th><th>和（S）</th><th>くり上がり（C）</th></tr>
+      <tr><th>計算</th><th>結果</th><th>和（S）</th><th>繰り上がり（C）</th></tr>
       <tr><td class="mono">0 + 0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td></tr>
       <tr><td class="mono">0 + 1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td></tr>
       <tr><td class="mono">1 + 0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td></tr>
       <tr><td class="mono">1 + 1</td><td class="mono">10</td><td class="mono">0</td><td class="mono">1</td></tr>
     </table>
-    <p>ここで、和（S）の列をよく見てください。<strong>2つが異なるときだけ1</strong>になっています。これはXORとまったく同じです。</p>
-    <p>次に、くり上がり（C）の列を見ます。<strong>両方が1のときだけ1</strong>です。これはANDそのものです。</p>
+    <p>ここで、和（S）の列をよく見てください。<strong>2つが異なる時だけ1</strong>になっています。これはXORと全く同じです。</p>
+    <p>次に、繰り上がり（C）の列を見ます。<strong>両方が1の時だけ1</strong>です。これはANDそのものです。</p>
     <p>つまり、XORとANDを1つずつ並べるだけで、1桁の足し算ができる回路になります。これを半加算器といいます。上のツールで実際に動かせます。</p>
 
     <h3>全加算器</h3>
-    <p>半加算器が足せるのは、A と B の2つだけです。しかし2桁目より上では、下の桁からのくり上がりも足さなければなりません。入力が3つ必要です。</p>
-    <p>そこで、A・B・下からのくり上がり（C<sub>in</sub>）の3つを足して、和（S）と上へのくり上がり（C<sub>out</sub>）を出す回路を作ります。これが全加算器です。</p>
-    <p>全加算器は、半加算器を2つ使って作れます。まず A と B を1つ目の半加算器で足し、その和と C<sub>in</sub> を2つ目の半加算器で足します。2つの半加算器のどちらかでくり上がりが出たら、それが C<sub>out</sub> になります。「どちらか」なので OR 回路でまとめます。</p>
+    <p>半加算器が足せるのは、A と B の2つだけです。しかし2桁目より上では、下の桁からの繰り上がりも足さなければなりません。入力が3つ必要です。</p>
+    <p>そこで、A・B・下からの繰り上がり（C<sub>in</sub>）の3つを足して、和（S）と上への繰り上がり（C<sub>out</sub>）を出す回路を作ります。これが全加算器です。</p>
+    <p>全加算器は、半加算器を2つ使って作れます。まず A と B を1つ目の半加算器で足し、その和と C<sub>in</sub> を2つ目の半加算器で足します。2つの半加算器のどちらかで繰り上がりが出たら、それが C<sub>out</sub> になります。「どちらか」なので OR 回路でまとめます。</p>
     <div class="formula">全加算器 ＝ 半加算器 ＋ 半加算器 ＋ OR回路</div>
 
     <h3>桁を増やすには</h3>
-    <p>半加算器には弱点があります。下の桁からのくり上がりを受け取れないのです。そこで入力を3つ（A、B、下からのくり上がり）にした全加算器を作り、それを桁数だけ並べます。</p>
+    <p>半加算器には弱点があります。下の桁からの繰り上がりを受け取れないのです。そこで入力を3つ（A、B、下からの繰り上がり）にした全加算器を作り、それを桁数だけ並べます。</p>
     <p>8桁の足し算なら全加算器を8個、64桁なら64個。実際のCPUの中では、この構造がびっしりと並んでいます。あらゆる計算の土台が、AND・OR・NOTの組み合わせでできているのです。</p>
 
     <h2>電子部品としての論理回路</h2>
     <p>これらの回路は、トランジスタという小さな部品を組み合わせて作られています。トランジスタは電気の流れを制御するスイッチで、現代のCPUには数百億個が詰め込まれています。</p>
-    <p>興味深いことに、NANDだけですべての論理回路を作れることが知られています。ANDもORもNOTも、NANDの組み合わせで表現できるのです。この性質を完全性といい、実際の製造でも、同じ部品を並べればよいという利点があります。</p>
+    <p>興味深いことに、NANDだけで全ての論理回路を作れることが知られています。ANDもORもNOTも、NANDの組み合わせで表現できるのです。この性質を完全性といい、実際の製造でも、同じ部品を並べればよいという利点があります。</p>
 
     <h2>プログラムの中の論理</h2>
     <p>論理回路の考え方は、ハードウェアだけの話ではありません。プログラムの条件分岐でも同じ論理が使われます。</p>
@@ -332,7 +332,7 @@
     <div class="formula">「AかつB」でない　＝　「Aでない」または「Bでない」<br>
     「AまたはB」でない　＝　「Aでない」かつ「Bでない」</div>
     <p>言葉で確かめてみましょう。「雨でも雪でもない」は「雨でない、かつ、雪でない」と同じです。逆に「雨と雪が両方ではない」は「雨でない、または、雪でない」になります。</p>
-    <p>この法則は、条件式を書きかえるときに役立ちます。プログラムの条件が複雑になったとき、より読みやすい形に整理できるのです。回路の設計でも、使う部品の種類を減らすために使われます。</p>
+    <p>この法則は、条件式を書き換える時に役立ちます。プログラムの条件が複雑になった時、より読みやすい形に整理できるのです。回路の設計でも、使う部品の種類を減らすために使われます。</p>
 
     <h2>記憶する回路</h2>
     <p>ここまでの回路には、共通する性質があります。入力が決まれば出力が決まり、それ以前の状態は関係ありません。こうした回路を組み合わせ回路といいます。</p>
@@ -342,28 +342,28 @@
     <h2>使い方</h2>
     <ul>
       <li><strong>基本の回路</strong>：回路を選び、スイッチを押すと出力が変わります。真理値表の該当する行が光ります。</li>
-      <li><strong>足し算する回路</strong>：半加算器を動かせます。1+1のときにくり上がりが出る様子を確認してください。</li>
+      <li><strong>足し算する回路</strong>：半加算器を動かせます。1+1の時に繰り上がりが出る様子を確認してください。</li>
       <li><strong>4ビットの足し算</strong>：全加算器の動きと、それを4つ並べた回路で4桁の2進数を足す様子を確認できます。15+1で桁あふれも確かめられます。</li>
       <li><strong>真理値表クイズ</strong>：表を見て、どの回路かを当てる練習ができます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>コンピュータの計算が、AND・OR・NOT という単純な回路の組み合わせでできていることを理解し、真理値表を使って回路の動きを説明できるようにします。半加算器と全加算器で2進数の足し算ができるしくみを確かめ、「スイッチの集まりがなぜ計算できるのか」という疑問に答えられることを目指します。</p>
+    <p>コンピュータの計算が、AND・OR・NOT という単純な回路の組み合わせでできていることを理解し、真理値表を使って回路の動きを説明できるようにします。半加算器と全加算器で2進数の足し算ができる仕組みを確かめ、「スイッチの集まりがなぜ計算できるのか」という疑問に答えられることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「電気のオンとオフしかないのに、コンピュータはどうやって足し算をしているのだろう」と問いかけます。</li>
       <li>展開1（12分）：「基本の回路」で AND・OR・NOT のスイッチを押し、真理値表を自分で書いてから、光る行と照らし合わせます。</li>
-      <li>展開2（12分）：「足し算する回路」で半加算器を動かし、1＋1のときに和が0、くり上がりが1になることを確かめます。</li>
+      <li>展開2（12分）：「足し算する回路」で半加算器を動かし、1＋1の時に和が0、繰り上がりが1になることを確かめます。</li>
       <li>展開3（13分）：「4ビットの足し算」で全加算器を4つ並べた回路を動かし、15＋1で桁あふれが起きることを確かめます。</li>
       <li>まとめ（8分）：「真理値表クイズ」で回路を当てたあと、身近な機器の動きを AND や OR で言い表します。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
-      <li><strong>AND と OR の取りちがえ。</strong>日常の「または」は「どちらか一方だけ」の意味で使うこともありますが、OR は「両方とも1」のときも1になります。真理値表の最後の行で確かめます。</li>
-      <li><strong>半加算器と全加算器のちがい。</strong>半加算器は2つの桁だけを足し、全加算器は下の桁からのくり上がりも合わせて3つを足します。2桁目以降に全加算器が必要な理由を、筆算と対応させます。</li>
-      <li><strong>桁あふれ。</strong>4ビットで表せるのは0〜15までなので、15＋1の答えの16は表せず、くり上がりがはみ出します。</li>
-      <li><strong>回路図の記号。</strong>記号の形を覚えるよりも、真理値表と結びつけて理解することを優先します。</li>
+      <li><strong>AND と OR の取り違え。</strong>日常の「または」は「どちらか一方だけ」の意味で使うこともありますが、OR は「両方とも1」の時も1になります。真理値表の最後の行で確かめます。</li>
+      <li><strong>半加算器と全加算器の違い。</strong>半加算器は2つの桁だけを足し、全加算器は下の桁からの繰り上がりも合わせて3つを足します。2桁目以降に全加算器が必要な理由を、筆算と対応させます。</li>
+      <li><strong>桁あふれ。</strong>4ビットで表せるのは0〜15までなので、15＋1の答えの16は表せず、繰り上がりがはみ出します。</li>
+      <li><strong>回路図の記号。</strong>記号の形を覚えるよりも、真理値表と結び付けて理解することを優先します。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
@@ -399,23 +399,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -428,12 +429,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -465,17 +466,17 @@ const ON='#E8342A', OFF='#8892A4', WIRE='#5B6472';
 /* ===== 基本ゲート ===== */
 const GATES={
   AND:{n:'AND', jp:'論理積', two:true, f:(a,b)=>a&&b?1:0,
-    d:'入力が両方とも1のときだけ、出力が1になります。「AもBも」という条件です。'},
+    d:'入力が両方とも1の時だけ、出力が1になります。「AもBも」という条件です。'},
   OR:{n:'OR', jp:'論理和', two:true, f:(a,b)=>a||b?1:0,
     d:'入力のどちらか一方でも1なら、出力が1になります。「AまたはB」という条件です。'},
   NOT:{n:'NOT', jp:'否定', two:false, f:(a)=>a?0:1,
     d:'入力を逆にします。1なら0、0なら1。入力は1つだけです。'},
   NAND:{n:'NAND', jp:'ANDの否定', two:true, f:(a,b)=>a&&b?0:1,
-    d:'ANDの結果を逆にします。両方が1のとき以外、出力は1です。'},
+    d:'ANDの結果を逆にします。両方が1の時以外、出力は1です。'},
   NOR:{n:'NOR', jp:'ORの否定', two:true, f:(a,b)=>a||b?0:1,
-    d:'ORの結果を逆にします。両方が0のときだけ、出力は1です。'},
+    d:'ORの結果を逆にします。両方が0の時だけ、出力は1です。'},
   XOR:{n:'XOR', jp:'排他的論理和', two:true, f:(a,b)=>a!==b?1:0,
-    d:'2つの入力が異なるときだけ、出力が1になります。同じなら0です。'}
+    d:'2つの入力が異なる時だけ、出力が1になります。同じなら0です。'}
 };
 let gKind='AND', gA=0, gB=0;
 
@@ -586,7 +587,7 @@ function drawGate(){
   const inTxt = g.two ? `A=${gA}、B=${gB}` : `A=${gA}`;
   m.innerHTML=`<div class="t">${g.n}（${g.jp}）：${inTxt} → 出力 ${y}</div>`+
     (y? `条件を<b>満たしている</b>ので、ランプが点きました。` : `条件を<b>満たしていない</b>ので、ランプは消えています。`)+
-    `　スイッチを押して、4通りすべてを試してみてください。`;
+    `　スイッチを押して、4通り全てを試してみてください。`;
 }
 (() => {
   const box=document.getElementById('gBtns');
@@ -639,7 +640,7 @@ function drawAdd(){
   h+=w('M312 76 L400 76',S);
   h+=w('M315 166 L400 166',C);
   h+=lamp(424,76,S,'S（和）');
-  h+=lamp(424,166,C,'C（くり上がり）');
+  h+=lamp(424,166,C,'C（繰り上がり）');
   h+=`<text x="283" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="${WIRE}">XOR</text>`;
   h+=`<text x="283" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="${WIRE}">AND</text>`;
   svg.innerHTML=h;
@@ -661,9 +662,9 @@ function drawAdd(){
   const ans=(C?'1':'')+S;
   m.innerHTML=`<div class="t">${aA} + ${aB} = ${ans}（2進数）</div>`+
     (aA&&aB
-      ? '1 + 1 は2進数で <b>10</b> です。1桁では表せないので、<b>くり上がり（C）が1</b>になりました。'
-      : `和は ${S}、くり上がりはありません。`)+
-    '　XORが和を、ANDがくり上がりを担当しています。';
+      ? '1 + 1 は2進数で <b>10</b> です。1桁では表せないので、<b>繰り上がり（C）が1</b>になりました。'
+      : `和は ${S}、繰り上がりはありません。`)+
+    '　XORが和を、ANDが繰り上がりを担当しています。';
 
   let t2='<tr><th>A</th><th>B</th><th>S</th><th>C</th></tr>';
   [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b])=>{
@@ -724,7 +725,7 @@ function drawFull(){
   // 全加算器の入力ボタン
   const box=document.getElementById('fIn');
   box.innerHTML='';
-  [['A','A'],['B','B'],['Cin','C<sub>in</sub>（下からのくり上がり）']].forEach(([k,lab])=>{
+  [['A','A'],['B','B'],['Cin','C<sub>in</sub>（下からの繰り上がり）']].forEach(([k,lab])=>{
     const b=document.createElement('button');
     b.setAttribute('aria-pressed',String(!!fa[k]));
     b.innerHTML=`<span class="k">${lab}</span><span class="v">${fa[k]}</span>`;
@@ -775,9 +776,9 @@ function drawAdder(){
     const fb=document.createElement('div'); fb.className='fa-box'; fb.textContent='全加算器';
     const sb=document.createElement('div'); sb.className='sum-bit '+(S[i]?'on':'off'); sb.textContent=S[i];
     st.append(ba,bb,fb,sb);
-    // 右隣からのくり上がり（このステージの左端に表示＝左の桁へ渡す値）
+    // 右隣からの繰り上がり（このステージの左端に表示＝左の桁へ渡す値）
     if(i>0){
-      const co=carryIn[i-1];   // i-1 番目（左隣）へ渡すくり上がり
+      const co=carryIn[i-1];   // i-1 番目（左隣）へ渡す繰り上がり
       const cr=document.createElement('div'); cr.className='carry'+(co?' on':''); cr.textContent='C'+co;
       st.appendChild(cr);
     }
@@ -796,7 +797,7 @@ function drawAdder(){
     m.className='msg';
     m.style.background='linear-gradient(180deg,#8E2B22,#6d1f18)';
     m.innerHTML=`<div class="t">${a} + ${b} = ${sum}　—　桁があふれました</div>`+
-      `答えの ${sum} は4ビット（最大15）では表せません。いちばん左の全加算器から出たくり上がりが、`+
+      `答えの ${sum} は4ビット（最大15）では表せません。一番左の全加算器から出た繰り上がりが、`+
       `<b>5桁目</b>になっています。4ビットの枠しかない場合、この1は失われて答えは ${toDec(S)} になってしまいます。`+
       `これを<b>桁あふれ（オーバーフロー）</b>といいます。`;
   }else{
@@ -804,9 +805,9 @@ function drawAdder(){
     m.style.background='';
     m.innerHTML=`<div class="t">${a} + ${b} = ${sum}　（2進数で ${S.join('')}）</div>`+
       (carries
-        ? `くり上がりが <b>${carries}回</b> 起きています。赤く光った C1 が、右の全加算器から左の全加算器へ渡されている値です。`
-        : 'くり上がりは起きていません。各桁を別々に足すだけで答えが出ます。')+
-      '　全加算器を増やせば、何桁でも同じしくみで足し算できます。';
+        ? `繰り上がりが <b>${carries}回</b> 起きています。赤く光った C1 が、右の全加算器から左の全加算器へ渡されている値です。`
+        : '繰り上がりは起きていません。各桁を別々に足すだけで答えが出ます。')+
+      '　全加算器を増やせば、何桁でも同じ仕組みで足し算できます。';
   }
 }
 document.querySelectorAll('[data-ex]').forEach(b=>{

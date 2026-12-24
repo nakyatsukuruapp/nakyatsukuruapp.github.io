@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>画像のデジタル化を体験しよう（標本化・量子化・符号化）｜joholab（情報ラボ）</title>
-<meta name="description" content="画像のデジタル化の3ステップ（標本化・量子化・符号化）を、スライダーを動かして体験できる無料ツール。どっと絵を描いてデータ量の計算も学べます。高校の情報Iに対応。">
+<meta name="description" content="画像のデジタル化の3ステップ（標本化・量子化・符号化）を、スライダーを動かして体験できる無料ツール。ドット絵を描いてデータ量の計算も学べます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/image/">
 <meta property="og:title" content="画像のデジタル化を体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="標本化・量子化・符号化をスライダーで体験し、どっと絵でデータ量の計算も学べる無料教材。">
+<meta property="og:description" content="標本化・量子化・符号化をスライダーで体験し、ドット絵でデータ量の計算も学べる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/image/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -162,9 +162,13 @@
     <p class="lead">画像は <b>標本化</b> → <b>量子化</b> → <b>符号化</b> の順でデジタルデータになる。手を動かして確かめよう。</p>
   </header>
 
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
+
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabDig" aria-selected="true" aria-controls="toolDig">画像をデジタル化</button>
-    <button class="tab" role="tab" id="tabDot" aria-selected="false" aria-controls="toolDot">どっと絵をつくる</button>
+    <button class="tab" role="tab" id="tabDot" aria-selected="false" aria-controls="toolDot">ドット絵を作る</button>
   </div>
 
   <!-- ============ TOOL 1: 画像をデジタル化 ============ -->
@@ -187,7 +191,7 @@
         <div class="row"><label for="sampleR">① 標本化：サンプル数（画素の細かさ）</label>
           <span class="val" id="sampleV">32 × 32</span></div>
         <input type="range" id="sampleR" min="0" max="7" step="1" value="4">
-        <div class="hint">画素を細かく取るほど、元の画像に近づく。</div>
+        <div class="hint">画素を細かく取るほど、元の画像に近付く。</div>
       </div>
       <div class="ctl">
         <div class="row"><label for="quantR">② 量子化：階調（明るさの段階）</label>
@@ -224,13 +228,13 @@
       <div class="step" id="s1"><span class="n">1</span><h3>標本化（サンプリング）</h3>
         <p>画像を格子に区切り、一定の間隔で明るさを取り出す。区切りが細かいほど元画像に近い。</p></div>
       <div class="step" id="s2"><span class="n">2</span><h3>量子化</h3>
-        <p>取り出した明るさを、決まった数の段階のうち最も近い値に置きかえて数値にする。</p></div>
+        <p>取り出した明るさを、決まった数の段階のうち最も近い値に置き換えて数値にする。</p></div>
       <div class="step" id="s3"><span class="n">3</span><h3>符号化</h3>
-        <p>段階値を2進数に変換する。1画素あたりのビット数×画素数が、そのデータ量になる。</p></div>
+        <p>段階値を2進数に変換する。1画素当たりのビット数×画素数が、そのデータ量になる。</p></div>
     </div>
   </section>
 
-  <!-- ============ TOOL 2: どっと絵をつくる ============ -->
+  <!-- ============ TOOL 2: ドット絵を作る ============ -->
   <section class="tool" id="toolDot" role="tabpanel" aria-labelledby="tabDot">
     <div class="controls">
       <div class="presets">
@@ -252,7 +256,7 @@
 
     <div class="stage">
       <div class="frame">
-        <h2>どっと絵（お絵かき） <span class="sub">クリック・ドラッグでぬる</span></h2>
+        <h2>ドット絵（お絵かき） <span class="sub">クリック・ドラッグでぬる</span></h2>
         <div class="canvas-box"><canvas id="dotCanvas" width="408" height="408"></canvas></div>
       </div>
       <div class="frame">
@@ -279,8 +283,8 @@
 
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>1マス＝1画素</h3>
-        <p>縦・横に並んだマス（画素）に色をぬって絵をつくる。マスが多いほど細かい絵になる。</p></div>
-      <div class="step"><span class="n">2</span><h3>色に番号をつける</h3>
+        <p>縦・横に並んだマス（画素）に色をぬって絵を作る。マスが多いほど細かい絵になる。</p></div>
+      <div class="step"><span class="n">2</span><h3>色に番号を付ける</h3>
         <p>使える色それぞれに番号をふり、2進数で表す。白黒は2色＝1ビット、16色は4ビットで足りる。</p></div>
       <div class="step"><span class="n">3</span><h3>データ量が決まる</h3>
         <p>縦の点 × 横の点 × 1点のビット数 ＝ 全体のビット数。色数が多いほどデータ量は増える。</p></div>
@@ -291,7 +295,7 @@
   <!-- ===== 解説記事 ===== -->
   <section class="article">
     <h2>画像のデジタル化とは</h2>
-    <p>スマートフォンで撮った写真も、教科書に載っている図も、コンピュータの中ではすべて数値の集まりとして扱われています。現実の光や色は、明るさが少しずつ変化する「連続した量（アナログ）」です。一方、コンピュータが扱えるのは0と1で表された「とびとびの値（デジタル）」だけです。この連続した情報を、コンピュータで扱える数値に変換する作業を画像のデジタル化といいます。</p>
+    <p>スマートフォンで撮った写真も、教科書に載っている図も、コンピュータの中では全て数値の集まりとして扱われています。現実の光や色は、明るさが少しずつ変化する「連続した量（アナログ）」です。一方、コンピュータが扱えるのは0と1で表された「飛び飛びの値（デジタル）」だけです。この連続した情報を、コンピュータで扱える数値に変換する作業を画像のデジタル化といいます。</p>
     <p>デジタル化は、標本化・量子化・符号化という3つの手順で行われます。上のツールでは、この3つがそれぞれ画像にどんな影響を与えるのかを、実際に値を変えながら確かめられます。</p>
 
     <h3>1. 標本化（サンプリング）</h3>
@@ -299,52 +303,52 @@
     <p>マス目を細かくするほど、取り出す点の数が増え、元の画像に近い滑らかな絵になります。逆に粗くすると、情報が間引かれてブロックのような見た目になります。上のツールでサンプル数を4×4まで下げると、りんごの形がほとんど分からなくなることが確かめられます。</p>
 
     <h3>2. 量子化</h3>
-    <p>量子化は、取り出した明るさを、あらかじめ決めた段階のうち最も近い値に置きかえる作業です。現実の明るさは無段階に変化しますが、それをそのまま記録することはできないため、たとえば「16段階」のように区切って数値に対応させます。</p>
+    <p>量子化は、取り出した明るさを、あらかじめ決めた段階のうち最も近い値に置き換える作業です。現実の明るさは無段階に変化しますが、それをそのまま記録することはできないため、例えば「16段階」のように区切って数値に対応させます。</p>
     <p>段階の数が多いほど元の明るさに近くなり、少ないほど大まかになります。段階を2つまで減らすと、明るいか暗いかの2値だけになり、写真は白黒のシルエットのようになります。</p>
 
     <h3>3. 符号化</h3>
-    <p>符号化は、量子化で求めた段階の値を2進数に変換する作業です。コンピュータは0と1しか扱えないため、たとえば段階値の5は「101」、12は「1100」というように置きかえられます。</p>
+    <p>符号化は、量子化で求めた段階の値を2進数に変換する作業です。コンピュータは0と1しか扱えないため、例えば段階値の5は「101」、12は「1100」というように置き換えられます。</p>
     <p>ここで重要なのが、1つの画素に何ビット使うかという点です。nビットあれば2のn乗通りの値を表せます。白と黒の2色だけなら1ビット（0か1）で足りますが、16色を区別するには4ビット、256段階の明るさを表すには8ビット必要になります。</p>
 
     <h2>データ量の計算</h2>
     <p>デジタル化した画像のデータ量は、次の式で求められます。</p>
-    <div class="formula">データ量 ＝ 縦の画素数 × 横の画素数 × 1画素あたりのビット数</div>
-    <p>たとえば縦16点・横16点のどっと絵の場合、白黒2色（1ビット）なら 16 × 16 × 1 ＝ 256ビットです。8ビットで1バイトなので、256 ÷ 8 ＝ 32バイトになります。</p>
-    <p>同じ大きさの絵でも16色（4ビット）で表すと、16 × 16 × 4 ＝ 1024ビット、つまり128バイトとなり、データ量は4倍に増えます。画素を細かくしても、色数を増やしても、データ量は増えていきます。画質とデータ量のバランスをどう取るかは、画像を扱ううえで常につきまとう問題です。</p>
+    <div class="formula">データ量 ＝ 縦の画素数 × 横の画素数 × 1画素当たりのビット数</div>
+    <p>例えば縦16点・横16点のドット絵の場合、白黒2色（1ビット）なら 16 × 16 × 1 ＝ 256ビットです。8ビットで1バイトなので、256 ÷ 8 ＝ 32バイトになります。</p>
+    <p>同じ大きさの絵でも16色（4ビット）で表すと、16 × 16 × 4 ＝ 1024ビット、つまり128バイトとなり、データ量は4倍に増えます。画素を細かくしても、色数を増やしても、データ量は増えていきます。画質とデータ量のバランスをどう取るかは、画像を扱う上で常につきまとう問題です。</p>
 
     <h2>色をどう表すか</h2>
-    <p>カラー画像の場合は、光の三原色である赤（R）・緑（G）・青（B）の組み合わせで色を表します。それぞれを8ビット（256段階）で表す方式が広く使われており、1画素あたり24ビット、表せる色は約1677万色になります。これはフルカラーと呼ばれます。</p>
+    <p>カラー画像の場合は、光の三原色である赤（R）・緑（G）・青（B）の組み合わせで色を表します。それぞれを8ビット（256段階）で表す方式が広く使われており、1画素当たり24ビット、表せる色は約1677万色になります。これはフルカラーと呼ばれます。</p>
     <p>上のツールでカラーモードに切り替え、ビット数を下げていくと、表現できる色数が減って画像が不自然になる様子が確かめられます。RGBそれぞれを1ビットにすると、表せる色は8色だけになります。</p>
 
     <h2>使い方</h2>
     <ul>
       <li><strong>画像をデジタル化</strong>：サンプル数と階調のスライダーを動かすと、デジタル画像の見え方が変わります。右側の画像をクリックすると、その画素の明るさ・段階値・2進数が表示されます。自分の画像を読み込んで試すこともできます。</li>
-      <li><strong>どっと絵をつくる</strong>：マスをクリック・ドラッグして色をぬると、右側に符号（0/1、または0〜Fの番号）が表示されます。白黒と16色を切り替えると、同じ絵でもデータ量が変わることが確かめられます。</li>
+      <li><strong>ドット絵を作る</strong>：マスをクリック・ドラッグして色をぬると、右側に符号（0/1、または0〜Fの番号）が表示されます。白黒と16色を切り替えると、同じ絵でもデータ量が変わることが確かめられます。</li>
     </ul>
     <p>スマートフォンやタブレットでも指で操作できます。授業での提示、自習、復習など、自由にお使いください。</p>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>写真が数値の集まりとして記録されるしくみを、標本化・量子化・符号化の3つの手順に分けて説明できるようにします。あわせて、画素数や階調を変えるとデータ量がどう変わるかを式で求め、画質とデータ量のどちらを優先するかを場面に応じて判断できることを目指します。</p>
+    <p>写真が数値の集まりとして記録される仕組みを、標本化・量子化・符号化の3つの手順に分けて説明できるようにします。併せて、画素数や階調を変えるとデータ量がどう変わるかを式で求め、画質とデータ量のどちらを優先するかを場面に応じて判断できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：スマートフォンの写真を大きく拡大すると何が見えるかを予想させ、四角いマス（画素）が並んでいることを確かめます。</li>
       <li>展開1（12分）：「画像をデジタル化」でサンプル数を少しずつ下げ、何マスまで下げると元の絵が分からなくなるかを班で予想してから確かめます。</li>
-      <li>展開2（12分）：階調を2・4・16段階と変え、右の画像の画素をクリックして、明るさ・段階値・2進数を表に記録します。段階の数とビット数の関係に気づかせます。</li>
-      <li>展開3（13分）：「どっと絵をつくる」で白黒と16色の絵をかき、データ量を自分で計算してから、画面の表示と照らし合わせます。</li>
+      <li>展開2（12分）：階調を2・4・16段階と変え、右の画像の画素をクリックして、明るさ・段階値・2進数を表に記録します。段階の数とビット数の関係に気付かせます。</li>
+      <li>展開3（13分）：「ドット絵を作る」で白黒と16色の絵をかき、データ量を自分で計算してから、画面の表示と照らし合わせます。</li>
       <li>まとめ（8分）：3つの手順を、それぞれ「何を区切るのか」という言葉で説明し合います。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
-      <li><strong>標本化と量子化を取りちがえる。</strong>標本化は「縦横をどれだけ細かく区切るか」、量子化は「明るさを何段階で表すか」です。区切る向きがちがうことを、ツールの2本のスライダーと対応させて確認すると整理しやすくなります。</li>
+      <li><strong>標本化と量子化を取り違える。</strong>標本化は「縦横をどれだけ細かく区切るか」、量子化は「明るさを何段階で表すか」です。区切る向きが違うことを、ツールの2本のスライダーと対応させて確認すると整理しやすくなります。</li>
       <li><strong>ビット数と段階の数の関係。</strong>1ビット増えると表せる段階は2倍になります。4ビットで16段階、8ビットで256段階です。「ビット数が2倍なら段階も2倍」と考えてしまう生徒が多いので、表にして確かめます。</li>
-      <li><strong>ビットとバイトの換算。</strong>データ量の式で求まるのはビット数です。バイトにするには8で割ります。最後の単位を書かせると、まちがいに気づきやすくなります。</li>
-      <li><strong>縦横を2倍にしたときのデータ量。</strong>縦も横も2倍にすると画素の総数は4倍になり、データ量も4倍になります。</li>
+      <li><strong>ビットとバイトの換算。</strong>データ量の式で求まるのはビット数です。バイトにするには8で割ります。最後の単位を書かせると、間違いに気付きやすくなります。</li>
+      <li><strong>縦横を2倍にした時のデータ量。</strong>縦も横も2倍にすると画素の総数は4倍になり、データ量も4倍になります。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
       <li>同じデータ量で「画素数を増やす」か「階調を増やす」なら、写真にはどちらが向いているか。理由とともに答えましょう。</li>
-      <li>白黒2色・16×16のどっと絵を、256色で表すとデータ量は何倍になるでしょうか（1画素1ビットが8ビットになるので8倍）。</li>
+      <li>白黒2色・16×16のドット絵を、256色で表すとデータ量は何倍になるでしょうか（1画素1ビットが8ビットになるので8倍）。</li>
       <li>身の回りで、わざと画素数や色数を減らしている画像の例を挙げ、その理由を考えましょう。</li>
     </ul>
     <!-- teach:end -->
@@ -374,23 +378,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -403,12 +408,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -559,7 +564,7 @@
   renderSource(); process();
 })();
 
-/* =================== TOOL 2: どっと絵 =================== */
+/* =================== TOOL 2: ドット絵 =================== */
 (() => {
   const N=16, HEAD=24, GRID=384, TOTAL=HEAD+GRID, cell=GRID/N;
   const cv=document.getElementById('dotCanvas'), ctx=cv.getContext('2d');
@@ -682,7 +687,7 @@
       `<span class="${d.mode==='color'?'act':''}">16色：${N}×${N}×4 ＝ ${col} ビット（${col/8} バイト）</span>`;
     const tot=N*N*bits();
     document.getElementById('dtotal').innerHTML=
-      `いまの設定 ＝ ${N}×${N} 点 × ${bits()} ビット ＝ <b>${tot} ビット（${tot/8} バイト）</b>`;
+      `今の設定 ＝ ${N}×${N} 点 × ${bits()} ビット ＝ <b>${tot} ビット（${tot/8} バイト）</b>`;
   }
   function updateAll(){ updateSel(); updateData(); }
 
@@ -726,5 +731,207 @@
   buildPalette(); buildTable(); loadApple();
 })();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 明るさの山：画素を柱にして、真上から見ると写真、斜めから見ると数値の山になる */
+function labTerrain(host) {
+  host.className = 'lab li';
+  host.innerHTML = `<div class="lv"><canvas tabindex="0" role="img" aria-label="画素の明るさを高さで表した柱の集まり"></canvas><div class="tags"></div><div class="vw row"><button data-v="top" aria-pressed="true">写真として見る</button><button data-v="side" aria-pressed="false">数値の山として見る</button></div></div>
+    <div class="ct"><div><p class="ask">何の絵でしょうか。できるだけ少ないデータで当てましょう</p><div class="row op"></div><p class="say" aria-live="polite"></p></div>
+    <div><p class="sm">画素数（縦と横を何個に分けるか）</p><div class="row n"></div><p class="sm" style="margin-top:12px">階調（明るさを何段階で記録するか）</p><div class="row b"></div><p class="sz"></p></div></div>`;
+  const q = s => host.querySelector(s), NS = [6, 12, 20, 40], BS = [1, 2, 3, 8], C = document.createElement('canvas'); C.width = C.height = 240; const c = C.getContext('2d', {willReadFrequently: true});
+  const el = (x, y, a, b, f, r = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill(); }, pl = (f, ...p) => { c.fillStyle = f; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.fill(); }, ln = (f, w, ...p) => { c.strokeStyle = f; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }, bg = (a, b) => { const g = c.createLinearGradient(0, 0, 240, 240); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, 240, 240); };
+  const Q = [
+    {a: 'ねこ', o: ['ねこ', 'ふくろう', 'くま', 'きつね'], d() { bg('#1c1c1c', '#303030'); pl('#c4c4c4', [46, 112], [52, 22], [108, 70]); pl('#c4c4c4', [194, 112], [188, 22], [132, 70]); pl('#7d7d7d', [62, 84], [64, 46], [88, 68]); pl('#7d7d7d', [178, 84], [176, 46], [152, 68]); el(120, 136, 84, 72, '#d8d8d8'); el(86, 122, 17, 21, '#4a4a4a'); el(154, 122, 17, 21, '#4a4a4a'); el(120, 170, 34, 24, '#fff'); pl('#222', [107, 152], [133, 152], [120, 168]); [[58, 164, 6, 154], [58, 176, 8, 184], [182, 164, 234, 154], [182, 176, 232, 184]].forEach(l => ln('#9a9a9a', 5, [l[0], l[1]], [l[2], l[3]])); }},
+    {a: '傘', o: ['きのこ', '傘', 'くらげ', '電気スタンド'], d() { bg('#1a1a1a', '#2c2c2c'); c.fillStyle = '#f4f4f4'; c.beginPath(); c.arc(120, 122, 100, Math.PI, 0); c.fill(); [54, 120, 186].forEach(x => el(x, 124, 34, 17, '#212121')); ln('#8c8c8c', 6, [120, 24], [87, 110]); ln('#8c8c8c', 6, [120, 24], [153, 110]); ln('#b0b0b0', 11, [120, 14], [120, 200]); c.strokeStyle = '#b0b0b0'; c.lineWidth = 11; c.beginPath(); c.arc(140, 200, 20, 0, Math.PI); c.stroke(); }},
+    {a: '自転車', o: ['眼鏡', '自転車', 'はさみ', '車椅子'], d() { bg('#141414', '#262626'); [[60, 158], [180, 158]].forEach(([x, y]) => { c.strokeStyle = '#e8e8e8'; c.lineWidth = 12; c.beginPath(); c.arc(x, y, 46, 0, 7); c.stroke(); }); ln('#a2a2a2', 11, [60, 158], [92, 90], [160, 90], [118, 158], [60, 158]); ln('#a2a2a2', 11, [92, 90], [118, 158]); ln('#a2a2a2', 11, [180, 158], [154, 62]); ln('#fff', 12, [136, 58], [174, 54]); ln('#fff', 15, [72, 80], [110, 80]); }},
+    {a: '魚', o: ['飛行機', '葉っぱ', '魚', '鳥'], d() { bg('#202020', '#303030'); el(106, 122, 82, 52, '#dcdcdc'); pl('#b8b8b8', [170, 122], [232, 66], [216, 122], [232, 178]); pl('#9a9a9a', [86, 76], [142, 34], [142, 84]); pl('#9a9a9a', [94, 166], [130, 206], [140, 160]); el(58, 110, 14, 14, '#333'); ln('#8a8a8a', 7, [92, 86], [101, 122], [92, 158]); el(132, 124, 20, 11, '#9d9d9d'); }}];
+  let k = 0, n = 6, b = 1, view = 'top', pick = null, end = false, used = 0; const S = 4; let V = [];
+  const calc = () => { const d = c.getImageData(0, 0, 240, 240).data, w = 240 / n, L = 2 ** b; V = []; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0, m = 0; for (let j = Math.floor(y * w); j < (y + 1) * w; j += 2) for (let i = Math.floor(x * w); i < (x + 1) * w; i += 2) { s += d[(j * 240 + i) * 4]; m++; } V.push(Math.min(L - 1, Math.floor(s / m / 256 * L))); } };
+  const E = J3D(q('canvas'), {yaw: 0, pitch: 1.5, fix: 1, bg: '#C9CDD6', tags: q('.tags'), box: () => [-S / 2, S / 2, view === 'top' ? .1 : 1.4, -S / 2, S / 2], pad: () => [.05, .03, .16, .03], tap: id => { if (id == null) { pick = null; return E.kick(); } pick = +id; E.kick(); }, scene(g) {
+    const w = S / n, L = 2 ** b - 1, hi = view === 'top' ? .06 : 1.4; V.forEach((v, i) => { const x = -S / 2 + (i % n + .5) * w, z = -S / 2 + (Math.floor(i / n) + .5) * w, t = v / L, h = .05 + t * hi, u = Math.round(t * 255).toString(16).padStart(2, '0'); g.vox(x, 0, z, w * (n > 25 ? 1 : .96), h, w * (n > 25 ? 1 : .96), '#' + u + u + u, {r: view === 'top' ? .004 : w * .06, g: view === 'top' ? .9 : .35}); g.hit(i, x, 0, z, w, h, w);
+      if (i === pick) { g.vox(x, h, z, w * .7, .03, w * .7, '#FF6A00', {r: .005, g: 1}); g.tag(i + '/v', x, h + .16, z, `明るさ ${v}＝${v.toString(2).padStart(b, '0')}`, ''); } }); }});
+  const say = (t, s = '') => { q('.say').className = 'say ' + s; q('.say').innerHTML = t; }, bits = () => n * n * b;
+  const show = () => { host.querySelectorAll('.n button,.b button').forEach(e => e.setAttribute('aria-pressed', +e.dataset.k === (e.parentNode.classList.contains('n') ? n : b))); host.querySelectorAll('.vw button').forEach(e => e.setAttribute('aria-pressed', e.dataset.v === view)); const z = bits(); q('.sz').innerHTML = `${n}×${n}×${b}ビット＝<span class="num">${z.toLocaleString()}ビット</span><br><span class="sm">${z >= 8 ? '約' + Math.ceil(z / 8).toLocaleString() + 'バイト。' : ''}元の細かさ（40×40、8ビット）の${(z / 12800 * 100).toFixed(z < 640 ? 1 : 0)}％です。</span>`; E && E.kick(); };
+  const look = () => E && E.aim([-S / 2, S / 2, view === 'top' ? .1 : 1.4, -S / 2, S / 2], view === 'top' ? {yaw: 0, pitch: 1.5} : {yaw: .55, pitch: .62});
+  const start = () => { const o = Q[k]; c.setTransform(1, 0, 0, 1, 0, 0); o.d(); n = 6; b = 1; end = false; pick = null; q('.op').innerHTML = o.o.map(t => `<button>${t}</button>`).join(''); q('.op').querySelectorAll('button').forEach(e => e.onclick = () => { if (end) return; if (e.textContent === o.a) { end = true; q('.op').querySelectorAll('button').forEach(x => x.disabled = x !== e); e.setAttribute('aria-pressed', true); say(`<b>正解、${o.a}です。</b>${bits().toLocaleString()}ビットで伝わりました。画素数と階調を両方上げると、データは掛け算で増えます。`, 'ok'); const m = document.createElement('button'); m.className = 'go'; m.textContent = '次の絵'; m.onclick = () => { k = (k + 1) % Q.length; start(); }; q('.op').append(m); } else { e.disabled = true; say(`<b>${e.textContent}ではありません。</b>画素数か階調を、1つだけ上げてみましょう。`, 'ng'); } }); say('今は一番少ないデータです。分からなければ、画素数か階調を1つずつ上げます。'); calc(); show(); };
+  q('.n').innerHTML = NS.map(x => `<button data-k="${x}">${x}×${x}</button>`).join(''); q('.b').innerHTML = BS.map(x => `<button data-k="${x}">${2 ** x}段階</button>`).join('');
+  q('.n').onclick = e => { if (e.target.dataset.k) { n = +e.target.dataset.k; pick = null; calc(); show(); } }; q('.b').onclick = e => { if (e.target.dataset.k) { b = +e.target.dataset.k; pick = null; calc(); show(); } }; host.querySelectorAll('.vw button').forEach(e => e.onclick = () => { view = e.dataset.v; look(); show(); }); start();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labTerrain(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

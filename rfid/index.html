@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RFID（電子タグ）のしくみを体験しよう（一括読み取り・衝突防止・通信距離）｜joholab（情報ラボ）</title>
-<meta name="description" content="RFID（電子タグ）のしくみを動かして確かめられる無料ツール。バーコードとの読み取りの違い、複数のタグを読み分ける衝突防止の手順、電波が届く距離の計算を体験できます。高校の情報Iに対応。">
+<title>RFID（電子タグ）の仕組みを体験しよう（一括読み取り・衝突防止・通信距離）｜joholab（情報ラボ）</title>
+<meta name="description" content="RFID（電子タグ）の仕組みを動かして確かめられる無料ツール。バーコードとの読み取りの違い、複数のタグを読み分ける衝突防止の手順、電波が届く距離の計算を体験できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/rfid/">
-<meta property="og:title" content="RFID（電子タグ）のしくみを体験しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="一括読み取り、衝突防止、通信距離。RFIDのしくみを動かして学ぶ無料教材。">
+<meta property="og:title" content="RFID（電子タグ）の仕組みを体験しよう｜joholab（情報ラボ）">
+<meta property="og:description" content="一括読み取り、衝突防止、通信距離。RFIDの仕組みを動かして学ぶ無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/rfid/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -154,17 +154,21 @@
 <div class="wrap">
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ RFID（電子タグ）</p>
-    <h1>RFID（電子タグ）のしくみを体験しよう</h1>
-    <p class="lead">電波でタグを読む技術です。見えなくても、まとめて読めるしくみを動かして確かめます。</p>
+    <h1>RFID（電子タグ）の仕組みを体験しよう</h1>
+    <p class="lead">電波でタグを読む技術です。見えなくても、まとめて読める仕組みを動かして確かめます。</p>
   </header>
 
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
+
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tabReg" aria-selected="true" aria-controls="toolReg">バーコードとくらべる</button>
-    <button class="tab" role="tab" id="tabAc" aria-selected="false" aria-controls="toolAc">読み分けのしくみ</button>
+    <button class="tab" role="tab" id="tabReg" aria-selected="true" aria-controls="toolReg">バーコードと比べる</button>
+    <button class="tab" role="tab" id="tabAc" aria-selected="false" aria-controls="toolAc">読み分けの仕組み</button>
     <button class="tab" role="tab" id="tabDist" aria-selected="false" aria-controls="toolDist">電波が届く距離</button>
   </div>
 
-  <!-- ===== バーコードとくらべる ===== -->
+  <!-- ===== バーコードと比べる ===== -->
   <section class="tool show" id="toolReg" role="tabpanel" aria-labelledby="tabReg">
     <div class="panel">
       <h2>かごの商品を、バーコードとRFIDで読み取ります</h2>
@@ -181,7 +185,7 @@
         <button class="primary" id="regRun">レジに通す</button>
         <button class="chip" id="regAgain" disabled>RFIDでもう一度読む</button>
       </div>
-      <p class="hint">時間はモデルの仮定です。バーコードは1点ごとに向きを合わせて読むので1点 約2秒、袋から出す場合は さらに3秒。RFIDは1回の読み取りを約1秒としています。4倍速で再生します。</p>
+      <p class="hint">時間はモデルの仮定です。バーコードは1点ごとに向きを合わせて読むので1点 約2秒、袋から出す場合は 更に3秒。RFIDは1回の読み取りを約1秒としています。4倍速で再生します。</p>
     </div>
 
     <div class="two">
@@ -202,7 +206,7 @@
     <div class="msg" id="regMsg"><div class="t">「レジに通す」を押してください</div>同じ商品を、左はバーコード、右はRFIDで同時に読み取ります。</div>
   </section>
 
-  <!-- ===== 読み分けのしくみ ===== -->
+  <!-- ===== 読み分けの仕組み ===== -->
   <section class="tool" id="toolAc" role="tabpanel" aria-labelledby="tabAc">
     <div class="panel">
       <h2>たくさんのタグが同時に返事をすると、電波が重なって読めません（衝突）。返事をする順番を乱数でずらして読み分けます</h2>
@@ -220,7 +224,7 @@
         <label class="ck"><input type="checkbox" id="acAuto">ラウンドごとに、残りのタグの数に合わせて Q を決める</label>
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="primary" id="acStep">1スロットすすむ</button>
+        <button class="primary" id="acStep">1スロット進む</button>
         <button class="chip" id="acRound">このラウンドを最後まで</button>
         <button class="chip" id="acAll">全部読むまで</button>
         <button class="chip" id="acReset">最初から</button>
@@ -249,7 +253,7 @@
       <h3 id="acChartT">1ラウンドの効率（理論値）とQの関係</h3>
       <svg id="acChart" viewBox="0 0 640 230" role="img" aria-label="Qの値ごとの読み取り効率のグラフ"></svg>
     </div>
-    <p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0;">理論値は、N個のタグがL個のスロットから1つずつ選んだとき、1つのスロットに ちょうど1個だけ入る割合です。スロットの数がタグの数に近いときに最も高くなります。</p>
+    <p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0;">理論値は、N個のタグがL個のスロットから1つずつ選んだ時、1つのスロットに ちょうど1個だけ入る割合です。スロットの数がタグの数に近い時に最も高くなります。</p>
   </section>
 
   <!-- ===== 電波が届く距離 ===== -->
@@ -302,20 +306,20 @@
   <section class="article">
     <h2>RFIDとは</h2>
     <p>RFID（Radio Frequency Identification）は、電波を使って、ICチップに記録されたデータを触れずに読み書きする<strong>自動認識技術</strong>です。日本では電子タグ、ICタグ、RFタグとも呼ばれます。ICチップと小さなアンテナからなる<strong>タグ</strong>と、電波を送受信する<strong>リーダ（リーダライタ）</strong>でできています。</p>
-    <p>タグが返すのは、主に1枚ずつ違う<strong>識別番号（ID）</strong>です。商品名や値段などの詳しい情報は、そのIDをもとに、店や倉庫のデータベースから取り出します。洋服の値札、図書館の本、物流の箱や台車など、身の回りで使われる場面が増えています。</p>
+    <p>タグが返すのは、主に1枚ずつ違う<strong>識別番号（ID）</strong>です。商品名や値段などの詳しい情報は、そのIDを基に、店や倉庫のデータベースから取り出します。洋服の値札、図書館の本、物流の箱や台車など、身の回りで使われる場面が増えています。</p>
 
-    <h3>バーコードやQRコードとのちがい</h3>
+    <h3>バーコードやQRコードとの違い</h3>
     <table>
       <tr><th></th><th>バーコード・QRコード</th><th>RFID</th></tr>
       <tr><td>読み取りに使うもの</td><td>光（見えないと読めない）</td><td>電波（箱や袋の中でも読める）</td></tr>
       <tr><td>一度に読める数</td><td>1つずつ</td><td>まとめて読める</td></tr>
       <tr><td>汚れ</td><td>汚れると読みにくい</td><td>表面の汚れに強い</td></tr>
-      <tr><td>書きかえ</td><td>できない</td><td>できる</td></tr>
-      <tr><td>1枚あたりの費用</td><td>印刷するだけ</td><td>タグの代金がかかる</td></tr>
+      <tr><td>書き換え</td><td>できない</td><td>できる</td></tr>
+      <tr><td>1枚あたりの費用</td><td>印刷するだけ</td><td>タグの代金が掛かる</td></tr>
     </table>
-    <p>RFIDにも苦手なものがあります。金属はどの周波数帯でも影響が大きく、よく使われるUHF帯では水の影響も大きく受けます。「バーコードとくらべる」で、飲み物や金属の缶を入れて確かめてください。</p>
+    <p>RFIDにも苦手なものがあります。金属はどの周波数帯でも影響が大きく、よく使われるUHF帯では水の影響も大きく受けます。「バーコードと比べる」で、飲み物や金属の缶を入れて確かめてください。</p>
 
-    <h2>電池がなくても動くしくみ</h2>
+    <h2>電池がなくても動く仕組み</h2>
     <p>商品や本に貼るタグの多くは、電池を持たない<strong>パッシブタグ</strong>です。リーダが出す電波（搬送波）をアンテナで受け取り、その電力でICチップを動かします。電池を持ち、自分で電波を出す<strong>アクティブタグ</strong>もありますが、高価で大きくなります。</p>
     <p>電力の受け取り方は、使う周波数によって2通りあります。</p>
     <table>
@@ -325,10 +329,10 @@
       <tr><td>UHF（日本では920 MHz帯）</td><td>電波方式</td><td>約10 m（パッシブ）</td></tr>
       <tr><td>マイクロ波（2.45 GHz）</td><td>電波方式</td><td>約1 m</td></tr>
     </table>
-    <p><strong>電磁誘導方式</strong>では、リーダのコイルに流した電流が磁界をつくり、近づけたタグのコイルに電流が生まれます。磁界は距離が離れると急に弱くなるので、かざして使う用途に向いています。<strong>電波方式</strong>では、タグのアンテナが電波を受け取って電力に変えます。数メートル離れていても読めるので、商品の一括読み取りや倉庫の管理に使われます。</p>
+    <p><strong>電磁誘導方式</strong>では、リーダのコイルに流した電流が磁界を作り、近付けたタグのコイルに電流が生まれます。磁界は距離が離れると急に弱くなるので、かざして使う用途に向いています。<strong>電波方式</strong>では、タグのアンテナが電波を受け取って電力に変えます。数メートル離れていても読めるので、商品の一括読み取りや倉庫の管理に使われます。</p>
 
-    <h3>タグは「反射のしかた」で返事をする</h3>
-    <p>パッシブタグは自分で電波を出せません。そこで、リーダが送り続けている電波の<strong>はね返し方</strong>を変えて返事をします。ICチップの中の電気の通りやすさ（インピーダンス）を2つの状態で切りかえると、反射する電波の強さが変わります。リーダはその変化を0と1として読み取ります。これを<strong>バックスキャッタ（後方散乱）</strong>といいます。</p>
+    <h3>タグは「反射の仕方」で返事をする</h3>
+    <p>パッシブタグは自分で電波を出せません。そこで、リーダが送り続けている電波の<strong>はね返し方</strong>を変えて返事をします。ICチップの中の電気の通りやすさ（インピーダンス）を2つの状態で切り替えると、反射する電波の強さが変わります。リーダはその変化を0と1として読み取ります。これを<strong>バックスキャッタ（後方散乱）</strong>といいます。</p>
 
     <h2>電波が届く距離を計算する</h2>
     <p>タグが受け取る電力は、距離の2乗に反比例して小さくなります。タグが動くのに必要な電力（読み取り感度）と等しくなる距離が、読み取り距離の上限です。</p>
@@ -336,7 +340,7 @@
     <p>λは波長、τはICチップとアンテナの整合の度合い（0〜1）です。日本のUHF帯では、構内無線局はリーダの放射電力（EIRP）が最大36 dBm（約4 W）、特定小電力無線局は27 dBm（約0.5 W）と決められています。最近のICチップは、−24 dBm（約4 μW、100万分の4ワット）ほどの電力で動きます。</p>
     <p>この式で計算すると、構内無線局では約33 m、特定小電力では約12 mになります。ただしこれは、障害物も反射もない理想的な場合の上限です。実際には、タグの向き、周りの金属・水・人体、壁や床からの反射波の重なりで短くなり、総務省の資料では最大通信距離の目安を約10 mとしています。「電波が届く距離」で、条件を変えながら確かめてください。</p>
 
-    <h2>たくさんのタグを読み分けるしくみ</h2>
+    <h2>たくさんのタグを読み分ける仕組み</h2>
     <p>かごの中の10個のタグが、リーダの呼びかけに一斉に返事をすると、電波が重なって1つも読めません。これを<strong>衝突</strong>といいます。UHF帯のRFIDの国際的な規格（EPC Gen2）では、次のような手順で読み分けます。</p>
     <ol>
       <li>リーダが「Q」という数を送る</li>
@@ -344,9 +348,9 @@
       <li>リーダが番号を1つずつ進め、自分の番になったタグだけが返事をする</li>
       <li>1つのスロットにタグが1個だけなら読める。2個以上なら衝突して読めないので、次のラウンドで選び直す</li>
     </ol>
-    <p>スロットが少なすぎると衝突ばかりになり、多すぎると空きばかりになります。N個のタグがL個のスロットから選ぶとき、1つのスロットにちょうど1個だけ入る割合は、次の式で表されます。</p>
+    <p>スロットが少なすぎると衝突ばかりになり、多すぎると空きばかりになります。N個のタグがL個のスロットから選ぶ時、1つのスロットにちょうど1個だけ入る割合は、次の式で表されます。</p>
     <div class="formula">効率 S ＝（N ÷ L）×（1 − 1 ÷ L）<sup>N−1</sup></div>
-    <p>この効率は、スロットの数をタグの数とほぼ同じにしたときに最も高くなり、タグが多いときには約37％（1/e）に近づきます。規格では、リーダが空きや衝突の数を見ながら Q を調整できるようになっています。「読み分けのしくみ」で、Q を変えて確かめてください。</p>
+    <p>この効率は、スロットの数をタグの数とほぼ同じにした時に最も高くなり、タグが多い時には約37％（1/e）に近付きます。規格では、リーダが空きや衝突の数を見ながら Q を調整できるようになっています。「読み分けの仕組み」で、Q を変えて確かめてください。</p>
 
     <h2>どこで使われているか</h2>
     <ul>
@@ -354,12 +358,12 @@
       <li><strong>図書館</strong>：本にタグを付けると、棚の前でリーダをかざすだけで所在を確認できます。大日本印刷の報告では、約14万冊の蔵書点検が「10人で16時間」から「3人で8時間」になった例があります。</li>
       <li><strong>物流・在庫管理</strong>：アメリカの百貨店での実験では、約1,500点の棚卸しが、バーコードで2時間18.5分、RFIDで5.5分でした。</li>
     </ul>
-    <p>一方で、タグ1枚ごとに費用がかかります。2017年に経済産業省とコンビニ大手5社がまとめた「コンビニ電子タグ1000億枚宣言」では、全商品にタグを付ける条件の1つを「タグの単価が1円以下になること」としていました。便利さと費用の両方を考えて、バーコードとRFIDは使い分けられています。</p>
+    <p>一方で、タグ1枚ごとに費用が掛かります。2017年に経済産業省とコンビニ大手5社がまとめた「コンビニ電子タグ1000億枚宣言」では、全商品にタグを付ける条件の1つを「タグの単価が1円以下になること」としていました。便利さと費用の両方を考えて、バーコードとRFIDは使い分けられています。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>バーコードとくらべる</strong>：商品の数や、袋・飲み物・金属の缶の有無を選んで「レジに通す」を押すと、2つの方法で読み取る時間と結果を比べられます。</li>
-      <li><strong>読み分けのしくみ</strong>：タグの数とQを決め、「1スロットすすむ」で、どのタグが返事をし、どこで衝突するかを1つずつ追えます。グラフでは、Qごとの効率の理論値を確かめられます。</li>
+      <li><strong>バーコードと比べる</strong>：商品の数や、袋・飲み物・金属の缶の有無を選んで「レジに通す」を押すと、2つの方法で読み取る時間と結果を比べられます。</li>
+      <li><strong>読み分けの仕組み</strong>：タグの数とQを決め、「1スロット進む」で、どのタグが返事をし、どこで衝突するかを1つずつ追えます。グラフでは、Qごとの効率の理論値を確かめられます。</li>
       <li><strong>電波が届く距離</strong>：リーダの種類、タグの読み取り感度、距離を変えて、タグに必要な電力が届くかどうかを確かめられます。</li>
     </ul>
     <!-- lessons:start -->
@@ -404,23 +408,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -433,12 +438,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -461,7 +466,7 @@ const $=id=>document.getElementById(id);
   });
 })();
 
-/* ===== バーコードとくらべる ===== */
+/* ===== バーコードと比べる ===== */
 const BASE=[['🧥','上着'],['👕','Tシャツ'],['👖','ズボン'],['🧦','くつした'],['🧢','ぼうし'],['📕','本'],['🍪','お菓子'],['🧣','マフラー'],['🧤','手ぶくろ'],['👟','くつ']];
 const BC_T=2, BAG_T=3, RF_T=1, SPEED=4;
 let reg={items:[], bcDone:0, bcT:0, rfT:0, rfPass:0, running:false, raf:0};
@@ -526,7 +531,7 @@ function regExplain(){
   const fails=reg.items.filter(x=>x.rf==='fail');
   const m=$('regMsg');
   let t=`バーコード ${bc.toFixed(1)} 秒、RFID ${rf.toFixed(1)} 秒`, b='';
-  b=`バーコードは光で読むので、${n}点を1点ずつ、見える向きにして読みました。`+(regOpt('opBag')?'袋に入ったままだとバーコードが見えないので、1点ずつ取り出す時間もかかっています。':'')+
+  b=`バーコードは光で読むので、${n}点を1点ずつ、見える向きにして読みました。`+(regOpt('opBag')?'袋に入ったままだとバーコードが見えないので、1点ずつ取り出す時間も掛かっています。':'')+
     `RFIDは電波で読むので、${regOpt('opBag')?'袋に入ったままでも、':''}かごの中をまとめて読めます。`;
   if(fails.some(x=>x.kind==='metal')) b+='<br>ただし<b>金属の缶</b>は読めませんでした。金属は電波をはね返してしまうので、タグに電力が届きにくくなります。金属に貼るための専用のタグや、貼る位置の工夫で対策します。';
   if(fails.some(x=>x.kind==='water')) b+='<br><b>飲み物</b>は読めませんでした。水は電波を吸収するので、UHF帯のタグは読みにくくなります。「RFIDでもう一度読む」で、置き方を変えて読み直してみましょう。';
@@ -547,7 +552,7 @@ $('regAgain').addEventListener('click',()=>{
 }));
 $('regN').addEventListener('input',e=>{ $('regNv').textContent=e.target.value+' 点'; if(!reg.running) regBuild(); });
 
-/* ===== 読み分けのしくみ ===== */
+/* ===== 読み分けの仕組み ===== */
 let ac;
 function acNew(){
   const N=+$('acN').value;
@@ -585,13 +590,13 @@ function acMsg(r){
   const m=$('acMsg');
   if(ac.done){
     m.className='msg ok';
-    m.innerHTML=`<div class="t">${ac.N}個のタグを、すべて読み取りました</div>`+
+    m.innerHTML=`<div class="t">${ac.N}個のタグを、全て読み取りました</div>`+
       `${ac.round}ラウンド、合計 <b>${ac.used}スロット</b> を使いました。そのうち読めたのは <b>${ac.ok}</b>、衝突は <b>${ac.clash}</b>、空きは <b>${ac.empty}</b> です。効率は <b>${(ac.ok/ac.used*100).toFixed(0)}％</b> でした。`+
       `Q を変えて、使うスロットの数がどう変わるか比べてみましょう。`;
     return;
   }
   m.className='msg';
-  if(!r){ m.innerHTML=`<div class="t">ラウンド ${ac.round}：リーダが Q＝${ac.Q} を送りました</div>各タグは 0〜${2**ac.Q-1} の中から乱数で自分の番（スロット）を選びました。「1スロットすすむ」で、0番から順に呼びかけます。`; return; }
+  if(!r){ m.innerHTML=`<div class="t">ラウンド ${ac.round}：リーダが Q＝${ac.Q} を送りました</div>各タグは 0〜${2**ac.Q-1} の中から乱数で自分の番（スロット）を選びました。「1スロット進む」で、0番から順に呼びかけます。`; return; }
   if(r.newRound){ m.innerHTML=`<div class="t">ラウンド ${ac.round}：読めなかったタグが選び直しました</div>まだ読めていないタグ ${ac.tags.filter(t=>!t.read).length}個が、Q＝${ac.Q}（${2**ac.Q}スロット）で、もう一度乱数を引きました。`; return; }
   if(r.kind==='empty') m.innerHTML=`<div class="t">スロット ${r.slot}：空き</div>この番号を選んだタグはありませんでした。時間だけが過ぎます。`;
   if(r.kind==='ok'){ m.className='msg ok'; m.innerHTML=`<div class="t">スロット ${r.slot}：${r.tag} を読み取りました</div>このスロットを選んだのは ${r.tag} だけだったので、返事が重ならずに届きました。リーダは確認の合図を返し、タグは識別番号（ID）を送ります。`; }
@@ -635,13 +640,13 @@ function acChart(){
   });
   h+=`<text x="4" y="${H-b+31}" font-size="11" fill="#5B6472" text-anchor="start">スロット</text>`;
   svg.innerHTML=h;
-  $('acChartT').textContent=`1ラウンドの効率（理論値）とQの関係（タグ${N}個のとき。いまの Q は金色）`;
+  $('acChartT').textContent=`1ラウンドの効率（理論値）とQの関係（タグ${N}個の時。今の Q は金色）`;
 }
 $('acStep').addEventListener('click',()=>{ const r=acStepOnce(); acMsg(r); acDraw(); });
 $('acRound').addEventListener('click',()=>{
   if(ac.cur>=ac.slots.length) acStepOnce();
   let r=null; while(!ac.done && ac.cur<ac.slots.length) r=acStepOnce();
-  acMsg(ac.done? r : {kind:'round'} ); if(!ac.done){ const m=$('acMsg'); m.className='msg'; m.innerHTML=`<div class="t">ラウンド ${ac.round} が終わりました</div>このラウンドで、まだ読めていないタグは <b>${ac.tags.filter(t=>!t.read).length}個</b> です。「1スロットすすむ」で、残りのタグが選び直します。`; }
+  acMsg(ac.done? r : {kind:'round'} ); if(!ac.done){ const m=$('acMsg'); m.className='msg'; m.innerHTML=`<div class="t">ラウンド ${ac.round} が終わりました</div>このラウンドで、まだ読めていないタグは <b>${ac.tags.filter(t=>!t.read).length}個</b> です。「1スロット進む」で、残りのタグが選び直します。`; }
   acDraw();
 });
 $('acAll').addEventListener('click',()=>{ let n=0; while(!ac.done && n<20000){ acStepOnce(); n++; } acMsg(null); acDraw(); });
@@ -680,7 +685,7 @@ function dDraw(){
   const m=$('dMsg');
   m.className='msg'+(on?' ok':' ng');
   m.innerHTML= `<div class="t">${d.toFixed(1)} m 離れると、タグが受け取る電力は ${fmtW(p)}</div>`+
-    `リーダが出す電力（${dEirp} dBm ≒ ${fmtW(dEirp)}）のうち、タグに届くのはほんのわずかです。距離が2倍になると、届く電力は4分の1（−6 dB）になります。`+
+    `リーダが出す電力（${dEirp} dBm ≒ ${fmtW(dEirp)}）のうち、タグに届くのはほんの僅かです。距離が2倍になると、届く電力は4分の1（−6 dB）になります。`+
     `この条件での理論上の上限は <b>約${rm.toFixed(1)} m</b> です。`+(rm>10?' ただし実際には、反射や吸収などで、これよりずっと短くなります。':'');
   dChart(d,sens);
 }
@@ -705,7 +710,7 @@ function dChart(d,sens){
   const rm=rMax();
   if(rm<=xmax){ h+=`<line x1="${X(rm)}" x2="${X(rm)}" y1="${t}" y2="${H-b}" stroke="#5B6472" stroke-dasharray="3 3"/>`+
     `<text x="${X(rm)+4}" y="${t+12}" font-size="12" fill="#5B6472">上限 ${rm.toFixed(1)} m</text>`; }
-  // いまの距離
+  // 今の距離
   const p=recvDbm(d); const on=p>=sens;
   h+=`<circle cx="${X(d)}" cy="${Y(Math.max(ymin,Math.min(ymax,p)))}" r="7" fill="${on?'#2E7D4F':'#C00000'}" stroke="#fff" stroke-width="2"/>`;
   svg.innerHTML=h;
@@ -720,5 +725,192 @@ $('dPol').addEventListener('change',dDraw);
 /* ===== 初期化 ===== */
 regBuild(); acNew(); acMsg(null); acDraw(); dDraw();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 向きの落とし穴：電子タグは、アンテナに対して横を向くと読めない */
+function labGate(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><p class="say" aria-live="polite"></p></div><div class="lv tall"><canvas tabindex="0" role="img" aria-label="向きの違う6つの箱と、動かせるアンテナ"></canvas><div class="tags"></div></div><div class="ct"><div><label class="sl">アンテナ1<input type="range" min="-90" max="90" step="3" value="-70"><output></output></label><label class="sl a2" hidden>アンテナ2<input type="range" min="-90" max="90" step="3" value="-70"><output></output></label></div><div><p>読めたタグ <span class="num ct2"></span></p><div class="row"><button class="go" id="rfA">アンテナを増やす</button><button id="rfR">箱の向きを変える</button></div></div></div><p class="sm" style="padding:0 18px 12px;margin:0">箱を押すと、向きを変えられます。タグの面が電波に対して45度より寝ると読めない、という単純なモデルです。</p>`;
+  const q = s => host.querySelector(s), I = [...host.querySelectorAll('input')], O = [...host.querySelectorAll('output')]; let A = [-70], B = [0, 90, 0, 90, 30, -30].map(d => d * Math.PI / 180), won = 0; const P = [[-.9, -.5], [0, -.6], [.9, -.45], [-.85, .5], [.05, .45], [.95, .55]], C = ['#F2A51F', '#2F6FED', '#E0533D', '#2E9E63', '#8A5BD1', '#EC5E95'];
+  const pos = a => [Math.sin(a * Math.PI / 180) * 3, Math.cos(a * Math.PI / 180) * 3], read = i => A.findIndex(a => { const [x, z] = pos(a), dx = x - P[i][0], dz = z - P[i][1]; return Math.abs(Math.sin(B[i]) * dx + Math.cos(B[i]) * dz) / Math.hypot(dx, dz) > .707; });
+  const E = J3D(q('canvas'), {yaw: .3, pitch: .85, fix: 1, tags: q('.tags'), box: () => [-3.1, 3.1, 1.3, -1.2, 3.1], pad: () => [.05, .02, .05, .02], tap: id => { if (id && id[0] === 'b') { B[+id[1]] += Math.PI / 6; show(); } }, scene(g) { g.cyl(0, 0, 0, 1.75, .08, '#F4F2EE', {r: .03}); for (let i = 0; i <= 30; i++) { const [x, z] = pos(-90 + i * 6); g.box(x, 0, z, .1, .03, .1, '#A9A8A6', {r: .01}); } P.forEach((p, i) => { const r = read(i); g.in(p[0], .08, p[1], () => { g.box(0, 0, 0, .52, .5, .52, C[i], {r: .05}); g.box(0, .1, .27, .36, .28, .02, '#FFFFFF', {r: .005, g: r >= 0 ? .9 : 0}); g.box(0, .19, .285, .22, .1, .012, '#23283A', {r: .003}); }, {ry: B[i]}); g.hit('b' + i, p[0], .08, p[1], .7, .6, .7); g.tag('b' + i, p[0], .75, p[1], r >= 0 ? '読めた' : '読めない', r >= 0 ? 'ok' : 'bad'); if (r >= 0) { const [x, z] = pos(A[r]); g.bar([x, .55, z], [p[0], .4, p[1]], .025, '#59C98A', {g: .8}); } }); A.forEach((a, k) => { const [x, z] = pos(a); g.in(x, 0, z, () => { g.box(0, 0, 0, .95, .08, .4, '#23283A', {r: .03}); g.box(0, .08, 0, .85, .95, .1, '#23283A', {r: .04}); g.box(0, .18, -.06, .68, .76, .02, '#8FC7FF', {r: .01, g: .5}); }, {ry: a * Math.PI / 180}); g.tag('an' + k, x, 1.15, z, `アンテナ${A.length > 1 ? k + 1 : ''}`, 'p'); }); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, show = () => { const n = P.filter((_, i) => read(i) >= 0).length; O.forEach((o, i) => { if (A[i] != null) o.textContent = A[i] + '度'; }); q('.ct2').textContent = `${n} / 6`; if (n === 6) { say(A.length > 1 ? '<b>全部読めました。</b>向きの違う2つのアンテナが、互いに読めない向きを補います。店のゲートやレジも、複数のアンテナを使う物があります。' : '<b>1つのアンテナで全部読めました。</b>箱の向きがそろったからです。実際の店では、品物の向きはばらばらです。', 'ok'); q('.ask').textContent = 'まとめて読める技術にも、苦手な向きがあります'; } else { q('.ask').textContent = A.length > 1 ? '2つのアンテナを動かし、6つ全部を読みましょう' : 'アンテナを動かし、できるだけ多くのタグを読みましょう'; say(A.length > 1 ? '2つを、向きが重ならない場所へ離してみましょう。' : '白い面がタグです。アンテナの方を向いていないタグは、電波を受ける面が小さくなって読めません。1つでは、何個まで読めるでしょうか。'); } E && E.kick(); };
+  I.forEach((r, i) => r.oninput = () => { A[i] = +r.value; show(); }); q('#rfA').onclick = () => { if (A.length > 1) { A.length = 1; q('.a2').hidden = true; q('#rfA').textContent = 'アンテナを増やす'; } else { A.push(+I[1].value); q('.a2').hidden = false; q('#rfA').textContent = '1つに戻す'; } show(); }; q('#rfR').onclick = () => { B = B.map(() => Math.floor(Math.random() * 12) * Math.PI / 6); show(); }; show();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labGate(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

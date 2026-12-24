@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>アルゴリズムを体験しよう（探索・整列・計算量）｜joholab（情報ラボ）</title>
-<meta name="description" content="線形探索と二分探索、いろいろな整列アルゴリズムを動かして比べられる無料ツール。計算量の違いを回数で確かめられます。高校の情報Iに対応。">
+<meta name="description" content="線形探索と二分探索、色々な整列アルゴリズムを動かして比べられる無料ツール。計算量の違いを回数で確かめられます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/algorithm/">
 <meta property="og:title" content="アルゴリズムを体験しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="探索と整列を実際に動かして、手順の違いと速さを比べる無料教材。">
@@ -127,8 +127,12 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ アルゴリズム</p>
     <h1>アルゴリズムを体験しよう</h1>
-    <p class="lead">同じ答えにたどり着くのでも、手順が違えば速さがまったく変わります。</p>
+    <p class="lead">同じ答えにたどり着くのでも、手順が違えば速さが全く変わります。</p>
   </header>
+
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabSearch" aria-selected="true" aria-controls="toolSearch">探す（探索）</button>
@@ -139,7 +143,7 @@
   <!-- ===== 探索 ===== -->
   <section class="tool show" id="toolSearch" role="tabpanel" aria-labelledby="tabSearch">
     <div class="panel">
-      <h2>目的の数を見つけるまで、何回調べるか</h2>
+      <h2>目的の数を見付けるまで、何回調べるか</h2>
       <div class="row">
         <button class="chip" id="seLinear" aria-pressed="true">線形探索</button>
         <button class="chip" id="seBinary" aria-pressed="false">二分探索</button>
@@ -151,7 +155,7 @@
         <input type="range" id="seTarget" min="0" max="19" step="1" value="0">
       </div>
       <div class="row" style="margin-top:6px;">
-        <button class="primary" id="seRun">探しはじめる</button>
+        <button class="primary" id="seRun">探し始める</button>
         <button class="chip" id="seStep">1回ずつ進める</button>
       </div>
       <p class="hint" id="seHint"></p>
@@ -178,7 +182,7 @@
         <button class="chip" data-sort="insert">挿入法</button>
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="primary" id="soRun">並べかえる</button>
+        <button class="primary" id="soRun">並べ替える</button>
         <button class="chip" id="soNew">シャッフル</button>
         <span style="flex:1"></span>
         <span style="font-size:13.5px;color:var(--ink);">速さ</span>
@@ -191,7 +195,7 @@
 
     <div class="stats">
       <div class="stt"><div class="k">比べた回数</div><div class="v" id="soCmp">0</div></div>
-      <div class="stt"><div class="k">入れかえた回数</div><div class="v" id="soSwap">0</div></div>
+      <div class="stt"><div class="k">入れ替えた回数</div><div class="v" id="soSwap">0</div></div>
       <div class="stt"><div class="k">データの個数</div><div class="v" id="soN">20</div></div>
     </div>
 
@@ -201,7 +205,7 @@
   <!-- ===== 計算量 ===== -->
   <section class="tool" id="toolCost" role="tabpanel" aria-labelledby="tabCost">
     <div class="panel">
-      <h2>データが増えると、どれだけ時間がかかるか</h2>
+      <h2>データが増えると、どれだけ時間が掛かるか</h2>
       <div class="sl">
         <div class="top"><label for="coN">データの個数</label><span class="val" id="coNv">1,000</span></div>
         <input type="range" id="coN" min="0" max="6" step="1" value="3">
@@ -218,7 +222,7 @@
     <div class="panel">
       <h2>オーダー記法</h2>
       <p style="margin:0;font-size:15px;">
-        データの個数を n としたとき、処理にかかる回数がどう増えるかを表す書き方を
+        データの個数を n とした時、処理にかかる回数がどう増えるかを表す書き方を
         <strong>オーダー記法</strong>といい、O(n) のように書きます。
         細かい係数は無視して、増え方の性質だけを見るのが特徴です。
         データが少ないうちは差が出なくても、大きくなると決定的な違いになります。
@@ -233,14 +237,14 @@
     <p>コンピュータのプログラムも同じです。同じ答えを出すのでも、手順の選び方で処理時間が何百倍も変わることがあります。だからアルゴリズムを学ぶ意味があるのです。</p>
     <p>アルゴリズムに求められる条件は3つです。手順が明確であること、必ず終わること、正しい答えが出ることです。</p>
 
-    <h2>探索 ― 目的のものを見つける</h2>
+    <h2>探索 ― 目的のものを見付ける</h2>
 
     <h3>線形探索</h3>
-    <p>最も素直な方法です。先頭から順に、1つずつ調べていきます。見つかったら終了、最後まで見つからなければ「ない」と答えます。</p>
-    <p>単純で、どんなデータにも使えるのが利点です。並んでいなくても構いません。ただし、データが多いと時間がかかります。1000個のデータなら、最悪1000回調べることになります。</p>
+    <p>最も素直な方法です。先頭から順に、1つずつ調べていきます。見付かったら終了、最後まで見付からなければ「ない」と答えます。</p>
+    <p>単純で、どんなデータにも使えるのが利点です。並んでいなくても構いません。ただし、データが多いと時間が掛かります。1000個のデータなら、最悪1000回調べることになります。</p>
 
     <h3>二分探索</h3>
-    <p>データが小さい順に並んでいるとき使える方法です。手順はこうです。</p>
+    <p>データが小さい順に並んでいる時使える方法です。手順はこうです。</p>
     <ol>
       <li>まん中を調べる</li>
       <li>目的の数より大きければ、後ろ半分は捨てる</li>
@@ -249,30 +253,30 @@
     </ol>
     <p>1回調べるごとに、探す範囲が半分になります。これが決定的な差を生みます。</p>
     <div class="formula">1000個 → 500 → 250 → 125 → 63 → 32 → 16 → 8 → 4 → 2 → 1（10回）</div>
-    <p>1000個のデータでも、たった10回で見つかります。線形探索なら最悪1000回かかるところです。データが100万個になると、線形探索は100万回、二分探索は20回。差は歴然です。</p>
+    <p>1000個のデータでも、たった10回で見付かります。線形探索なら最悪1000回掛かるところです。データが100万個になると、線形探索は100万回、二分探索は20回。差は歴然です。</p>
     <p>ただし条件があります。<strong>あらかじめ並んでいること</strong>です。並んでいないデータには使えません。辞書や電話帳で目的の項目をすぐ探せるのは、五十音順に並んでいるからです。</p>
 
-    <h2>整列 ― 順番に並べかえる</h2>
-    <p>二分探索を使うには、まず並べる必要があります。この並べかえを整列（ソート）といいます。</p>
+    <h2>整列 ― 順番に並べ替える</h2>
+    <p>二分探索を使うには、まず並べる必要があります。この並べ替えを整列（ソート）といいます。</p>
 
     <h3>交換法（バブルソート）</h3>
-    <p>となり合う2つを比べ、順序が逆なら入れかえます。これを繰り返すと、大きい数が泡のように後ろへ移動していきます。</p>
-    <p>仕組みが分かりやすい反面、効率はよくありません。n個のデータに対して、比較の回数はおよそ n² に比例します。</p>
+    <p>隣り合う2つを比べ、順序が逆なら入れ替えます。これを繰り返すと、大きい数が泡のように後ろへ移動していきます。</p>
+    <p>仕組みが分かりやすい反面、効率はよくありません。n個のデータに対して、比較の回数は約 n² に比例します。</p>
 
     <h3>選択法</h3>
     <p>まだ並んでいない範囲から最小のものを探し、先頭と交換します。次は2番目から同じことを繰り返します。</p>
-    <p>入れかえの回数が少ないのが特徴です。比較は多いものの、交換は最大でもn回で済みます。</p>
+    <p>入れ替えの回数が少ないのが特徴です。比較は多いものの、交換は最大でもn回で済みます。</p>
 
     <h3>挿入法</h3>
-    <p>トランプを手札に並べるときの動きに似ています。左から順に、すでに並んでいる部分の適切な位置へ差し込んでいきます。</p>
-    <p>すでにある程度並んでいるデータに対しては、非常に速く動きます。</p>
+    <p>トランプを手札に並べる時の動きに似ています。左から順に、既に並んでいる部分の適切な位置へ差し込んでいきます。</p>
+    <p>既にある程度並んでいるデータに対しては、非常に速く動きます。</p>
 
     <h3>もっと速い方法</h3>
     <p>実用的なプログラムでは、クイックソートやマージソートといった方法が使われます。データを分割して個別に処理する考え方（分割統治法）を使い、n log n に比例する回数で並べられます。</p>
-    <p>データが100万個のとき、n² なら1兆回ですが、n log n なら約2000万回です。5万倍の差になります。</p>
+    <p>データが100万個の時、n² なら1兆回ですが、n log n なら約2000万回です。5万倍の差になります。</p>
 
     <h2>計算量という考え方</h2>
-    <p>アルゴリズムの効率を表すのに、計算量という概念を使います。データの個数 n が増えたとき、必要な処理回数がどう増えるかを見ます。</p>
+    <p>アルゴリズムの効率を表すのに、計算量という概念を使います。データの個数 n が増えた時、必要な処理回数がどう増えるかを見ます。</p>
     <table>
       <tr><th>記法</th><th>増え方</th><th>例</th></tr>
       <tr><td class="mono">O(1)</td><td>データが増えても変わらない</td><td>配列の何番目かを取り出す</td></tr>
@@ -281,16 +285,16 @@
       <tr><td class="mono">O(n log n)</td><td>やや速く増える</td><td>クイックソート</td></tr>
       <tr><td class="mono">O(n²)</td><td>急激に増える</td><td>バブルソート</td></tr>
     </table>
-    <p>大切なのは、<strong>データが少ないうちは差が出ない</strong>という点です。10個程度なら、どのアルゴリズムでも一瞬で終わります。違いが表れるのは、データが大きくなったときです。</p>
+    <p>大切なのは、<strong>データが少ないうちは差が出ない</strong>という点です。10個程度なら、どのアルゴリズムでも一瞬で終わります。違いが表れるのは、データが大きくなった時です。</p>
     <p>現代では、扱うデータが膨大になっています。検索エンジンは数百億のページを、SNSは数十億の利用者を扱います。この規模になると、アルゴリズムの選択が実現できるかどうかを決めてしまいます。</p>
 
     <h2>身近なアルゴリズム</h2>
     <p>アルゴリズムは、日常のあちこちで動いています。</p>
     <ul>
       <li><strong>地図アプリの経路探索</strong>：ダイクストラ法などで最短経路を求めます</li>
-      <li><strong>検索エンジン</strong>：膨大なページから関連するものを高速に見つけます</li>
-      <li><strong>おすすめ表示</strong>：似た好みの人を探し、その人が好きなものを提示します</li>
-      <li><strong>画像の圧縮</strong>：人が気づきにくい情報を選んで削ります</li>
+      <li><strong>検索エンジン</strong>：膨大なページから関連するものを高速に見付けます</li>
+      <li><strong>お勧め表示</strong>：似た好みの人を探し、その人が好きなものを提示します</li>
+      <li><strong>画像の圧縮</strong>：人が気付きにくい情報を選んで削ります</li>
     </ul>
     <p>どれも、単に計算が速いコンピュータがあれば済む話ではありません。賢い手順があってこそ、現実的な時間で答えが出せるのです。</p>
 
@@ -320,27 +324,27 @@
       <li><strong>計算量を比べる</strong>：データの個数を変えると、処理回数がどう増えるかが分かります。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>探索と整列の代表的なアルゴリズムを動かし、同じ目的でも手順によって処理の回数が大きく変わることを体験します。線形探索と二分探索、交換法・選択法・挿入法の手順を説明でき、データの個数が増えたときの処理回数の増え方（計算量）を比べられることを目指します。</p>
+    <p>探索と整列の代表的なアルゴリズムを動かし、同じ目的でも手順によって処理の回数が大きく変わることを体験します。線形探索と二分探索、交換法・選択法・挿入法の手順を説明でき、データの個数が増えた時の処理回数の増え方（計算量）を比べられることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
-      <li>導入（5分）：「1から100までの数を当てるゲームで、いちばん少ない質問で当てるにはどう聞けばよいか」を考えます。</li>
+      <li>導入（5分）：「1から100までの数を当てるゲームで、一番少ない質問で当てるにはどう聞けばよいか」を考えます。</li>
       <li>展開1（12分）：「探す」で線形探索と二分探索を切り替え、「1回ずつ進める」で手順を追いながら、調べた回数を記録します。</li>
       <li>展開2（15分）：「並べる」で3つの整列方法を動かし、比較回数と交換回数を表にまとめます。カードを使って同じ手順を手で再現するのも効果的です。</li>
       <li>展開3（10分）：「計算量を比べる」でデータの個数を増やし、処理回数がどう増えるかを確かめます。</li>
-      <li>まとめ（8分）：「速いアルゴリズム」を選ぶときに考える条件を話し合います。</li>
+      <li>まとめ（8分）：「速いアルゴリズム」を選ぶ時に考える条件を話し合います。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>二分探索の前提。</strong>二分探索は、データが並べ替えられていることが前提です。並んでいないデータでは使えないことを、ツールで確かめます。</li>
-      <li><strong>比較回数と交換回数の区別。</strong>比べる回数と入れかえる回数は、方法によって多い少ないがちがいます。両方を記録して比べます。</li>
+      <li><strong>比較回数と交換回数の区別。</strong>比べる回数と入れ替える回数は、方法によって多い少ないが違います。両方を記録して比べます。</li>
       <li><strong>「いつでも速い方法」があると考える。</strong>データの個数や、最初からどれくらい並んでいるかによって、向いている方法が変わります。</li>
-      <li><strong>計算量の考え方。</strong>データが2倍になったときに処理回数が何倍になるか、という増え方に注目します。</li>
+      <li><strong>計算量の考え方。</strong>データが2倍になった時に処理回数が何倍になるか、という増え方に注目します。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
-      <li>1024個の並べ替えられたデータから、二分探索で目的のものを探すと、最大で何回調べれば見つかりますか（半分にしていくと11回で必ず決まります）。</li>
+      <li>1024個の並べ替えられたデータから、二分探索で目的のものを探すと、最大で何回調べれば見付かりますか（半分にしていくと11回で必ず決まります）。</li>
       <li>ほとんど並んでいるデータを並べ替えるなら、3つの方法のうちどれが向いていると思いますか。</li>
       <li>身の回りで、探索や整列の考え方が使われている場面を挙げましょう。</li>
     </ul>
@@ -373,23 +377,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -402,12 +407,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -501,15 +506,15 @@ function seStepOnce(){
     const m=document.getElementById('seMsg');
     if(seFound>=0){
       m.className='msg ok';
-      m.innerHTML=`<div class="t">見つけました。${seCount}回で発見です</div>`+
+      m.innerHTML=`<div class="t">見付けました。${seCount}回で発見です</div>`+
         `${seFound}番目にありました。`+
         (seMode==='linear'
-          ? `線形探索では、平均すると ${Math.round(SE_N/2)}回、最悪 ${SE_N}回かかります。`
+          ? `線形探索では、平均すると ${Math.round(SE_N/2)}回、最悪 ${SE_N}回掛かります。`
           : `二分探索では、最悪でも <b>${Math.ceil(Math.log2(SE_N))}回</b>で終わります。`+
             `1回調べるごとに、範囲が<b>半分</b>になるからです。`);
     }else{
       m.className='msg';
-      m.innerHTML=`<div class="t">見つかりませんでした（${seCount}回）</div>この数はデータの中にありません。`;
+      m.innerHTML=`<div class="t">見付かりませんでした（${seCount}回）</div>この数はデータの中にありません。`;
     }
   }
   return seDone;
@@ -545,9 +550,9 @@ const SO_N=20;
 let soData=[], soKind='bubble', soCmp=0, soSwap=0, soRunning=false,
     soMark={cmp:[],swap:[],done:[]};
 const SORT_DESC={
-  bubble:'となり合う2つを比べ、逆なら入れかえます。大きい数が泡のように後ろへ移動していきます。',
+  bubble:'隣り合う2つを比べ、逆なら入れ替えます。大きい数が泡のように後ろへ移動していきます。',
   select:'まだ並んでいない範囲から最小の数を探し、先頭と交換します。交換の回数が少ないのが特徴です。',
-  insert:'左から順に、すでに並んでいる部分の正しい位置へ差し込みます。トランプを手札に並べる動きに似ています。'
+  insert:'左から順に、既に並んでいる部分の正しい位置へ差し込みます。トランプを手札に並べる動きに似ています。'
 };
 function soInit(){
   soData=Array.from({length:SO_N},(_,i)=>i+1);
@@ -560,7 +565,7 @@ function soInit(){
   document.getElementById('soDesc').textContent=SORT_DESC[soKind];
   document.getElementById('soMsg').className='msg';
   document.getElementById('soMsg').innerHTML=
-    '<div class="t">バラバラの状態です</div>「並べかえる」を押すと、選んだ方法で小さい順に並びます。';
+    '<div class="t">バラバラの状態です</div>「並べ替える」を押すと、選んだ方法で小さい順に並びます。';
 }
 function drawBars(){
   const box=document.getElementById('soBars');
@@ -640,9 +645,9 @@ async function soRun(){
   const names={bubble:'交換法（バブルソート）',select:'選択法',insert:'挿入法'};
   const m=document.getElementById('soMsg');
   m.className='msg ok';
-  m.innerHTML=`<div class="t">並べかえ完了　—　${names[soKind]}</div>`+
-    `比べた回数 <b>${soCmp}回</b>、入れかえた回数 <b>${soSwap}回</b>。`+
-    `　データが${SO_N}個なので、比較はおよそ ${SO_N}×${SO_N}÷2 ＝ ${SO_N*SO_N/2}回が目安です。`+
+  m.innerHTML=`<div class="t">並べ替え完了　—　${names[soKind]}</div>`+
+    `比べた回数 <b>${soCmp}回</b>、入れ替えた回数 <b>${soSwap}回</b>。`+
+    `　データが${SO_N}個なので、比較は約 ${SO_N}×${SO_N}÷2 ＝ ${SO_N*SO_N/2}回が目安です。`+
     `他の方法にも切り替えて、回数を比べてみてください。`;
 }
 document.getElementById('soRun').addEventListener('click',soRun);
@@ -685,7 +690,7 @@ function drawCost(){
     ['O(n log n)','クイックソート',n*Math.log2(n)],
     ['O(n²)','バブルソート',n*n]
   ];
-  let h='<thead><tr><th>計算量</th><th>例</th><th>必要な回数</th><th>かかる時間の目安</th></tr></thead><tbody>';
+  let h='<thead><tr><th>計算量</th><th>例</th><th>必要な回数</th><th>掛かる時間の目安</th></tr></thead><tbody>';
   rows.forEach(([o,ex,v],i)=>{
     const cls = i<=1 ? 'good' : (i>=4 ? 'bad' : '');
     h+=`<tr><th>${o}</th><td style="font-family:inherit;">${ex}</td>`+
@@ -697,7 +702,7 @@ function drawCost(){
   const lin=n, bin=Math.ceil(Math.log2(n));
   const m=document.getElementById('coMsg');
   m.className='msg';
-  m.innerHTML=`<div class="t">データが ${n.toLocaleString()}個 のとき</div>`+
+  m.innerHTML=`<div class="t">データが ${n.toLocaleString()}個 の時</div>`+
     `線形探索は最悪 <b>${lin.toLocaleString()}回</b>、二分探索は <b>${bin}回</b>。`+
     `その差は約 <b>${Math.round(lin/bin).toLocaleString()}倍</b>です。`+
     `　バブルソート（${fmtNum(n*n)}回）と クイックソート（${fmtNum(n*Math.log2(n))}回）の差も、`+
@@ -708,5 +713,194 @@ document.getElementById('coN').addEventListener('input',drawCost);
 /* ===== 初期化 ===== */
 seInit(); soInit(); drawCost();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 並べ替えの足跡：1歩ごとの並びを奥へ積むと、手間が道の長さになる */
+function labTrail(host) {
+  host.className = 'lab lk';
+  host.innerHTML = `<div class="lv tall"><canvas tabindex="0" role="img" aria-label="並べ替えの途中の並びを、奥へ順に並べた図"></canvas><div class="tags"></div></div><div class="lp"><p class="ask">どちらの道が、先に並べ終わるでしょうか</p><div class="row op"><button>左の選択ソート</button><button>右のクイックソート</button></div><p class="say" aria-live="polite">24本の棒を小さい順に並べます。道の1段が、比較40回分です。</p><label class="sl">進み具合<input type="range" min="0" max="1" step=".01" value="0"><output></output></label><div class="row"><button class="go" id="trP">並べる</button><button id="trN">並びを変える</button></div><p class="sm" style="margin-top:12px">データの数</p><div class="row sz"><button data-n="12">12個</button><button data-n="24">24個</button><button data-n="48">48個</button></div><p class="res"></p></div>`;
+  const q = s => host.querySelector(s); let n = 24, a0 = [], A, B, t = 0, timer = 0; const shuf = () => { a0 = Array.from({length: n}, (_, i) => i + 1); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a0[i], a0[j]] = [a0[j], a0[i]]; } };
+  const rec = f => { const a = [...a0], S = [[...a]]; let c = 0; const step = Math.max(1, Math.round(n * n / 14.4)); f(a, () => { if (++c % step === 0) S.push([...a]); }); S.push([...a]); return {S, c, step}; };
+  const sel = (a, k) => { for (let i = 0; i < a.length - 1; i++) { let m = i; for (let j = i + 1; j < a.length; j++) { k(); if (a[j] < a[m]) m = j; } [a[i], a[m]] = [a[m], a[i]]; } }, qs = (a, k, l = 0, r = a.length - 1) => { if (l >= r) return; const p = a[(l + r) >> 1]; let i = l, j = r; while (i <= j) { while (k(), a[i] < p) i++; while (k(), a[j] > p) j--; if (i <= j) { [a[i], a[j]] = [a[j], a[i]]; i++; j--; } } qs(a, k, l, j); qs(a, k, i, r); };
+  const run = () => { A = rec(sel); B = rec(qs); }, H = v => { const u = v / n; return `#${[[47, 111, 237], [242, 165, 31], [224, 83, 61]].reduce((_, __, i, L) => { const k = Math.min(1, Math.floor(u * 2)), f = u * 2 - k; return L[k].map((x, j) => Math.round(x + (L[k + 1][j] - x) * f)); }, 0).map(x => x.toString(16).padStart(2, '0')).join('')}`; };
+  const E = J3D(q('canvas'), {yaw: .42, pitch: .62, fix: 1, tags: q('.tags'), box: () => [-2.7, 2.7, 1.2, -3.6, 1], pad: () => [.06, .04, .05, .04], scene(g) { const mx = A.S.length - 1; [[A, -1.4, '選択ソート'], [B, 1.4, 'クイックソート']].forEach(([D, X, nm], d) => { const L = D.S.length - 1, k = Math.min(L, t * mx), w = 2.4 / n; g.box(X, 0, 1 - (L / mx * 4.4) / 2, 2.55, .05, L / mx * 4.4 + .3, '#C2C1BD', {r: .02}); for (let s = 0; s <= Math.floor(k); s++) { if (s === D.S.length) break; const z = 1 - s / mx * 4.4, last = s === Math.floor(k); D.S[s].forEach((v, i) => g.vox(X - 1.2 + (i + .5) * w, .05, z, w * .92, .06 + v / n * .85, 4.4 / mx * (last ? .8 : .5), H(v), {r: .008, g: last ? .3 : .1})); } const fin = k >= L; g.tag('n' + d, X, 1.25, 1 - Math.floor(k) / mx * 4.4, `${nm} ${Math.min(D.c, Math.floor(k) * D.step)}回${fin ? ' 完了' : ''}`, fin ? 'ok' : ''); }); }});
+  const show = () => { q('input').value = t; q('output').textContent = Math.round(t * 100) + '％'; q('.sz').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); q('.res').innerHTML = t >= 1 ? `比較の回数は、選択 <span class="num">${A.c}回</span>、クイック <span class="num">${B.c}回</span>。${n < 48 ? 'データを倍にすると、差はどうなるでしょうか。' : '選択ソートは、データが2倍になると約4倍の手間が掛かります。'}` : ''; E && E.kick(); }, stop = () => { clearInterval(timer); timer = 0; }, go = () => { stop(); t = 0; timer = setInterval(() => { t = Math.min(1, t + (E && E.still ? 1 : .02)); show(); if (t >= 1) stop(); }, 45); }, say = (x, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = x; };
+  q('.op').onclick = e => { const b = e.target.closest('button'); if (!b) return; go(); if (B.c >= A.c) return say('今回の並びでは、ほとんど差が出ませんでした。データの数を増やして、もう一度比べましょう。'); say(b.textContent[0] === '右' ? '<b>予想どおりです。</b>大小で2つに分けてから並べるので、道が短く済みます。' : '<b>逆でした。</b>選択ソートは、毎回残り全部と比べるので、道が長くなります。', b.textContent[0] === '右' ? 'ok' : 'ng'); }; q('input').oninput = e => { stop(); t = +e.target.value; show(); }; q('#trP').onclick = go; q('#trN').onclick = () => { shuf(); run(); go(); }; q('.sz').onclick = e => { if (e.target.dataset.n) { n = +e.target.dataset.n; shuf(); run(); say(`${n}個に変えました。道の1段は、比較${A.step}回分です。`); go(); } }; shuf(); run(); show();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labTrail(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

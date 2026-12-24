@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JPEGをくり返し保存すると画像はどうなる？（世代劣化を目で見る）｜joholab（情報ラボ）</title>
-<meta name="description" content="画像をJPEGで何回も保存しなおすと、どのように傷んでいくのかを確かめられる無料ツール。回数・画質・保存のしかたを選んで、1回ごとの変化を拡大や差分、グラフで見比べられます。高校の情報Iの非可逆圧縮に対応。">
+<title>JPEGを繰り返し保存すると画像はどうなる？（世代劣化を目で見る）｜joholab（情報ラボ）</title>
+<meta name="description" content="画像をJPEGで何回も保存し直すと、どのように傷んでいくのかを確かめられる無料ツール。回数・画質・保存の仕方を選んで、1回ごとの変化を拡大や差分、グラフで見比べられます。高校の情報Iの非可逆圧縮に対応。">
 <link rel="canonical" href="https://joholab.net/jpeg/">
-<meta property="og:title" content="JPEGをくり返し保存すると画像はどうなる？｜joholab（情報ラボ）">
-<meta property="og:description" content="JPEGで保存しなおすたびに画像がどう変わるかを、回数を決めて目で確かめる無料教材。">
+<meta property="og:title" content="JPEGを繰り返し保存すると画像はどうなる？｜joholab（情報ラボ）">
+<meta property="og:description" content="JPEGで保存し直す度に画像がどう変わるかを、回数を決めて目で確かめる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/jpeg/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -140,10 +140,14 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="sitenav"><a href="/">情報ラボ</a> ＞ <a href="/compress/">データ圧縮</a> ＞ JPEGのくり返し保存</p>
-    <h1>JPEGをくり返し保存すると、どうなる？</h1>
-    <p class="lead">JPEGで保存しなおすたびに、画像は少しずつ傷んでいきます。回数を決めて、その変わり方を目で確かめましょう。</p>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ <a href="/compress/">データ圧縮</a> ＞ JPEGの繰り返し保存</p>
+    <h1>JPEGを繰り返し保存すると、どうなる？</h1>
+    <p class="lead">JPEGで保存し直す度に、画像は少しずつ傷んでいきます。回数を決めて、その変わり方を目で確かめましょう。</p>
   </header>
+
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
 
   <div class="two">
     <div class="panel">
@@ -158,18 +162,18 @@
     </div>
 
     <div class="panel">
-      <h2>2. 保存のしかたを選ぶ</h2>
+      <h2>2. 保存の仕方を選ぶ</h2>
       <div class="row">
-        <button class="chip" data-mode="same" aria-pressed="false">そのまま保存しなおす</button>
+        <button class="chip" data-mode="same" aria-pressed="false">そのまま保存し直す</button>
         <button class="chip" data-mode="crop" aria-pressed="true">区切りをずらして保存</button>
-        <button class="chip" data-mode="vary" aria-pressed="false">毎回ちがう画質で保存</button>
+        <button class="chip" data-mode="vary" aria-pressed="false">毎回違う画質で保存</button>
       </div>
       <p class="hint" id="modeHint"></p>
     </div>
   </div>
 
   <div class="panel">
-    <h2>3. 画質と回数を決めて、保存をくり返す</h2>
+    <h2>3. 画質と回数を決めて、保存を繰り返す</h2>
     <div class="two" style="gap:6px 24px;">
       <div class="sl">
         <div class="top"><label for="q">JPEGの画質</label><span class="val" id="qv">75</span></div>
@@ -181,21 +185,21 @@
       </div>
     </div>
     <div class="go">
-      <button class="run" id="runBtn">保存をくり返す</button>
+      <button class="run" id="runBtn">保存を繰り返す</button>
       <div class="prog"><div class="track"><div class="fill" id="progFill"></div></div><div class="t" id="progT">待機中</div></div>
     </div>
-    <p class="hint">保存には、このブラウザのJPEGの機能を使っています。ブラウザによって、結果が少しちがうことがあります。</p>
+    <p class="hint">保存には、このブラウザのJPEGの機能を使っています。ブラウザによって、結果が少し違うことがあります。</p>
   </div>
 
   <div class="panel">
     <h2>4. 何回目かを選んで見比べる</h2>
     <div class="row" style="margin-bottom:12px;">
       <button class="chip" data-show="img" aria-pressed="true">画像</button>
-      <button class="chip" data-show="diff" aria-pressed="false">元とのちがい（8倍に強調）</button>
+      <button class="chip" data-show="diff" aria-pressed="false">元との違い（8倍に強調）</button>
     </div>
     <div class="view">
       <div class="pic"><p class="cap">元の画像</p><canvas id="vOrig" width="480" height="320" aria-label="元の画像"></canvas></div>
-      <div class="pic"><p class="cap" id="vCap"><b>0</b> 回目</p><canvas id="vGen" width="480" height="320" aria-label="保存しなおした画像"></canvas></div>
+      <div class="pic"><p class="cap" id="vCap"><b>0</b> 回目</p><canvas id="vGen" width="480" height="320" aria-label="保存し直した画像"></canvas></div>
     </div>
     <div class="scrub">
       <button class="play" id="playBtn" aria-label="1回目から順に見る">▶</button>
@@ -208,7 +212,7 @@
     <p class="hint">画像をクリックまたはタッチすると、四角の場所を6倍に拡大して見られます。</p>
     <div class="stats">
       <div class="stt"><div class="k" id="sKk">見ている回</div><div class="v" id="sK">–</div></div>
-      <div class="stt"><div class="k">元とのちがい（平均）</div><div class="v" id="sD">–</div></div>
+      <div class="stt"><div class="k">元との違い（平均）</div><div class="v" id="sD">–</div></div>
       <div class="stt"><div class="k">前の回からの変化</div><div class="v" id="sC">–</div></div>
       <div class="stt"><div class="k">ファイルの大きさ</div><div class="v" id="sS">–</div></div>
     </div>
@@ -220,10 +224,10 @@
   </div>
 
   <div class="panel">
-    <h2>回数とちがいのグラフ（直近3回の実験を重ねて表示）</h2>
+    <h2>回数と違いのグラフ（直近3回の実験を重ねて表示）</h2>
     <div class="legend" id="legend"></div>
     <div class="two">
-      <div class="chartbox"><h3>元の画像とのちがい（平均）</h3><svg id="chD" viewBox="0 0 520 260" role="img" aria-label="保存した回数と元の画像とのちがいのグラフ"></svg><div class="tip" id="tipD"></div></div>
+      <div class="chartbox"><h3>元の画像との違い（平均）</h3><svg id="chD" viewBox="0 0 520 260" role="img" aria-label="保存した回数と元の画像との違いのグラフ"></svg><div class="tip" id="tipD"></div></div>
       <div class="chartbox"><h3>ファイルの大きさ（KB）</h3><svg id="chS" viewBox="0 0 520 260" role="img" aria-label="保存した回数とファイルの大きさのグラフ"></svg><div class="tip" id="tipS"></div></div>
     </div>
     <p class="hint">グラフをクリックすると、その回の画像を上で見られます。条件を変えて何回か試すと、線を重ねて比べられます。</p>
@@ -234,78 +238,78 @@
 
   <!-- ===== 解説 ===== -->
   <section class="article">
-    <h2>JPEGをくり返し保存すると傷むのはなぜ？</h2>
+    <h2>JPEGを繰り返し保存すると傷むのはなぜ？</h2>
     <p>スマートフォンで撮った写真や、Webページの画像の多くはJPEGという形式で保存されています。JPEGは、人の目に目立ちにくい細かい情報を捨てることでデータ量を大きく減らす、<strong>非可逆圧縮</strong>の形式です。一度捨てた情報は、もう元には戻せません。</p>
-    <p>では、JPEGの画像を開いて、もう一度JPEGで保存したらどうなるでしょうか。保存するたびに、また少しずつ情報が捨てられていきます。このように、保存や変換をくり返すたびに品質が下がっていくことを<strong>世代劣化</strong>といいます。コピーのコピーを取るたびに文字がかすれていくのと似ています。</p>
-    <p>このページでは、同じ画像をJPEGで何回も保存しなおし、1回ごとの画像を見比べられます。ただし実際にやってみると、「保存のしかた」によって傷み方が大きくちがうことに気づくはずです。</p>
+    <p>では、JPEGの画像を開いて、もう一度JPEGで保存したらどうなるでしょうか。保存する度に、また少しずつ情報が捨てられていきます。このように、保存や変換を繰り返す度に品質が下がっていくことを<strong>世代劣化</strong>といいます。コピーのコピーを取る度に文字がかすれていくのと似ています。</p>
+    <p>このページでは、同じ画像をJPEGで何回も保存し直し、1回ごとの画像を見比べられます。ただし実際にやってみると、「保存の仕方」によって傷み方が大きく違うことに気付くはずです。</p>
 
-    <h2>JPEGが画像を小さくするしくみ</h2>
+    <h2>JPEGが画像を小さくする仕組み</h2>
     <p>JPEGの圧縮は、おおまかに次の順で進みます。</p>
     <ol>
       <li>画像を<strong>8×8画素の小さなブロック</strong>に区切る</li>
       <li>ブロックごとに、明るさの変化を「なだらかな変化」から「細かい変化」まで64個の成分に分ける（離散コサイン変換、DCT）</li>
       <li>それぞれの成分を決まった数で割り、<strong>整数に丸める</strong>（量子化）。割る数を大きくするほど、細かい成分は0になって消える</li>
-      <li>0が多く並んだデータを、ハフマン符号化などでさらに短くする</li>
+      <li>0が多く並んだデータを、ハフマン符号化などで更に短くする</li>
     </ol>
-    <p>情報が捨てられるのは、3の「丸める」ところです。保存するときに選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字のまわりにもやもやしたノイズが出たりします。</p>
+    <p>情報が捨てられるのは、3の「丸める」ところです。保存する時に選ぶ「画質」は、この割る数の大きさを決めています。画質を下げるほど大きな数で割るので、たくさんの成分が0になり、ファイルは小さくなりますが、ブロックの境目が見えたり、文字の周りにもやもやしたノイズが出たりします。</p>
     <p class="src">出典：CCITT Recommendation T.81（ISO/IEC 10918-1）"Digital Compression and Coding of Continuous-tone Still Images"（1992年）</p>
 
-    <h2>そのまま保存しなおすと、やがて変わらなくなる</h2>
-    <p>「そのまま保存しなおす」を選んで試すと、1回目の保存で画像は少し変わりますが、2回目からの変化はとても小さく、何回か保存するうちに、ほとんど変わらなくなることが多いはずです。グラフの線が、途中から横にまっすぐになります。</p>
-    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分はすでに整数に丸められています。同じ区切り方で、同じ数で割って丸めなおしても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開くときにも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
+    <h2>そのまま保存し直すと、やがて変わらなくなる</h2>
+    <p>「そのまま保存し直す」を選んで試すと、1回目の保存で画像は少し変わりますが、2回目からの変化はとても小さく、何回か保存するうちに、ほとんど変わらなくなることが多いはずです。グラフの線が、途中から横にまっすぐになります。</p>
+    <p>これは、四捨五入を2回しても結果が変わらないのと同じ理由です。1回目の保存で、ブロックの成分は既に整数に丸められています。同じ区切り方で、同じ数で割って丸め直しても、ほぼ同じ値に戻ってしまうのです。完全に同じにならないのは、画像を開く時にも画素の値を整数に丸めるため、そこで小さな誤差が生まれるからです。その誤差も、回数を重ねるうちに落ち着いていきます。</p>
 
     <h2>区切りがずれると、傷みが積み重なる</h2>
-    <p>次に「区切りをずらして保存」を選んでみましょう。今度は、回数を重ねるほど元の画像とのちがいが大きくなり続けます。文字や輪郭のまわりのもやもやがだんだん広がり、色もにじんでいきます。</p>
-    <p>画像の端を少し切り抜いたり、回転させたりしてから保存すると、8×8のブロックの区切りの位置が変わります。すると、前の保存できれいに丸められていた成分が、別の区切り方で計算しなおされ、新しい丸めの誤差が加わります。それが毎回くり返されるので、傷みが積み重なっていくのです。このツールでは、保存するたびに区切りの位置を数画素ずつずらして、その様子を再現しています。</p>
-    <p>「毎回ちがう画質で保存」でも、割る数が毎回変わるため、変化が止まりません。ちがうアプリで開いて保存しなおすと、画質の設定が変わることがあります。</p>
+    <p>次に「区切りをずらして保存」を選んでみましょう。今度は、回数を重ねるほど元の画像との違いが大きくなり続けます。文字や輪郭の周りのもやもやがだんだん広がり、色もにじんでいきます。</p>
+    <p>画像の端を少し切り抜いたり、回転させたりしてから保存すると、8×8のブロックの区切りの位置が変わります。すると、前の保存できれいに丸められていた成分が、別の区切り方で計算しなおされ、新しい丸めの誤差が加わります。それが毎回繰り返されるので、傷みが積み重なっていくのです。このツールでは、保存する度に区切りの位置を数画素ずつずらして、その様子を再現しています。</p>
+    <p>「毎回違う画質で保存」でも、割る数が毎回変わるため、変化が止まりません。違うアプリで開いて保存し直すと、画質の設定が変わることがあります。</p>
 
     <h3>傷むほど、ファイルが大きくなることもある</h3>
     <p>「区切りをずらして保存」のファイルの大きさのグラフにも注目してください。画像の条件によっては、傷んでいくのに、ファイルがかえって大きくなっていくことがあります。もやもやしたノイズは「細かい変化」の成分なので、それが増えるほど、0にならずに残る成分が増えるからです。画質が悪いことと、ファイルが小さいことは、いつも一致するわけではありません。</p>
 
-    <h2>ツールで使っている「元とのちがい」</h2>
-    <p>グラフの「元とのちがい」は、すべての画素の赤・緑・青それぞれの値（0〜255）について、元の画像との差の大きさを求め、平均したものです。</p>
-    <div class="formula">元とのちがい ＝（各画素の赤・緑・青について｜保存後の値 − 元の値｜の合計）÷（画素の数 × 3）</div>
-    <p>0なら元の画像とまったく同じで、数が大きいほど元から離れていることを表します。「元とのちがい（8倍に強調）」の表示では、この差を8倍にして、黒いほど元とちがう場所として表しています。人の目では気づきにくい小さな差も、どこで起きているかが分かります。</p>
+    <h2>ツールで使っている「元との違い」</h2>
+    <p>グラフの「元との違い」は、全ての画素の赤・緑・青それぞれの値（0〜255）について、元の画像との差の大きさを求め、平均したものです。</p>
+    <div class="formula">元との違い ＝（各画素の赤・緑・青について｜保存後の値 − 元の値｜の合計）÷（画素の数 × 3）</div>
+    <p>0なら元の画像と全く同じで、数が大きいほど元から離れていることを表します。「元との違い（8倍に強調）」の表示では、この差を8倍にして、黒いほど元と違う場所として表しています。人の目では気付きにくい小さな差も、どこで起きているかが分かります。</p>
 
     <h2>画像を傷めないためにできること</h2>
     <ul>
-      <li><strong>元のデータを残しておく</strong>。編集するときは、元のファイルを上書きせず、コピーを作業に使う</li>
-      <li>編集の途中で何度も保存するときは、PNGのような<strong>可逆圧縮</strong>の形式を使い、JPEGにするのは最後の1回だけにする</li>
-      <li>画像を受け取って使うときは、できるだけ元の画像に近いものを探す。何度も保存や転載がくり返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
+      <li><strong>元のデータを残しておく</strong>。編集する時は、元のファイルを上書きせず、コピーを作業に使う</li>
+      <li>編集の途中で何度も保存する時は、PNGのような<strong>可逆圧縮</strong>の形式を使い、JPEGにするのは最後の1回だけにする</li>
+      <li>画像を受け取って使う時は、できるだけ元の画像に近いものを探す。何度も保存や転載が繰り返された画像は、文字が読みにくくなっていたり、細部が失われていたりすることがある</li>
     </ul>
-    <p>可逆圧縮と非可逆圧縮のちがいや、画質とファイルの大きさの関係は、「<a href="/compress/">データ圧縮を体験しよう</a>」でも確かめられます。</p>
+    <p>可逆圧縮と非可逆圧縮の違いや、画質とファイルの大きさの関係は、「<a href="/compress/">データ圧縮を体験しよう</a>」でも確かめられます。</p>
 
     <h2>使い方</h2>
     <ol>
       <li><strong>画像を選ぶ</strong>：文字と図、風景、細かい模様の3つから選べます。自分の画像でも試せます。</li>
-      <li><strong>保存のしかたを選ぶ</strong>：「そのまま保存しなおす」「区切りをずらして保存」「毎回ちがう画質で保存」の3通りです。</li>
-      <li><strong>画質と回数を決める</strong>：画質は1〜100、回数は1〜200回です。「保存をくり返す」を押すと、1回ずつ保存しなおして記録します。</li>
-      <li><strong>見比べる</strong>：つまみを動かすか ▶ を押すと、何回目の画像かを切りかえられます。画像をタッチすると、その場所を拡大して元の画像と並べて見られます。</li>
-      <li><strong>グラフで比べる</strong>：条件を変えて何回か試すと、直近3回の結果が重ねて表示されます。保存のしかたによる傷み方のちがいを比べてみましょう。</li>
+      <li><strong>保存の仕方を選ぶ</strong>：「そのまま保存し直す」「区切りをずらして保存」「毎回違う画質で保存」の3通りです。</li>
+      <li><strong>画質と回数を決める</strong>：画質は1〜100、回数は1〜200回です。「保存を繰り返す」を押すと、1回ずつ保存し直して記録します。</li>
+      <li><strong>見比べる</strong>：つまみを動かすか ▶ を押すと、何回目の画像かを切り替えられます。画像をタッチすると、その場所を拡大して元の画像と並べて見られます。</li>
+      <li><strong>グラフで比べる</strong>：条件を変えて何回か試すと、直近3回の結果が重ねて表示されます。保存の仕方による傷み方の違いを比べてみましょう。</li>
     </ol>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>JPEG で保存し直すたびに画像が傷む（世代劣化）理由を、くり返し保存する実験から理解できるようにします。非可逆圧縮のしくみと、保存のしかたによって傷み方が大きく変わることを確かめ、画像を扱うときに元のデータを残しておく大切さを説明できることを目指します。</p>
+    <p>JPEG で保存し直す度に画像が傷む（世代劣化）理由を、繰り返し保存する実験から理解できるようにします。非可逆圧縮の仕組みと、保存の仕方によって傷み方が大きく変わることを確かめ、画像を扱う時に元のデータを残しておく大切さを説明できることを目指します。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「SNSで何度も転載された画像が、だんだん汚くなるのを見たことがあるか」と問いかけます。</li>
-      <li>展開1（12分）：「そのまま保存しなおす」で回数を増やし、何回目あたりから変化が止まるかを観察します。</li>
-      <li>展開2（13分）：「区切りをずらして保存」「毎回ちがう画質で保存」に切りかえ、グラフで傷み方を比べます。</li>
+      <li>展開1（12分）：「そのまま保存し直す」で回数を増やし、何回目あたりから変化が止まるかを観察します。</li>
+      <li>展開2（13分）：「区切りをずらして保存」「毎回違う画質で保存」に切り替え、グラフで傷み方を比べます。</li>
       <li>展開3（12分）：文字と図、風景、細かい模様の3つの画像で同じ条件を試し、どの画像が傷みやすいかを話し合います。</li>
-      <li>まとめ（8分）：画像を傷めないための保存のしかたを、理由とともにまとめます。</li>
+      <li>まとめ（8分）：画像を傷めないための保存の仕方を、理由とともにまとめます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
       <li><strong>同じ画質で保存し直せば、毎回同じだけ傷むと考える。</strong>同じ条件で保存し直すと、やがて変化がほとんど止まります。傷みが積み重なるのは、区切りの位置や画質が毎回変わる場合です。</li>
-      <li><strong>画質100なら劣化しないと考える。</strong>画質100でも JPEG は非可逆圧縮なので、元とまったく同じにはなりません。</li>
+      <li><strong>画質100なら劣化しないと考える。</strong>画質100でも JPEG は非可逆圧縮なので、元と全く同じにはなりません。</li>
       <li><strong>傷むとファイルが小さくなると考える。</strong>傷み方によっては、かえってファイルが大きくなることもあります。ページ内の解説で確かめます。</li>
-      <li><strong>画像によって傷み方がちがう理由。</strong>文字のくっきりした輪郭や細かい模様は、JPEG が捨てやすい細かな変化を多く含んでいるため、傷みが目立ちやすくなります。</li>
+      <li><strong>画像によって傷み方が違う理由。</strong>文字のくっきりした輪郭や細かい模様は、JPEG が捨てやすい細かな変化を多く含んでいるため、傷みが目立ちやすくなります。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
       <li>同じ画質で何度も保存し直すと、なぜやがて変化が止まるのでしょうか。</li>
-      <li>画像を編集するとき、元の画像を別に残しておくべき理由を説明しましょう。</li>
+      <li>画像を編集する時、元の画像を別に残しておくべき理由を説明しましょう。</li>
       <li>文字の多い図を保存するなら、JPEG 以外にどんな形式が向いていると思いますか。</li>
     </ul>
     <!-- teach:end -->
@@ -335,23 +339,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -364,12 +369,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -421,7 +426,7 @@ function makeText(W,H){
   x.fillStyle='#C00000'; x.font=`bold ${Math.round(H*0.1)}px sans-serif`;
   x.fillText('JPEG 0101',W*0.06,H*0.38);
   x.fillStyle='#333333'; x.font=`${Math.round(H*0.05)}px sans-serif`;
-  x.fillText('小さな文字は、保存をくり返すと読みにくくなる。',W*0.06,H*0.5);
+  x.fillText('小さな文字は、保存を繰り返すと読みにくくなる。',W*0.06,H*0.5);
   x.fillText('The quick brown fox jumps over the lazy dog.',W*0.06,H*0.58);
   x.fillStyle='#2F5496'; x.fillRect(W*0.06,H*0.66,W*0.22,H*0.26);
   x.fillStyle='#F6D55C'; x.beginPath(); x.arc(W*0.45,H*0.79,H*0.13,0,Math.PI*2); x.fill();
@@ -448,9 +453,9 @@ function makeRing(W,H){
 const COLORS=['#2F5496','#C8661E','#9B4FB0'];
 const MODE_LABEL={same:'そのまま', crop:'区切りをずらす', vary:'画質を変える'};
 const MODE_HINT={
-  same:'画像を開いて、何も変えずに、同じ画質でJPEGに保存しなおします。',
-  crop:'保存するたびに、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存したときに起こることです。',
-  vary:'画質を「選んだ画質 → −5 → −10」の順にくり返し変えながら保存します。ちがうアプリで保存しなおしたときに起こることです。'
+  same:'画像を開いて、何も変えずに、同じ画質でJPEGに保存し直します。',
+  crop:'保存する度に、8×8画素のブロックの区切りの位置を数画素ずらします。画像の端を少し切り抜いたり、回転させたりしてから保存した時に起こることです。',
+  vary:'画質を「選んだ画質 → −5 → −10」の順に繰り返し変えながら保存します。違うアプリで保存し直した時に起こることです。'
 };
 let srcKind='text', userCanvas=null;
 let SRC=null, SRCD=null, W=480, H=320;
@@ -476,7 +481,7 @@ function setSource(){
   runs=[]; cache.clear(); K=0;
 }
 
-/* ===== JPEG で保存しなおす ===== */
+/* ===== JPEG で保存し直す ===== */
 function toBlobP(c,q){ return new Promise(r=>c.toBlob(r,'image/jpeg',q)); }
 async function decode(blob){
   if(window.createImageBitmap){ try{ return await createImageBitmap(blob); }catch(e){} }
@@ -516,7 +521,7 @@ async function runAll(){
     const o=offOf(run,g);
     let target=cur;
     if(run.mode==='crop'){
-      ex.drawImage(cur,0,0,W,H,0,0,W+8,H+8);   // はみ出す部分は近い色でうめる
+      ex.drawImage(cur,0,0,W,H,0,0,W+8,H+8);   // はみ出す部分は近い色で埋める
       ex.drawImage(cur,o,o);
       target=enc;
     }
@@ -547,7 +552,7 @@ async function runAll(){
   }
   if(my!==runToken) return;
   running=false;
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   $('progT').textContent=`${run.done} 回の保存が終わりました`;
   setK(run.done);
   drawStrip(); drawCharts(); drawTable(); explain();
@@ -555,7 +560,7 @@ async function runAll(){
 function stopRun(){
   runToken++; running=false;
   const run=runs[runs.length-1];
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   if(run){ run.n=run.done; $('progT').textContent=`${run.done} 回目で止めました`; drawStrip(); drawCharts(); drawTable(); explain(); }
 }
 
@@ -612,7 +617,7 @@ async function drawView(){
   const origShown = SRC;
   paint($('vOrig'),origShown); paint($('vGen'),shown);
   zoom($('zOrig'),origShown); zoom($('zGen'),shown);
-  $('vCap').innerHTML=`<b>${K}</b> 回目${showMode==='diff'?'（元とのちがい）':''}`;
+  $('vCap').innerHTML=`<b>${K}</b> 回目${showMode==='diff'?'（元との違い）':''}`;
   $('zCap').textContent=`${K} 回目（拡大）`;
 }
 function updateStats(){
@@ -621,7 +626,7 @@ function updateStats(){
   $('sKk').textContent = run ? `見ている回（全${run.done}回）` : '見ている回';
   $('sD').textContent = run ? fmt1(run.diffs[K]) : '–';
   $('sC').textContent = run && K>0 ? fmt1(run.chgs[K]) : '–';
-  $('sS').textContent = run && K>0 ? kb(run.sizes[K]) : 'もとの画像';
+  $('sS').textContent = run && K>0 ? kb(run.sizes[K]) : '元の画像';
   document.querySelectorAll('.thumb').forEach(t=>t.setAttribute('aria-current',String(+t.dataset.k===K)));
 }
 function setK(k){
@@ -739,7 +744,7 @@ function drawTable(){
   if(!runs.length){ $('tbl').innerHTML=''; return; }
   const maxN=Math.max(...runs.map(r=>r.done));
   const ks=[...new Set([1,2,3,5,10,20,30,50,75,100,150,200,maxN].filter(k=>k<=maxN))];
-  let h='<tr><th>回数</th>'+runs.map(r=>`<th>${r.label}<br>ちがい</th><th>大きさ</th>`).join('')+'</tr>';
+  let h='<tr><th>回数</th>'+runs.map(r=>`<th>${r.label}<br>違い</th><th>大きさ</th>`).join('')+'</tr>';
   ks.forEach(k=>{
     h+=`<tr><td>${k}</td>`+runs.map(r=>k<=r.done?`<td>${r.diffs[k].toFixed(2)}</td><td>${kb(r.sizes[k])}</td>`:'<td>–</td><td>–</td>').join('')+'</tr>';
   });
@@ -749,7 +754,7 @@ function drawTable(){
 /* ===== ふり返り ===== */
 function explain(){
   const run=runs[runs.length-1], m=$('msg');
-  if(!run || run.done<1){ m.innerHTML='<div class="t">「保存をくり返す」を押してください</div>'; return; }
+  if(!run || run.done<1){ m.innerHTML='<div class="t">「保存を繰り返す」を押してください</div>'; return; }
   const n=run.done, d1=run.diffs[1], dn=run.diffs[n];
   // 変化がほぼ止まった回
   let stop=null;
@@ -760,27 +765,27 @@ function explain(){
   const s1=run.sizes[1], sn=run.sizes[n];
   let t='', b='';
   if(n===1){
-    t=`1回保存して、元とのちがいは ${d1.toFixed(2)} になりました`;
+    t=`1回保存して、元との違いは ${d1.toFixed(2)} になりました`;
     b='回数を増やして、2回目からどう変わるかを確かめてみましょう。';
   }else if(run.mode==='same'){
     if(stop){
       t=`${stop}回目からは、ほとんど変わらなくなりました`;
-      b=`1回目で元とのちがいは <b>${d1.toFixed(2)}</b> になりましたが、その後はわずかしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
-        `同じ区切りで同じ数で割って丸めなおしても、ほぼ同じ値に戻るからです。`+
+      b=`1回目で元との違いは <b>${d1.toFixed(2)}</b> になりましたが、その後は僅かしか増えず、${n}回目でも <b>${dn.toFixed(2)}</b> です。`+
+        `同じ区切りで同じ数で割って丸め直しても、ほぼ同じ値に戻るからです。`+
         `次は「区切りをずらして保存」を選んで、グラフの線を比べてみましょう。`;
     }else{
       t=`変化はだんだん小さくなっています`;
       b=`1回目で <b>${d1.toFixed(2)}</b>、${n}回目で <b>${dn.toFixed(2)}</b> です。回数を増やすと、変化が止まるところが見えてきます。`;
     }
   }else if(run.mode==='crop'){
-    t=`保存するたびに、ちがいが積み重なりました`;
-    b=`元とのちがいは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> まで大きくなりました（${(dn/d1).toFixed(1)}倍）。`+
-      `区切りの位置が毎回変わるので、そのたびに新しい丸めの誤差が加わるからです。拡大した画像で、輪郭や文字のまわりを見比べてみましょう。`;
+    t=`保存する度に、違いが積み重なりました`;
+    b=`元との違いは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> まで大きくなりました（${(dn/d1).toFixed(1)}倍）。`+
+      `区切りの位置が毎回変わるので、その度に新しい丸めの誤差が加わるからです。拡大した画像で、輪郭や文字の周りを見比べてみましょう。`;
     if(sn>s1*1.05) b+=`ファイルの大きさも <b>${kb(s1)} → ${kb(sn)}</b> と、傷んでいるのに大きくなっています。ノイズが細かい変化として記録されるからです。`;
   }else{
-    t=`画質が変わるたびに、少しずつ変わり続けます`;
-    b=`元とのちがいは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> になりました。`+
-      `割る数が毎回変わるので、丸め方が変わり、変化が止まりません。「そのまま保存しなおす」と比べてみましょう。`;
+    t=`画質が変わる度に、少しずつ変わり続けます`;
+    b=`元との違いは、1回目の <b>${d1.toFixed(2)}</b> から、${n}回目には <b>${dn.toFixed(2)}</b> になりました。`+
+      `割る数が毎回変わるので、丸め方が変わり、変化が止まりません。「そのまま保存し直す」と比べてみましょう。`;
   }
   m.innerHTML=`<div class="t">${t}</div>${b}`;
 }
@@ -819,7 +824,7 @@ document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',(
 }));
 function newSource(){
   runToken++; running=false; stopPlay();
-  $('runBtn').textContent='保存をくり返す'; $('runBtn').classList.remove('stop');
+  $('runBtn').textContent='保存を繰り返す'; $('runBtn').classList.remove('stop');
   setSource();
   $('k').max=0; setK(0); drawStrip(); drawCharts(); drawTable();
   $('progFill').style.width='0'; $('progT').textContent='待機中';
@@ -865,5 +870,193 @@ setSource();
 setK(0);
 runAll();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 波の重ね合わせ：8×8画素の凸凹を、64種類の波の足し算で作る */
+function labDct(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><p class="say" aria-live="polite"></p></div><div class="two dc"><figure><div class="g8" aria-label="64種類の波の表。左上ほど緩やか"></div><figcaption>64種類の波。左上が緩やか、右下が細か。押すと足したり外したりできます</figcaption></figure><div class="lv"><canvas tabindex="0" role="img" aria-label="8×8画素の明るさを高さで表した図"></canvas><div class="tags"></div></div></div><div class="ct"><div><label class="sl">使う波<input type="range" min="0" max="64" value="1"><output></output></label><p class="rs"></p></div><div><p class="sm">元の8×8画素</p><div class="row pt"></div></div></div>`;
+  const q = s => host.querySelector(s), c = k => k ? Math.sqrt(.25) : Math.sqrt(.125), cs = (x, u) => Math.cos((2 * x + 1) * u * Math.PI / 16), PT = [['なだらかな空', (x, y) => 200 - y * 9 - x * 4], ['斜めの輪郭', (x, y) => x + y > 7 ? 215 : 45], ['細かな模様', (x, y) => (x + y) % 2 ? 190 : 80]]; const ZZ = []; for (let s = 0; s < 15; s++) for (let i = 0; i <= s; i++) { const u = s % 2 ? i : s - i, v = s - u; if (u < 8 && v < 8) ZZ.push(v * 8 + u); } let p = 0, src, F, on = new Set(), rec;
+  const dct = f => Array.from({length: 64}, (_, i) => { const u = i % 8, v = i >> 3; let s = 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) s += (f[y * 8 + x] - 128) * cs(x, u) * cs(y, v); return s * c(u) * c(v); }), inv = () => Array.from({length: 64}, (_, i) => { const x = i % 8, y = i >> 3; let s = 128; on.forEach(k => s += F[k] * c(k % 8) * c(k >> 3) * cs(x, k % 8) * cs(y, k >> 3)); return s; });
+  const S = 3.2, E = J3D(q('canvas'), {yaw: .6, pitch: .6, fix: 1, tags: q('.tags'), box: () => [-1.7, 1.7, 1.8, -1.7, 1.7], pad: () => [.06, .05, .06, .05], scene(g) { rec.forEach((v, i) => { const x = (i % 8 - 3.5) * .4, z = ((i >> 3) - 3.5) * .4, h = .06 + Math.max(0, Math.min(255, v)) / 255 * 1.6, e = Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0'), o = .06 + src[i] / 255 * 1.6; g.vox(x, 0, z, .37, h, .37, '#' + e + e + e, {r: .02, g: .3}); if (Math.abs(o - h) > .06) { g.vox(x, Math.max(o, h + .01) === o ? o : h + .002, z, .37, .02, .37, '#FF6A00', {r: .004, g: .8}); } }); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, show = () => { rec = inv(); const e = Math.sqrt(rec.reduce((s, v, i) => s + (v - src[i]) ** 2, 0) / 64); q('output').textContent = on.size + '個'; q('input').value = on.size; q('.rs').innerHTML = `元との差（平均） <span class="num">${e < .5 ? '0' : e.toFixed(0)}</span><br><span class="sm">オレンジの板は、元の高さとずれている所です。</span>`; [...q('.g8').children].forEach((b, i) => b.setAttribute('aria-pressed', on.has(i))); q('.pt').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === p)); say(e < 6 ? `<b>${on.size}個で、見た目はほぼ元どおりです。</b>残りの波を捨てれば、その分データを小さくできます。これがJPEGの考え方です。` : p === 2 && on.size > 8 && on.size < 60 ? 'なかなか合いません。細かな模様には、右下の細かい波が欠かせません。JPEGで文字や線が苦手なのは、このためです。' : '左上の緩やかな波から順に足していきます。何個で元の形に見えるでしょうか。', e < 6 ? 'ok' : ''); E && E.kick(); };
+  q('.g8').innerHTML = Array.from({length: 64}, (_, i) => `<button aria-label="横${i % 8}・縦${i >> 3}の波"><canvas width="8" height="8"></canvas></button>`).join(''); [...q('.g8').children].forEach((b, i) => { const x = b.firstChild.getContext('2d'), d = x.createImageData(8, 8); for (let k = 0; k < 64; k++) { const v = 128 + 120 * cs(k % 8, i % 8) * cs(k >> 3, i >> 3); d.data.set([v, v, v, 255], k * 4); } x.putImageData(d, 0, 0); b.onclick = () => { on.has(i) ? on.delete(i) : on.add(i); show(); }; });
+  const pick = i => { p = i; src = Array.from({length: 64}, (_, k) => PT[i][1](k % 8, k >> 3)); F = dct(src); on = new Set(ZZ.slice(0, 1)); show(); }; q('.pt').innerHTML = PT.map(t => `<button>${t[0]}</button>`).join(''); [...q('.pt').children].forEach((b, i) => b.onclick = () => pick(i)); q('input').oninput = e => { on = new Set(ZZ.slice(0, +e.target.value)); show(); }; q('.ask').textContent = 'できるだけ少ない波で、元の凸凹を作りましょう'; pick(0);
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labDct(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

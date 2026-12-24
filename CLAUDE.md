@@ -33,6 +33,7 @@ GitHub Pages で公開。`main` に push すると自動デプロイされる（
 ├── contact/index.html お問い合わせ（連絡先、書いてほしいこと、返信について）
 ├── privacy/index.html プライバシーポリシー（AdSense・Cookie の記載あり。改定したら最終改定日を更新）
 ├── qr-attend/index.html 校内用のQR出欠。noindex・フッターなし・sitemap に載せない
+├── physlog/pages/      PhysLog の公開ページ（トップ／プライバシーポリシー／サポート）。front matter の permalink で /PhysLog/ から出す。URL は App Store に登録済みなので変えない
 ├── web/index.html      Webページが表示されるまで（表示までの流れ／DNSで名前を調べる／URLとHTTP）
 ├── sql/index.html      データベースとSQL（SQLで検索する／選択・射影・結合／正規化）
 ├── copyright/index.html 著作権と知的財産（この使い方はOK？／保護期間を計算／CCライセンス／知的財産権の種類）

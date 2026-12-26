@@ -173,6 +173,10 @@
     <p class="lead">音は空気の振動です。それをどうやって0と1にするのか、実際に聴き比べながら確かめましょう。</p>
   </header>
 
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
+
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabWave" aria-selected="true" aria-controls="toolWave">波を数値にする</button>
     <button class="tab" role="tab" id="tabNyq" aria-selected="false" aria-controls="toolNyq">標本化定理</button>
@@ -185,9 +189,9 @@
   <!-- ===== 波を数値にする ===== -->
   <section class="tool show" id="toolWave" role="tabpanel" aria-labelledby="tabWave">
     <div class="panel">
-      <h2>標本化と量子化のようすを見る</h2>
+      <h2>標本化と量子化の様子を見る</h2>
       <div class="sl">
-        <div class="top"><label for="wRate">標本化：1秒あたり何回はかるか</label>
+        <div class="top"><label for="wRate">標本化：1秒当たり何回測るか</label>
           <span class="val" id="wRateV">16 回</span></div>
         <input type="range" id="wRate" min="4" max="64" step="1" value="16">
         <div class="note">この画面では、波1つ分（1周期）を何点で拾うかとして表示しています。</div>
@@ -220,16 +224,16 @@
   <!-- ===== 聴き比べ ===== -->
   <section class="tool" id="toolNyq" role="tabpanel" aria-labelledby="tabNyq">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
     </div>
     <div class="panel">
-      <h2>はかる回数が足りないと、別の音になってしまう</h2>
+      <h2>測る回数が足りないと、別の音になってしまう</h2>
       <div class="sl">
         <div class="top"><label for="nqF">元の音の高さ</label><span class="val" id="nqFv">440 Hz</span></div>
         <input type="range" id="nqF" min="50" max="4000" step="10" value="440">
       </div>
       <div class="sl">
-        <div class="top"><label for="nqS">標本化周波数（1秒にはかる回数）</label><span class="val" id="nqSv">4,000 Hz</span></div>
+        <div class="top"><label for="nqS">標本化周波数（1秒に測る回数）</label><span class="val" id="nqSv">4,000 Hz</span></div>
         <input type="range" id="nqS" min="500" max="8000" step="100" value="4000">
       </div>
       <div class="row">
@@ -241,7 +245,7 @@
     </div>
 
     <canvas id="nqCv" width="1000" height="300"></canvas>
-    <p class="cap">うすい線：元の音　赤い点：はかった値　金色の線：点から復元される音</p>
+    <p class="cap">うすい線：元の音　赤い点：測った値　金色の線：点から復元される音</p>
 
     <div class="nq-read">
       <div class="b"><div class="k">元の音</div><div class="v" id="nqR1">–</div></div>
@@ -252,7 +256,7 @@
     <div class="row" style="justify-content:center;margin-top:14px;">
       <button class="primary" id="nqPlayO">元の音を聴く</button>
       <button class="primary" id="nqPlayR" style="background:var(--gold)">復元された音を聴く</button>
-      <button class="primary danger" id="nqStop" disabled>とめる</button>
+      <button class="primary danger" id="nqStop" disabled>止める</button>
     </div>
 
     <div class="msg" id="nqMsg"></div>
@@ -260,7 +264,7 @@
 
   <section class="tool" id="toolListen" role="tabpanel" aria-labelledby="tabListen">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
       設定を粗くすると、ざらついた音になります。
     </div>
 
@@ -270,7 +274,7 @@
         <button class="chip" data-snd="tone" aria-pressed="true">単純な音（440Hz）</button>
         <button class="chip" data-snd="chord" aria-pressed="false">和音</button>
         <button class="chip" data-snd="sweep" aria-pressed="false">上がっていく音</button>
-        <button class="chip" data-snd="melody" aria-pressed="false">かんたんなメロディ</button>
+        <button class="chip" data-snd="melody" aria-pressed="false">簡単なメロディ</button>
         <span style="flex:1"></span>
         <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
           音量 <input type="range" id="lVol" min="0" max="60" value="20" style="width:120px;accent-color:var(--navy);">
@@ -296,20 +300,20 @@
       <div class="row">
         <button class="primary" id="lPlay">この設定で聴く</button>
         <button class="primary" id="lPlayCD" style="background:var(--ok)">CD品質と比べる</button>
-        <button class="primary danger" id="lStop" disabled>とめる</button>
+        <button class="primary danger" id="lStop" disabled>止める</button>
       </div>
       <p class="hint">標本化周波数を下げると高い音から失われ、ビット数を下げるとザラザラした雑音が混じります。</p>
     </div>
 
     <canvas id="lCanvas" width="1000" height="240"></canvas>
-    <p class="cap">いまの設定で作られる波形</p>
+    <p class="cap">今の設定で作られる波形</p>
     <div class="status" id="lStatus"></div>
   </section>
 
   <!-- ===== 自分の音で試す ===== -->
   <section class="tool" id="toolMy" role="tabpanel" aria-labelledby="tabMy">
     <div class="warn">
-      <b>音量に注意。</b> 音が鳴ります。イヤホンを使うときは、先に音量を下げてください。
+      <b>音量に注意。</b> 音が鳴ります。イヤホンを使う時は、先に音量を下げてください。
     </div>
 
     <div class="panel">
@@ -377,7 +381,7 @@
 
       <div class="row" style="justify-content:center;margin-top:12px;">
         <button class="chip" id="playAB">交互に聴き比べる</button>
-        <button class="primary danger" id="myStop" disabled>とめる</button>
+        <button class="primary danger" id="myStop" disabled>止める</button>
       </div>
 
       <canvas id="myCv" width="1000" height="230" style="margin-top:16px;"></canvas>
@@ -403,7 +407,7 @@
       </div>
       <div class="row">
         <button class="primary" id="hiPlay">鳴らす</button>
-        <button class="primary danger" id="hiStop" disabled>とめる</button>
+        <button class="primary danger" id="hiStop" disabled>止める</button>
         <span style="flex:1"></span>
         <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
           音量 <input type="range" id="hiVol" min="0" max="60" value="15" style="width:110px;accent-color:var(--navy);">
@@ -419,7 +423,7 @@
     </div>
 
     <div class="panel">
-      <h2>音の規格をくらべる</h2>
+      <h2>音の規格を比べる</h2>
       <div style="overflow-x:auto;"><table class="fmt" id="hiTable"></table></div>
       <p class="hint">
         灰色の欄は、人の耳の上限（約20,000Hz）を超えている部分です。
@@ -430,13 +434,13 @@
     <div class="panel">
       <h2>ハイレゾの違いを、このページで聴けない理由</h2>
       <p style="margin:0 0 10px;font-size:15px;">
-        ブラウザが音を出すときは、パソコンやスマートフォンの再生装置の設定（多くは 44,100Hz か 48,000Hz）に合わせて変換されます。
+        ブラウザが音を出す時は、パソコンやスマートフォンの再生装置の設定（多くは 44,100Hz か 48,000Hz）に合わせて変換されます。
         そのため、96,000Hz や 192,000Hz のデータを用意しても、ここでは同じ音になってしまいます。
       </p>
       <p style="margin:0;font-size:15px;">
-        また、CD の 44,100Hz でも、人の耳の上限をこえる 22,050Hz まで再現できます。
-        ハイレゾの違いを聞き分けられるかどうかは、わずかに聞き分けられるとする研究もあれば、差はほとんどないとする研究もあり、
-        はっきりした結論は出ていません。ハイレゾには、録音や編集のときに余裕をもたせられるという利点もあります。
+        また、CD の 44,100Hz でも、人の耳の上限を超える 22,050Hz まで再現できます。
+        ハイレゾの違いを聞き分けられるかどうかは、僅かに聞き分けられるとする研究もあれば、差はほとんどないとする研究もあり、
+        はっきりした結論は出ていません。ハイレゾには、録音や編集の時に余裕をもたせられるという利点もあります。
       </p>
     </div>
   </section>
@@ -463,7 +467,7 @@
     </div>
 
     <div class="readout">
-      <div class="ro"><div class="k">1秒あたり</div><div class="v" id="dPerSec">–</div></div>
+      <div class="ro"><div class="k">1秒当たり</div><div class="v" id="dPerSec">–</div></div>
       <div class="ro"><div class="k">全体のビット数</div><div class="v" id="dBitsTotal">–</div></div>
       <div class="ro"><div class="k">ファイルの大きさ</div><div class="v gold" id="dSize">–</div></div>
       <div class="calc" id="dCalc"></div>
@@ -478,32 +482,32 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>音とは何か</h2>
-    <p>音の正体は、空気の振動です。太鼓の皮が震えると、まわりの空気が押されたり引かれたりして、その変化が波となって耳に届きます。この空気の圧力の変化を、時間とともに描いたものが波形です。</p>
-    <p>波形の上下は空気の圧力の強さ、つまり音の大きさを表します。波が細かく振動していれば高い音、ゆっくり振動していれば低い音です。1秒あたりに何回振動するかを周波数といい、単位はヘルツ（Hz）です。ピアノの中央のラの音は440Hz、つまり1秒間に440回振動しています。</p>
-    <p>この波は、時間的にも大きさ的にも切れ目なく連続しています。つまりアナログの量です。コンピュータで扱うには、0と1に置きかえる必要があります。</p>
+    <p>音の正体は、空気の振動です。太鼓の皮が震えると、周りの空気が押されたり引かれたりして、その変化が波となって耳に届きます。この空気の圧力の変化を、時間とともに描いたものが波形です。</p>
+    <p>波形の上下は空気の圧力の強さ、つまり音の大きさを表します。波が細かく振動していれば高い音、ゆっくり振動していれば低い音です。1秒当たりに何回振動するかを周波数といい、単位はヘルツ（Hz）です。ピアノの中央のラの音は440Hz、つまり1秒間に440回振動しています。</p>
+    <p>この波は、時間的にも大きさ的にも切れ目なく連続しています。つまりアナログの量です。コンピュータで扱うには、0と1に置き換える必要があります。</p>
 
     <h2>音のデジタル化の3ステップ</h2>
-    <p>画像のときと同じで、標本化・量子化・符号化の順に進みます。</p>
+    <p>画像の時と同じで、標本化・量子化・符号化の順に進みます。</p>
 
     <h3>1. 標本化（サンプリング）</h3>
-    <p>連続している波を、一定の時間間隔で区切り、その瞬間の値を取り出します。1秒間に何回はかるかを標本化周波数（サンプリング周波数）といいます。</p>
-    <p>CDでは44,100Hz、つまり1秒間に44,100回はかっています。1回あたり約0.0000227秒という細かさです。</p>
+    <p>連続している波を、一定の時間間隔で区切り、その瞬間の値を取り出します。1秒間に何回測るかを標本化周波数（サンプリング周波数）といいます。</p>
+    <p>CDでは44,100Hz、つまり1秒間に44,100回測っています。1回当たり約0.0000227秒という細かさです。</p>
     <p>この回数が少ないと、波の細かい変化を拾いきれません。特に高い音は波が細かいので、先に失われます。上のツールで標本化周波数を下げていくと、シャリシャリした高音成分が消えて、こもった音になるのが確かめられます。</p>
 
     <h3>標本化定理という決まり</h3>
     <p>どこまで下げてよいかには、はっきりした基準があります。<strong>再現したい音の最も高い周波数の、2倍より高い周波数で標本化する必要がある</strong>というものです。これを標本化定理（サンプリング定理）といいます。</p>
     <div class="formula">標本化周波数 ＞ 再現したい最高周波数 × 2</div>
-    <p>人が聞き取れる音は、およそ20Hzから20,000Hzまでといわれます。その上限の20,000Hzを再現するには40,000Hzより高い標本化周波数が必要です。CDの44,100Hzという数字は、この条件を満たすように決められています。</p>
+    <p>人が聞き取れる音は、約20Hzから20,000Hzまでといわれます。その上限の20,000Hzを再現するには40,000Hzより高い標本化周波数が必要です。CDの44,100Hzという数字は、この条件を満たすように決められています。</p>
     <p>逆に、電話は約8,000Hzで標本化しています。再現できるのは4,000Hzまでですが、人の話し声を聞き分けるにはこれで足ります。電話の声が少しこもって聞こえるのは、このためです。</p>
 
     <h3>回数が足りないと、別の音に化ける</h3>
-    <p>標本化周波数が元の音の2倍に届かないと、どうなるのでしょうか。音が少し粗くなるだけではありません。<strong>まったく別の、低い音に化けてしまいます</strong>。</p>
-    <p>たとえば1秒に1,000回はかる設定で900Hzの音を記録すると、はかった点をつなぐと100Hzの波になります。900Hzの音は記録から消え、代わりに元の音には含まれていなかった100Hzの音が現れます。この現象をエイリアシング（折り返し）といいます。</p>
+    <p>標本化周波数が元の音の2倍に届かないと、どうなるのでしょうか。音が少し粗くなるだけではありません。<strong>全く別の、低い音に化けてしまいます</strong>。</p>
+    <p>例えば1秒に1,000回測る設定で900Hzの音を記録すると、測った点をつなぐと100Hzの波になります。900Hzの音は記録から消え、代わりに元の音には含まれていなかった100Hzの音が現れます。この現象をエイリアシング（折り返し）といいます。</p>
     <p>映画で走る車のタイヤが、止まって見えたり逆回転して見えたりすることがあります。これも同じ現象です。1秒に24コマという撮影の回数が、タイヤの回転に対して足りないために起こります。</p>
-    <p>実際の録音機器では、標本化する前に、上限をこえる高い音をあらかじめ取り除いておきます。そうしないと、聞こえないはずの高い音が、聞こえる低い音に化けて混ざってしまうからです。</p>
+    <p>実際の録音機器では、標本化する前に、上限を超える高い音をあらかじめ取り除いておきます。そうしないと、聞こえないはずの高い音が、聞こえる低い音に化けて混ざってしまうからです。</p>
 
     <h3>2. 量子化</h3>
-    <p>取り出した値を、決められた段階のうち最も近いものに置きかえます。何段階で表すかを量子化ビット数で決めます。</p>
+    <p>取り出した値を、決められた段階のうち最も近いものに置き換えます。何段階で表すかを量子化ビット数で決めます。</p>
     <table>
       <tr><th>ビット数</th><th>段階数</th><th>使われる場面</th></tr>
       <tr><td class="mono">8ビット</td><td class="mono">256</td><td>昔のゲーム機の音など</td></tr>
@@ -525,13 +529,13 @@
 
     <h2>圧縮という工夫</h2>
     <p>実際に配信されている音楽ファイルは、これよりずっと小さくなっています。MP3やAACといった形式で圧縮されているからです。</p>
-    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削ってもわからない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。もとに完全には戻せないので、非可逆圧縮と呼ばれます。</p>
-    <p>一方、ZIPのようにもとに完全に戻せる圧縮を可逆圧縮といいます。音楽ではFLACなどがこれにあたり、CD品質のまま6割程度まで小さくできます。</p>
+    <p>これらは、人間の耳の性質を利用しています。大きな音の直後の小さな音は聞こえにくい、聞こえる範囲を超えた高い音は削っても分からない。そうした「聞こえない部分」のデータを削ることで、音質をあまり損なわずにデータ量を10分の1程度まで減らせます。元に完全には戻せないので、非可逆圧縮と呼ばれます。</p>
+    <p>一方、ZIPのように元に完全に戻せる圧縮を可逆圧縮といいます。音楽ではFLACなどがこれにあたり、CD品質のまま6割程度まで小さくできます。</p>
 
     <h2>ハイレゾという言葉</h2>
     <p>音楽配信サービスで「ハイレゾ」と表示されているものがあります。これは高解像度（High-Resolution）の略で、CDを超える品質という意味です。</p>
     <p>具体的には、標本化周波数が96,000Hz以上、量子化ビット数が24ビット以上といった規格が使われます。CDの44,100Hz・16ビットと比べると、時間方向にも音の大きさ方向にも、より細かく記録していることになります。</p>
-    <p>ただし、人が聞き取れる音の上限は約20,000Hzです。標本化定理からすると、CDの44,100Hzでその範囲は十分カバーできています。それでもハイレゾが使われるのは、標本化するときに必要な処理の余裕が生まれることや、量子化ビット数を増やすことで小さな音の表現が細かくなることに理由があります。データ量はCDの3倍以上になるので、音質と容量のどちらを優先するかという判断になります。</p>
+    <p>ただし、人が聞き取れる音の上限は約20,000Hzです。標本化定理からすると、CDの44,100Hzでその範囲は十分カバーできています。それでもハイレゾが使われるのは、標本化する時に必要な処理の余裕が生まれることや、量子化ビット数を増やすことで小さな音の表現が細かくなることに理由があります。データ量はCDの3倍以上になるので、音質と容量のどちらを優先するかという判断になります。</p>
 
     <h2>アナログとデジタルの使い分け</h2>
     <p>デジタル化には、はっきりした利点があります。何度コピーしても劣化しないこと、ノイズが混入しにくいこと、コンピュータで加工や検索ができることです。カセットテープは再生やダビングを重ねると音が悪くなりますが、デジタルデータは何度コピーしても同じです。</p>
@@ -544,22 +548,22 @@
     <h3>何が聞こえなくなるのか</h3>
     <p>標本化周波数を下げると、まず<strong>高い音</strong>から失われます。シンバルやハイハットのシャリシャリした音、歯擦音（サ行の子音）などが最初に消えます。全体がこもった印象になります。</p>
     <p>量子化ビット数を下げると、<strong>小さい音</strong>の表現が粗くなります。静かな部分にザラザラした雑音が乗り、音の余韻が不自然に途切れます。</p>
-    <p>どちらも、大きな音が鳴っているときは気づきにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べるときは、曲の静かな部分に注目してみてください。</p>
+    <p>どちらも、大きな音が鳴っている時は気付きにくく、静かな部分や音が消えていく瞬間に差が表れます。聴き比べる時は、曲の静かな部分に注目してみてください。</p>
 
     <h3>波形でも見える</h3>
     <p>ツールでは、元の波形と設定を落とした波形を上下に並べて表示しています。標本化周波数を下げると波形が階段状に粗くなり、ビット数を下げると縦方向の段差が大きくなります。耳で感じる違いが、目でも確認できます。</p>
 
     <h2>人の耳の上限とハイレゾ</h2>
     <p>人が聞き取れる音の高さには限りがあります。一般に上限は約20,000Hzといわれ、年齢とともに下がっていきます。上のツールの「聞こえる範囲とハイレゾ」で、自分の耳の上限を確かめられます。</p>
-    <p>CDの標本化周波数44,100Hzは、この上限をこえる22,050Hzまで再現できるように決められています。ハイレゾの96,000Hzや192,000Hzは、さらにその上まで記録できますが、その範囲は人の耳には聞こえません。</p>
+    <p>CDの標本化周波数44,100Hzは、この上限を超える22,050Hzまで再現できるように決められています。ハイレゾの96,000Hzや192,000Hzは、更にその上まで記録できますが、その範囲は人の耳には聞こえません。</p>
     <p>ハイレゾの価値は、聞こえる音を増やすことよりも、録音や編集の途中で余裕をもたせられる点にあるとも考えられています。量子化ビット数を24ビットにすると、小さな音から大きな音までの幅（ダイナミックレンジ）が広がり、音量を調整しても細部が失われにくくなります。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>波を数値にする</strong>：スライダーを動かすと、標本化と量子化のようすが図で確かめられます。粗くすると、元の波から離れていくのが見えます。</li>
+      <li><strong>波を数値にする</strong>：スライダーを動かすと、標本化と量子化の様子が図で確かめられます。粗くすると、元の波から離れていくのが見えます。</li>
       <li><strong>音質を聴き比べる</strong>：実際に音を鳴らします。設定を変えて聴き、CD品質と比べてみてください。</li>
       <li><strong>自分の音で試す</strong>：手持ちの音楽ファイルを読み込むか、マイクで録音して、音質を落とした音と聴き比べられます。「交互に聴き比べる」を使うと違いが分かりやすくなります。</li>
-      <li><strong>標本化定理</strong>：元の音の高さと、はかる回数を変えて、エイリアシング（別の音に化ける現象）を確かめられます。化けた音を実際に聴くこともできます。</li>
+      <li><strong>標本化定理</strong>：元の音の高さと、測る回数を変えて、エイリアシング（別の音に化ける現象）を確かめられます。化けた音を実際に聴くこともできます。</li>
       <li><strong>聞こえる範囲とハイレゾ</strong>：自分の耳が聞き取れる高さの上限を調べられます。CDとハイレゾの規格も比べられます。</li>
       <li><strong>データ量を計算する</strong>：条件を変えると、ファイルの大きさが自動で計算されます。身近なファイルとの比較も表示されます。</li>
     </ul>
@@ -591,23 +595,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -620,12 +625,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -655,7 +660,7 @@
 })();
 
 let ctxA=null;
-// マイクが使えないときの案内を、原因別に組み立てる
+// マイクが使えない時の案内を、原因別に組み立てる
 function micErrorMessage(err){
   const name=(err && err.name) ? err.name : '';
   if(name==='NotAllowedError' || name==='SecurityError'){
@@ -666,10 +671,10 @@ function micErrorMessage(err){
     return 'ブラウザのアドレスバー左のアイコンからマイクを許可してください。';
   }
   if(name==='NotFoundError' || name==='DevicesNotFoundError'){
-    return 'マイクが見つかりません。マイクがつながっているか確認してください。';
+    return 'マイクが見付かりません。マイクがつながっているか確認してください。';
   }
   if(name==='NotReadableError'){
-    return 'マイクを開けませんでした。ほかのアプリがマイクを使っていないか確認してください。';
+    return 'マイクを開けませんでした。他のアプリがマイクを使っていないか確認してください。';
   }
   return 'マイクを使えませんでした。（'+(name||'原因不明')+'）';
 }
@@ -754,7 +759,7 @@ function drawWave(){
   document.getElementById('wBit').textContent=bits+' ビット';
   document.getElementById('wCalc').innerHTML=
     `波1つ分を <b>${n}点</b> で拾い、それぞれを <b>${steps}段階</b> に当てはめています。`+
-    `　点を増やすほど横方向が、段階を増やすほど縦方向が、元の波に近づきます。`;
+    `　点を増やすほど横方向が、段階を増やすほど縦方向が、元の波に近付きます。`;
 }
 ['wRate','wBits'].forEach(id=>document.getElementById(id).addEventListener('input',drawWave));
 document.getElementById('wShowOrig').addEventListener('change',drawWave);
@@ -878,7 +883,7 @@ function stop(){
   document.getElementById('lStop').disabled=true;
 }
 document.getElementById('lPlay').addEventListener('click',()=>{
-  play(RATES[+document.getElementById('lRate').value], +document.getElementById('lBits').value, 'いまの設定');
+  play(RATES[+document.getElementById('lRate').value], +document.getElementById('lBits').value, '今の設定');
 });
 document.getElementById('lPlayCD').addEventListener('click',()=>{ play(44100,16,'CD品質'); });
 document.getElementById('lStop').addEventListener('click',()=>{
@@ -953,7 +958,7 @@ function updateData(){
   document.getElementById('dCompare').innerHTML=
     `<p style="margin:0 0 8px;font-size:14.5px;">同じ長さで比べると：</p>`+
     `<ul style="margin:0;padding-left:1.3em;font-size:14.5px;line-height:1.9;">`+
-    `<li>いまの設定：<strong>${mb.toFixed(1)} MB</strong></li>`+
+    `<li>今の設定：<strong>${mb.toFixed(1)} MB</strong></li>`+
     `<li>CD品質（44,100Hz・16ビット・ステレオ）：${cd.toFixed(1)} MB</li>`+
     `<li>MP3で圧縮した場合の目安（約10分の1）：${mp3.toFixed(1)} MB</li>`+
     `</ul>`;
@@ -971,7 +976,7 @@ function myFmtBytes(b){
 }
 function myRateNote(r){
   if(r>=44100) return 'CDと同じ品質です。';
-  if(r>=32000) return '高音がわずかに失われます。';
+  if(r>=32000) return '高音が僅かに失われます。';
   if(r>=22050) return 'FMラジオ程度。シャリシャリした高音が減ります。';
   if(r>=11025) return '昔のパソコンの音声程度。こもって聞こえます。';
   if(r>=8000) return '電話とほぼ同じ。話し声は分かりますが音楽は厳しいです。';
@@ -1097,7 +1102,7 @@ function updateMy(){
   r.innerHTML=
     `<div class="ro"><div class="k">データ量の比</div><div class="v gold">${pct}%</div></div>`+
     `<div class="ro"><div class="k">元の何分の1か</div><div class="v">1/${(1/ratio).toFixed(1)}</div></div>`+
-    `<div class="ro"><div class="k">減ったぶん</div><div class="v">${myFmtBytes(origBytes-lowBytes)}</div></div>`+
+    `<div class="ro"><div class="k">減った分</div><div class="v">${myFmtBytes(origBytes-lowBytes)}</div></div>`+
     `<div class="calc">${rate.toLocaleString()} × ${bits} × ${ch} × ${sec.toFixed(1)}秒 ÷ 8 ＝ `+
     `<b>${myFmtBytes(lowBytes)}</b>　　${judge}</div>`;
 }
@@ -1265,7 +1270,7 @@ document.getElementById('playAB').addEventListener('click',()=>{
   const low=myMakeBuffer(rate,bits);
   const dur=Math.min(2.2, myBuf.duration);
   let turn=0;
-  document.getElementById('playAB').textContent='とめる';
+  document.getElementById('playAB').textContent='止める';
   const go=()=>{
     if(mySrc){ try{mySrc.stop();}catch(e){} }
     myPlay(turn%2===0?myBuf:low, turn%2===0?'orig':'low');
@@ -1311,7 +1316,7 @@ function drawNyq(){
   c.strokeStyle='#C49A2B'; c.lineWidth=3; c.beginPath();
   for(let x=0;x<=W;x++){ const t=x/W*T; const y=Y(Math.sin(2*Math.PI*fa*t)); x?c.lineTo(x,y):c.moveTo(x,y); }
   c.stroke();
-  // はかった点
+  // 測った点
   c.fillStyle='#C0392B';
   const n=Math.floor(T*fs);
   for(let i=0;i<=n;i++){
@@ -1319,7 +1324,7 @@ function drawNyq(){
     c.beginPath(); c.arc(X(t),Y(Math.sin(2*Math.PI*f*t)),5,0,Math.PI*2); c.fill();
   }
   c.fillStyle='#5B6472'; c.font='11px sans-serif'; c.textAlign='right';
-  c.fillText((T*1000).toFixed(1)+' ミリ秒ぶん', W-8, 14);
+  c.fillText((T*1000).toFixed(1)+' ミリ秒分', W-8, 14);
 
   document.getElementById('nqR1').textContent=f.toLocaleString()+' Hz';
   document.getElementById('nqR2').textContent=(fs/2).toLocaleString()+' Hz';
@@ -1336,12 +1341,12 @@ function drawNyq(){
   }else if(f===fs/2){
     m.className='msg';
     m.innerHTML=`<div class="t">ちょうど2倍では、うまくいきません</div>`+
-      `はかる点がちょうど波の0の位置に重なり、<b>音が消えてしまいました</b>。`+
+      `測る点がちょうど波の0の位置に重なり、<b>音が消えてしまいました</b>。`+
       `標本化定理が「2倍<b>より大きく</b>」としているのは、このためです。`;
   }else{
     m.className='msg ng';
     m.innerHTML=`<div class="t">${f.toLocaleString()}Hz が ${afa.toLocaleString()}Hz の音に化けました</div>`+
-      `はかる回数が足りないため、赤い点をつなぐと<b>元とは別の、低い音の波</b>になってしまいます。`+
+      `測る回数が足りないため、赤い点をつなぐと<b>元とは別の、低い音の波</b>になってしまいます。`+
       `この現象を<b>エイリアシング（折り返し）</b>といいます。`+
       `防ぐには、標本化周波数を元の音の2倍より大きくします。`;
   }
@@ -1496,5 +1501,196 @@ document.getElementById('hiMsg').innerHTML='<div class="t">聞こえる高さを
   '「8,000Hz から自動で上げていく」を押して、聞こえなくなったところでボタンを押してください。';
 document.getElementById('tabHi').addEventListener('click',hiDeviceNote);
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 波の横顔：正面から見ると時間の波形、横から見ると周波数の棒になる */
+function labWaves(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><div class="row op"></div><p class="say" aria-live="polite"></p></div><div class="lv tall"><canvas tabindex="0" role="img" aria-label="重なった音の波を、含まれる周波数ごとに奥行き方向へ並べた図"></canvas><div class="tags"></div><div class="vw row"><button data-v="t">時間の向きから</button><button data-v="s">斜めから</button><button data-v="f">周波数の向きから</button></div></div><div class="ct"><div class="sls"></div><div><div class="row"><button class="go" id="wvP">今の音を聞く</button><button id="wvT">お手本を聞く</button></div><p class="sm" style="margin-top:8px">手前の白い波が、3つの波を足した「実際に耳に届く波」です。</p></div></div>`;
+  const q = s => host.querySelector(s), FR = [262, 524, 786], CO = ['#2F6FED', '#E0533D', '#1B7F45'], N = 72, W = 4.6, Z = [.2, -1, -2.2]; let A = [.8, 0, 0], view = 's', k = 0, ac = null; const TG = [[.8, 0, .5], [.4, .8, 0], [.3, .4, .8]], w = (a, i) => a.reduce((s, v, j) => s + v * Math.sin(i / N * Math.PI * 4 * (j + 1)), 0);
+  const Y = {t: [0, .1], s: [.62, .42], f: [Math.PI / 2, .1]};
+  const E = J3D(q('canvas'), {yaw: .62, pitch: .42, fix: 1, tags: q('.tags'), box: () => [-W / 2, W / 2, 3, -2.6, 1.7], pad: () => [.05, .05, .15, .05], scene(g) { const y0 = 1.5, line = (a, z, c, t) => { let p = null; for (let i = 0; i <= N; i++) { const r = [(i / N - .5) * W, y0 + a(i) * .78, z]; if (p) g.bar(p, r, t, c, {g: .2}); p = r; } }; if (view !== 'f') line(i => w(A, i) / 1.5, 1.4, '#FFFFFF', .09); A.forEach((v, j) => { g.box(0, 0, Z[j], W, .03, .06, '#A9A8A6', {r: .01}); if (v > .02) line(i => v * Math.sin(i / N * Math.PI * 4 * (j + 1)), Z[j], CO[j], .075); g.box(W / 2 + .15, y0 - v * .78, Z[j], .12, Math.max(.04, v * 1.56), .3, CO[j], {r: .03}); g.tag('f' + j, W / 2 + .2, y0 + v * .78 + .15, Z[j], `${FR[j]}Hz`, ''); }); if (view !== 'f') g.tag('sum', -W / 2, 2.7, 1.4, '耳に届く波', 'p'); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, set = v => { view = v; host.querySelectorAll('.vw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); E && E.aim([-W / 2, W / 2, 3, -2.6, 1.7], {yaw: Y[v][0], pitch: Y[v][1]}); };
+  const play = a => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, m = ac.createGain(); m.connect(ac.destination); m.gain.setValueAtTime(0, t); m.gain.linearRampToValueAtTime(.16, t + .04); m.gain.setValueAtTime(.16, t + 1.1); m.gain.linearRampToValueAtTime(0, t + 1.3); a.forEach((v, j) => { if (v < .02) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = FR[j]; g.gain.value = v; o.connect(g).connect(m); o.start(t); o.stop(t + 1.35); }); };
+  const ok = () => { const d = Math.max(...A.map((v, j) => Math.abs(v - TG[k][j]))); if (d <= .13) { say(`<b>同じ音色になりました。</b>音は同じ高さでも、含まれる周波数の割合で音色が変わります。「周波数の向きから」見ると、その割合だけが棒で見えます。`, 'ok'); } else { const j = A.map((v, i) => Math.abs(v - TG[k][i])).reduce((a, v, i, L) => v > L[a] ? i : a, 0); say(`<b>まだ違います。</b>${FR[j]}Hzの波を、もう少し${TG[k][j] > A[j] ? '強く' : '弱く'}してみましょう。`, 'ng'); } };
+  q('.sls').innerHTML = FR.map((f, j) => `<label class="sl" style="--c:${CO[j]}">${f}Hz<input type="range" min="0" max="1" step=".1" value="${A[j]}"><output>${A[j]}</output></label>`).join(''); host.querySelectorAll('input').forEach((r, j) => r.oninput = () => { A[j] = +r.value; r.nextElementSibling.textContent = A[j].toFixed(1); E && E.kick(); });
+  q('.vw').onclick = e => e.target.dataset.v && set(e.target.dataset.v); q('#wvP').onclick = () => play(A); q('#wvT').onclick = () => play(TG[k]); q('.ask').textContent = 'お手本の音色を、3つの波を足して作りましょう';
+  q('.op').innerHTML = '<button>答え合わせ</button><button>別のお手本</button>'; const [a, b] = q('.op').children; a.onclick = ok; b.onclick = () => { k = (k + 1) % 3; say('お手本を変えました。聞き比べてください。'); }; say('音を出せる所で試してください。お手本を聞き、3つのつまみで同じ音に近付けます。'); set('s');
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labWaves(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

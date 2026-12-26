@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>回帰で予測しよう（最小二乗法・回帰直線・決定係数）｜joholab（情報ラボ）</title>
-<meta name="description" content="点を動かしながら、最小二乗法で回帰直線が決まるしくみを確かめられる無料ツール。誤差の合計が最小になる過程、決定係数、外挿の危険まで学べます。高校の情報IIに対応。">
+<meta name="description" content="点を動かしながら、最小二乗法で回帰直線が決まる仕組みを確かめられる無料ツール。誤差の合計が最小になる過程、決定係数、外挿の危険まで学べます。高校の情報IIに対応。">
 <link rel="canonical" href="https://joholab.net/regression/">
 <meta property="og:title" content="回帰で予測しよう｜joholab（情報ラボ）">
-<meta property="og:description" content="最小二乗法のしくみを、直線を動かしながら確かめる無料教材。">
+<meta property="og:description" content="最小二乗法の仕組みを、直線を動かしながら確かめる無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/regression/">
 <meta property="og:site_name" content="joholab（情報ラボ）">
@@ -107,8 +107,12 @@
   <header>
     <p class="sitenav"><a href="/">情報ラボ</a> ＞ 回帰と予測</p>
     <h1>回帰で予測しよう</h1>
-    <p class="lead">点の集まりに、どうやって「いちばん合う直線」を引くのでしょうか。</p>
+    <p class="lead">点の集まりに、どうやって「一番合う直線」を引くのでしょうか。</p>
   </header>
+
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabFit" aria-selected="true" aria-controls="toolFit">直線を合わせる</button>
@@ -131,13 +135,13 @@
         </div>
       </div>
       <div class="row">
-        <button class="primary gold" id="fBest">いちばん合う直線を求める</button>
+        <button class="primary gold" id="fBest">一番合う直線を求める</button>
         <button class="chip" id="fNew">別のデータにする</button>
         <span style="flex:1"></span>
         <label style="font-size:13.5px;color:var(--ink);cursor:pointer;">
           <input type="checkbox" id="fSquare" checked> 誤差を正方形で表示</label>
       </div>
-      <p class="hint">正方形の面積の合計が、できるだけ小さくなる直線が「いちばん合う直線」です。</p>
+      <p class="hint">正方形の面積の合計が、できるだけ小さくなる直線が「一番合う直線」です。</p>
     </div>
 
     <canvas id="fCv" width="700" height="440"></canvas>
@@ -201,7 +205,7 @@
     <div class="msg" id="rMsg"></div>
 
     <div class="panel" style="margin-top:16px;">
-      <h2>気をつけたいこと</h2>
+      <h2>気を付けたいこと</h2>
       <div id="rPoints"></div>
     </div>
   </section>
@@ -209,18 +213,18 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>回帰とは</h2>
-    <p>2つの数量に関係があるとき、片方から片方を予測したくなります。勉強時間から点数を、気温から売上を。この予測のために関係を式で表すことを回帰といいます。</p>
+    <p>2つの数量に関係がある時、片方から片方を予測したくなります。勉強時間から点数を、気温から売上を。この予測のために関係を式で表すことを回帰といいます。</p>
     <p>最も基本的なのが、直線で表す単回帰です。式は次の形になります。</p>
     <div class="formula">y ＝ a x ＋ b</div>
     <p>a は傾き、b は切片です。この2つの値をどう決めるかが問題になります。</p>
 
     <h2>最小二乗法</h2>
-    <p>直線は無数に引けます。その中で「いちばん合う」ものをどう選ぶのでしょうか。</p>
+    <p>直線は無数に引けます。その中で「一番合う」ものをどう選ぶのでしょうか。</p>
     <p>考え方はこうです。各点について、直線からの<strong>ずれ</strong>を測ります。実際の値と、直線から予測される値の差です。これを残差といいます。</p>
-    <p>すべての残差を小さくしたいのですが、単純に合計すると問題が起きます。プラスとマイナスが打ち消し合ってしまうのです。そこで、<strong>残差を二乗してから合計</strong>します。</p>
+    <p>全ての残差を小さくしたいのですが、単純に合計すると問題が起きます。プラスとマイナスが打ち消し合ってしまうのです。そこで、<strong>残差を二乗してから合計</strong>します。</p>
     <div class="formula">残差の二乗和 ＝ Σ（実際の値 − 予測値）²</div>
     <p>この合計が最小になるように a と b を決める方法を、最小二乗法といいます。二乗するので、大きなずれほど強く効きます。</p>
-    <p>上のツールの1つ目では、残差を正方形として表示しています。正方形の面積の合計が、まさに残差の二乗和です。直線を動かすと面積の合計が変わり、最小になる位置が「いちばん合う直線」だと分かります。</p>
+    <p>上のツールの1つ目では、残差を正方形として表示しています。正方形の面積の合計が、まさに残差の二乗和です。直線を動かすと面積の合計が変わり、最小になる位置が「一番合う直線」だと分かります。</p>
 
     <h3>実際の求め方</h3>
     <p>手で試行錯誤する必要はありません。数式で一発で求まります。</p>
@@ -253,12 +257,12 @@
 
     <h3>外れ値に引っ張られる</h3>
     <p>最小二乗法は残差を二乗するため、大きく外れた点の影響を強く受けます。1つの異常なデータで、直線が大きく傾くことがあります。</p>
-    <p>回帰を行う前に散布図を見て、明らかにおかしな点がないか確認する習慣が大切です。数値だけを見ていると気づけません。</p>
+    <p>回帰を行う前に散布図を見て、明らかにおかしな点がないか確認する習慣が大切です。数値だけを見ていると気付けません。</p>
 
-    <h2>いろいろな回帰</h2>
+    <h2>色々な回帰</h2>
     <table>
       <tr><th>種類</th><th>特徴</th></tr>
-      <tr><td>単回帰</td><td>1つの変数から予測する。もっとも単純</td></tr>
+      <tr><td>単回帰</td><td>1つの変数から予測する。最も単純</td></tr>
       <tr><td>重回帰</td><td>複数の変数から予測する。広さと駅からの距離で家賃を予測、など</td></tr>
       <tr><td>多項式回帰</td><td>曲線で当てはめる。複雑にしすぎると過学習になる</td></tr>
       <tr><td>ロジスティック回帰</td><td>数値ではなく、あり・なしの確率を予測する</td></tr>
@@ -267,31 +271,31 @@
 
     <h2>残差を見る</h2>
     <p>回帰式を求めたあと、必ず確認したいのが残差です。実際の値と予測値の差、つまり「予測が外れた分」です。</p>
-    <p>残差を横軸に予測値をとって描くと、当てはまりの良し悪しが見えてきます。理想は、残差が0のまわりにランダムに散らばっている状態です。</p>
-    <p>もし残差に規則性が見えたら、直線では不十分だという合図です。たとえば残差がU字形に並んでいれば、本当は曲線関係だということになります。数値だけを見ていては気づけない情報です。</p>
+    <p>残差を横軸に予測値をとって描くと、当てはまりの良し悪しが見えてきます。理想は、残差が0の周りにランダムに散らばっている状態です。</p>
+    <p>もし残差に規則性が見えたら、直線では不十分だという合図です。例えば残差がU字形に並んでいれば、本当は曲線関係だということになります。数値だけを見ていては気付けない情報です。</p>
 
     <h2>単位と係数の読み方</h2>
     <p>回帰式の傾きは「xが1増えると、yがどれだけ増えるか」を表します。この解釈には、単位の確認が欠かせません。</p>
-    <p>気温とアイスの売上で傾きが9.5だったとします。これは「気温が1℃上がると、売上が9.5本増える」という意味です。単位を取り違えると、まったく違う解釈になってしまいます。</p>
-    <p>また、切片には意味がない場合があります。身長と体重の式で切片を求めると「身長0cmのときの体重」という、現実にありえない値になります。切片は計算上の値であって、必ずしも解釈できるとは限りません。</p>
+    <p>気温とアイスの売上で傾きが9.5だったとします。これは「気温が1℃上がると、売上が9.5本増える」という意味です。単位を取り違えると、全く違う解釈になってしまいます。</p>
+    <p>また、切片には意味がない場合があります。身長と体重の式で切片を求めると「身長0cmの時の体重」という、現実にありえない値になります。切片は計算上の値であって、必ずしも解釈できるとは限りません。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>直線を合わせる</strong>：傾きと切片を動かすと、誤差の正方形が変わります。「いちばん合う直線を求める」で最小二乗法の答えが出ます。</li>
+      <li><strong>直線を合わせる</strong>：傾きと切片を動かすと、誤差の正方形が変わります。「一番合う直線を求める」で最小二乗法の答えが出ます。</li>
       <li><strong>予測してみる</strong>：3種類のデータで、回帰式と決定係数を確認できます。</li>
       <li><strong>予測の落とし穴</strong>：データの範囲を超えて予測すると何が起きるかを試せます。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>散布図に直線をあてはめる考え方（最小二乗法）を、自分で直線を動かす体験から理解し、回帰式を使って予測できるようにします。決定係数で当てはまりのよさを判断すること、データの範囲外での予測や、相関と因果の取りちがえに注意することもねらいです。</p>
+    <p>散布図に直線をあてはめる考え方（最小二乗法）を、自分で直線を動かす体験から理解し、回帰式を使って予測できるようにします。決定係数で当てはまりのよさを判断すること、データの範囲外での予測や、相関と因果の取り違えに注意することもねらいです。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
       <li>導入（5分）：「気温からアイスクリームの売上を予測できるだろうか」と問いかけ、散布図を見せます。</li>
       <li>展開1（15分）：「直線を合わせる」で傾きと切片を手で動かし、誤差の正方形の合計をどこまで小さくできるかを競います。最後に最小二乗法の答えと比べます。</li>
-      <li>展開2（12分）：「予測してみる」で3種類のデータの回帰式と決定係数を記録し、どのデータの予測がいちばん信頼できるかを話し合います。</li>
+      <li>展開2（12分）：「予測してみる」で3種類のデータの回帰式と決定係数を記録し、どのデータの予測が一番信頼できるかを話し合います。</li>
       <li>展開3（10分）：「予測の落とし穴」で、データの範囲を超えて予測すると何が起きるかを確かめます。</li>
-      <li>まとめ（8分）：回帰式の傾きを「x が1増えると y はおよそ○増える」という言葉で説明します。</li>
+      <li>まとめ（8分）：回帰式の傾きを「x が1増えると y は約○増える」という言葉で説明します。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
@@ -303,7 +307,7 @@
     <h3>振り返りの問い</h3>
     <ul>
       <li>回帰式 y ＝ 0.5x ＋ 10 の傾きの意味を、具体的な単位を入れて説明しましょう。</li>
-      <li>決定係数が 0.9 のデータと 0.3 のデータでは、予測を使うときの注意がどうちがいますか。</li>
+      <li>決定係数が 0.9 のデータと 0.3 のデータでは、予測を使う時の注意がどう違いますか。</li>
       <li>大きく外れた点が1つ加わると、回帰直線はどう動くと考えられますか。</li>
     </ul>
     <!-- teach:end -->
@@ -327,23 +331,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -356,12 +361,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -489,7 +494,7 @@ function drawF(){
   }else{
     m.className='msg';
     m.innerHTML='<div class="t">正方形の面積を、もっと小さくできます</div>'+
-      `いまの合計は <b>${cur.toFixed(1)}</b>。最小の <b>${bestS.toFixed(1)}</b> より`+
+      `今の合計は <b>${cur.toFixed(1)}</b>。最小の <b>${bestS.toFixed(1)}</b> より`+
       `${(cur-bestS).toFixed(1)} 大きい状態です。`+
       `　傾きと切片を動かして、正方形の合計面積を小さくしてみてください。`;
   }
@@ -675,7 +680,7 @@ function drawRisk(){
     m.className='msg ok';
     m.innerHTML=`<div class="t">${qx.toFixed(1)}時間 → 約 ${Math.round(qy)}点</div>`+
       'データのある範囲内なので、この予測には<b>根拠があります</b>。'+
-      '実際に同じくらい勉強した人のデータが、まわりにあります。';
+      '実際に同じくらい勉強した人のデータが、周りにあります。';
   }else if(qy>100){
     m.className='msg ng';
     m.innerHTML=`<div class="t">${qx.toFixed(1)}時間 → 約 ${Math.round(qy)}点？</div>`+
@@ -686,7 +691,7 @@ function drawRisk(){
   }else{
     m.className='msg ng';
     m.innerHTML=`<div class="t">${qx.toFixed(1)}時間 → 約 ${Math.round(qy)}点</div>`+
-      'データのない範囲での予測です。点線の部分には、<b>裏づけとなるデータがありません</b>。'+
+      'データのない範囲での予測です。点線の部分には、<b>裏付けとなるデータがありません</b>。'+
       '式は計算できますが、当たる保証はありません。';
   }
 }
@@ -694,7 +699,7 @@ document.getElementById('rX').addEventListener('input',drawRisk);
 
 const RISK_POINTS=[
   ['データの範囲を超えない','直線関係が成り立つのは、データがあった範囲だけです。その外は別の関係かもしれません。'],
-  ['散布図を必ず見る','決定係数だけでは、曲線関係や外れ値に気づけません。目で見るのが最も確実です。'],
+  ['散布図を必ず見る','決定係数だけでは、曲線関係や外れ値に気付けません。目で見るのが最も確実です。'],
   ['外れ値の影響を確認する','最小二乗法は残差を二乗するので、1つの極端な値で直線が大きく傾くことがあります。'],
   ['相関を因果と混同しない','よく当てはまる式ができても、xがyの原因とは限りません。']
 ];
@@ -708,5 +713,205 @@ document.getElementById('rPoints').innerHTML=RISK_POINTS.map(([t,d],i)=>
 /* ===== 初期化 ===== */
 newF(); newPred(); newRisk();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 誤差の谷：傾きと切片を決めると、ずれの大きさが地面の高さになる */
+function labValley(host) {
+  host.className = 'lab lr';
+  host.innerHTML = `<p class="ask hd">気温から、温かい飲み物の売上を予測する線を引きます。谷の一番低い所を探しましょう</p><div class="two"><figure><svg viewBox="0 0 400 320" role="img" aria-label="気温と売上の散布図と、今の直線"></svg><figcaption>直線を変えると、玉が動きます。高さは、赤い線の長さをまとめた「平均的なずれ」です。数値は架空です</figcaption></figure><div class="lv"><canvas tabindex="0" role="img" aria-label="傾きと切片ごとの、ずれの大きさを高さで表した地形"></canvas><div class="tags"></div></div></div>
+    <div class="ct"><div><label class="sl">傾き<input type="range" min="-9" max="1" step="0.25"><output></output></label><label class="sl">切片<input type="range" min="30" max="90" step="1"><output></output></label></div>
+    <div><p>平均的なずれ <span class="num" id="lrE"></span></p><div class="row"><button class="go" id="lrS">1歩下る</button><button id="lrR">転がす</button><button id="lrZ">最初から</button></div></div><p class="say" aria-live="polite"></p></div>`;
+  const q = s => host.querySelector(s), D = [[-4, 78], [-2, 70], [-1, 62], [0, 63], [2, 50], [3, 52], [5, 37], [7, 30]], A = [-9, 1], B = [30, 90], N = 30, S = 4.4;
+  const err = (a, b) => Math.sqrt(D.reduce((s, [x, y]) => s + (y - a * x - b) ** 2, 0) / D.length), mx = D.reduce((s, d) => s + d[0], 0) / 8, my = D.reduce((s, d) => s + d[1], 0) / 8, ba = D.reduce((s, d) => s + (d[0] - mx) * (d[1] - my), 0) / D.reduce((s, d) => s + (d[0] - mx) ** 2, 0), bb = my - ba * mx, best = err(ba, bb);
+  let a = 0, b = 40, trail = [], timer = 0; const X = a => ((a - A[0]) / (A[1] - A[0]) - .5) * S, Z = b => (.5 - (b - B[0]) / (B[1] - B[0])) * S, Y = e => .12 + (e - best) * .055, H = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const aa = A[0] + (i + .5) / N * 10, b1 = B[0] + (j + .5) / N * 60, e = err(aa, b1), t = Math.min(1, (e - best) / 34), P = [[36, 89, 214], [60, 180, 190], [250, 205, 90], [222, 84, 60]], u = Math.sqrt(t) * 3, k = Math.min(2, Math.floor(u)); H.push([X(aa), Z(b1), Y(e), '#' + P[k].map((v, m) => Math.round(v + (P[k + 1][m] - v) * (u - k)).toString(16).padStart(2, '0')).join('')]); }
+  const E = J3D(q('canvas'), {yaw: .7, pitch: .66, tags: q('.tags'), box: () => [-S / 2, S / 2, 2.3, -S / 2, S / 2], pad: () => [.05, .04, .08, .04], scene(g) {
+    H.forEach(h => g.vox(h[0], 0, h[1], S / N, h[2], S / N, h[3], {r: .012, g: .25})); const y = Y(err(a, b)); g.ball(X(a), y + .17, Z(b), .17, '#FFFFFF', {g: .5}); trail.forEach(t => g.ball(X(t[0]), Y(err(...t)) + .06, Z(t[1]), .06, '#17181C'));
+    g.tag('me', X(a), y + .42, Z(b), `ずれ ${err(a, b).toFixed(1)}`, err(a, b) - best < .15 ? 'ok' : ''); g.tag('xa', .2, .05, S / 2 + .3, '傾き →', 'p'); g.tag('xb', S / 2 + .35, .05, 0, '切片 ↗', 'p'); }});
+  const px = x => 40 + (x + 5) / 13 * 345, py = y => 290 - (y - 10) / 85 * 275, R = [...host.querySelectorAll('input')], O = [...host.querySelectorAll('output')];
+  const show = () => { R[0].value = a; R[1].value = b; O[0].textContent = a.toFixed(2); O[1].textContent = b.toFixed(0); const e = err(a, b); q('#lrE').textContent = e.toFixed(1) + '個';
+    let s = `<rect width="400" height="320" fill="#fff"/><line x1="40" y1="290" x2="392" y2="290" stroke="#1B1D24" stroke-width="2"/><line x1="${px(0)}" y1="12" x2="${px(0)}" y2="290" stroke="#C5C9D1"/>`; [20, 40, 60, 80].forEach(v => s += `<text x="34" y="${py(v) + 5}" text-anchor="end" font-size="14" fill="#565B66">${v}</text><line x1="40" x2="392" y1="${py(v)}" y2="${py(v)}" stroke="#ECEEF2"/>`); [-4, 0, 4].forEach(v => s += `<text x="${px(v)}" y="309" text-anchor="middle" font-size="14" fill="#565B66">${v}℃</text>`);
+    D.forEach(([x, y]) => s += `<line x1="${px(x)}" x2="${px(x)}" y1="${py(y)}" y2="${py(a * x + b)}" stroke="#E0533D" stroke-width="4" opacity=".75"/>`); s += `<line x1="${px(-5)}" y1="${py(b - 5 * a)}" x2="${px(8)}" y2="${py(b + 8 * a)}" stroke="#2559D6" stroke-width="4"/>`; D.forEach(([x, y]) => s += `<circle cx="${px(x)}" cy="${py(y)}" r="7" fill="#1B1D24"/>`); q('svg').innerHTML = s + '<text x="46" y="24" font-size="14" fill="#565B66">売上（個）</text>'; E && E.kick(); };
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, done = () => say(`<b>谷底に着きました。</b>式は y＝${a.toFixed(2)}x＋${b.toFixed(0)}。どちらへ動いても、ずれが大きくなる場所です。この線の求め方を、最小二乗法と言います。`, 'ok');
+  const stop = () => { clearInterval(timer); timer = 0; q('#lrR').textContent = '転がす'; };
+  const step = () => { let m = [err(a, b), a, b]; for (let i = -2; i <= 2; i++) for (let j = -3; j <= 3; j++) { const p = a + i * .25, r = b + j; if (p < A[0] || p > A[1] || r < B[0] || r > B[1]) continue; const e = err(p, r); if (e < m[0] - 1e-9) m = [e, p, r]; } if (m[1] === a && m[2] === b) { stop(); done(); return false; } trail.push([a, b]); [, a, b] = m; show(); say('周りより低い方へ、1歩進みました。低くなるほど、赤い線が短くなります。'); return true; };
+  R.forEach((r, i) => r.oninput = () => { stop(); if (i) b = +r.value; else a = +r.value; show(); const e = err(a, b); e - best < .15 ? done() : say(e - best < 3 ? 'かなり低い所まで来ました。もう少しです。' : '玉の周りの坂を見て、低くなる方へ動かしましょう。'); });
+  q('#lrS').onclick = () => { stop(); step(); }; q('#lrR').onclick = () => { if (timer) return stop(); q('#lrR').textContent = '止める'; timer = setInterval(step, 260); }; q('#lrZ').onclick = () => { stop(); a = 0; b = 40; trail = []; show(); say('つまみを動かして、自分で谷底を探しましょう。難しければ「1歩下る」を押します。'); }; q('#lrZ').click();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labValley(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

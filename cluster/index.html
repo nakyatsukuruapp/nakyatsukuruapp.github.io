@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>クラスタリングを体験しよう（k-means法・教師なし学習）｜joholab（情報ラボ）</title>
-<meta name="description" content="データが自動でグループ分けされていく過程を、1ステップずつ確かめられる無料ツール。k-means法のしくみ、グループ数の決め方まで学べます。高校の情報IIに対応。">
+<meta name="description" content="データが自動でグループ分けされていく過程を、1ステップずつ確かめられる無料ツール。k-means法の仕組み、グループ数の決め方まで学べます。高校の情報IIに対応。">
 <link rel="canonical" href="https://joholab.net/cluster/">
 <meta property="og:title" content="クラスタリングを体験しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="k-means法でデータがグループ分けされる過程を、1歩ずつ見られる無料教材。">
@@ -112,6 +112,10 @@
     <p class="lead">正解を教えなくても、コンピュータは似たものをまとめられます。</p>
   </header>
 
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
+
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabRun" aria-selected="true" aria-controls="toolRun">グループ分けの過程</button>
     <button class="tab" role="tab" id="tabK" aria-selected="false" aria-controls="toolK">いくつに分けるか</button>
@@ -129,7 +133,7 @@
 
     <div class="panel">
       <div class="row">
-        <button class="primary" id="cStep">1歩すすめる</button>
+        <button class="primary" id="cStep">1歩進める</button>
         <button class="primary gold" id="cAuto">最後まで自動で</button>
         <button class="chip" id="cReset">最初から</button>
         <span style="flex:1"></span>
@@ -145,7 +149,7 @@
     <canvas id="cCv" width="700" height="460"></canvas>
 
     <div class="stats">
-      <div class="stt"><div class="k">くり返した回数</div><div class="v" id="cIter">0</div></div>
+      <div class="stt"><div class="k">繰り返した回数</div><div class="v" id="cIter">0</div></div>
       <div class="stt"><div class="k">グループ数</div><div class="v" id="cK">3</div></div>
       <div class="stt"><div class="k">まとまりの良さ</div><div class="v gold" id="cSSE">–</div></div>
       <div class="stt"><div class="k">状態</div><div class="v" id="cState" style="font-size:15px;">開始前</div></div>
@@ -163,7 +167,7 @@
         <button class="chip" data-kd="two">2つの集まり</button>
         <button class="chip" data-kd="none">かたまりなし</button>
       </div>
-      <p class="hint">グループ数を変えたときの「まとまりの良さ」の変化を見ます。折れ曲がるところが目安です。</p>
+      <p class="hint">グループ数を変えた時の「まとまりの良さ」の変化を見ます。折れ曲がるところが目安です。</p>
     </div>
 
     <canvas id="kCv" width="700" height="330"></canvas>
@@ -200,12 +204,12 @@
             <td style="border:1px solid var(--line);padding:8px 12px;background:#EAF3EE;">不要</td></tr>
         <tr><th style="border:1px solid var(--line);padding:8px 12px;background:var(--panel);text-align:left;">グループの意味</th>
             <td style="border:1px solid var(--line);padding:8px 12px;">あらかじめ決まっている</td>
-            <td style="border:1px solid var(--line);padding:8px 12px;">あとから人が解釈する</td></tr>
+            <td style="border:1px solid var(--line);padding:8px 12px;">後から人が解釈する</td></tr>
         <tr><th style="border:1px solid var(--line);padding:8px 12px;background:var(--panel);text-align:left;">向いている場面</th>
             <td style="border:1px solid var(--line);padding:8px 12px;">分けたいものが決まっている</td>
             <td style="border:1px solid var(--line);padding:8px 12px;">どう分かれるか自体を知りたい</td></tr>
         <tr><th style="border:1px solid var(--line);padding:8px 12px;background:var(--panel);text-align:left;">準備の手間</th>
-            <td style="border:1px solid var(--line);padding:8px 12px;background:#FBEEEE;">ラベル付けに人手がかかる</td>
+            <td style="border:1px solid var(--line);padding:8px 12px;background:#FBEEEE;">ラベル付けに人手が掛かる</td>
             <td style="border:1px solid var(--line);padding:8px 12px;background:#EAF3EE;">データだけあればよい</td></tr>
       </table>
     </div>
@@ -214,19 +218,19 @@
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>クラスタリングとは</h2>
-    <p>たくさんのデータがあるとき、似たものどうしをまとめて グループ に分けることをクラスタリングといいます。できたグループをクラスタと呼びます。</p>
-    <p>特徴は、<strong>正解を教えないこと</strong>です。「これはAグループ」といったラベルは一切与えません。データの位置関係だけを見て、コンピュータが自分でまとまりを見つけます。教師なし学習の代表例です。</p>
+    <p>たくさんのデータがある時、似たもの同士をまとめて グループ に分けることをクラスタリングといいます。できたグループをクラスタと呼びます。</p>
+    <p>特徴は、<strong>正解を教えないこと</strong>です。「これはAグループ」といったラベルは一切与えません。データの位置関係だけを見て、コンピュータが自分でまとまりを見付けます。教師なし学習の代表例です。</p>
     <p>そのため、できたグループが何を意味するかは、あらかじめ決まっていません。結果を見て人が「これは若い層だ」「これは購入頻度の高い客だ」と解釈します。</p>
 
-    <h2>k-means法のしくみ</h2>
+    <h2>k-means法の仕組み</h2>
     <p>最もよく使われる手法が k-means法（k平均法）です。手順は驚くほど単純です。</p>
     <ol>
       <li><strong>中心を適当に置く</strong>：分けたいグループの数だけ、点を適当な位置に置きます</li>
-      <li><strong>振り分ける</strong>：各データを、いちばん近い中心のグループに入れます</li>
+      <li><strong>振り分ける</strong>：各データを、一番近い中心のグループに入れます</li>
       <li><strong>中心を動かす</strong>：各グループに集まったデータの平均の位置へ、中心を移動します</li>
-      <li><strong>くり返す</strong>：2と3を、中心が動かなくなるまでくり返します</li>
+      <li><strong>繰り返す</strong>：2と3を、中心が動かなくなるまで繰り返します</li>
     </ol>
-    <p>この4つだけです。中心が動かなくなれば完成で、たいてい数回のくり返しで落ち着きます。上のツールで、1歩ずつ進めながら確かめられます。</p>
+    <p>この4つだけです。中心が動かなくなれば完成で、たいてい数回の繰り返しで落ち着きます。上のツールで、1歩ずつ進めながら確かめられます。</p>
     <p>名前の「means（平均）」は、手順3で平均を使うことに由来します。「k」は分けるグループの数で、人が指定します。</p>
 
     <h3>なぜこれでうまくいくのか</h3>
@@ -239,7 +243,7 @@
     <p>判断の目安になるのがエルボー法です。グループ数を1から順に増やしながら、まとまりの良さを計算してグラフにします。</p>
     <p>グループ数を増やせば、まとまりは必ず良くなります。極端な話、データの数だけグループを作れば、まとまりは完璧です。しかしそれでは意味がありません。</p>
     <p>グラフを見ると、ある数を境に改善の度合いが急に鈍る場所があります。ひじ（elbow）のように折れ曲がるので、エルボー法と呼ばれます。<strong>その折れ曲がる点が、適切なグループ数の目安</strong>です。</p>
-    <p>ただし、これは絶対的な答えではありません。目的によって適切な数は変わります。顧客を分けるとき、施策を打てるのが3種類までなら、3つに分けるのが実用的です。</p>
+    <p>ただし、これは絶対的な答えではありません。目的によって適切な数は変わります。顧客を分ける時、施策を打てるのが3種類までなら、3つに分けるのが実用的です。</p>
 
     <h2>注意すべき点</h2>
 
@@ -247,7 +251,7 @@
     <p>最初に中心を置く位置によって、たどりつく答えが変わることがあります。偶然、悪い位置から始まると、不自然な分かれ方で止まってしまいます。</p>
     <p>対策として、初期位置を変えて何度か実行し、最もまとまりの良い結果を採用する方法がとられます。</p>
 
-    <h3>丸いかたまりを想定している</h3>
+    <h3>丸い塊を想定している</h3>
     <p>k-means法は、距離だけを見てグループを作ります。そのため、丸く集まったデータには強い一方、細長い形やドーナツ状のデータはうまく分けられません。</p>
     <p>そうした場合は、密度に注目する手法や、階層的にまとめていく手法など、別の方法が使われます。</p>
 
@@ -259,8 +263,8 @@
     <p>実際のデータでは、項目ごとに単位や桁が違います。年齢は0〜100、年収は0〜1000万。このまま距離を計算すると、桁の大きい年収だけで結果が決まってしまいます。</p>
     <p>そこで、あらかじめ各項目を同じ尺度にそろえます。これを標準化や正規化といいます。前処理を怠ると、意味のない結果が出ます。</p>
 
-    <h2>ほかのクラスタリング手法</h2>
-    <p>k-means法は最も基本的な方法ですが、ほかにもいくつかの手法があります。</p>
+    <h2>他のクラスタリング手法</h2>
+    <p>k-means法は最も基本的な方法ですが、他にもいくつかの手法があります。</p>
     <table>
       <tr><th>手法</th><th>特徴</th></tr>
       <tr><td>階層的クラスタリング</td><td>近いものから順にまとめていく。グループ数を先に決めなくてよい</td></tr>
@@ -271,24 +275,24 @@
 
     <h2>結果をどう解釈するか</h2>
     <p>クラスタリングで難しいのは、計算よりも<strong>できたグループの意味づけ</strong>です。コンピュータは「これが1番のグループ」としか教えてくれません。</p>
-    <p>顧客データを3つに分けたとき、それぞれの平均を見比べます。「このグループは購入頻度が高く、単価は低い」「こちらは年に数回だが高額商品を買う」。こうして特徴を読み取り、名前をつけていきます。</p>
+    <p>顧客データを3つに分けた時、それぞれの平均を見比べます。「このグループは購入頻度が高く、単価は低い」「こちらは年に数回だが高額商品を買う」。こうして特徴を読み取り、名前を付けていきます。</p>
     <p>この作業には、データそのものだけでなく、業務や分野についての知識が必要です。分析は計算で終わりではなく、<strong>解釈まで含めて初めて役に立ちます</strong>。</p>
 
     <h2>使い方</h2>
     <ul>
-      <li><strong>グループ分けの過程</strong>：「1歩すすめる」で、振り分けと中心の移動を交互に確認できます。中心が動かなくなったら完成です。</li>
+      <li><strong>グループ分けの過程</strong>：「1歩進める」で、振り分けと中心の移動を交互に確認できます。中心が動かなくなったら完成です。</li>
       <li><strong>いくつに分けるか</strong>：エルボー法のグラフで、適切なグループ数の目安を確かめられます。</li>
       <li><strong>どこで使われるか</strong>：実際の活用例と、教師あり学習との違いを整理しています。</li>
     </ul>
   <!-- teach:start -->
-    <h2>授業で使うときのポイント</h2>
+    <h2>授業で使う時のポイント</h2>
     <h3>ねらい</h3>
-    <p>正解のないデータを、似たものどうしのグループに分ける教師なし学習の考え方を理解し、k-means 法の手順（振り分けと中心の移動のくり返し）を説明できるようにします。グループの数を人が決めること、結果の意味づけも人が行うことに気づかせます。</p>
+    <p>正解のないデータを、似たもの同士のグループに分ける教師なし学習の考え方を理解し、k-means 法の手順（振り分けと中心の移動の繰り返し）を説明できるようにします。グループの数を人が決めること、結果の意味づけも人が行うことに気付かせます。</p>
     <h3>進め方の例（50分）</h3>
     <ul>
-      <li>導入（5分）：お店がお客さんをいくつかのタイプに分けて、おすすめを変えるにはどうすればよいかを考えます。</li>
-      <li>展開1（15分）：「グループ分けの過程」で、「1歩すすめる」を押す前に各点がどの中心に振り分けられるかを予想し、確かめます。中心が動かなくなるまでくり返します。</li>
-      <li>展開2（10分）：「最初から」で中心をランダムな位置に置き直してやり直し、結果が変わる場合があることを見つけます。</li>
+      <li>導入（5分）：お店がお客さんをいくつかのタイプに分けて、お勧めを変えるにはどうすればよいかを考えます。</li>
+      <li>展開1（15分）：「グループ分けの過程」で、「1歩進める」を押す前に各点がどの中心に振り分けられるかを予想し、確かめます。中心が動かなくなるまで繰り返します。</li>
+      <li>展開2（10分）：「最初から」で中心をランダムな位置に置き直してやり直し、結果が変わる場合があることを見付けます。</li>
       <li>展開3（12分）：「いくつに分けるか」のエルボー法のグラフを見て、グループ数の目安を話し合います。</li>
       <li>まとめ（8分）：できたグループに名前を付け、その名前を付けた理由を説明します。</li>
     </ul>
@@ -297,11 +301,11 @@
       <li><strong>クラスタリングが「正解に分ける」ものだと考える。</strong>もともと正解がないデータを、距離の近さで分けているだけです。分け方の良し悪しは、目的に合っているかで判断します。</li>
       <li><strong>初期位置で結果が変わること。</strong>同じデータでも、最初の中心の置き方によって最終的なグループが変わることがあります。実際には何度か試してよい結果を選びます。</li>
       <li><strong>グループの数は自動で決まると考える。</strong>k-means 法では、グループの数を人が先に決めます。エルボー法は目安の一つです。</li>
-      <li><strong>単位のちがうデータ。</strong>身長（cm）と体重（kg）のように単位がちがうと、数値の大きい方に引っ張られます。ページ内の「データの単位をそろえる」の節を参照します。</li>
+      <li><strong>単位の違うデータ。</strong>身長（cm）と体重（kg）のように単位が違うと、数値の大きい方に引っ張られます。ページ内の「データの単位をそろえる」の節を参照します。</li>
     </ul>
     <h3>振り返りの問い</h3>
     <ul>
-      <li>教師あり学習の「分類」とクラスタリングのちがいを、使うデータのちがいから説明しましょう。</li>
+      <li>教師あり学習の「分類」とクラスタリングの違いを、使うデータの違いから説明しましょう。</li>
       <li>かたまりのないデータでもグループに分かれてしまうのはなぜですか。</li>
       <li>校内のどんなデータをクラスタリングしてみたいですか。その結果をどう使いますか。</li>
     </ul>
@@ -326,23 +330,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -355,12 +360,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -428,7 +433,7 @@ function resetC(){
   document.getElementById('cMsg').innerHTML=
     '<div class="t">k-means法</div>'+
     `${cK}個の中心を適当に置きました。ここから「近い中心に振り分ける」「中心を動かす」を`+
-    'くり返します。「1歩すすめる」を押してください。';
+    '繰り返します。「1歩進める」を押してください。';
 }
 function setCStage(k){
   ['cs1','cs2','cs3','cs4'].forEach((id,i)=>{
@@ -504,7 +509,7 @@ function stepC(){
     drawC();
     document.getElementById('cState').textContent='振り分けた';
     document.getElementById('cHint').textContent=
-      '各データを、いちばん近い中心のグループに入れました（手順2）。';
+      '各データを、一番近い中心のグループに入れました（手順2）。';
     document.getElementById('cMsg').className='msg';
     document.getElementById('cMsg').innerHTML=
       `<div class="t">近い中心に振り分けました（${cIter+1}回目）</div>`+
@@ -527,7 +532,7 @@ function stepC(){
       document.getElementById('cMsg').innerHTML=
         `<div class="t">中心を動かしました（${cIter}回目）</div>`+
         `中心が合計 <b>${moved.toFixed(1)}</b> 移動しました。`+
-        'まだ動いているので、もう一度振り分けからくり返します。';
+        'まだ動いているので、もう一度振り分けから繰り返します。';
     }
     return cDone;
   }
@@ -538,15 +543,15 @@ function finishC(){
   document.getElementById('cHint').textContent='中心が動かなくなったので終了です。';
   const m=document.getElementById('cMsg');
   m.className='msg ok';
-  m.innerHTML=`<div class="t">完成しました（${cIter}回のくり返し）</div>`+
+  m.innerHTML=`<div class="t">完成しました（${cIter}回の繰り返し）</div>`+
     `中心が動かなくなったので終了です。`+
-    `<b>正解は一度も教えていません。</b>それでも、似たものどうしが自然にまとまりました。`+
+    `<b>正解は一度も教えていません。</b>それでも、似たもの同士が自然にまとまりました。`+
     `　まとまりの良さは <b>${(sseC()/1000).toFixed(1)}</b>（小さいほど良い）。`;
 }
 document.getElementById('cStep').addEventListener('click',()=>{ if(!cAuto) stepC(); });
 document.getElementById('cAuto').addEventListener('click',()=>{
   if(cAuto){ clearInterval(cAuto); cAuto=null; document.getElementById('cAuto').textContent='最後まで自動で'; return; }
-  document.getElementById('cAuto').textContent='とめる';
+  document.getElementById('cAuto').textContent='止める';
   cAuto=setInterval(()=>{
     if(stepC()){ clearInterval(cAuto); cAuto=null;
       document.getElementById('cAuto').textContent='最後まで自動で'; }
@@ -725,10 +730,10 @@ document.querySelectorAll('[data-kd]').forEach(b=>{
 
 /* ===== 用途 ===== */
 const USES=[
-  ['🛒','顧客のグループ分け','購買履歴からタイプを分け、それぞれに合った案内を出す。「よく買う人」「たまに買う人」といったまとまりが自動で見つかります。'],
+  ['🛒','顧客のグループ分け','購買履歴からタイプを分け、それぞれに合った案内を出す。「よく買う人」「たまに買う人」といったまとまりが自動で見付かります。'],
   ['📰','記事や文書の整理','内容の似た記事をまとめる。ニュースアプリで同じ話題の記事がまとめて表示されるのは、この仕組みです。'],
   ['🖼️','画像の色を減らす','似た色をまとめて代表色にする。画像の減色や圧縮に使われます。'],
-  ['🔍','異常の発見','どのグループにも入らない、離れたデータを見つける。不正利用の検知などに使われます。'],
+  ['🔍','異常の発見','どのグループにも入らない、離れたデータを見付ける。不正利用の検知などに使われます。'],
   ['🧬','生物の分類','遺伝子の似たものをまとめて、種類や特徴を調べる。'],
   ['🏙️','地域の分類','人口や産業のデータから、似た性格の地域をまとめて政策を考える。']
 ];
@@ -748,5 +753,194 @@ function buildUse(){
 /* ===== 初期化 ===== */
 newCData(); makeKData(); buildUse();
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 影絵：3つの量を持つ点の集まり。2つの量だけの影では重なり、向きを変えると分かれる */
+function labShadow(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><div class="row op"></div><p class="say" aria-live="polite"></p></div><div class="two sh"><div class="lv"><canvas tabindex="0" role="img" aria-label="3つの量を持つ客を点で表した立体の散布図"></canvas><div class="tags"></div></div><div class="rt"><p><b>今の向きから見た図</b></p><svg viewBox="0 0 300 240" role="img" aria-label="今の向きから見た平面の散布図"></svg><p class="sc"></p><div class="row vb"><button data-v="0">来店と金額だけ</button><button data-v="1">金額と年齢だけ</button></div><button class="go" id="shK">この3つの量でグループ分け</button></div></div>`;
+  const q = s => host.querySelector(s), G = [[2.2, 2.2, 1], [2.45, 2.55, 3.1], [1.2, .9, 2.5]], CO = ['#2F6FED', '#E0533D', '#2E9E63'], R = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77), P = []; G.forEach((c, k) => { for (let i = 0; i < 16; i++) P.push([...c.map(v => v + (R() + R() - 1) * .62), k]); }); let lab = null, best = 0, won = false; const S = 3.6, at = p => [p[0] - S / 2, .1 + p[1], S / 2 - p[2]];
+  const E = J3D(q('canvas'), {yaw: 0, pitch: .12, fix: 1, tags: q('.tags'), box: () => [-S / 2, S / 2, S, -S / 2, S / 2], pad: () => [.04, .07, .06, .07], scene(g) { [[S, 0, 0, '来店の回数', [S / 2 - .1, .05, S / 2 + .15]], [0, S, 0, '使った金額', [-S / 2, S + .05, S / 2]], [0, 0, S, '年齢', [-S / 2 - .1, .1, -S / 2 - .1]]].forEach(([x, y, z, t, l], i) => { g.bar(at([0, 0, 0]), at([x, y, z]), .05, '#23283A'); g.tag('ax' + i, ...l, t, 'p'); }); P.forEach((p, i) => { const a = at(p); g.ball(...a, .12, lab ? CO[lab[i]] : '#4A5063', {g: .15}); }); }, after(scr) { const F = P.map(p => scr(at(p))), c = G.map((_, k) => { const L = F.filter((_, i) => P[i][3] === k); return [L.reduce((s, a) => s + a[0], 0) / L.length, L.reduce((s, a) => s + a[1], 0) / L.length, L]; }); const sp = ([x, y, L]) => Math.sqrt(L.reduce((s, a) => s + (a[0] - x) ** 2 + (a[1] - y) ** 2, 0) / L.length); let m = 9; for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) m = Math.min(m, Math.hypot(c[a][0] - c[b][0], c[a][1] - c[b][1]) / (sp(c[a]) + sp(c[b]))); best = m;
+    const xs = F.map(f => f[0]), ys = F.map(f => f[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), k = Math.min(260 / (Math.max(...xs) - x0), 205 / (Math.max(...ys) - y0)); q('.sh svg').innerHTML = '<rect width="300" height="240" fill="#F3F4F7" rx="8"/>' + F.map((f, i) => `<circle cx="${(20 + (f[0] - x0) * k).toFixed(1)}" cy="${(18 + (f[1] - y0) * k).toFixed(1)}" r="6" fill="${lab ? CO[lab[i]] : '#4A5063'}" opacity=".85"/>`).join(''); q('.sc').innerHTML = m > 1.75 ? '<b>3つの塊に分かれて見えます</b>' : m > 1.2 ? '塊が離れ始めています' : '一部の塊が重なっています'; if (stage === 1 && m > 1.75 && !won) { won = true; say('<b>3つ目が見えました。</b>右上の塊は、年齢の違う2つの塊が重なった物でした。量を1つ足したから、分けられます。', 'ok'); ask('同じ分け方を、計算で出してみましょう', []); } }});
+  let stage = 0; const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, ask = (t, L) => { q('.ask').textContent = t; q('.op').innerHTML = ''; L.forEach(([a, f]) => { const b = document.createElement('button'); b.textContent = a; b.onclick = () => f(b); q('.op').append(b); }); }, an = n => { stage = 1; say(n === 3 ? '3つと予想しましたね。どこに3つ目があるか、図を横になぞって回し、探してください。' : `<b>実は、もっとあります。</b>図を横になぞって回し、隠れた塊を探してください。`); ask('図を回して、塊が全部離れて見える向きを探しましょう', []); };
+  q('.vb').onclick = e => { if (e.target.dataset.v) { const v = +e.target.dataset.v; E.aim([-S / 2, S / 2, S, -S / 2, S / 2], {yaw: v ? Math.PI / 2 : 0, pitch: .12}); } };
+  q('#shK').onclick = () => { let c = [P[0], P[20], P[40]].map(p => p.slice(0, 3)), L; for (let t = 0; t < 12; t++) { L = P.map(p => c.map(m => m.reduce((s, v, i) => s + (v - p[i]) ** 2, 0)).reduce((a, v, i, A) => v < A[a] ? i : a, 0)); c = c.map((m, k) => { const Q = P.filter((_, i) => L[i] === k); return Q.length ? [0, 1, 2].map(j => Q.reduce((s, p) => s + p[j], 0) / Q.length) : m; }); } lab = L; say('k-means法で、近い点同士を3つに分けました。平面の図では重なって見える点も、3つの量で距離を測れば分けられます。量が4つ以上でも、計算の仕方は同じです。', 'ok'); E.kick(); };
+  ask('店の客48人です。いくつの塊に見えますか', [['1つ', () => an(1)], ['2つ', () => an(2)], ['3つ', () => an(3)]]); say('横は来店の回数、縦は使った金額です。数値は架空です。');
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labShadow(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

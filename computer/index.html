@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>コンピュータのしくみを知ろう（5大装置・記憶装置・CPUシミュレータ）｜joholab（情報ラボ）</title>
+<title>コンピュータの仕組みを知ろう（5大装置・記憶装置・CPUシミュレータ）｜joholab（情報ラボ）</title>
 <meta name="description" content="コンピュータの5大装置、記憶の階層、CPUの動きを確かめられる無料ツール。CPUシミュレータでは、主記憶のプログラムをプログラムカウンタやレジスタの変化とともに1命令ずつ実行できます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/computer/">
-<meta property="og:title" content="コンピュータのしくみを知ろう｜joholab（情報ラボ）">
+<meta property="og:title" content="コンピュータの仕組みを知ろう｜joholab（情報ラボ）">
 <meta property="og:description" content="5大装置、記憶の階層、CPUの動き、CPUシミュレータを体験する無料教材。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://joholab.net/computer/">
@@ -160,10 +160,14 @@
 <body>
 <div class="wrap">
   <header>
-    <p class="sitenav"><a href="/">情報ラボ</a> ＞ コンピュータのしくみ</p>
-    <h1>コンピュータのしくみを知ろう</h1>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ コンピュータの仕組み</p>
+    <h1>コンピュータの仕組みを知ろう</h1>
     <p class="lead">箱の中では、5つの役割が分担して働いています。</p>
   </header>
+
+  <!-- lab:start -->
+  <section id="lab3d" aria-label="動かして確かめる3Dの図" style="margin:16px 0 26px"></section>
+  <!-- lab:end -->
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab5" aria-selected="true" aria-controls="tool5">5つの装置</button>
@@ -200,10 +204,10 @@
     <div class="pyramid" id="mmPyr"></div>
 
     <div class="memstats">
-      <div class="ms"><div class="k">おおよその容量</div><div class="v" id="mmCap">–</div></div>
+      <div class="ms"><div class="k">大体の容量</div><div class="v" id="mmCap">–</div></div>
       <div class="ms"><div class="k">読み書きの速さ</div><div class="v gold" id="mmSpd">–</div></div>
       <div class="ms"><div class="k">電源を切ると</div><div class="v" id="mmVol" style="font-size:15px;">–</div></div>
-      <div class="ms"><div class="k">1GBあたりの値段</div><div class="v" id="mmCost">–</div></div>
+      <div class="ms"><div class="k">1GB当たりの値段</div><div class="v" id="mmCost">–</div></div>
     </div>
 
     <div class="msg" id="mmMsg"></div>
@@ -211,7 +215,7 @@
     <div class="panel" style="margin-top:16px;">
       <h2>体感してみましょう</h2>
       <p class="hint" style="margin-top:0;">
-        CPUから見た「待ち時間」を、人の感覚に置きかえるとこうなります。
+        CPUから見た「待ち時間」を、人の感覚に置き換えるとこうなります。
       </p>
       <div id="mmScale"></div>
     </div>
@@ -256,16 +260,16 @@
       <div class="row">
         <button class="chip" data-prog="add" aria-pressed="true">足し算（3＋2）</button>
         <button class="chip" data-prog="sub" aria-pressed="false">引き算（8−3）</button>
-        <button class="chip" data-prog="mul" aria-pressed="false">かけ算（3×4をくり返しで）</button>
+        <button class="chip" data-prog="mul" aria-pressed="false">かけ算（3×4を繰り返しで）</button>
         <button class="chip" data-prog="blank" aria-pressed="false">白紙から作る</button>
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="primary" id="smStep">1段階すすむ</button>
-        <button class="chip" id="smInst">1命令すすむ</button>
+        <button class="primary" id="smStep">1段階進む</button>
+        <button class="chip" id="smInst">1命令進む</button>
         <button class="chip" id="smAuto">自動で動かす</button>
         <button class="chip" id="smReset">最初から</button>
       </div>
-      <p class="hint">主記憶の行をクリックすると、その番地の命令や数値を書きかえられます。</p>
+      <p class="hint">主記憶の行をクリックすると、その番地の命令や数値を書き換えられます。</p>
     </div>
 
     <div class="simwrap" id="simWrap">
@@ -331,11 +335,11 @@
 
     <h3>プログラム内蔵方式</h3>
     <p>現在のコンピュータには、重要な特徴があります。<strong>プログラムもデータと同じように記憶装置に置かれる</strong>という点です。これをプログラム内蔵方式（ノイマン型）といいます。</p>
-    <p>この方式のおかげで、同じ機械で別のプログラムを動かせます。ソフトを入れかえるだけで、文書作成にも、動画編集にも、ゲームにもなる。当たり前に思えますが、これは大きな発明でした。初期のコンピュータは、配線を組みかえないと別の計算ができなかったのです。</p>
+    <p>この方式のおかげで、同じ機械で別のプログラムを動かせます。ソフトを入れ替えるだけで、文書作成にも、動画編集にも、ゲームにもなる。当たり前に思えますが、これは大きな発明でした。初期のコンピュータは、配線を組み替えないと別の計算ができなかったのです。</p>
 
     <h2>記憶装置の階層</h2>
     <p>記憶装置には、いくつもの種類があります。なぜ1種類で済ませないのでしょうか。</p>
-    <p>理由は単純です。<strong>速い記憶は高価で小さく、安い記憶は遅い</strong>からです。すべてを最速の記憶にすると値段が非現実的になり、すべてを安い記憶にすると動作が遅くなりすぎます。</p>
+    <p>理由は単純です。<strong>速い記憶は高価で小さく、安い記憶は遅い</strong>からです。全てを最速の記憶にすると値段が非現実的になり、全てを安い記憶にすると動作が遅くなりすぎます。</p>
     <p>そこで、速さと容量の異なる記憶を階層的に組み合わせます。</p>
     <table>
       <tr><th>種類</th><th>容量の目安</th><th>速さの目安</th><th>電源を切ると</th></tr>
@@ -348,9 +352,9 @@
 
     <h3>主記憶と補助記憶</h3>
     <p>大きく2つに分けると、主記憶と補助記憶になります。</p>
-    <p><strong>主記憶（メインメモリ、RAM）</strong>は、いま使っているデータやプログラムを置く場所です。速い代わりに、<strong>電源を切ると内容が消えます</strong>。これを揮発性といいます。作業机の上にたとえられます。</p>
+    <p><strong>主記憶（メインメモリ、RAM）</strong>は、いま使っているデータやプログラムを置く場所です。速い代わりに、<strong>電源を切ると内容が消えます</strong>。これを揮発性といいます。作業机の上に例えられます。</p>
     <p><strong>補助記憶（ストレージ）</strong>は、SSDやハードディスクのことです。遅い代わりに大容量で、<strong>電源を切っても内容が残ります</strong>。本棚にあたります。</p>
-    <p>パソコンが固まったときに再起動すると作業中のデータが消えるのは、主記憶が揮発性だからです。「こまめに保存」とは、主記憶の内容を補助記憶に書き出すことを指しています。</p>
+    <p>パソコンが固まった時に再起動すると作業中のデータが消えるのは、主記憶が揮発性だからです。「こまめに保存」とは、主記憶の内容を補助記憶に書き出すことを指しています。</p>
 
     <h3>キャッシュ ― 速さの差を埋める工夫</h3>
     <p>CPUの計算速度に対して、主記憶の読み書きは遅すぎます。CPUがデータを待つ間、何もできない時間が生まれてしまいます。</p>
@@ -358,7 +362,7 @@
     <p>キャッシュにデータがあることをヒット、なければミスといいます。ヒット率が高いほど、全体の処理が速くなります。</p>
 
     <h3>速さの差を実感する</h3>
-    <p>CPUから見た待ち時間を、人の感覚に置きかえてみます。CPUが1回計算する時間を1秒とすると、こうなります。</p>
+    <p>CPUから見た待ち時間を、人の感覚に置き換えてみます。CPUが1回計算する時間を1秒とすると、こうなります。</p>
     <div class="formula">キャッシュ：数秒　／　主記憶：約2分　／　SSD：数日　／　ハードディスク：数か月</div>
     <p>この差があるため、階層構造とキャッシュの工夫が欠かせません。プログラムを速くする技術の多くが、この待ち時間をいかに減らすかという話でもあります。</p>
 
@@ -381,7 +385,7 @@
 
     <h3>番地とプログラムカウンタ</h3>
     <p>主記憶は、小さな箱がたくさん並んだものと考えられます。箱には0から順に<strong>番地</strong>（アドレス）が付いていて、命令もデータも、どれかの番地に入っています。プログラム内蔵方式では、プログラムとデータが同じ主記憶に置かれることを、ここで確かめられます。</p>
-    <p>CPUの中には、次に実行する命令の番地を覚えておく<strong>プログラムカウンタ</strong>があります。命令を1つ取り出すたびに、プログラムカウンタは1つ増えます。だから、命令は基本的に番地の順に実行されます。</p>
+    <p>CPUの中には、次に実行する命令の番地を覚えておく<strong>プログラムカウンタ</strong>があります。命令を1つ取り出す度に、プログラムカウンタは1つ増えます。だから、命令は基本的に番地の順に実行されます。</p>
     <p>取り出した命令は<strong>命令レジスタ</strong>に入り、制御装置が解読します。計算に使う値は、CPUの中の小さな記憶である<strong>レジスタ</strong>（このツールではA・B・C）に入れてから、演算装置で計算します。</p>
 
     <h3>このツールの命令</h3>
@@ -406,11 +410,11 @@
       <li>WRITE (12),A：Aの5を12番地に書き込む</li>
       <li>STOP：終わる</li>
     </ol>
-    <p>1つの命令ごとに「取り出し → 解読 → 実行 → 結果の格納」の4段階をくり返しています。「1段階すすむ」で、それぞれの段階でどの装置が動き、値がどこからどこへ移るのかを、矢印で確かめてください。</p>
+    <p>1つの命令ごとに「取り出し → 解読 → 実行 → 結果の格納」の4段階を繰り返しています。「1段階進む」で、それぞれの段階でどの装置が動き、値がどこからどこへ移るのかを、矢印で確かめてください。</p>
 
-    <h3>くり返しは「番地を戻る」ことで作る</h3>
-    <p>「かけ算」では、3×4を「3を4回足す」ことで計算します。7番地の JUMP 2 でプログラムカウンタを2に戻すと、同じ命令が何度も実行されます。これがくり返しの正体です。2番地の JZ C,8 は、残りの回数（レジスタC）が0になったら、くり返しを抜けて8番地へ進むための命令です。</p>
-    <p>プログラミングで書く「もし〜なら」や「〜を繰り返す」も、CPUの中では、このように条件によってプログラムカウンタを書きかえることで実現されています。</p>
+    <h3>繰り返しは「番地を戻る」ことで作る</h3>
+    <p>「かけ算」では、3×4を「3を4回足す」ことで計算します。7番地の JUMP 2 でプログラムカウンタを2に戻すと、同じ命令が何度も実行されます。これが繰り返しの正体です。2番地の JZ C,8 は、残りの回数（レジスタC）が0になったら、繰り返しを抜けて8番地へ進むための命令です。</p>
+    <p>プログラミングで書く「もし〜なら」や「〜を繰り返す」も、CPUの中では、このように条件によってプログラムカウンタを書き換えることで実現されています。</p>
 
     <h2>入出力と周辺機器</h2>
     <p>入力装置と出力装置は、コンピュータと外の世界をつなぐ窓口です。近年、その種類が急速に増えました。</p>
@@ -429,9 +433,9 @@
     <h2>使い方</h2>
     <ul>
       <li><strong>5つの装置</strong>：図の装置をクリックすると、役割と具体例が表示されます。データと命令の流れも色分けしています。</li>
-      <li><strong>記憶の階層</strong>：ピラミッドの各段をクリックすると、容量・速さ・値段を比べられます。人の感覚に置きかえた表示もあります。</li>
+      <li><strong>記憶の階層</strong>：ピラミッドの各段をクリックすると、容量・速さ・値段を比べられます。人の感覚に置き換えた表示もあります。</li>
       <li><strong>CPUの動き</strong>：命令の読み出しから実行までを、1段階ずつ追えます。</li>
-      <li><strong>CPUシミュレータ</strong>：主記憶に置いたプログラムを、1段階ずつ、または1命令ずつ実行できます。プログラムカウンタやレジスタの値と、データの流れを矢印で確かめられます。主記憶の行をクリックすると、命令や数値を書きかえて自分のプログラムを作れます。</li>
+      <li><strong>CPUシミュレータ</strong>：主記憶に置いたプログラムを、1段階ずつ、または1命令ずつ実行できます。プログラムカウンタやレジスタの値と、データの流れを矢印で確かめられます。主記憶の行をクリックすると、命令や数値を書き換えて自分のプログラムを作れます。</li>
     </ul>
   <!-- lessons:start -->
     <h2>この教材を使う授業</h2>
@@ -461,23 +465,24 @@
     <a href="/binary/">2進数・16進数</a>
     <a href="/numerr/">数の表し方と計算の誤差</a>
     <a href="/charcode/">文字コード</a>
-    <a href="/bits/">データはすべて0と1</a>
+    <a href="/bits/">データは全て0と1</a>
     <a href="/parity/">パリティマジック</a>
     <a href="/qr/">QRコードとバーコード</a>
-    <a href="/computer/">コンピュータのしくみ</a>
+    <a href="/computer/">コンピュータの仕組み</a>
     <a href="/logic/">論理回路</a>
     <a href="/sensor/">計測と制御</a>
     <a href="/algorithm/">アルゴリズム</a>
     <a href="/program/">プログラム表記を動かす</a>
     <a href="/dncl-quiz/">プログラム穴埋め演習</a>
     <a href="/apps/">サンプルアプリ集</a>
-    <a href="/network/">ネットワークのしくみ</a>
+    <a href="/network/">ネットワークの仕組み</a>
     <a href="/lan/">LAN環境構築シミュレーター</a>
     <a href="/web/">Webページが表示されるまで</a>
     <a href="/webapi/">WebAPIを体験しよう</a>
-    <a href="/mail/">電子メールのしくみ</a>
+    <a href="/mail/">電子メールの仕組み</a>
     <a href="/sysflow/">情報システムとデータの流れ</a>
-    <a href="/sheet/">表計算のしくみ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
     <a href="/sql/">データベースとSQL</a>
     <a href="/simulation/">シミュレーション</a>
     <a href="/dataviz/">データの分析</a>
@@ -490,12 +495,12 @@
     <a href="/copyright/">著作権と知的財産</a>
     <a href="/personal/">個人情報とプライバシー</a>
     <a href="/password/">パスワードの強さ</a>
-    <a href="/crypto/">暗号のしくみ</a>
+    <a href="/crypto/">暗号の仕組み</a>
     <a href="/hash/">ハッシュと電子署名</a>
-    <a href="/phishing/">あやしいメールを見分ける</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
     <a href="/datasize/">データ量の計算</a>
     <a href="/compress/">データ圧縮</a>
-    <a href="/jpeg/">JPEGのくり返し保存</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
     <a href="/rfid/">RFID（電子タグ）</a>
     <a href="/about/">情報ラボについて・運営者情報</a>
     <a href="/contact/">お問い合わせ</a>
@@ -618,7 +623,7 @@ function drawDv(){
 const MEM=[
   {n:'レジスタ', s:'CPUの中', w:150, c:'#1F3864',
    cap:'数百バイト', spd:'1 ナノ秒未満', vol:'消える', cost:'—',
-   d:'CPUが計算に使う、いちばん近い記憶です。極めて小さく、極めて速い。',
+   d:'CPUが計算に使う、一番近い記憶です。極めて小さく、極めて速い。',
    human:'1秒'},
   {n:'キャッシュ', s:'CPUの中', w:220, c:'#2F5496',
    cap:'数MB〜数十MB', spd:'数ナノ秒', vol:'消える', cost:'非常に高い',
@@ -630,7 +635,7 @@ const MEM=[
    human:'約2分'},
   {n:'SSD', s:'補助記憶', w:390, c:'#B07A1E',
    cap:'256GB〜2TB', spd:'約0.1ミリ秒', vol:'残る', cost:'約10円',
-   d:'電源を切っても消えない記憶です。ハードディスクより速く、いまの主流です。',
+   d:'電源を切っても消えない記憶です。ハードディスクより速く、今の主流です。',
    human:'約1日'},
   {n:'ハードディスク', s:'補助記憶', w:470, c:'#8E4B6B',
    cap:'1〜20TB', spd:'約10ミリ秒', vol:'残る', cost:'約3円',
@@ -672,7 +677,7 @@ function drawMem(){
         <span style="font-size:12.5px;color:var(--muted);">${x.spd}</span>
       </div>`).join('')+'</div>'+
     '<p class="hint" style="margin-top:10px;">'+
-    'CPUが1回計算する時間を「1秒」としたときの、待ち時間の目安です。'+
+    'CPUが1回計算する時間を「1秒」とした時の、待ち時間の目安です。'+
     'ハードディスクの読み書きが、CPUにとってどれほど長い待ち時間かが分かります。</p>';
 }
 
@@ -746,7 +751,7 @@ document.getElementById('cpRst').addEventListener('click',()=>{
 });
 document.getElementById('cpAuto').addEventListener('click',e=>{
   if(cpTimer){ clearInterval(cpTimer); cpTimer=null; e.target.textContent='連続で動かす'; }
-  else{ e.target.textContent='とめる';
+  else{ e.target.textContent='止める';
     cpTimer=setInterval(()=>{ cpStep=(cpStep+1)%4; drawCpu(); },1100); }
 });
 
@@ -792,7 +797,7 @@ function smReset(){
   sm={pc:0, ir:null, irAt:null, reg:{A:0,B:0,C:0}, stage:0, halted:false, count:0, alu:'―', tmp:null, err:false};
   smHot=[]; smFlows=[]; smChanged=null;
   document.getElementById('simLog').innerHTML='';
-  smMsg('最初の状態です','プログラムカウンタは <b>0</b> です。「1段階すすむ」を押すと、CPUは0番地から命令を取り出します。');
+  smMsg('最初の状態です','プログラムカウンタは <b>0</b> です。「1段階進む」を押すと、CPUは0番地から命令を取り出します。');
   smDraw();
 }
 function smMsg(t,d,cls){ const m=document.getElementById('simMsg'); m.className='msg'+(cls?' '+cls:''); m.innerHTML=`<div class="t">${t}</div>${d}`; }
@@ -924,16 +929,16 @@ function smStepOnce(){
       smMsg('④ 結果の格納',`計算結果 <b>${sm.tmp}</b> をレジスタ${x.r}に入れました。`);
     }else if(x.op==='JUMP'){
       sm.pc=x.n; smHot=['PC']; smFlows=[['IR','PC']];
-      smMsg('④ 結果の格納',`プログラムカウンタを <b>${x.n}</b> に書きかえました。次は${x.n}番地の命令を取り出します。`);
+      smMsg('④ 結果の格納',`プログラムカウンタを <b>${x.n}</b> に書き換えました。次は${x.n}番地の命令を取り出します。`);
     }else if(x.op==='JZ'){
       if(sm.tmp){ sm.pc=x.n; smHot=['PC']; smFlows=[['ALU','PC']];
-        smMsg('④ 結果の格納',`0だったので、プログラムカウンタを <b>${x.n}</b> に書きかえました。次は${x.n}番地へ進みます。`); }
+        smMsg('④ 結果の格納',`0だったので、プログラムカウンタを <b>${x.n}</b> に書き換えました。次は${x.n}番地へ進みます。`); }
       else { smHot=['PC'];
         smMsg('④ 結果の格納',`0ではなかったので、プログラムカウンタは <b>${sm.pc}</b> のまま、次の番地へ進みます。`); }
     }
     sm.count++; smLog(x);
     sm.stage=0;
-    if(sm.count>=300){ smHalt('止まりました','300個の命令を実行したので、いったん止めました。終わりのないくり返しになっていないか確かめましょう。'); }
+    if(sm.count>=300){ smHalt('止まりました','300個の命令を実行したので、いったん止めました。終わりのない繰り返しになっていないか確かめましょう。'); }
   }
   smDraw();
 }
@@ -953,11 +958,11 @@ function smInstOnce(){
 }
 function smStop(){ if(smTimer){ clearInterval(smTimer); smTimer=null; } document.getElementById('smAuto').textContent='自動で動かす'; }
 
-/* 書きかえ */
+/* 書き換え */
 function smEdit(i){
   smSel=i; smDraw();
   const ed=document.getElementById('simEd'); ed.classList.add('show');
-  document.getElementById('edTitle').textContent=`${i}番地を書きかえる`;
+  document.getElementById('edTitle').textContent=`${i}番地を書き換える`;
   const c=smProg[i];
   const addrOpts=sel=>Array.from({length:SM_N},(_,k)=>`<option value="${k}"${k===sel?' selected':''}>${k}番地</option>`).join('');
   const regOpts=sel=>SM_REGS.map(r=>`<option value="${r}"${r===sel?' selected':''}>レジスタ${r}</option>`).join('');
@@ -1002,7 +1007,7 @@ document.getElementById('smReset').addEventListener('click',smReset);
 document.getElementById('smAuto').addEventListener('click',e=>{
   if(smTimer){ smStop(); return; }
   if(sm.halted) smReset();
-  e.target.textContent='とめる';
+  e.target.textContent='止める';
   smTimer=setInterval(()=>{ smStepOnce(); if(sm.halted) smStop(); },750);
 });
 document.querySelectorAll('[data-prog]').forEach(b=>b.addEventListener('click',()=>{
@@ -1014,5 +1019,194 @@ document.querySelectorAll('[data-prog]').forEach(b=>b.addEventListener('click',(
 /* ===== 初期化 ===== */
 drawDv(); drawMem(); drawCpu(); smLoad('add');
 </script>
+<script>/* lab:js */
+{
+/* ===== j3d:start 触れる3Dの図（WebGL2。外部の部品なし） =====
+   角の丸い箱・円柱・玉だけを組み合わせて、机の上の模型のように描く。全ページ共通の部品なので、直す時は全ページをそろえる */
+const J3D = (() => {
+const VS = `#version 300 es
+precision highp float; in vec3 s,n; in vec4 a,b,q,c; uniform mat4 M,L; out vec3 w,m; out vec4 k,l;
+vec3 rot(vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p);}
+void main(){vec3 p=s*(b.xyz-a.w)+n*a.w; float t=(p.y+b.y)/max(2.*b.y,1e-4); p.xz*=mix(1.,b.w,t); vec3 u=n; u.y+=(1.-b.w)*b.x/max(2.*b.y,1e-4)*length(n.xz);
+w=rot(p)+a.xyz; m=rot(normalize(u)); k=c; l=L*vec4(w,1.); gl_Position=M*vec4(w,1.);}`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w,m; in vec4 k,l; uniform sampler2DShadow S; uniform vec3 E,B; uniform float G; out vec4 o;
+const vec3 D=vec3(-.46,.76,.46);
+float sh(float bias){vec3 p=l.xyz/l.w*.5+.5; if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)return 1.; float r=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)r+=texture(S,vec3(p.xy+vec2(i,j)*.0015,p.z-bias)); return r/25.;}
+void main(){ if(G>.5){float f=sh(.0012); o=vec4(B*mix(.72,1.,f),1.); return;}
+vec3 N=normalize(m),d=normalize(D),V=normalize(E-w),H=normalize(d+V); float t=max(dot(N,d),0.),f=t>0.?sh(.0016+.003*(1.-t)):0.; vec3 c=pow(k.rgb,vec3(2.2));
+float ao=.74+.26*smoothstep(0.,.55,w.y); vec3 r=c*(mix(vec3(.36,.33,.32),vec3(.60,.62,.68),.5+.5*N.y)*ao+vec3(1.,.95,.87)*.86*t*f)+vec3(.16)*pow(max(dot(N,H),0.),40.)*f; r=mix(r,c*1.25,k.a); o=vec4(pow(min(r,1.),vec3(1./2.2)),1.);}`;
+const DS = `#version 300 es
+precision mediump float; void main(){}`;
+const rgb = {}, col = h => rgb[h] ||= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+const qv = (q, v) => { const [x, y, z, w] = q, a = y * v[2] - z * v[1] + w * v[0], b = z * v[0] - x * v[2] + w * v[1], c = x * v[1] - y * v[0] + w * v[2]; return [v[0] + 2 * (y * c - z * b), v[1] + 2 * (z * a - x * c), v[2] + 2 * (x * b - y * a)]; };
+const qe = (x = 0, y = 0, z = 0) => { let q = [0, Math.sin(y / 2), 0, Math.cos(y / 2)]; if (x) q = qm(q, [Math.sin(x / 2), 0, 0, Math.cos(x / 2)]); if (z) q = qm(q, [0, 0, Math.sin(z / 2), Math.cos(z / 2)]); return q; };
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+const nrm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const look = (e, f) => { const u = [0, 1, 0], z = nrm(e.map((v, i) => v - f[i])), x = nrm(crs(u, z)), y = crs(z, x); return {m: new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]), x, y, z}; };
+/* 形のもと。s＝角の向き、n＝面の向き */
+function shape(round, lite) {
+  const K = round ? 7 : lite ? 1 : 4, N = round ? 36 : 4 * (K + 1), v = [], ix = [], lon = [];
+  for (let j = 0; j < N; j++) if (round) { const t = j / N * 2 * Math.PI; lon.push([Math.cos(t), Math.sin(t), Math.cos(t), Math.sin(t)]); } else { const Q = Math.floor(j / (K + 1)), t = (Q + (j % (K + 1)) / K) * Math.PI / 2, m = (Q + .5) * Math.PI / 2; lon.push([Math.cos(t), Math.sin(t), Math.sign(Math.cos(m)), Math.sign(Math.sin(m))]); }
+  const R = 2 * (K + 1);
+  for (let i = 0; i < R; i++) { const up = i > K, f = ((i % (K + 1)) / K - (up ? 0 : 1)) * Math.PI / 2; for (const [c, s, a, b] of lon) v.push(a, up ? 1 : -1, b, c * Math.cos(f), Math.sin(f), s * Math.cos(f)); }
+  for (let i = 0; i < R - 1; i++) for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; ix.push(a, a + N, b, b, a + N, b + N); }
+  for (const i of [0, R - 1]) { const c = v.length / 6; v.push(0, i ? 1 : -1, 0, 0, i ? 1 : -1, 0); for (let j = 0; j < N; j++) { const a = i * N + j, b = i * N + (j + 1) % N; i ? ix.push(a, c, b) : ix.push(b, c, a); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+return function J3D(cv, o) {
+  const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { cv.parentNode.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:0;margin:auto;height:4em;padding:0 20px;text-align:center">このブラウザでは3Dの図を表示できません。下の操作と説明は使えます。</p>'); const f = () => {}; return {kick: f, turn: f, size: f, aim: f, reset: f, top: f, goal: {yaw: 0, pitch: .5}, still: true}; }
+  const prog = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } ['s', 'n', 'a', 'b', 'q', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return p; };
+  let P, PD, U, UD, kinds, tex, fb; const SZ = 2048;
+  const init = () => {
+    P = prog(FS); PD = prog(DS); U = n => gl.getUniformLocation(P, n); UD = n => gl.getUniformLocation(PD, n);
+    kinds = [shape(0), shape(1), shape(0, 1)].map(([v, ix]) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(2 + i); gl.vertexAttribPointer(2 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(2 + i, 1); } return {a, b, n: ix.length, d: new Float32Array(16 * 256), c: 0}; });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  };
+  init(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { init(); kick(); });
+  /* ----- 部品を置く命令。y は底の高さ ----- */
+  let T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; const st = []; let hits = [], tags = [];
+  const wpt = p => { const v = qv(T.q, p.map(x => x * T.s)); return v.map((x, i) => x + T.p[i]); };
+  const put = (k, x, y, z, hx, hy, hz, c, e = {}) => {
+    const K = kinds[k]; if (K.c * 16 >= K.d.length) { const n = new Float32Array(K.d.length * 2); n.set(K.d); K.d = n; }
+    const s = T.s, r = Math.min(e.r ?? .06, hx, hy, hz), p = wpt([x, y, z]), q = e.rx || e.ry || e.rz ? qm(T.q, qe(e.rx, e.ry, e.rz)) : T.q, C = col(c); K.d.set([p[0], p[1], p[2], r * s, hx * s, hy * s, hz * s, e.t ?? 1, q[0], q[1], q[2], q[3], C[0], C[1], C[2], e.g || 0], K.c++ * 16);
+  };
+  const g = {
+    box: (x, y, z, w, h, d, c, e) => put(0, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    cyl: (x, y, z, R, h, c, e) => put(1, x, y + h / 2, z, R, h / 2, R, c, e),
+    vox: (x, y, z, w, h, d, c, e) => put(2, x, y + h / 2, z, w / 2, h / 2, d / 2, c, e),
+    ball: (x, y, z, R, c, e) => put(R > .19 ? 1 : 0, x, y, z, R, R, R, c, {...e, r: R}),
+    in(x, y, z, f, e = {}) { st.push(T); T = {p: wpt([x, y, z]), q: qm(T.q, qe(e.rx, e.ry, e.rz)), s: T.s * (e.s ?? 1)}; f(); T = st.pop(); },
+    /* 2点をつなぐ棒 */
+    bar(a, b, w, c, e) { const d = b.map((v, i) => v - a[i]), l = Math.hypot(...d); put(0, ...a.map((v, i) => v + d[i] / 2), w / 2, w / 2, l / 2, c, {r: w / 2, ...e, ry: Math.atan2(d[0], d[2]), rx: -Math.asin(d[1] / (l || 1))}); },
+    ring(x, y, z, R, w, c, e) { for (let i = 0; i < 28; i++) { const t = i / 28 * 2 * Math.PI; put(0, x + R * Math.cos(t), y, z + R * Math.sin(t), w / 2, w / 2, R * .125, c, {r: w / 2, ry: -t, ...e}); } },
+    tag(id, x, y, z, html, cls = '') { tags.push({id, p: wpt([x, y, z]), html, cls}); },
+    hit(id, x, y, z, w, h, d) { const p = wpt([x, y, z]), s = T.s; hits.push([id, [p[0] - w / 2 * s, p[1], p[2] - d / 2 * s], [p[0] + w / 2 * s, p[1] + h * s, p[2] + d / 2 * s]]); }
+  };
+  /* ----- 見る向き ----- */
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches, F = .42, cam = {yaw: null}, goal = {}, bg = col(o.bg || '#DAD8D4');
+  let raf = 0, seen = false, idle = false, eye = [0, 0, 9], V = null, W = 1, H = 1, base = {}, zoom = 1, t0 = 0;
+  const narrow = () => cv.clientWidth < 480;
+  /* 箱 [x0,x1,h,z0,z1]（いくつでも）が全部入る位置を決める */
+  const fit = (b, yaw, pitch, pad = o.pad(narrow())) => {
+    const A = cv.clientWidth / Math.max(1, cv.clientHeight), tn = Math.tan(F / 2), d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)], L = look(d, [0, 0, 0]); let r = 1e9, l = -1e9, u = 1e9, v = -1e9; const ps = [];
+    const B = Array.isArray(b[0]) ? b : [b]; for (const b of B) for (const x of [b[0], b[1]]) for (const y of [0, b[2]]) for (const z of [b[3], b[4]]) ps.push([x, y, z]); b = hull(B);
+    let D = 5, c = [(b[0] + b[1]) / 2, b[2] / 2, (b[3] + b[4]) / 2];
+    for (let i = 0; i < 9; i++) { r = u = 1e9; l = v = -1e9; for (const p of ps) { const q = p.map((e, j) => e - c[j]), z = D - dot(q, L.z), X = dot(q, L.x) / z / tn / A, Y = dot(q, L.y) / z / tn; r = Math.min(r, X); l = Math.max(l, X); u = Math.min(u, Y); v = Math.max(v, Y); }
+      const sx = (l - r) / (2 - 2 * (pad[1] + pad[3])), sy = (v - u) / (2 - 2 * (pad[0] + pad[2])), k = Math.max(sx, sy), mx = ((r + l) / 2 - (pad[3] - pad[1]) * k) * D * tn * A, my = ((u + v) / 2 - (pad[2] - pad[0]) * k) * D * tn; c = c.map((e, j) => e + L.x[j] * mx + L.y[j] * my); D = Math.max(1, D * k); }
+    return {D, x: c[0], y: c[1], z: c[2]};
+  };
+  const hull = L => Array.isArray(L[0]) ? [0, 1, 2, 3, 4].map(i => Math[i % 3 ? 'max' : 'min'](...L.map(b => b[i]))) : L;
+  const paint = now => {
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || gl.isContextLost()) return; W = w; H = h;
+    if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+    kinds.forEach(k => k.c = 0); hits = []; tags = []; o.scene(g, now, w);
+    const f = [cam.x, cam.y, cam.z], D = cam.D / zoom; eye = [f[0] + Math.sin(cam.yaw) * Math.cos(cam.pitch) * D, f[1] + Math.sin(cam.pitch) * D, f[2] + Math.cos(cam.yaw) * Math.cos(cam.pitch) * D];
+    V = look(eye, f); const n = Math.max(.3, D * .12), fa = D * 4 + 60, t = 1 / Math.tan(F / 2), A = w / h; const M = mul(new Float32Array([t / A, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), V.m); V.M = M;
+    const b = hull(o.box()), R = Math.hypot(b[1] - b[0], b[4] - b[3]) / 2 + b[2] * .7 + .6, c = [(b[0] + b[1]) / 2, 0, (b[3] + b[4]) / 2], q = look(c.map((v, i) => v + [-.46, .76, .46][i] * R * 3), c), L = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / (R * 3), 0, 0, 0, -1, 1]), q.m);
+    kinds.forEach(k => { gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, k.c * 16), gl.DYNAMIC_DRAW); });
+    const all = () => kinds.forEach(k => { if (k.c) { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, k.c); } });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SZ, SZ); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PD); gl.uniformMatrix4fv(UD('M'), false, L); gl.uniformMatrix4fv(UD('L'), false, L); all();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(P); gl.uniformMatrix4fv(U('M'), false, M); gl.uniformMatrix4fv(U('L'), false, L); gl.uniform3fv(U('E'), eye); gl.uniform3fv(U('B'), bg); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(U('G'), 0); all();
+    /* 床 */ const k = kinds[0]; k.c = 0; T = {p: [0, 0, 0], q: [0, 0, 0, 1], s: 1}; g.box(c[0], -.4, c[2], R * 40, .4, R * 40, '#FFFFFF', {r: 0}); gl.bindBuffer(gl.ARRAY_BUFFER, k.b); gl.bufferData(gl.ARRAY_BUFFER, k.d.subarray(0, 16), gl.DYNAMIC_DRAW); gl.uniform1f(U('G'), 1); all1(k);
+    if (o.tags) label(); if (o.after) o.after(scr, eye);
+  };
+  const all1 = k => { gl.bindVertexArray(k.a); gl.drawElementsInstanced(gl.TRIANGLES, k.n, gl.UNSIGNED_SHORT, 0, 1); };
+  const scr = p => { const M = V.M, w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [((M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w * .5 + .5) * W, (.5 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w * .5) * H]; };
+  /* 名札。重なったら上へずらす */
+  const els = new Map();
+  const label = () => {
+    const use = new Set(), done = [], sc = H / (goal.D / zoom) > 38; tags.map(t => ({...t, s: scr(t.p)})).sort((a, b) => b.s[1] - a.s[1]).forEach(t => {
+      use.add(t.id); let e = els.get(t.id); if (!e) { e = document.createElement(o.tap ? 'button' : 'span'); if (o.tap) { e.type = 'button'; e.onclick = () => o.tap(t.id.split('/')[0]); } o.tags.append(e); els.set(t.id, e); }
+      if (e.dataset.h !== t.html) { e.dataset.h = t.html; e.innerHTML = t.html; e.dataset.w = ''; } const cl = 'tg ' + t.cls + (sc ? '' : ' s'); if (e.className !== cl) { e.className = cl; e.dataset.w = ''; } if (!e.dataset.w) { e.dataset.w = e.offsetWidth; e.dataset.k = e.offsetHeight; }
+      const w = +e.dataset.w, h = +e.dataset.k; const pl = t.cls[0] === 't'; let x = pl ? t.s[0] : Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, t.s[0])), y = t.s[1] - (pl ? h / 2 : h); if (!pl) for (let i = 0; i < 6; i++) { const b = done.find(d => Math.abs(d[0] - x) < (d[2] + w) / 2 + 1 && y < d[1] + d[3] + 1 && y + h + 1 > d[1]); if (!b) break; y = b[1] - h - 2; }
+      if (!pl) { y = Math.max(2, y); done.push([x, y, w, h]); } e.style.transform = `translate(${(x - w / 2).toFixed(1)}px,${y.toFixed(1)}px)`; e.style.visibility = t.s[1] < -30 || t.s[1] > H + h + 10 || t.s[0] < -40 || t.s[0] > W + 40 ? 'hidden' : '';
+    }); for (const [k, e] of els) if (!use.has(k)) { e.remove(); els.delete(k); }
+  };
+  const home = () => ({yaw: narrow() && o.yawS != null ? o.yawS : o.yaw, pitch: narrow() && !o.fix ? Math.min(1, o.pitch + .12) : o.pitch});
+  const aim = (b, h = {}) => { Object.assign(goal, home(), h); base = {b, h}; Object.assign(goal, fit(b, goal.yaw, goal.pitch)); kick(); };
+  const refit = () => Object.assign(goal, fit(base.b, goal.yaw, goal.pitch));
+  const loop = now => {
+    raf = 0; if (!seen || !cv.clientWidth) return; if (idle && now - t0 < 30) return kick(); const dt = Math.min(50, now - (t0 || now)); t0 = now;
+    if (cam.yaw === null) { aim(o.box()); Object.assign(cam, goal); if (!still) { cam.yaw += .6; cam.D *= 1.12; } } else if (cv.clientWidth !== W || cv.clientHeight !== H) refit();
+    let move = false; const a = still ? 1 : 1 - Math.pow(.0022, dt / 1000 * 1.4); for (const k of ['yaw', 'pitch', 'D', 'x', 'y', 'z']) { const e = goal[k] - cam[k]; if (Math.abs(e) < .002) cam[k] = goal[k]; else { cam[k] += e * a; move = true; } }
+    paint(now); idle = !move && !pts.size; if (move || (o.live && o.live())) kick(); else { t0 = 0; idle = false; }
+  };
+  const kick = () => { raf ||= requestAnimationFrame(loop); };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) kick(); }).observe(cv); new ResizeObserver(() => kick()).observe(cv);
+  const turn = (dy, dp = 0) => { goal.yaw += dy; goal.pitch = Math.max(.12, Math.min(1.5, goal.pitch + dp)); refit(); kick(); }, size = k => { zoom = Math.max(.6, Math.min(3.5, zoom * k)); kick(); };
+  cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-.3, 0], ArrowRight: [.3, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15]}[e.key]; if (k) turn(...k); else if (e.key === '+') size(1.25); else if (e.key === '-') size(.8); else return; e.preventDefault(); });
+  /* 横になぞると回る。スマホの縦なぞりはページのスクロールに残す。2本指で大きさを変える */
+  const pts = new Map(); let far = 0, pin = 0; const up = e => { pts.delete(e.pointerId); pin = 0; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) far = 0; pin = 0; if (e.pointerType === 'mouse') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size > 1) { const [a, b] = [...pts.values()], n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) size(n / pin); pin = n; far = 99; } else { far += Math.abs(dx) + Math.abs(dy); if (far > 6) { turn(-dx * .008, e.pointerType === 'mouse' ? dy * .005 : 0); cam.yaw = goal.yaw; cam.pitch = goal.pitch; } } });
+  cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up);
+  cv.addEventListener('pointerup', e => { const tap = pts.has(e.pointerId) && far <= 6; up(e); if (!tap || !o.tap || !V) return;
+    const b = cv.getBoundingClientRect(), tn = Math.tan(F / 2), X = ((e.clientX - b.left) / W * 2 - 1) * tn * W / H, Y = (1 - (e.clientY - b.top) / H * 2) * tn, d = nrm(V.x.map((v, i) => v * X + V.y[i] * Y - V.z[i])); let id = null, m = 1e9;
+    for (const [h, l, u] of hits) { let a = 0, z = 1e9; for (let i = 0; i < 3; i++) { const p = (l[i] - eye[i]) / d[i], q = (u[i] - eye[i]) / d[i]; a = Math.max(a, Math.min(p, q)); z = Math.min(z, Math.max(p, q)); } if (a <= z && a < m) { m = a; id = h; } } o.tap(id); });
+  return {kick, turn, size, aim, reset() { zoom = 1; aim(o.box()); }, top() { zoom = 1; aim(o.box(), {yaw: 0, pitch: 1.45}); }, goal, still};
+}; })();
+/* 中を開ける：パソコンの部品を、働きの説明から探し当てる */
+function labOpen(host) {
+  host.className = 'lab';
+  host.innerHTML = `<div class="hd"><p class="ask"></p><p class="say" aria-live="polite"></p></div><div class="lv tall"><canvas tabindex="0" role="img" aria-label="ふたを開けたデスクトップパソコンの中の部品"></canvas><div class="tags"></div></div><div class="ct"><label class="sl">引き出す<input type="range" min="0" max="1" step=".02" value="0"><output></output></label><div class="row pt"></div></div>`;
+  const q = s => host.querySelector(s), PT = {cpu: ['CPU', '命令を読んで計算し、他の装置に指示を出します。5大装置の、演算装置と制御装置に当たります。'], ram: ['メモリ', '動いているプログラムとデータを置く場所です。主記憶装置に当たり、電源を切ると消えます。'], ssd: ['SSD', '電源を切っても残る場所です。補助記憶装置に当たり、写真やアプリを保存します。'], gpu: ['グラフィックボード', '画面に出す絵を、たくさんの計算を同時に進めて作ります。AIの計算にも使われます。'], psu: ['電源装置', 'コンセントの交流を、部品が使う直流に変えて配ります。']}, Q = [['cpu', '計算をして、他の部品に指示を出しているのは？'], ['ram', '電源を切ると中身が消える、作業中の置き場所は？'], ['ssd', '電源を切っても、写真やアプリが残っている場所は？'], ['gpu', 'ゲームの絵を、毎秒何十枚も作っているのは？'], ['psu', 'コンセントの電気を、部品用に変えて配るのは？']]; let n = 0, o = 0, to = 0, found = new Set(), last = 0, a = 0, miss = 0;
+  const E = J3D(q('canvas'), {yaw: .55, pitch: .38, fix: 1, tags: q('.tags'), box: () => [-2.2, 2.2, 3.4, -.8, 1.9], pad: () => [.05, .03, .05, .03], live: () => a !== to, tap: id => id && PT[id] && pick(id), scene(g, now) { const dt = Math.min(50, now - last); last = now; a = E && E.still ? to : Math.abs(to - a) < .004 ? to : a + (to - a) * Math.min(1, dt / 160); const hit = (k, x, y, z, w, h, d) => { g.hit(k, x, y, z, w, h, d); if (found.has(k)) g.tag(k, x, y + h + .1, z, PT[k][0], 'ok'); };
+    g.box(0, 0, -.72, 4, 3.2, .08, '#3A3F4D', {r: .03}); g.box(-1.98, 0, 0, .08, 3.2, 1.5, '#4A5063', {r: .03}); g.box(1.98, 0, 0, .08, 3.2, 1.5, '#4A5063', {r: .03}); g.box(0, 0, 0, 4, .08, 1.5, '#4A5063', {r: .03}); g.box(0, 3.14, 0, 4, .08, 1.5, '#4A5063', {r: .03}); g.box(-.35, .95, -.63, 2.9, 2.1, .07, '#1F6B4A', {r: .02}); for (let i = 0; i < 9; i++) g.box(-1.6 + i * .32, 1.02 + (i % 3) * .1, -.58, .16, .07, .04, i % 2 ? '#D9A93A' : '#C9C7C3', {r: .01});
+    const z = a * 1.55; g.in(-.75, 2.3, -.5 + z * .9, () => { g.box(0, -.32, 0, .64, .64, .1, '#C9C7C3', {r: .03}); g.box(0, -.22, .06, .42, .42, .05, '#EDEBE6', {r: .02}); for (let i = 0; i < 4; i++) g.box(-.24 + i * .16, -.42, .02 - .06, .05, .06, .03, '#D9A93A', {r: .005}); }); hit('cpu', -.75, 1.95, -.45 + z * .9, .7, .7, .25); for (let i = 0; i < 2; i++) { const x = .15 + i * .24; g.box(x, 1.75, -.38 + z * .75, .1, 1.05, .36, '#2E9E63', {r: .02}); for (let k = 0; k < 4; k++) g.box(x + .055, 1.85 + k * .24, -.36 + z * .75, .02, .16, .22, '#17181C', {r: .005}); } hit('ram', .27, 1.75, -.38 + z * .75, .45, 1.05, .4);
+    g.box(.98, 1.35, -.52 + z * .8, .3, .95, .06, '#2F6FED', {r: .02}); g.box(.98, 1.6, -.48 + z * .8, .22, .5, .03, '#F4F2EE', {r: .01}); hit('ssd', .98, 1.35, -.5 + z * .8, .34, .95, .2); g.in(-.35, 1.02, -.05 + z * .55, () => { g.box(0, 0, 0, 2.5, .42, .85, '#23283A', {r: .05}); for (const x of [-.7, .5]) { g.cyl(x, .21 - .02, .43, .19, .03, '#59606F', {r: .01, rx: Math.PI / 2}); } g.box(0, .42, 0, 2.3, .03, .1, '#E0533D', {r: .01, g: .5}); }); hit('gpu', -.35, 1.02, -.05 + z * .55, 2.5, .45, .9); g.box(-1.05, .1, -.1 + z * .5, 1.6, .72, 1, '#8D929E', {r: .04}); g.cyl(-1.05, .44, .41 + z * .5, .27, .03, '#3A3F4D', {r: .01, rx: Math.PI / 2}); hit('psu', -1.05, .1, -.1 + z * .5, 1.6, .75, 1.05); }});
+  const say = (t, c = '') => { q('.say').className = 'say ' + c; q('.say').innerHTML = t; }, show = () => { q('input').value = to; q('output').textContent = Math.round(to * 100) + '％'; q('.ask').textContent = n < 5 ? `${n + 1}問目　${Q[n][1]}` : '5つの部品が見付かりました'; q('.pt').innerHTML = n < 5 ? '' : '<button class="go">最初から</button>'; if (n >= 5) q('.pt button').onclick = start; E && E.kick(); };
+  const pick = k => { if (n >= 5) return say(`<b>${PT[k][0]}</b> ${PT[k][1]}`); if (k === Q[n][0]) { found.add(k); n++; miss = 0; say(`<b>${PT[k][0]}です。</b>${PT[k][1]}`, 'ok'); } else { miss++; say(found.has(k) ? `それは${PT[k][0]}でした。別の部品です。` : `<b>それではありません。</b>${miss > 1 ? { cpu: '基板の上にある、銀色の四角い板です。', ram: '基板に立てて差してある、2枚の緑の板です。', ssd: '基板に寝かせて付いている、青い細長い板です。', gpu: '横長で、扇風機が2つ付いた黒い箱です。', psu: '下に置いてある、灰色の大きな箱です。'}[Q[n][0]] : '「引き出す」を動かすと、奥の部品も見えます。'}`, 'ng'); } show(); }, start = () => { n = 0; found.clear(); miss = 0; to = E ? .6 : 0; say('ふたを外したデスクトップパソコンです。当てはまる部品を押してください。'); show(); }; q('input').oninput = e => { to = +e.target.value; show(); }; start();
+}
+const h = document.getElementById('lab3d'), r = h.attachShadow({mode: 'open'}), c = document.createElement('style'), d = document.createElement('div'); c.textContent = `.lab{color-scheme:light;--ink:#1B1D24;--mut:#565B66;--line:#D5D8DE;--acc:#2559D6}
+*{box-sizing:border-box}
+.lab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);font:15px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.lab p{margin:0 0 10px}.lab b{font-weight:800}
+.lv{position:relative;background:#DAD8D4;overflow:hidden;height:460px}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tg{position:absolute;left:0;top:0;border:0;border-radius:99px;background:#17181C;color:#fff;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;white-space:nowrap;pointer-events:none}
+.tg.p{background:#fff;color:#17181C}.tg.t{background:none;color:#17181C;font-size:15px;padding:0}.tg.t.w{color:#fff}.tg.ok{background:#1C7A3D}
+.lab button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:700 15px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+.lab button.go{background:#17181C;border-color:#17181C;color:#fff}.lab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{font-size:19px;line-height:1.5;font-weight:800}
+.say{min-height:3.4em}.say.ok b{color:#1C7A3D}.say.ng b{color:#B3261E}
+.sl{display:grid;grid-template-columns:auto 1fr 3.4em;gap:10px;align-items:center;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--c,var(--acc))}
+.sm{font-size:13px;color:var(--mut)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+@media(max-width:760px){.lv{height:380px}}
+/* 色 */
+.lc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lc .lv{height:auto;min-height:620px}.lc .lp{padding:16px 18px}.lc hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}.lc .cnt{margin-top:10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;margin-bottom:6px}.sw span{height:74px;padding:6px 10px}.sw small{background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px}
+/* 回帰 */
+.lab .hd{padding:16px 18px 0;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1.25fr;border-block:1px solid var(--line)}.lr figure{margin:0;padding:8px 10px;align-self:center}.lr svg{width:100%;display:block}.lr figcaption{font-size:13px;color:var(--mut);text-align:center}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:12px 18px 14px}.lr .say{grid-column:1/-1;margin:0}
+/* 画像 */
+.li .lv{height:500px}.vw{position:absolute;left:12px;bottom:12px}.li .sz{margin-top:12px}
+/* 円グラフ */
+.lq .two{grid-template-columns:1.5fr 1fr}.lq .hd{padding-bottom:2px}.rt{padding:14px 16px}.br{display:grid;grid-template-columns:2.6em 1fr 5.6em;gap:2px 8px;align-items:center;margin-bottom:9px}.br>div{height:15px}.br>div:nth-of-type(2){grid-column:2;height:8px}.br i{display:block;height:100%;border-radius:0 4px 4px 0}.br i.tr{background:#8A909C}
+@media(max-width:760px){.lc,.two,.lq .two,.ct{grid-template-columns:minmax(0,1fr)}.lc .lv{min-height:0;height:340px}.lr .lv{height:330px}.li .lv{height:410px}.lq .lv{height:310px}.lr figure{max-width:360px;justify-self:center;width:100%}}
+.ask{text-wrap:balance;word-break:auto-phrase}.wt{display:none}.rt.wait>*{display:none}.rt.wait .wt{display:block;color:var(--mut)}.rt.flat .br>div:nth-of-type(1),.rt.flat .br>b:not(.sm){visibility:hidden}.row+.say{margin-top:8px}
+.li .n,.li .b,.lc .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.li .n button,.li .b button,.lc .seg button{padding:8px 2px;font-size:14px}
+.lv.tall{height:480px}.ct.one{grid-template-columns:1fr}.lk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}.lk .lv{height:auto;min-height:600px}.lk .lp{padding:16px 18px}
+.hs{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:4px 0 12px}.lab .hs button{padding:4px 0;border-color:transparent;font-size:13px}.lab .hs button[aria-pressed=true]{background:#E8EDF9;color:var(--ink);border-color:var(--acc)}.hs .bar{display:block;position:relative;height:84px}.hs i{position:absolute;left:14%;right:14%;bottom:0;border-radius:3px 3px 0 0}.hs u{position:absolute;left:0;right:0;height:3px;background:#17181C}
+.sh svg{width:100%;display:block;margin-bottom:6px}.sh .go{margin-top:8px}.two.sh{grid-template-columns:1.5fr 1fr}.sc{min-height:1.7em}
+.g8{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:400px;margin:0 auto 6px}.lab .g8 button{min-height:0;aspect-ratio:1;padding:3px;border:0;border-radius:5px;background:#E6E8EC;opacity:.45}.lab .g8 button[aria-pressed=true]{opacity:1;background:#FF6A00}.g8 canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:2px}.dc figure{margin:0;padding:12px;align-self:center}.dc figcaption{font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.lk,.two.sh{grid-template-columns:minmax(0,1fr)}.lk .lv{min-height:0;height:360px}.lv.tall{height:400px}.lk .lv.tall{height:360px}}
+.tg.bad{background:#B3261E}.two.hh{grid-template-columns:1.6fr 1fr}.tr{margin:4px 0 12px;font:13.5px/1.65 ui-monospace,Menlo,monospace;background:#F3F4F7;border-radius:8px;padding:10px 12px;overflow:auto}.tr mark{background:#17181C;color:#fff;border-radius:3px}.two.hh .lv{height:480px}
+.ct.one p{margin:0}@media(max-width:760px){.two.hh{grid-template-columns:minmax(0,1fr)}.two.hh .lv{height:380px}}
+.lab button.tg{min-height:0;border:0;border-radius:99px;font:700 12px/1.3 system-ui,"Hiragino Sans",sans-serif;padding:4px 9px;background:#17181C;color:#fff;cursor:default}.lab button.tg.p{background:#fff;color:#17181C}.lab button.tg.ok{background:#1C7A3D}.lab button.tg.bad{background:#B3261E}.lab [hidden]{display:none!important}
+`; r.append(c, d);
+labOpen(d);
+}
+/* lab:js:end */</script>
 </body>
 </html>

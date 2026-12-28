@@ -124,9 +124,9 @@ function opens(){const O=D.open.filter(inArea),q=$('open');q.textContent='';q.pa
   e.append(E('p','',`${o.court}。${o.fee}。`),E('p','sub','予約は9〜13時、13〜17時、17〜21時の3つに分かれています。'));
   const a=E('div','a');for(const[x,u]of[['予約システムで空きを見る',o.sys],['電話 '+o.tel,'tel:'+o.tel.replace(/-/g,'')],['公式ページ',o.url]]){const l=E('a','',x);l.href=u;a.append(l)}e.append(a);q.append(e)}}
 const more={};
-function list(id,src){const q=$(id),C=src.filter(inArea),N=8,all=more[id]||C.length<=N+2;q.textContent='';q.parentElement.hidden=!C.length;
+function list(id,src){const q=$(id),C=src.filter(inArea).sort((a,b)=>(a.un||0)-(b.un||0)),N=8,all=more[id]||C.length<=N+2;q.textContent='';q.parentElement.hidden=!C.length;
  for(const c of all?C:C.slice(0,N)){const e=E('div'),h=E('h3','',c.name);h.append(E('small','',place(c)));e.append(h);
-  if(c.cond)e.append(E('p','',c.cond+'。'));else{e.append(E('p','',(c.min?c.min+'人以上で使えます。':'')+[c.room,c.fee].filter(Boolean).map(x=>x+'。').join('')),E('p','',c.note+'。'))}
+  if(c.cond)e.append(E('p','',c.cond+'。'));else{if(c.un)e.append(E('p','k','個人でバスケができるかは未確認です。電話で確かめてください。'));e.append(E('p','',(c.min?c.min+'人以上で使えます。':'')+[c.room,c.fee].filter(Boolean).map(x=>x+'。').join('')),E('p','',c.note+'。'))}
   const a=E('p');for(const[x,u]of[[id==='plan'&&'予定表を見る',c.sched],[c.tel&&'電話 '+c.tel,c.tel&&'tel:'+c.tel.replace(/-/g,'')],['公式ページ',c.url]])if(x&&u&&!(x==='公式ページ'&&id==='plan'&&u===c.sched)){const l=E('a','',x);l.href=u;l.style.marginRight='1em';a.append(l)}
   e.append(a);q.append(e)}
  if(!all){const b=E('button','more','残り'+(C.length-N)+'施設も見る');b.type='button';b.onclick=()=>{more[id]=1;list(id,src)};q.append(b)}}
@@ -152,13 +152,13 @@ function draw(){const n=jst(),all=pick(day),live=all.filter(s=>alive(s)&&!stale(
  opens();days()}
 function route(){const v=['about','privacy'].find(x=>location.hash==='#'+x);$('find').hidden=!!v;$('about').hidden=v!=='about';$('privacy').hidden=v!=='privacy';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-fetch('data/gyms.json?v=da1907a0b9').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
+fetch('data/gyms.json?v=3710ccacb2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
  if(n>D.to){$('h').textContent='新しい月の予定を準備しています';$('lead').textContent='載せている予定は'+full(D.to)+'までです。';$('find').hidden=true;return}
  day=n<D.from_?D.from_:n;
  ALL=[...D.gyms,...D.open,...D.plan,...D.call];const N={};for(const g of ALL)N[g.pref]=(N[g.pref]||0)+1;
  for(const p of['',...PREFS]){const o=E('option','',p?p+(N[p]?`（${N[p]}施設）`:'（準備中）'):'すべての都道府県');o.value=p;o.disabled=!!p&&!N[p];$('pref').append(o)}
  $('pref').value=N[saved.pref]?saved.pref:saved.area&&saved.pref==null?'千葉県':'';areas(saved.area);$('solo').checked=!!saved.solo;$('time').value=saved.time||'';if($('time').selectedIndex<0)$('time').value='';
- $('cover').textContent=`いまは${Object.keys(N).length}都道府県の${ALL.length}施設です。まだ全部の体育館は載せきれていません。確かめた体育館から順に足しています。`;
+ $('cover').textContent=`いまは${Object.keys(N).length}都道府県の${ALL.length}施設です。このうち${D.call.filter(c=>c.un).length}施設は、個人でバスケができるかをまだ確かめられていません（一覧に「未確認」と出ます）。全部の体育館は載せきれていません。確かめた体育館から順に足しています。`;
  $('pref').onchange=()=>{for(const k in more)delete more[k];areas();keep();draw()};
  for(const i of['area','time','solo'])$(i).onchange=()=>{keep();draw()};
  $('fx').textContent=`${Object.keys(N).length}都道府県の${ALL.length}施設。予定を確かめた日：${md(D.checked)}。載せている予定は${full(D.to)}まで。体育館の公式サイトではありません。`;draw();setInterval(()=>{if(!document.hidden)draw()},3e5)

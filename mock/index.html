@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共通テスト直前ミニ模試（情報Ⅰ・20問・分野別の正答率つき）｜joholab（情報ラボ）</title>
+<meta name="description" content="大学入学共通テスト「情報Ⅰ」に向けた無料のミニ模試。4つの分野から5問ずつ、20問の4択をスマートフォンで解けます。採点すると分野ごとの正答率と解説が出て、苦手な分野の体験教材へそのまま進めます。登録は不要、答えは外に送りません。">
+<link rel="canonical" href="https://joholab.net/mock/">
+<meta property="og:title" content="共通テスト直前ミニ模試（情報Ⅰ・20問）｜joholab（情報ラボ）">
+<meta property="og:description" content="4分野×5問の4択を解くと、分野ごとの正答率と、次に使う教材が分かります。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/mock/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important;}
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+  button{font-family:inherit; touch-action:manipulation;}
+  :focus-visible{outline:3px solid #7FA3E0; outline-offset:2px;}
+
+  .count{display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap; background:linear-gradient(180deg,#22345a,#1b2c4d); color:#dbe4f5;
+    border-radius:12px; padding:12px 18px; margin-bottom:14px; font-size:14.5px;}
+  .count b{color:#fff; font-size:22px;}
+  .count .d{color:#aebbd6; font-size:13px;}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px;}
+  .panel h2{font-size:19px; margin:0 0 8px; color:var(--ink);}
+  .panel p{margin:0 0 10px; font-size:15px;}
+  .rules{margin:0 0 14px; padding-left:1.3em; font-size:15px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 20px; border-radius:10px; border:1px solid var(--navy);
+    background:#fff; color:var(--navy); font-size:15px; font-weight:700; cursor:pointer; text-decoration:none;}
+  .btn:hover{background:var(--panel2);}
+  .btn.main{background:var(--navy); color:#fff;}
+  .btn.main:hover{background:#3a63ad;}
+  .btn:disabled{opacity:.45; cursor:default;}
+
+  .bar{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:13.5px; color:var(--muted); margin-bottom:8px;}
+  .prog{height:6px; border-radius:3px; background:var(--panel2); margin-bottom:14px; overflow:hidden;}
+  .prog i{display:block; height:100%; background:var(--navy); width:0; transition:width .2s;}
+  .qhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .qno{font-weight:700; color:#fff; background:var(--navy); border-radius:6px; padding:1px 9px; font-size:14px; white-space:nowrap;}
+  .qtag{font-size:12px; color:var(--navy); border:1px solid var(--navy); border-radius:999px; padding:0 9px;}
+  .qhead h2{font-size:18px; margin:0; outline:none;}
+  .qtext{margin:4px 0 12px; font-size:15.5px;}
+  .qtext p{margin:0 0 10px; font-size:15.5px;}
+  .qtext ul{margin:0 0 10px; padding-left:1.3em; font-size:15.5px;}
+  .qnote{font-size:13px; color:var(--muted);}
+
+  .fig{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; margin:0 0 12px; overflow-x:auto;}
+  .fig svg{display:block; width:100%; max-width:440px; height:auto; margin:0 auto;}
+  .fig text{font-size:13px; fill:#3d4757; font-family:inherit;}
+  .fig table{border-collapse:collapse; font-size:14px; margin:0 auto;}
+  .fig th,.fig td{border:1px solid var(--line); padding:5px 8px; text-align:center;}
+  .fig tr>th:first-child{white-space:nowrap;}
+  .fig th{background:var(--panel); color:var(--ink);}
+  .fig caption{font-size:13px; font-weight:700; color:var(--ink); padding:2px 0 5px;}
+  .two{display:flex; gap:12px 22px; flex-wrap:wrap; justify-content:center;}
+  .two table{margin:0;}
+
+  ol.code{list-style:none; margin:0 0 12px; padding:8px 0; background:#fff; border:1px solid var(--line); border-radius:10px;
+    font-family:var(--mono); font-size:14px; line-height:1.5; overflow-x:auto;}
+  ol.code li{display:flex; align-items:center; min-height:29px; padding:0 12px 0 0; white-space:pre;}
+  ol.code li .no{flex:0 0 32px; text-align:right; padding-right:9px; color:#6f7889; font-size:12px; user-select:none;}
+  .hole{display:inline-block; min-width:52px; text-align:center; margin:0 2px; padding:1px 6px; border-radius:6px; border:2px dashed var(--gold); background:#FFF8E7; color:#7a5c0c; font-weight:700;}
+
+  fieldset{border:none; margin:0; padding:0; min-width:0;}
+  legend{font-size:13px; font-weight:700; color:var(--ink); padding:0; margin-bottom:8px;}
+  .ch{display:flex; align-items:flex-start; gap:10px; min-height:48px; padding:11px 14px; margin-bottom:8px; background:#fff; border:1px solid var(--line);
+    border-radius:10px; font-size:15px; cursor:pointer; touch-action:manipulation;}
+  .ch:hover{border-color:var(--navy);}
+  .ch input{flex:none; width:20px; height:20px; margin:3px 0 0; accent-color:var(--navy);}
+  .ch span{min-width:0; overflow-wrap:anywhere;}
+  .ch:has(input:checked){border-color:var(--navy); background:#EAF1FB; box-shadow:0 0 0 1px var(--navy);}
+  .ch:has(input:focus-visible){outline:3px solid #7FA3E0; outline-offset:2px;}
+  .m{font-family:var(--mono);}
+  .nav{display:flex; justify-content:space-between; gap:10px; margin-top:14px;}
+  .nav .btn{flex:1 1 0; max-width:220px;}
+  .map{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line);}
+  .map .t{font-size:13px; color:var(--muted); margin:0 0 8px;}
+  .cells{display:grid; grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); gap:6px;}
+  .cells button{min-height:44px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); font-size:14px; cursor:pointer; padding:0;}
+  .cells button.done{background:#DCE6F6; border-color:#9DB4DC; font-weight:700;}
+  .cells button[aria-current=true]{box-shadow:0 0 0 2px var(--navy);}
+  .finish{margin-top:14px; text-align:center;}
+  .warn{color:var(--ng); font-size:14px; margin:10px 0 0;}
+
+  .score{display:flex; align-items:baseline; gap:4px 18px; flex-wrap:wrap; margin-bottom:12px;}
+  .score .big{font-size:40px; font-weight:700; color:var(--ink); line-height:1.1; font-family:var(--mono);}
+  .score .big small{font-size:18px; color:var(--muted);}
+  .area{display:grid; grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.6em; gap:4px 12px; align-items:center; padding:8px 0; border-top:1px dashed var(--line); font-size:14.5px;}
+  .area .g{height:14px; border-radius:7px; background:var(--panel2); overflow:hidden;}
+  .area .g i{display:block; height:100%; background:var(--navy);}
+  .area.low .g i{background:var(--gold);}
+  .area .v{text-align:right; font-weight:700; color:var(--ink); white-space:nowrap;}
+  @media (max-width:620px){ .area{grid-template-columns:minmax(0,1fr) auto;} .area .g{grid-row:2; grid-column:1/3;} }
+  .next h3{margin:14px 0 6px; font-size:16px; color:var(--ink);}
+  .next ul{list-style:none; margin:0; padding:0;}
+  .next li{margin-bottom:8px;}
+  .mat{display:block; padding:11px 14px; background:#fff; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:inherit; font-size:14.5px;}
+  .mat:hover{border-color:var(--navy);}
+  .mat b{color:var(--navy); display:block; font-size:15px;}
+  .rv{background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:8px;}
+  .rv summary{cursor:pointer; padding:11px 14px; font-size:15px; font-weight:700; color:var(--ink); min-height:46px;}
+  .rv summary .mk{display:inline-block; min-width:4.4em; font-size:13px; color:var(--ok);}
+  .rv.ng summary .mk{color:var(--ng);}
+  .rv .in{padding:2px 14px 14px; border-top:1px dashed var(--line);}
+  .rv .in p{margin:10px 0 0; font-size:15px;}
+  .ans{border-left:4px solid var(--ok); padding-left:10px;}
+  .you{border-left:4px solid var(--ng); padding-left:10px;}
+  .acts{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article table{border-collapse:collapse; margin:0 0 16px; font-size:14px; display:block; max-width:100%; overflow-x:auto;}
+  .article th,.article td{border:1px solid var(--line); padding:6px 14px; text-align:left;}
+  .article th{background:var(--panel); color:var(--ink);}
+  .src{font-size:13px !important; color:var(--muted);}
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--muted);}
+  .sitefoot a{color:var(--muted); text-decoration:none;}
+  .sitefoot a:hover{color:var(--navy); text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ 直前ミニ模試</p>
+    <h1>共通テスト直前ミニ模試（情報Ⅰ・20問）</h1>
+    <p class="lead">4つの分野から5問ずつ。採点すると分野ごとの正答率が出て、苦手な分野の教材へ進めます。</p>
+  </header>
+
+  <div class="count" id="count"><span>共通テスト「情報Ⅰ」<span id="cUntil">の試験日</span></span><b id="cDays">2027年1月17日（日）</b><span class="d" id="cDate">17:00〜18:00</span></div>
+
+  <noscript><div class="panel"><p>このミニ模試を使うには、ブラウザの JavaScript を有効にしてください。</p></div></noscript>
+
+  <!-- ===== 始める前 ===== -->
+  <section class="panel" id="start">
+    <h2>始める前に</h2>
+    <ul class="rules">
+      <li>全部で20問、4つの中から1つを選びます。目安は25分です。</li>
+      <li>分からない問題は飛ばして、後から戻れます。計算用の紙を用意しましょう。</li>
+      <li>答えはこの画面の中だけで採点し、外には送りません。ページを閉じたり読み込み直したりすると消えます。</li>
+    </ul>
+    <button class="btn main" id="btnStart" type="button">20問を始める</button>
+  </section>
+
+  <!-- ===== 問題 ===== -->
+  <section class="panel" id="exam" hidden aria-labelledby="qTitle">
+    <div class="bar"><span id="qPos"></span><span>経過 <span id="time" class="m">0:00</span></span></div>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <div class="qhead"><span class="qno" id="qNo"></span><h2 id="qTitle" tabindex="-1"></h2><span class="qtag" id="qTag"></span></div>
+    <div class="qtext" id="qText"></div>
+    <fieldset><legend>1つ選びましょう</legend><div id="choices"></div></fieldset>
+    <div class="nav"><button class="btn" id="btnPrev" type="button">← 前へ</button><button class="btn main" id="btnNext" type="button">次へ →</button></div>
+    <div class="map">
+      <p class="t" id="mapHead"></p>
+      <div class="cells" id="cells"></div>
+      <div class="finish"><button class="btn" id="btnMark" type="button">採点する</button><p class="warn" id="warn" role="status" hidden></p></div>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="result" hidden aria-labelledby="rTitle">
+    <div class="panel">
+      <h2 id="rTitle" tabindex="-1">結果</h2>
+      <div class="score"><span class="big" id="rScore"></span><span id="rTime"></span></div>
+      <div id="rAreas"></div>
+    </div>
+    <div class="panel next"><h2>次に使う教材</h2><div id="rNext"></div></div>
+    <div class="panel">
+      <h2>答えと解説</h2>
+      <p class="qnote">間違えた問題と未回答の問題は、初めから開いています。</p>
+      <div id="rReview"></div>
+      <div class="acts"><button class="btn main" id="btnWrong" type="button">間違えた問題だけ解き直す</button><button class="btn" id="btnAgain" type="button">20問を初めから</button></div>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2>このミニ模試について</h2>
+    <p>大学入学共通テストの「情報Ⅰ」に向けて、短い時間で全ての分野を一回りし、「どこから復習すればよいか」を見付けるための20問です。高等学校学習指導要領の「情報Ⅰ」は4つの内容でできているので、それぞれから5問ずつ出しています。問題は全て情報ラボで作ったもので、大学入試センターの過去問や、他の模試の問題は使っていません。プログラムの3問は「<a href="/dncl-quiz/">プログラムの穴埋め演習</a>」の問題を4択にしたものです。</p>
+    <p>本番の共通テストは、長い問題文や資料を読みながら考える大問が中心です。このミニ模試は1問ずつが短いので、点数から本番の得点を予想することはできません。得点よりも、分野ごとの正答率の差と、間違えた理由に注目してください。</p>
+
+    <h3>2027年1月の「情報Ⅰ」の試験</h3>
+    <table>
+      <tr><th>試験日</th><td>2027年1月17日（日）（本試験の2日目）</td></tr>
+      <tr><th>時間</th><td>17:00〜18:00（60分）。入室終了は16:45</td></tr>
+      <tr><th>配点</th><td>100点</td></tr>
+      <tr><th>出題範囲</th><td>学習指導要領の「情報Ⅰ」の内容全体</td></tr>
+    </table>
+    <p>プログラミングの問題では、大学入試センター独自のプログラム表記が使われます。受験者が初めて見ても理解できるように作られた書き方で、日本語で「もし〜ならば」「繰り返す」と書かれています。追試験を受ける人は日程が違うので、必ず大学入試センターの案内で確かめてください。</p>
+    <p class="src">出典：大学入試センター「令和9年度大学入学者選抜に係る大学入学共通テスト実施要項」「同 受験上の注意」「同 問題作成方針」（2026年12月28日確認）。</p>
+
+    <h2>4つの分野と、つまずきやすい所</h2>
+    <h3>(1) 情報社会の問題解決</h3>
+    <p>問題を見付けて解決する手順、著作権や個人情報のルール、情報セキュリティの分野です。言葉の意味を覚えるだけでなく、「この場面ではどう判断するか」を問われます。例えば二要素認証は、認証を2回行うことではなく、知識・所持・生体のうち<strong>違う種類の要素を2つ</strong>使うことです。場面に当てはめて区別できるようにしておきましょう。</p>
+    <h3>(2) コミュニケーションと情報デザイン</h3>
+    <p>文字・音・画像をデジタルで表す仕組みと、伝わる見せ方の分野です。データ量の計算では、ビットとバイトの取り違えに気を付けます。式を立てたら、答えの単位が何かを最後に確かめます。n進数は、桁の重みを書き出すと落ち着いて計算できます。</p>
+    <h3>(3) コンピュータとプログラミング</h3>
+    <p>コンピュータの仕組み、アルゴリズム、モデル化とシミュレーションの分野です。プログラムの問題は、頭の中だけで追わず、変数の値を1行ずつ表に書くと確実です。繰り返しの最初と最後、条件の境目の値（「以上」か「より大きい」か）は、必ず手で確かめましょう。</p>
+    <h3>(4) 情報通信ネットワークとデータの活用</h3>
+    <p>ネットワークの仕組み、データベース、データの分析の分野です。プロトコルは、名前だけでなく「どの層が何を受け持つか」と結び付けて覚えます。グラフや表の問題では、「資料から必ずいえること」と「そうかもしれないこと」を分けて読みます。相関があっても、片方がもう片方の原因とは限りません。</p>
+
+    <h2>結果の使い方</h2>
+    <ol>
+      <li><strong>正答率が一番低い分野を1つ選ぶ。</strong>「次に使う教材」の一番上に、その分野の教材が出ます。全部を同時に直そうとせず、1つずつ進めます。</li>
+      <li><strong>教材を動かして、間違えた理由を確かめる。</strong>教材を開いたら、書いてある名前のタブを押します。読むだけでなく、数値を変えて結果がどう変わるかを見てください。</li>
+      <li><strong>間違えた問題だけ解き直す。</strong>答えの記号ではなく、「なぜ他の3つが違うのか」を説明できれば、理解できています。</li>
+      <li><strong>最後に、大問の形で練習する。</strong>大学入試センターが公開している過去の問題を、60分を計って解きます。大問ごとの分野と教材の対応は「<a href="/cross/">領域をまたぐ演習</a>」の表で確かめられます。</li>
+    </ol>
+    <p>正答率が同じ分野が並んだ時は、自分が「説明できない」と感じる方を先にしましょう。当てずっぽうで正解した問題も、解説を読んで理由を確かめておくと安心です。</p>
+
+    <!-- teach:start -->
+    <h2>授業で使う時のポイント</h2>
+    <h3>ねらい</h3>
+    <p>情報Ⅰの4つの分野を短時間で振り返り、自分の苦手な分野を正答率という数値で捉えて、次に何を学ぶかを自分で決められるようにします。</p>
+    <h3>進め方の例（50分）</h3>
+    <ul>
+      <li>導入（3分）：4つの分野を確認し、自分が苦手だと思う分野を予想して書きます。</li>
+      <li>展開1（25分）：20問を解きます。早く終わった人は、選ばなかった選択肢がなぜ違うのかを考えます。</li>
+      <li>展開2（15分）：分野ごとの正答率を見て、予想と比べます。一番低い分野の教材を開いて動かします。</li>
+      <li>まとめ（7分）：間違えた問題を1つ選び、隣の人に正しい考え方を説明します。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li>1つの分野は5問なので、1問で正答率が20％変わります。小さな差で得意・不得意を決め付けないように伝えます。</li>
+      <li>結果は保存されません。記録したい時は、ノートに分野ごとの正解数を書かせます。先生の側に結果が届く仕組みはありません。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>予想した苦手分野と、実際の結果は同じでしたか。違ったのはなぜでしょう。</li>
+      <li>間違えた問題は、「知らなかった」「読み違えた」「計算を間違えた」のどれに当たりますか。</li>
+    </ul>
+    <!-- teach:end -->
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データは全て0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータの仕組み</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/mock/">直前ミニ模試</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークの仕組み</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールの仕組み</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号の仕組み</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+
+<script>
+/* ===== 分野と教材 ===== */
+const AREAS=[
+  '(1) 情報社会の問題解決',
+  '(2) コミュニケーションと情報デザイン',
+  '(3) コンピュータとプログラミング',
+  '(4) 情報通信ネットワークとデータの活用'
+];
+/* 教材：[ページ, タブのid, 教材の名前, タブの名前] */
+const MOCK=[
+ /* ----- (1) ----- */
+ {a:0, tag:'アンケート', title:'購買のアンケート',
+  text:'<p>購買について、次の質問を作りました。</p><p><b>「購買のパンは、安くておいしいと思いますか。」（はい・いいえ）</b></p><p>この質問の問題点として、最も適切なものはどれでしょう。</p>',
+  c:['前置きの意見が、答えを一方に誘導している','期間や回数を表す言葉の受け取り方が、人によって違う','1つの質問で、2つのことを同時に聞いている','選択肢の境目が重なり、2つに当てはまる人がいる'], ans:2,
+  note:['前置きの文はありません。','「最近」「よく」のような、期間や回数の言葉は使われていません。','','「はい」と「いいえ」は重なっていません。'],
+  why:'「安い」と「おいしい」の2つを1度に聞いているので、「おいしいが高い」と思う人は答えられません。値段の質問と味の質問に分けます。',
+  m:['problem','tabSv','問題解決の手法','アンケートを作る']},
+
+ {a:0, tag:'解決策の比較', title:'出し物を決める表',
+  text:'<p>文化祭の出し物を、3つの基準（5点満点、点が高いほどよい）で比べます。合計は「点数×重み」を足して求めます。</p>'
+   +'<div class="fig"><table><tr><th>案</th><th>費用の安さ<br>（重み1）</th><th>準備のしやすさ<br>（重み2）</th><th>来場者の満足<br>（重み3）</th></tr><tr><th>展示</th><td>5</td><td>4</td><td>2</td></tr><tr><th>ゲーム</th><td>3</td><td>3</td><td>4</td></tr><tr><th>劇</th><td>2</td><td>1</td><td>5</td></tr></table></div>'
+   +'<p>話し合いで、重みを「費用の安さ3、準備のしやすさ2、来場者の満足1」に変えました。合計が一番高い案は、どう変わるでしょう。</p>',
+  c:['ゲームのまま変わらない','ゲームから展示に変わる','展示のまま変わらない','劇から展示に変わる'], ans:1,
+  note:['重みを変えた後は、展示25点、ゲーム19点です。','','元の重みでは、展示19点、ゲーム21点です。','元の重みでは、劇は19点で、ゲームの21点より低くなります。'],
+  why:'元の重みでは、展示 5×1＋4×2＋2×3＝19、ゲーム 3＋6＋12＝21、劇 2＋2＋15＝19 で、ゲームが1位です。変えた後は、展示 15＋8＋2＝25、ゲーム 9＋6＋4＝19、劇 6＋2＋5＝13 で、展示が1位です。何を重く見るかで、一番よい案は変わります。',
+  m:['problem','tabMx','問題解決の手法','解決策を比べる']},
+
+ {a:0, tag:'著作権', title:'許諾がなくても行えること',
+  text:'<p>次のうち、著作権者の許諾を取らなくても行えるものはどれでしょう。著作物は全て、公表されていて保護期間内のものとします。</p>',
+  c:['市販の問題集を1冊買い、クラス全員分をコピーして配る','録画したテレビ番組の一場面を切り出し、SNSに投稿する','ニュースサイトの記事の全文を、自分のブログに貼り付けて公開する','自分の考えを中心に書いたレポートに、根拠となる本の一節を必要な分だけかぎ括弧で示し、書名と著者名を書く'], ans:3,
+  note:['授業のためのコピーでも、買って使う問題集を配るのは、著作権者の利益を不当に害するので認められません。','私的使用の例外で認められるのはコピーだけで、インターネットでの公開は含まれません。','自分の文章が主になっていないので、引用の条件を満たしません。',''],
+  why:'公表された著作物は「引用」として使えます。引用部分がはっきり分かれていること、自分の文章が主で引用が従であること、必要な分量であること、出所を示すことが条件です（著作権法 第32条、第48条）。',
+  m:['copyright','tabQ','著作権と知的財産','この使い方はOK？']},
+
+ {a:0, tag:'個人情報', title:'それだけで個人情報になるもの',
+  text:'<p>「個人識別符号」に当たり、それだけで個人情報になるものはどれでしょう。</p>',
+  c:['顔認証のために、顔の特徴を数値に変換して保存したデータ','携帯電話の番号','オンラインゲームで公開されているニックネーム','「1年生は235人」という人数の集計'], ans:0,
+  note:['','個人識別符号には入っていません。ただし、氏名などと容易に照合できる場合は個人情報になります。','普通は、それだけで特定の個人を識別できません。','特定の個人との対応関係がない統計情報です。'],
+  why:'顔や指紋などの体の特徴を、本人の認証に使えるように変換したデータは、個人識別符号です。マイナンバーや旅券の番号なども同じです。パスワードと違って、体の特徴は漏れても変えられないので、特に慎重な扱いが必要です。',
+  m:['personal','tabQ','個人情報とプライバシー','これは個人情報？']},
+
+ {a:0, tag:'認証', title:'二要素認証はどれ？',
+  text:'<p>次の本人確認の方法のうち、<b>二要素認証</b>に当たるものはどれでしょう。</p>',
+  c:['パスワードを入力した後、秘密の質問に答える','指紋を読み取った後、顔を読み取る','キャッシュカードを入れた後、暗証番号を入力する','パスワードを入力した後、自分で決めた4桁の暗証番号を入力する'], ans:2,
+  note:['どちらも「知っていること」（知識）なので、要素は1種類です。','どちらも体の特徴（生体）なので、要素は1種類です。','','どちらも「知っていること」（知識）なので、要素は1種類です。'],
+  why:'認証の要素には、知識（知っていること）・所持（持っている物）・生体（体の特徴）の3種類があります。このうち<b>違う種類を2つ</b>使うのが二要素認証です。キャッシュカードは所持、暗証番号は知識です。確認を2回しても、同じ種類なら二要素にはなりません。',
+  m:['hash','tabAuth','ハッシュと電子署名','パスワードの保存と二要素認証']},
+
+ /* ----- (2) ----- */
+ {a:1, tag:'データ量', title:'画像のデータ量',
+  text:'<p>横1200画素、縦800画素で、1画素を24ビットで表す画像があります。圧縮しない時のデータ量はどれでしょう。1MB＝1,000,000バイトとします。</p>',
+  c:['0.96MB','2.88MB','7.68MB','23.04MB'], ans:1,
+  note:['画素の数（96万）をそのままバイトとした値です。1画素は24ビット＝3バイトです。','','1画素を8ビットとした上、ビットをバイトに直していない値です。','ビットの数を、8で割らずにバイトとした値です。'],
+  why:'1200 × 800 × 24 ＝ 23,040,000 ビット。8ビットで1バイトなので、23,040,000 ÷ 8 ＝ 2,880,000 バイト ＝ 2.88MB です。',
+  m:['datasize','tabImg','データ量の計算','画像']},
+
+ {a:1, tag:'音のデジタル化', title:'録音のデータ量を減らす',
+  text:'<p>標本化周波数48,000Hz、量子化ビット数16ビット、ステレオ（2チャンネル）で、1分間録音します。圧縮しない時のデータ量が、ちょうど<b>4分の1</b>になる変え方はどれでしょう。</p>',
+  c:['量子化ビット数だけを8ビットにする','標本化周波数を24,000Hz、量子化ビット数を4ビットにする','量子化ビット数を4ビットにし、録音時間を2分にする','標本化周波数を24,000Hzにし、モノラル（1チャンネル）にする'], ans:3,
+  note:['16ビットが8ビットになるだけなので、2分の1です。','2分の1 × 4分の1 ＝ 8分の1です。','4分の1 × 2倍 ＝ 2分の1です。',''],
+  why:'データ量 ＝ 標本化周波数 × 量子化ビット数 × チャンネル数 × 秒数 です。掛け算なので、それぞれが何倍になるかを掛け合わせます。周波数が2分の1、チャンネル数が2分の1なので、2分の1 × 2分の1 ＝ 4分の1 です。',
+  m:['sound','tabData','音のデジタル化','データ量を計算する']},
+
+ {a:1, tag:'圧縮', title:'ハフマン符号の圧縮率',
+  text:'<p>A、B、C、Dの4種類の文字だけでできた、20文字の文章があります。出てくる回数と、割り当てた符号は表の通りです。</p>'
+   +'<div class="fig"><table><tr><th>文字</th><th>回数</th><th>符号</th></tr><tr><td>A</td><td>10</td><td class="m">0</td></tr><tr><td>B</td><td>5</td><td class="m">10</td></tr><tr><td>C</td><td>3</td><td class="m">110</td></tr><tr><td>D</td><td>2</td><td class="m">111</td></tr></table></div>'
+   +'<p>どの文字も2ビットで表した時と比べた圧縮率はどれでしょう。圧縮率は「圧縮後 ÷ 圧縮前 × 100」とし、符号の表のデータ量は考えません。</p>',
+  c:['87.5％','12.5％','50％','約114％'], ans:0,
+  note:['','減った割合です。圧縮率は、圧縮後が元の何％かを表します。','Aの割合だけを見た値です。','圧縮前 ÷ 圧縮後 を計算した値です。'],
+  why:'圧縮前は 20 × 2 ＝ 40 ビット。圧縮後は 10×1 ＋ 5×2 ＋ 3×3 ＋ 2×3 ＝ 35 ビット。35 ÷ 40 × 100 ＝ 87.5％ です。よく出る文字に短い符号を割り当てると、全体が短くなります。',
+  m:['compress','tabHf','データ圧縮','ハフマン符号化']},
+
+ {a:1, tag:'情報デザイン', title:'色に頼らないグラフ',
+  text:'<p>4クラスの平均点の変化を、色だけを変えた4本の折れ線で表しました。白黒で印刷した時や、色の区別が付きにくい人にも、どの線がどのクラスか伝わるようにする工夫として、最も適切なものはどれでしょう。</p>',
+  c:['4本とも、もっと鮮やかな色に変える','凡例の色見本を大きくする','実線や破線など線の種類を変え、線の端にクラス名を書く','グラフの背景に色を付ける'], ans:2,
+  note:['鮮やかにしても、色だけで区別していることは変わりません。','色の区別が付かなければ、凡例が大きくても線と結び付けられません。','','線を区別する手掛かりは増えません。'],
+  why:'色以外の手掛かり（線の種類、印の形、直接書いた名前）を加えると、色の見え方に関係なく伝わります。線の端に名前を書くと、凡例と見比べる手間もなくなります。',
+  m:['design','tabCvd','情報デザイン','色の見え方の違い']},
+
+ {a:1, tag:'16進数', title:'カラーコードを読む',
+  text:'<p>Webページの色は、<span class="m">#FF8040</span> のように、赤・緑・青の強さを2桁ずつの16進数で並べて表します。<span class="m">#FF8040</span> の<b>緑</b>の強さを、10進数と8桁の2進数で表したものはどれでしょう。</p>',
+  c:['128 と <span class="m">10000000</span>','80 と <span class="m">01010000</span>','64 と <span class="m">01000000</span>','255 と <span class="m">11111111</span>'], ans:0,
+  note:['','16進数の80を、そのまま10進数の80と読んだ値です。','青（40）の強さです。','赤（FF）の強さです。'],
+  why:'緑は真ん中の2桁の 80 です。16進数の 80 は 8×16＋0＝128。16進数の1桁は2進数の4桁に当たるので、8→1000、0→0000 を並べて 10000000 になります。',
+  m:['binary','tabHex','2進数・16進数','2進⇔16進ゲーム']},
+
+ /* ----- (3) ----- */
+ {a:2, tag:'論理回路', title:'換気扇が動く条件',
+  text:'<p>教室の換気扇を、3つの入力で動かします。</p><ul><li>A：二酸化炭素の濃度が高い時に1</li><li>B：室温が高い時に1</li><li>C：窓が閉まっている時に1</li></ul><p>「二酸化炭素の濃度と室温の、少なくとも一方が高く、しかも窓が閉まっている時だけ動く（X＝1）」ようにします。Xを表す式と、A＝1、B＝0、C＝0 の時の X の組み合わせはどれでしょう。</p>',
+  c:['X＝A OR (B AND C)、その時の X は 1','X＝(A OR B) AND C、その時の X は 0','X＝(A AND B) OR C、その時の X は 0','X＝(A AND B) AND C、その時の X は 0'], ans:1,
+  note:['この式では、窓が開いていても（C＝0）、A＝1 なら動いてしまいます。','','この式では、濃度も室温も低くても、窓が閉まっていれば動いてしまいます。','この式では、濃度と室温の両方が高くないと動きません。'],
+  why:'「少なくとも一方が高い」は A OR B、「しかも窓が閉まっている」は AND C なので、X＝(A OR B) AND C です。A＝1、B＝0、C＝0 を入れると、(1 OR 0) AND 0 ＝ 1 AND 0 ＝ 0 で、窓が開いているので動きません。',
+  m:['logic','tabGate','論理回路','基本の回路']},
+
+ {a:2, tag:'条件分岐', title:'図書室の返却期限',
+  text:'<p>図書室の本は、借りた日を1日目として14日目までに返せば期限内、15日目からは延滞です。入力した日数で判定する時、空欄【ア】に入るものはどれでしょう。</p>',
+  dq:'q2', c:['<span class="m">&gt;</span>','<span class="m">&gt;=</span>','<span class="m">&lt;</span>','<span class="m">==</span>'], f:[{ア:'>'},{ア:'>='},{ア:'<'},{ア:'=='}], ans:0,
+  note:['','14日目も延滞になってしまいます。','14日目より前が延滞になり、判定が逆になります。','14日目だけが延滞になってしまいます。'],
+  why:'14日目は期限内なので、「14より大きい時」だけ延滞にします。条件分岐では、境目の値（ここでは14と15）を入れて確かめると、> と >= の間違いに気付けます。',
+  m:['dncl-quiz','q2','プログラムの穴埋め演習','問2 図書室の返却期限']},
+
+ {a:2, tag:'配列', title:'一番暑かった日',
+  text:'<p>1週間の最高気温が配列 <span class="m">Kion</span> に入っています。一番暑かった日が何日目かを表示します。同じ気温の日が2日ある時は、先に来た日を答えます。配列の添字は 0 から始まります。【ア】と【イ】の組み合わせはどれでしょう。</p>',
+  dq:'q4', c:['ア：<span class="m">&gt;=</span>　イ：<span class="m">i</span>','ア：<span class="m">&gt;</span>　イ：<span class="m">i + 1</span>','ア：<span class="m">&gt;</span>　イ：<span class="m">Kion[i]</span>','ア：<span class="m">&gt;</span>　イ：<span class="m">i</span>'], f:[{ア:'>=',イ:'i'},{ア:'>',イ:'i + 1'},{ア:'>',イ:'Kion[i]'},{ア:'>',イ:'i'}], ans:3,
+  note:['同じ 33.5 度が後から来た時にも入れ替わり、5日目と表示されます。','表示する時にも hi + 1 としているので、1日ずれて4日目と表示されます。','hi に気温が入ってしまい、何日目かが分かりません。',''],
+  why:'hi には「何番目か（添字）」をしまうので i が入ります。33.5 度の日は3日目と5日目の2回あります。> なら、それまでの最大より「大きい時」だけ入れ替えるので、先の3日目が残ります。',
+  m:['dncl-quiz','q4','プログラムの穴埋め演習','問4 一番暑かった日']},
+
+ {a:2, tag:'シミュレーション', title:'貸出機の待ち時間',
+  text:'<p>図書室の自動貸出機は1台で、1人の手続きに2分掛かります。配列 <span class="m">Touchaku</span> は生徒が来た時刻（分）、<span class="m">aku</span> は「貸出機が次に空く時刻」です。全員の待ち時間の合計を求める時、【ア】と【イ】の組み合わせはどれでしょう。</p>',
+  dq:'q6', c:['ア：<span class="m">Touchaku[i] - aku</span><br>イ：<span class="m">aku + shori</span>','ア：<span class="m">aku - Touchaku[i]</span><br>イ：<span class="m">Touchaku[i] + shori</span>','ア：<span class="m">aku - Touchaku[i]</span><br>イ：<span class="m">aku + shori</span>','ア：<span class="m">aku - Touchaku[i]</span><br>イ：<span class="m">aku</span>'],
+  f:[{ア:'Touchaku[i] - aku',イ:'aku + shori'},{ア:'aku - Touchaku[i]',イ:'Touchaku[i] + shori'},{ア:'aku - Touchaku[i]',イ:'aku + shori'},{ア:'aku - Touchaku[i]',イ:'aku'}], ans:2,
+  note:['引く順番が逆なので、待ち時間が負の数になります。','待った人が手続きを始めたのは、来た時刻ではなく aku の時刻です。','','手続きに掛かる2分が足されず、いつも貸出機が空いていることになります。'],
+  why:'6〜7行目の後、aku は「この人が手続きを始める時刻」になっています。待ち時間は「始める時刻 − 来た時刻」なので aku − Touchaku[i]、次に空くのは始めた時刻の2分後なので aku + shori です。合計は 0＋1＋2＋0＋1＋2＋3 ＝ 9 分になります。',
+  m:['dncl-quiz','q6','プログラムの穴埋め演習','問6 貸出機の待ち時間']},
+
+ {a:2, tag:'乱数', title:'乱数で来る時刻を決める',
+  text:'<p>お店に客が来る間隔を、乱数で決めるシミュレーションをします。</p>'
+   +'<div class="fig"><table><tr><th>次の客が来るまで</th><td>1分</td><td>2分</td><td>3分</td></tr><tr><th>確率</th><td>20％</td><td>50％</td><td>30％</td></tr></table></div>'
+   +'<p>0以上1未満の乱数を、確率の大きさに合わせて、表の左から順に割り当てます（0以上0.2未満なら1分、など）。1人目は時刻0分に来ました。乱数が順に <b>0.65、0.12、0.70</b> と出た時、4人目が来る時刻はどれでしょう。</p>',
+  c:['4分','5分','6分','7分'], ans:2,
+  note:['0.65、0.12、0.70 が、それぞれ何分に当たるかを確かめましょう。','0.70 は「0.7以上」なので、2分ではなく3分です。','','0.65 は「0.2以上0.7未満」なので、3分ではなく2分です。'],
+  why:'0以上0.2未満が1分、0.2以上0.7未満が2分、0.7以上1未満が3分です。0.65→2分、0.12→1分、0.70→3分なので、4人目は 2＋1＋3 ＝ 6分に来ます。境目の値がどちらに入るかに注意します。',
+  m:['simulation','tabQ','シミュレーション','レジの待ち行列']},
+
+ /* ----- (4) ----- */
+ {a:3, tag:'プロトコル', title:'どの層の仕事？',
+  text:'<p>インターネットの通信は、役割ごとに4つの層に分かれています。次のア〜ウを受け持つ層の組み合わせはどれでしょう。</p><p>ア　宛先のIPアドレスを見て、データを目的のネットワークまで運ぶ。<br>イ　データが届いたかを確かめ、届かなければ送り直す。<br>ウ　ブラウザとWebサーバが、ページの要求と応答をやり取りする。</p>',
+  c:['ア：トランスポート層<br>イ：インターネット層<br>ウ：アプリケーション層','ア：ネットワークインタフェース層<br>イ：トランスポート層<br>ウ：インターネット層','ア：インターネット層<br>イ：アプリケーション層<br>ウ：トランスポート層','ア：インターネット層<br>イ：トランスポート層<br>ウ：アプリケーション層'], ans:3,
+  note:['アとイが逆です。IPはインターネット層、TCPはトランスポート層です。','ネットワークインタフェース層は、有線LANやWi-Fiなど、すぐ隣の機器へ実際に送る部分です。','イとウが逆です。HTTPはアプリケーション層です。',''],
+  why:'アは IP（インターネット層）、イは TCP（トランスポート層）、ウは HTTP（アプリケーション層）の働きです。一番下のネットワークインタフェース層は、ケーブルや電波で実際に送る役割です。層に分けてあるので、有線からWi-Fiに変えても、上の層は変えずに済みます。',
+  m:['network','tabPr','ネットワークの仕組み','プロトコル']},
+
+ {a:3, tag:'DNS', title:'サイトが開けない原因',
+  text:'<p>あるパソコンで、どのWebサイトもURLを入力すると「サーバーが見付かりません」と表示されます。ところが、WebサーバのIPアドレスを直接指定して通信を試すと、応答が返ってきました。原因として最も考えられるものはどれでしょう。</p>',
+  c:['LANケーブルが抜けている','DNSサーバに問い合わせができていない','相手のWebサーバが止まっている','パソコンにIPアドレスが割り当てられていない'], ans:1,
+  note:['ケーブルが抜けていれば、IPアドレスを指定しても応答は返ってきません。','','止まっていれば、IPアドレスを指定しても応答は返ってきません。','割り当てられていなければ、応答を受け取ることができません。'],
+  why:'IPアドレスを指定すれば通信できるので、回線や相手のサーバは動いています。名前（ドメイン名）を使った時だけ失敗するので、ドメイン名からIPアドレスを調べるDNSの部分に原因があると考えられます。',
+  m:['web','tabDns','Webページが表示されるまで','DNSで名前を調べる']},
+
+ {a:3, tag:'データベース', title:'2つの表から取り出す',
+  text:'<p>図書室のデータベースに、2つの表があります。</p>'
+   +'<div class="fig two"><table><caption>貸出</caption><tr><th>番号</th><th>生徒番号</th><th>書名</th></tr><tr><td>1</td><td>S03</td><td>星空の本</td></tr><tr><td>2</td><td>S01</td><td>走り方入門</td></tr><tr><td>3</td><td>S02</td><td>折り紙の本</td></tr></table><table><caption>生徒</caption><tr><th>生徒番号</th><th>組</th></tr><tr><td>S01</td><td>2-1</td></tr><tr><td>S02</td><td>2-3</td></tr><tr><td>S03</td><td>2-1</td></tr></table></div>'
+   +'<p>2-1の生徒が借りた本の<b>書名だけ</b>の一覧を作る手順として、正しいものはどれでしょう。</p>',
+  c:['生徒番号で2つの表を結合し、組が2-1の行を選択してから、書名の列を射影する','生徒番号で2つの表を結合し、書名の列を射影してから、組が2-1の行を選択する','貸出の表から組が2-1の行を選択してから、書名の列を射影する','貸出の表から書名の列を射影してから、生徒番号で生徒の表と結合する'], ans:0,
+  note:['','先に書名だけを取り出すと、組の列がなくなり、2-1の行を選べません。','貸出の表には、組の列がありません。','先に書名だけを取り出すと、生徒番号の列がなくなり、結合できません。'],
+  why:'結合は2つの表を共通の項目でつなぐ操作、選択は条件に合う行を取り出す操作、射影は必要な列を取り出す操作です。組は生徒の表にしかないので、まず結合します。射影で列を捨てるのは、その列を使い終わってからです。',
+  m:['sql','tabOps','データベースとSQL','選択・射影・結合']},
+
+ {a:3, tag:'相関', title:'散布図と相関係数',
+  text:'<p>15人の生徒に、1日の睡眠時間、スマートフォンの利用時間、小テストの点数を聞きました。表は、2つの項目の間の相関係数です（「睡眠」は睡眠時間、「スマホ」は利用時間、「テスト」は小テストの点数）。</p>'
+   +'<div class="fig"><table id="corr"></table></div>'
+   +'<p>下の図は、このうち2つの項目の散布図です（軸の名前と目盛りは消してあります）。どの2つの項目でしょう。</p><div class="fig" id="scat"></div><p class="qnote">数値は、説明のために作ったものです。</p>',
+  c:['睡眠時間と小テストの点数','睡眠時間とスマートフォンの利用時間','スマートフォンの利用時間と小テストの点数','どの2つの項目でもない（2つの量に関係が見られない）'], ans:1,
+  note:['この2つは正の相関なので、点は右上がりに散らばります。','','この2つも負の相関ですが弱いので、点はもっと大きく散らばります。','点は右下がりの帯のように並んでいて、負の相関が見られます。'],
+  why:'点が右下がりに、直線に近く並んでいるので、強い負の相関です。相関係数が −1 に近い組を表から探します。符号は向き（右上がりか右下がりか）、絶対値の大きさは直線への近さを表します。なお、相関があっても、片方がもう片方の原因だとは、この図だけではいえません。',
+  m:['dataviz','tabScat','データの分析','散布図と相関']},
+
+ {a:3, tag:'箱ひげ図', title:'必ずいえること',
+  text:'<p>A組とB組の40人ずつが、同じ小テスト（100点満点）を受けました。図は、その得点の箱ひげ図です。</p><div class="fig" id="box"></div><p>この図から<b>必ずいえる</b>ことはどれでしょう。</p>',
+  c:['平均点は、A組の方がB組より高い','四分位範囲は、A組の方がB組より大きい','80点以上の生徒は、B組では10人より少ない','60点以上の生徒は、A組に20人以上いる'], ans:3,
+  note:['箱ひげ図の箱の中の線は中央値です。平均点は、この図からは分かりません。','A組は 70−45＝25、B組は 80−50＝30 で、B組の方が大きくなります。','B組の第3四分位数が80点なので、上位の4分の1に当たる10人以上が80点以上です。',''],
+  why:'A組の中央値は60点です。40人の中央値は、得点の低い順に並べた20番目と21番目の平均なので、21番目の人は60点以上です。よって、21番目から40番目までの20人は、必ず60点以上です。',
+  m:['dataviz','tabDist','データの分析','分布を見る']}
+];
+/* MOCK END */
+
+/* ===== 図のデータ ===== */
+const SURVEY={
+  sleep:[5.5,5.5,7,8,8.5,6,5,7.5,7,7,6.5,7.5,5,8,7.5],
+  phone:[5,5.5,2,2,1,3,4.5,3.5,2.5,3,4.5,1.5,5,1.5,2.5],
+  test:[70,83,73,64,81,33,47,61,51,76,60,79,55,93,77]
+};
+const BOX={A:[20,45,60,70,95], B:[35,50,55,80,90]};
+/* 穴埋め演習（/dncl-quiz/）と同じプログラム。直したら両方を直す */
+const CODE={
+q2:`nissu = 【整数を入力】
+もし nissu 【ア】 14 ならば:
+│ 表示する(nissu, " 日目：延滞です")
+そうでなければ:
+⎿ 表示する(nissu, " 日目：期限内です")`,
+q4:`Kion = [28.4, 31.2, 33.5, 30.1, 33.5, 29.8, 32.0]
+saidai = Kion[0]
+hi = 0
+i を 1 から 要素数(Kion) - 1 まで 1 ずつ増やしながら繰り返す:
+│ もし Kion[i] 【ア】 saidai ならば:
+│ │ saidai = Kion[i]
+⎿ ⎿ hi = 【イ】
+表示する("一番暑いのは ", hi + 1, " 日目（", saidai, " 度）")`,
+q6:`Touchaku = [0, 1, 2, 6, 7, 8, 9]
+shori = 2
+aku = 0
+goukei = 0
+i を 0 から 要素数(Touchaku) - 1 まで 1 ずつ増やしながら繰り返す:
+│ もし Touchaku[i] > aku ならば:
+│ ⎿ aku = Touchaku[i]
+│ machi = 【ア】
+│ goukei = goukei + machi
+⎿ aku = 【イ】
+表示する("待ち時間の合計 ", goukei, " 分")`
+};
+/* DATA END */
+
+const $=id=>document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ===== 本番までの日数（日本時間で数える） ===== */
+function daysLeft(now){
+  const j=new Date(now.getTime()+9*3600000);
+  return Math.round((Date.UTC(2027,0,17)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/86400000);
+}
+(() => {
+  const d=daysLeft(new Date());
+  if(d<0){ $('count').hidden=true; return; }
+  $('cUntil').textContent= d===0 ? 'は' : 'まで';
+  $('cDays').textContent= d===0 ? '今日が本番です' : 'あと '+d+' 日';
+  $('cDate').textContent='2027年1月17日（日）17:00〜18:00';
+})();
+
+/* ===== 図を描く ===== */
+function corr(a,b){
+  const n=a.length, m=x=>x.reduce((s,v)=>s+v,0)/n, ma=m(a), mb=m(b);
+  const f=(p,mp,q,mq)=>p.reduce((s,v,i)=>s+(v-mp)*(q[i]-mq),0);
+  return f(a,ma,b,mb)/Math.sqrt(f(a,ma,a,ma)*f(b,mb,b,mb));
+}
+function drawFigures(root){
+  const t=root.querySelector('#corr');
+  if(t){
+    const N=[['睡眠','sleep'],['スマホ','phone'],['テスト','test']];
+    const f=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);
+    t.innerHTML='<tr><th></th>'+N.map(x=>`<th>${x[0]}</th>`).join('')+'</tr>'+N.map(r=>`<tr><th>${r[0]}</th>`+N.map(c=>`<td class="m">${f(corr(SURVEY[r[1]],SURVEY[c[1]]))}</td>`).join('')+'</tr>').join('');
+  }
+  const s=root.querySelector('#scat');
+  if(s){
+    const X=v=>30+(v-4.5)/4.5*260, Y=v=>190-(v-0)/6*170;
+    s.innerHTML='<svg viewBox="0 0 310 205" role="img" aria-label="15個の点が、左上から右下へ帯のように並んだ散布図"><path d="M30 10V190H300" fill="none" stroke="#8A93A3"/>'
+      +SURVEY.sleep.map((v,i)=>`<circle cx="${X(v).toFixed(1)}" cy="${Y(SURVEY.phone[i]).toFixed(1)}" r="4.5" fill="#2F5496" fill-opacity=".8"/>`).join('')+'</svg>';
+  }
+  const b=root.querySelector('#box');
+  if(b){
+    const X=v=>34+v/100*262;
+    let h='<svg viewBox="0 0 320 150" role="img" aria-label="箱ひげ図。A組は最小20、第1四分位数45、中央値60、第3四分位数70、最大95。B組は最小35、第1四分位数50、中央値55、第3四分位数80、最大90。">';
+    for(let v=0;v<=100;v+=10) h+=`<path d="M${X(v)} 8V122" stroke="${v%50?'#E6EAF1':'#C9D2E0'}"/>`+(v%20?'':`<text x="${X(v)}" y="139" text-anchor="middle">${v===100?'100点':v}</text>`);
+    [['A',36],['B',90]].forEach(([k,y])=>{ const [a,q1,m,q3,z]=BOX[k].map(X);
+      h+=`<text x="4" y="${y+5}" font-weight="700">${k}組</text><path d="M${a} ${y}H${q1}M${q3} ${y}H${z}M${a} ${y-8}V${y+8}M${z} ${y-8}V${y+8}" stroke="#1F3864" stroke-width="1.6"/><rect x="${q1}" y="${y-15}" width="${q3-q1}" height="30" fill="#DCE6F6" stroke="#1F3864" stroke-width="1.6"/><path d="M${m} ${y-15}V${y+15}" stroke="#1F3864" stroke-width="3"/>`; });
+    b.innerHTML=h+'</svg>';
+  }
+}
+function codeHtml(k){
+  return '<ol class="code" tabindex="0" aria-label="プログラム">'+CODE[k].split('\n').map((l,i)=>`<li><span class="no">${i+1}</span><span>${esc(l).replace(/【([アイ])】/g,'<span class="hole">$1</span>')}</span></li>`).join('')+'</ol>';
+}
+
+/* ===== 進行 ===== */
+let set=[], pos=0, pick={}, t0=0, tick=null, asked=false;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const secs=()=>Math.floor((Date.now()-t0)/1000);
+function begin(list){
+  set=list; pos=0; pick={}; asked=false; t0=Date.now();
+  clearInterval(tick); $('time').textContent='0:00'; tick=setInterval(()=>{ $('time').textContent=fmt(secs()); },1000);
+  $('start').hidden=true; $('result').hidden=true; $('exam').hidden=false; show(0);
+}
+function show(p){
+  pos=p; const n=set[p], q=MOCK[n];
+  $('qPos').textContent=(p+1)+' / '+set.length+' 問　'+AREAS[q.a];
+  $('prog').style.width=((p+1)/set.length*100)+'%';
+  $('qNo').textContent='問'+(n+1); $('qTitle').textContent=q.title; $('qTag').textContent=q.tag;
+  $('qText').innerHTML=q.text+(q.dq?codeHtml(q.dq):''); drawFigures($('qText'));
+  $('choices').innerHTML=q.c.map((c,i)=>`<label class="ch"><input type="radio" name="c" value="${i}"${pick[n]===i?' checked':''}><span>${c}</span></label>`).join('');
+  $('btnPrev').disabled=p===0; $('btnNext').textContent= p===set.length-1 ? '採点する' : '次へ →';
+  $('warn').hidden=true; asked=false; map();
+  $('exam').scrollIntoView({block:'start'}); $('qTitle').focus({preventScroll:true});
+}
+function map(){
+  const done=set.filter(n=>pick[n]!==undefined).length;
+  $('mapHead').textContent='答えた問題 '+done+' / '+set.length+'（番号を押すと移れます）';
+  $('cells').innerHTML=set.map((n,i)=>`<button type="button" data-p="${i}" class="${pick[n]!==undefined?'done':''}"${i===pos?' aria-current="true"':''} aria-label="問${n+1}${pick[n]!==undefined?' 回答済み':' 未回答'}">${n+1}</button>`).join('');
+}
+function finish(){
+  const left=set.filter(n=>pick[n]===undefined);
+  if(left.length && !asked){
+    asked=true; $('warn').hidden=false;
+    $('warn').textContent='まだ答えていない問題が '+left.length+' 問あります（問'+left.map(n=>n+1).join('・')+'）。このまま採点する時は、もう一度「採点する」を押してください。';
+    $('warn').scrollIntoView({block:'nearest'}); return;
+  }
+  mark();
+}
+/* 分野ごとに {分野, 正解数, 問題数, 間違えた問題} を出す */
+function byArea(list,ans){
+  return AREAS.map((name,a)=>{ const q=list.filter(n=>MOCK[n].a===a); return {a,name,n:q.length,ok:q.filter(n=>ans[n]===MOCK[n].ans).length,ng:q.filter(n=>ans[n]!==MOCK[n].ans)}; }).filter(x=>x.n);
+}
+function matLink(m){
+  const quiz=m[0]==='dncl-quiz';
+  return `<a class="mat" href="/${m[0]}/#${m[1]}"><b>${esc(m[2])}</b>${quiz?'「'+esc(m[3])+'」を1行ずつ実行して確かめる':'開いたら「'+esc(m[3])+'」のタブを押す'}</a>`;
+}
+function mark(){
+  clearInterval(tick); const s=secs(), A=byArea(set,pick), ok=A.reduce((x,y)=>x+y.ok,0), full=set.length===MOCK.length;
+  const low=Math.min(...A.map(x=>x.ok/x.n));
+  $('rTitle').textContent= full ? '結果' : '解き直しの結果';
+  $('rScore').innerHTML=ok+'<small> / '+set.length+' 問正解</small>'; $('rTime').textContent='掛かった時間 '+fmt(s);
+  $('rAreas').innerHTML=A.map(x=>`<div class="area${x.ok<x.n&&x.ok/x.n===low?' low':''}"><span>${x.name}</span><span class="g" aria-hidden="true"><i style="width:${x.ok/x.n*100}%"></i></span><span class="v">${Math.round(x.ok/x.n*100)}％（${x.ok}/${x.n}）</span></div>`).join('');
+  /* 正答率の低い分野から、間違えた問題の教材を並べる（同じ教材は1回だけ） */
+  const weak=A.filter(x=>x.ng.length).sort((x,y)=>x.ok/x.n-y.ok/y.n||x.a-y.a);
+  $('rNext').innerHTML= weak.length
+    ? '<p>正答率の低い分野から順に並べています。一番上の分野から始めましょう。</p>'+weak.map(x=>{
+        const seen=new Set(), ms=x.ng.map(n=>MOCK[n].m).filter(m=>{ const k=m[0]+m[1]; if(seen.has(k)) return false; seen.add(k); return true; });
+        return `<h3>${x.name}　${Math.round(x.ok/x.n*100)}％</h3><ul>${ms.map(m=>'<li>'+matLink(m)+'</li>').join('')}</ul>`; }).join('')
+    : '<p>全問正解です。次は、いくつもの分野をつなげて考える問題に進みましょう。</p><ul><li><a class="mat" href="/cross/"><b>領域をまたぐ演習</b>貸出機の待ち時間と、パンの仕入れを考える</a></li><li><a class="mat" href="/dncl-quiz/"><b>プログラムの穴埋め演習</b>残りの問題（問1・問3・問5）も解く</a></li></ul>';
+  $('rReview').innerHTML=set.map(n=>{
+    const q=MOCK[n], p=pick[n], good=p===q.ans;
+    return `<details class="rv${good?'':' ng'}"${good?'':' open'}><summary><span class="mk">${good?'○ 正解':p===undefined?'− 未回答':'× 不正解'}</span>問${n+1} ${esc(q.title)}</summary><div class="in">`
+      +(good||p===undefined?'':`<p class="you">あなたの答え：${q.c[p]}<br>${q.note[p]}</p>`)
+      +`<p class="ans">正しい答え：${q.c[q.ans]}</p><p>${q.why}</p><p><a href="/${q.m[0]}/#${q.m[1]}">${esc(q.m[2])}（${esc(q.m[3])}）で確かめる</a></p></div></details>`; }).join('');
+  const wrong=set.filter(n=>pick[n]!==MOCK[n].ans);
+  $('btnWrong').hidden=!wrong.length; $('btnWrong').onclick=()=>begin(wrong);
+  $('exam').hidden=true; $('result').hidden=false; $('result').scrollIntoView({block:'start'}); $('rTitle').focus({preventScroll:true});
+}
+const ALL=MOCK.map((_,i)=>i);
+$('btnStart').addEventListener('click',()=>begin(ALL));
+$('btnAgain').addEventListener('click',()=>begin(ALL));
+$('btnPrev').addEventListener('click',()=>{ if(pos>0) show(pos-1); });
+$('btnNext').addEventListener('click',()=>{ if(pos<set.length-1) show(pos+1); else finish(); });
+$('btnMark').addEventListener('click',finish);
+$('choices').addEventListener('change',e=>{ pick[set[pos]]=+e.target.value; asked=false; $('warn').hidden=true; map(); });
+$('cells').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) show(+b.dataset.p); });
+</script>
+</body>
+</html>

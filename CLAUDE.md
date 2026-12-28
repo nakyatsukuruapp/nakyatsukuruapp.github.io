@@ -28,6 +28,8 @@ GitHub Pages で公開。`main` に push すると自動デプロイされる（
 ├── program/index.html  共通テスト用プログラム表記（プログラムを動かす／フローチャート／Pythonと見比べる／書き方の一覧）
 ├── dncl-quiz/index.html プログラムの穴埋め演習（6問・★1〜3・#q1〜#q6 で1問ずつURL）。処理系は program/index.html の写し。
 │                       直したら両方を直す。問題を足したら node _tools/check-dncl-quiz.js で検証する
+├── mock/index.html     共通テスト直前ミニ模試（4分野×5問の4択・分野別の正答率・教材へのリンク）。プログラムの3問は dncl-quiz と同じ。
+│                       問題を直したら node _tools/check-mock.js で検証する。試験日は mock/ と トップの script の2か所（年度が変わったら直す）
 ├── cross/index.html    領域をまたぐ演習（貸出機の待ち行列×プログラム／パンの仕入れ×データ分析／共通テストと教材の対応）
 ├── about/index.html   情報ラボについて・運営者情報（誰のためのサイトか、教材の構成、広告について）
 ├── contact/index.html お問い合わせ（連絡先、書いてほしいこと、返信について）

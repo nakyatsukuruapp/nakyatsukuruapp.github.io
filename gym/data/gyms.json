@@ -21,7 +21,8 @@
 "note": "ボールは1個200円で借りられます",
 "url": "https://www.sc-chiba.com/shisetsu/isobe/",
 "src": "https://page.nas-club.co.jp/page/content/9065",
-"asof": "1月分は12/25時点、12月分は11/28時点"
+"asof": "1月分は12/25時点、12月分は11/28時点",
+"pref": "千葉県"
 },
 {
 "id": "takasu",
@@ -36,7 +37,8 @@
 "note": "2時間ずつの2部制です",
 "url": "https://www.sc-chiba.com/shisetsu/takasucitypool/",
 "src": "https://page.nas-club.co.jp/page/content/9061",
-"asof": "12/22更新"
+"asof": "12/22更新",
+"pref": "千葉県"
 },
 {
 "id": "chibapark",
@@ -51,7 +53,8 @@
 "note": "15〜19時は片面がミニバス用のゴールです",
 "url": "https://www.sc-chiba.com/shisetsu/chibapark/",
 "src": "https://page.nas-club.co.jp/page/content/10378",
-"asof": "12/21時点"
+"asof": "12/21時点",
+"pref": "千葉県"
 },
 {
 "id": "miyanogi",
@@ -66,7 +69,8 @@
 "note": "駐車場80台（無料）",
 "url": "https://www.sc-chiba.com/shisetsu/miyanogi/",
 "src": "https://page.nas-club.co.jp/page/content/9062",
-"asof": "1月分は12/2、12月分は11/2の版"
+"asof": "1月分は12/2、12月分は11/2の版",
+"pref": "千葉県"
 },
 {
 "id": "mitsuwa",
@@ -81,7 +85,8 @@
 "note": "駐車場35台（無料）",
 "url": "https://www.sc-chiba.com/shisetsu/mitsuwa2ndpark/",
 "src": "https://page.nas-club.co.jp/page/content/10004",
-"asof": "1月分は12/18時点、12月分は11/20時点"
+"asof": "1月分は12/18時点、12月分は11/20時点",
+"pref": "千葉県"
 },
 {
 "id": "furuichi",
@@ -96,7 +101,8 @@
 "note": "駐車場72台（無料）",
 "url": "https://www.sc-chiba.com/shisetsu/furuichibapark/",
 "src": "https://page.nas-club.co.jp/page/content/9064",
-"asof": "12/21時点"
+"asof": "12/21時点",
+"pref": "千葉県"
 },
 {
 "id": "hanashima",
@@ -111,7 +117,8 @@
 "note": "駐車場211台（4時間まで200円）",
 "url": "https://www.sc-chiba.com/shisetsu/hanashimapark/",
 "src": "https://page.nas-club.co.jp/page/content/9066",
-"asof": "1月分は12/8時点、12月分は12/19時点"
+"asof": "1月分は12/8時点、12月分は12/19時点",
+"pref": "千葉県"
 },
 {
 "id": "kamatori",
@@ -125,7 +132,8 @@
 "note": "金曜夜と土曜も、前日までに貸し切りの予約がなければバスケの日になります。ボールは100円",
 "url": "https://www.chibakamatoricc.com/gymnasium/",
 "src": "https://www.chibakamatoricc.com/gymnasium/",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "makuhari",
@@ -139,7 +147,8 @@
 "note": "3グループが使っているときは入場を待つことがあります。ボールは100円",
 "url": "https://www.makuhari-cc.net/gymnasium/",
 "src": "https://www.makuhari-cc.net/gymnasium/",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "masago",
@@ -153,7 +162,8 @@
 "note": "当日の朝に電話で確かめるよう案内されています",
 "url": "https://www.chibamasagocc.com/guide.html",
 "src": "https://www.chibamasagocc.com/guide.html",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "toke",
@@ -167,7 +177,8 @@
 "note": "中高生と大人の時間です。混雑した日は抽選になります",
 "url": "https://www.toke-asumigaokaplaza.jp/gymnasium/",
 "src": "https://www.toke-asumigaokaplaza.jp/gymnasium/",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "hata",
@@ -181,7 +192,8 @@
 "note": "ボールは持参です。混雑した日は入場を待つことがあります",
 "url": "https://www.hata-cc.net/gymnasium/",
 "src": "https://www.hata-cc.net/gymnasium/",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "naganuma",
@@ -196,7 +208,8 @@
 "note": "2人以上で受け付けます。ボールは50円",
 "url": "https://naganumacc.jp/gym.html",
 "src": "https://naganumacc.jp/gym.html",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "kashiwanoha",
@@ -210,7 +223,8 @@
 "note": "窓口で前日か当日に申し込みます。受付は20時まで。団体の予約が入ると使えなくなります",
 "url": "https://www.cue-net.or.jp/kouen/kasiwa/annai/gymnasium.html",
 "src": "https://www.cue-net.or.jp/kouen/kasiwa/annai/gymnasium.html",
-"asof": "空きは12/26 15時時点"
+"asof": "空きは12/26 15時時点",
+"pref": "千葉県"
 },
 {
 "id": "konodai",
@@ -223,7 +237,8 @@
 "note": "第2・第4水曜。市内料金には住所の分かるものが必要です",
 "url": "https://www.city.ichikawa.lg.jp/page/3910.html",
 "src": "https://www.city.ichikawa.lg.jp/page/3910.html",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "shiohama",
@@ -236,7 +251,8 @@
 "note": "第1・第3木曜。市内料金には住所の分かるものが必要です",
 "url": "https://www.city.ichikawa.lg.jp/page/3910.html",
 "src": "https://www.city.ichikawa.lg.jp/page/3910.html",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "shintoku",
@@ -249,7 +265,8 @@
 "note": "第2・第4金曜。市内料金には住所の分かるものが必要です",
 "url": "https://www.city.ichikawa.lg.jp/page/3910.html",
 "src": "https://www.city.ichikawa.lg.jp/page/3910.html",
-"asof": "12/28に確認"
+"asof": "12/28に確認",
+"pref": "千葉県"
 },
 {
 "id": "yachiyo",
@@ -263,7 +280,134 @@
 "note": "全員そろってから窓口で受け付けます",
 "url": "https://ycp.or.jp/sports-gym/use/",
 "src": "https://ycp.or.jp/sports-gym/use/",
+"asof": "12/28に確認",
+"pref": "千葉県"
+},
+{
+"id": "kawaguchi-e",
+"name": "東スポーツセンター",
+"pref": "埼玉県",
+"area": "川口市",
+"tel": "048-222-4990",
+"url": "https://www.city.kawaguchi.lg.jp/soshiki/04010/070/1/1_2/kojinriyo/15011.html",
+"fee": "一般240円、中高生110円、小学生60円（2時間、市外は倍額）",
+"solo": null,
+"court": "体育館 半面（ゴール2基）",
+"note": "シュートのみ、試合形式は不可。ボール貸出あり。大会等で中止の日あり",
+"src": "https://www.city.kawaguchi.lg.jp/soshiki/04010/070/1/1_2/gyojiyotei/15023.html",
 "asof": "12/28に確認"
+},
+{
+"id": "ageo",
+"name": "上尾市民体育館",
+"pref": "埼玉県",
+"area": "上尾市",
+"tel": "048-781-8111",
+"url": "https://ageo-sports.com/shisetsu/",
+"fee": "一般・学生100円、児童・生徒50円（3時間）",
+"solo": null,
+"court": "体育館",
+"note": "当日に個人利用券を買い、受付で許可を受ける。変更の有無は電話で確認",
+"src": "https://ageo-sports.com/shisetsu/",
+"asof": "12/28に確認"
+},
+{
+"id": "toshima",
+"name": "豊島体育館",
+"pref": "東京都",
+"area": "豊島区",
+"tel": "03-3973-1701",
+"url": "https://www.city.toshima.lg.jp/501/bunka/sports/sports/003418/003420.html",
+"fee": "一般400円、小中学生200円",
+"solo": null,
+"court": "競技場",
+"note": "高校生以上の枠。40歳以上は土曜15:30〜17:30もあり",
+"src": "https://www.city.toshima.lg.jp/documents/2670/2025toshimataiikukan_shukannitteihyou.pdf",
+"asof": "12/28に確認"
+},
+{
+"id": "minaminagasaki",
+"name": "南長崎スポーツセンター",
+"pref": "東京都",
+"area": "豊島区",
+"tel": "03-5988-9270",
+"url": "https://www.city.toshima.lg.jp/501/bunka/sports/sports/003418/028294.html",
+"fee": "一般400円、小中学生200円",
+"solo": null,
+"court": "競技場",
+"note": "17:45〜21:15。臨時に使えない日は施設へ確認",
+"src": "https://www.city.toshima.lg.jp/501/bunka/sports/sports/003418/028294.html",
+"asof": "12/28に確認"
+},
+{
+"id": "kibogaoka",
+"name": "希望丘地域体育館",
+"pref": "東京都",
+"area": "世田谷区",
+"tel": "03-6304-6750",
+"url": "https://www.se-sports.or.jp/facilityinfo/kibougaoka-gym-3rd-floor/",
+"fee": "無料",
+"solo": null,
+"court": "体育館（3階）",
+"note": "シュート練習のみ。原則区内在住・在勤・在学。ボール持参。中止日はお知らせで確認",
+"src": "https://www.se-sports.or.jp/facility/kibougaoka/",
+"asof": "12/28に確認"
+},
+{
+"id": "yakumo",
+"name": "八雲体育館",
+"pref": "東京都",
+"area": "目黒区",
+"tel": "03-5701-2984",
+"url": "https://www.city.meguro.tokyo.jp/sports/shisetsu/sports/yakumo_ippantaiikushitsu6.html",
+"fee": "大人300円、小人150円、65歳以上150円",
+"solo": null,
+"court": "体育室",
+"note": "中学生以上の枠。団体での利用は不可。室内履き持参",
+"src": "https://www.city.meguro.tokyo.jp/sports/shisetsu/sports/yakumo_ippantaiikushitsu6.html",
+"asof": "12/28に確認"
+},
+{
+"id": "ofuna",
+"name": "大船体育館",
+"pref": "神奈川県",
+"area": "鎌倉市",
+"tel": "0467-47-1862",
+"url": "https://www.city.kamakura.kanagawa.jp/sports/2023oofunakojin.html",
+"fee": "料金は施設に確認",
+"solo": null,
+"court": "競技場",
+"note": "第2・第4の土日が個人開放日。料金と中止の有無は電話で確認",
+"src": "https://www.city.kamakura.kanagawa.jp/sports/2023oofunakojin.html",
+"asof": "12/28に確認"
+},
+{
+"id": "tama",
+"name": "川崎市多摩スポーツセンター",
+"pref": "神奈川県",
+"area": "川崎市多摩区",
+"tel": "044-946-6030",
+"url": "https://www.tama-sports.net/sports-day/",
+"fee": "18歳以上240円、学生・6歳以上18歳未満120円",
+"solo": null,
+"court": "体育館",
+"note": "高校生以上の枠。対戦形式は不可。人数が多いと抽選",
+"src": "https://www.tama-sports.net/sports-day/",
+"asof": "12/28に確認"
+},
+{
+"id": "sala",
+"name": "サーラグリーンアリーナ",
+"pref": "静岡県",
+"area": "浜松市浜名区",
+"tel": "053-585-1222",
+"url": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-08sports.html",
+"fee": "料金は施設に確認",
+"solo": null,
+"court": "アリーナ",
+"note": "申し込みは不要で、当日そのまま会場へ行く形です",
+"src": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-08sports.html",
+"asof": "市の広報の1月分"
 }
 ],
 "slots": [
@@ -367,6 +511,13 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-05",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hanashima",
 "d": "2027-01-05",
 "s": 17,
@@ -395,10 +546,24 @@
 "k": "vacancy"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-06",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "naganuma",
 "d": "2027-01-06",
 "s": 17,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "minaminagasaki",
+"d": "2027-01-06",
+"s": 17.75,
+"e": 21.25,
 "k": "rule"
 },
 {
@@ -421,6 +586,13 @@
 "s": 15,
 "e": 17,
 "k": "vacancy"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-07",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "mitsuwa",
@@ -508,6 +680,13 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-08",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hata",
 "d": "2027-01-08",
 "s": 17,
@@ -522,10 +701,38 @@
 "k": "rule"
 },
 {
+"g": "ageo",
+"d": "2027-01-08",
+"s": 18,
+"e": 21,
+"k": "rule"
+},
+{
 "g": "toke",
 "d": "2027-01-09",
 "s": 9,
 "e": 13,
+"k": "rule"
+},
+{
+"g": "ofuna",
+"d": "2027-01-09",
+"s": 13,
+"e": 15,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-09",
+"s": 13.25,
+"e": 16.75,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-09",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -536,12 +743,47 @@
 "k": "dated"
 },
 {
+"g": "toshima",
+"d": "2027-01-09",
+"s": 18,
+"e": 21.5,
+"k": "rule"
+},
+{
 "g": "kashiwanoha",
 "d": "2027-01-10",
 "s": 9,
 "e": 21,
 "k": "vacancy",
 "n": "終日、個人で使える日です"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-10",
+"s": 9,
+"e": 16.5,
+"k": "rule"
+},
+{
+"g": "ofuna",
+"d": "2027-01-10",
+"s": 11,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-10",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
+"g": "ofuna",
+"d": "2027-01-10",
+"s": 15,
+"e": 17,
+"k": "rule"
 },
 {
 "g": "kamatori",
@@ -558,10 +800,25 @@
 "k": "vacancy"
 },
 {
+"g": "kawaguchi-e",
+"d": "2027-01-11",
+"s": 9,
+"e": 16.5,
+"k": "rule"
+},
+{
 "g": "makuhari",
 "d": "2027-01-11",
 "s": 13,
 "e": 21,
+"k": "rule",
+"n": "祝日なので、ふだんと違うことがあります"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-11",
+"s": 15,
+"e": 16,
 "k": "rule",
 "n": "祝日なので、ふだんと違うことがあります"
 },
@@ -581,6 +838,13 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-12",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hanashima",
 "d": "2027-01-12",
 "s": 17,
@@ -592,6 +856,13 @@
 "d": "2027-01-12",
 "s": 17,
 "e": 21,
+"k": "dated"
+},
+{
+"g": "sala",
+"d": "2027-01-13",
+"s": 9,
+"e": 12,
 "k": "dated"
 },
 {
@@ -616,10 +887,24 @@
 "k": "rule"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-13",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "naganuma",
 "d": "2027-01-13",
 "s": 17,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "minaminagasaki",
+"d": "2027-01-13",
+"s": 17.75,
+"e": 21.25,
 "k": "rule"
 },
 {
@@ -628,6 +913,13 @@
 "s": 9,
 "e": 13,
 "k": "vacancy"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-14",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "mitsuwa",
@@ -701,6 +993,13 @@
 "k": "rule"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-15",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hata",
 "d": "2027-01-15",
 "s": 17,
@@ -715,10 +1014,31 @@
 "k": "rule"
 },
 {
+"g": "ageo",
+"d": "2027-01-15",
+"s": 18,
+"e": 21,
+"k": "rule"
+},
+{
 "g": "toke",
 "d": "2027-01-16",
 "s": 9,
 "e": 13,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-16",
+"s": 13.25,
+"e": 16.75,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-16",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -729,6 +1049,20 @@
 "k": "dated"
 },
 {
+"g": "toshima",
+"d": "2027-01-16",
+"s": 18,
+"e": 21.5,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-17",
+"s": 9,
+"e": 16.5,
+"k": "rule"
+},
+{
 "g": "takasu",
 "d": "2027-01-17",
 "s": 9,
@@ -736,10 +1070,24 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-17",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "kamatori",
 "d": "2027-01-17",
 "s": 17,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-18",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -769,6 +1117,20 @@
 "s": 17,
 "e": 21,
 "k": "dated"
+},
+{
+"g": "tama",
+"d": "2027-01-18",
+"s": 19.5,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-19",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "hanashima",
@@ -785,10 +1147,31 @@
 "k": "rule"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-20",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
+"g": "minaminagasaki",
+"d": "2027-01-20",
+"s": 17.75,
+"e": 21.25,
+"k": "rule"
+},
+{
 "g": "shiohama",
 "d": "2027-01-21",
 "s": 13,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-21",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -869,6 +1252,13 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-22",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hata",
 "d": "2027-01-22",
 "s": 17,
@@ -883,10 +1273,38 @@
 "k": "rule"
 },
 {
+"g": "ageo",
+"d": "2027-01-22",
+"s": 18,
+"e": 21,
+"k": "rule"
+},
+{
 "g": "toke",
 "d": "2027-01-23",
 "s": 9,
 "e": 13,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-23",
+"s": 13.25,
+"e": 16.75,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-23",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
+"g": "ofuna",
+"d": "2027-01-23",
+"s": 15,
+"e": 17,
 "k": "rule"
 },
 {
@@ -897,11 +1315,53 @@
 "k": "dated"
 },
 {
+"g": "yakumo",
+"d": "2027-01-23",
+"s": 17.5,
+"e": 20,
+"k": "rule"
+},
+{
+"g": "toshima",
+"d": "2027-01-23",
+"s": 18,
+"e": 21.5,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-24",
+"s": 9,
+"e": 16.5,
+"k": "rule"
+},
+{
+"g": "ofuna",
+"d": "2027-01-24",
+"s": 9,
+"e": 11,
+"k": "rule"
+},
+{
 "g": "takasu",
 "d": "2027-01-24",
 "s": 9,
 "e": 13,
 "k": "dated"
+},
+{
+"g": "ofuna",
+"d": "2027-01-24",
+"s": 13,
+"e": 15,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-24",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "kamatori",
@@ -915,6 +1375,13 @@
 "d": "2027-01-25",
 "s": 13,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-25",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -937,6 +1404,13 @@
 "s": 17,
 "e": 21,
 "k": "dated"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-26",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "hanashima",
@@ -967,10 +1441,31 @@
 "k": "rule"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-27",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "naganuma",
 "d": "2027-01-27",
 "s": 17,
 "e": 21,
+"k": "rule"
+},
+{
+"g": "minaminagasaki",
+"d": "2027-01-27",
+"s": 17.75,
+"e": 21.25,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-28",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -1044,6 +1539,13 @@
 "k": "dated"
 },
 {
+"g": "kibogaoka",
+"d": "2027-01-29",
+"s": 15,
+"e": 16,
+"k": "rule"
+},
+{
 "g": "hata",
 "d": "2027-01-29",
 "s": 17,
@@ -1058,10 +1560,31 @@
 "k": "rule"
 },
 {
+"g": "ageo",
+"d": "2027-01-29",
+"s": 18,
+"e": 21,
+"k": "rule"
+},
+{
 "g": "toke",
 "d": "2027-01-30",
 "s": 9,
 "e": 13,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-30",
+"s": 13.25,
+"e": 16.75,
+"k": "rule"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-30",
+"s": 15,
+"e": 16,
 "k": "rule"
 },
 {
@@ -1072,11 +1595,32 @@
 "k": "dated"
 },
 {
+"g": "toshima",
+"d": "2027-01-30",
+"s": 18,
+"e": 21.5,
+"k": "rule"
+},
+{
+"g": "kawaguchi-e",
+"d": "2027-01-31",
+"s": 9,
+"e": 16.5,
+"k": "rule"
+},
+{
 "g": "takasu",
 "d": "2027-01-31",
 "s": 9,
 "e": 13,
 "k": "dated"
+},
+{
+"g": "kibogaoka",
+"d": "2027-01-31",
+"s": 15,
+"e": 16,
+"k": "rule"
 },
 {
 "g": "kamatori",
@@ -1097,7 +1641,8 @@
 "sys": "https://www.cm1.eprs.jp/yoyaku-chiba/w/index.jsp?communitycd=Q8",
 "shut": [
 "2027-01-12"
-]
+],
+"pref": "千葉県"
 },
 {
 "name": "長沼原勤労市民プラザ",
@@ -1109,7 +1654,198 @@
 "sys": "https://www.cm1.eprs.jp/yoyaku-chiba/w/index.jsp?communitycd=Q8",
 "shut": [
 "2027-01-12"
-]
+],
+"pref": "千葉県"
+}
+],
+"plan": [
+{
+"name": "西区体育館",
+"pref": "北海道",
+"area": "札幌市西区",
+"tel": "011-662-2149",
+"url": "https://www.sapporo-sport.jp/nishi-gym/",
+"room": "体育室（ゴール2台、奥側が一般用・手前がミニバス用）",
+"fee": "一般430円、高校生250円、中学生以下無料",
+"note": "夜間にシュート程度の開放枠あり。日は毎月の時間割で確認。大会日は休み",
+"sched": "https://www.sapporo-sport.jp/nishi-gym/wp-content/uploads/sites/18/2026/12/西区体育館-2027年-1月-利用時間割-2.pdf"
+},
+{
+"name": "北区体育館",
+"pref": "北海道",
+"area": "札幌市北区",
+"tel": "011-763-1522",
+"url": "https://www.sapporo-sport.jp/kita-gym",
+"room": "体育室",
+"fee": "一般430円、高校生250円、中学生以下無料（午前・午後・夜間ごと）",
+"note": "上靴持参。混雑時は試合形式を中止することあり。日は毎月の時間割で確認",
+"sched": "https://www.sapporo-sport.jp/kita-gym/wp-content/uploads/sites/10/2026/12/R9.1月.pdf"
+},
+{
+"name": "豊平区体育館",
+"pref": "北海道",
+"area": "札幌市豊平区",
+"tel": "011-855-0791",
+"url": "https://www.sapporo-sport.jp/toyohira-gym",
+"room": "競技室（バスケ2台・ミニバス2台の日あり）",
+"fee": "一般430円、高校生250円、中学生以下無料（午前・午後・夜間ごと）",
+"note": "「シュート程度」の日はシュート練習のみ。上靴持参。日は毎月の時間割で確認",
+"sched": "https://www.sapporo-sport.jp/toyohira-gym/wp-content/uploads/sites/16/2026/12/豊平区体育館1月利用時間割（12.24改）.pdf"
+},
+{
+"name": "やまいちサステナパーク七北田公園体育館",
+"pref": "宮城県",
+"area": "仙台市泉区",
+"tel": "022-375-9914",
+"url": "https://nanakita-sports.com/nanakita-gym/guide/",
+"room": "アリーナ",
+"fee": "一般240円、小中学生120円（1回）",
+"note": "予定表にバスケと書かれた日時のみ。予約不可・先着、ボールと室内靴持参、試合形式は不可",
+"sched": "https://nanakita-sports.com/images/2026/12/73f7b7be9f36e96e665f407f1ab6c026.pdf"
+},
+{
+"name": "かみす防災アリーナ",
+"pref": "茨城県",
+"area": "神栖市",
+"tel": "0299-77-5400",
+"url": "https://www.kamisu-arena.com/personal/",
+"room": "サブアリーナ",
+"fee": "一般330円、小・中学生160円（3時間枠、市外は一般390円・小中学生190円）",
+"note": "使える日と時間は個人開放予定表で確認。小・中学生だけの利用は17時まで",
+"sched": "https://www.kamisu-arena.com/?s=1&mode=k&type=subarena"
+},
+{
+"name": "戸塚スポーツセンター",
+"pref": "埼玉県",
+"area": "川口市",
+"tel": "048-298-9993",
+"url": "https://www.tospo.net/facilities/arena/",
+"room": "アリーナ",
+"fee": null,
+"note": "土日祝9:00〜16:30に日替わりで2種目。試合形式不可、2時間まで。ボール持参",
+"sched": "https://www.tospo.net/calendar/"
+},
+{
+"name": "江戸川区スポーツセンター",
+"pref": "東京都",
+"area": "江戸川区",
+"tel": "03-3675-3811",
+"url": "http://www.edogawa-spocen.com/personal.html",
+"room": "大体育室、小体育室",
+"fee": "高校生以上230円、中学生以下50円",
+"note": "公開日は一般公開予定表で確認。大会等で使えない日あり。室内シューズ必須",
+"sched": "http://www.edogawa-spocen.com/personal.html"
+},
+{
+"name": "秋葉台文化体育館",
+"pref": "神奈川県",
+"area": "藤沢市",
+"tel": "0466-88-1111",
+"url": "https://f-mirai.jp/wp/wp-content/uploads/2026/08/6e62c69478b731f93d4f78199b3627cb.pdf",
+"room": null,
+"fee": "大人200円、小中学生100円",
+"note": "金曜19〜21時が中心。実施日は年間の予定表で確認",
+"sched": "https://f-mirai.jp/wp/wp-content/uploads/2026/08/6e62c69478b731f93d4f78199b3627cb.pdf"
+},
+{
+"name": "相模原ギオンアリーナ（相模原市立総合体育館）",
+"pref": "神奈川県",
+"area": "相模原市中央区",
+"tel": "042-748-1781",
+"url": "https://sagamiharashi-sougoutaiikukan.jp/personal/",
+"room": null,
+"fee": "大人320円、65歳以上160円（2027年1月から大人400円、65歳以上200円）",
+"note": "シュートやパスの個人練習のみ、1on1等は不可。予約不要、午後と夜は整理券",
+"sched": "https://sagamiharashi-sougoutaiikukan.jp/personal/"
+},
+{
+"name": "横浜市鶴見スポーツセンター",
+"pref": "神奈川県",
+"area": "横浜市鶴見区",
+"tel": "045-584-5671",
+"url": "https://yokohama-sport.jp/tsurumi-sc-ysa/userguide",
+"room": "体育室",
+"fee": "高校生以上120円（早朝90円）、中学生以下30円（早朝20円）",
+"note": "シュート練習は可、1on1や3on3は控える。定員20人で、当日に時間帯ごとの抽選。ボール貸出あり",
+"sched": "https://yokohama-sport.jp/tsurumi-sc-ysa/wp-content/uploads/sites/2/2026/12/63d59f8df949ec93dce4f737d1ac93fc.pdf"
+},
+{
+"name": "北地区スポーツセンター",
+"pref": "新潟県",
+"area": "新潟市北区",
+"tel": "025-258-0200",
+"url": "https://niigata-kaikou.jp/facility/408/schedule",
+"room": null,
+"fee": null,
+"note": "1週間前の同日からWEB予約、当日は電話のみ。△の日は使えない時間帯あり",
+"sched": "https://niigata-kaikou.jp/facility/408/schedule"
+},
+{
+"name": "にっしんでんきアリーナ京都（京都市体育館）",
+"pref": "京都府",
+"area": "京都市右京区",
+"tel": "075-315-3741",
+"url": "https://www.kyoto-sports.or.jp/do_sports/sports-hiroba/",
+"room": null,
+"fee": "高校生以上200円、小中学生100円",
+"note": "開催日と種目は予定で確認。予約不要、小学生以上。バスケの日はボールと体育館シューズ持参",
+"sched": "https://www.kyoto-sports.or.jp/do_sports/sports-hiroba/"
+},
+{
+"name": "コジマホールディングス中区スポーツセンター",
+"pref": "広島県",
+"area": "広島市中区",
+"tel": "082-241-9355",
+"url": "https://www.sports-or.city.hiroshima.jp/facilities/naka-sc",
+"room": "バスケットコート1面または半面（共用）",
+"fee": "1人1競技1回 大人260円、小人・65歳以上150円",
+"note": "シュート練習のみ。1面20人、半面10人までで共用。予約不可、当日受付",
+"sched": "https://www.sports-or.city.hiroshima.jp/schedule"
+},
+{
+"name": "マエダハウジング東区スポーツセンター",
+"pref": "広島県",
+"area": "広島市東区",
+"tel": "082-222-1860",
+"url": "https://www.sports-or.city.hiroshima.jp/facilities/higashi-sc",
+"room": "バスケットコート1面（共用）",
+"fee": null,
+"note": "1面を20人までで共用。予約不可、混雑時は順番待ち。大会や団体使用の時間は不可",
+"sched": "https://www.sports-or.city.hiroshima.jp/facilities/higashi-sc/schedule/"
+},
+{
+"name": "福岡市立中央体育館",
+"pref": "福岡県",
+"area": "福岡市中央区",
+"tel": "092-741-0301",
+"url": "https://www.sports-fukuokacity.or.jp/library/cg_kojinriyouannai.pdf",
+"room": "競技場 1/4面（ハーフコート）",
+"fee": "2時間：一般260円、高校生130円、小中学生90円",
+"note": "1〜9人は半コート・ゴール1つ、10人以上は全面。予約制（コミネット、当日空きは電話）",
+"sched": "https://www.sports-fukuokacity.or.jp/facility/gym_chuou/schedule.html"
+},
+{
+"name": "北九州市立総合体育館",
+"pref": "福岡県",
+"area": "北九州市",
+"tel": "093-652-4001",
+"url": "https://www.kitakyu-sports.jp/wp/kojin/",
+"room": "第1競技場",
+"fee": "1回：一般390円、高校生190円、小中学生120円、年長者110円",
+"note": "半コート5人以上、全面10人以上。9〜21時で1回2時間まで。ボール持参、電話予約不可",
+"sched": "https://www.kitakyu-sports.jp/wp/kojin/",
+"min": 5
+},
+{
+"name": "鳥栖市民体育館",
+"pref": "佐賀県",
+"area": "鳥栖市",
+"tel": "0942-85-3632",
+"url": "https://www.city.tosu.lg.jp/soshiki/12/1168.html",
+"room": null,
+"fee": "2時間：一般100円、小中高生50円、市外210円",
+"note": "原則、水・土の正午以降。1回2時間まで。当日に事務所で申込、予約不可。大会時は不可",
+"sched": "https://www.city.tosu.lg.jp/soshiki/12/89772.html"
 }
 ],
 "call": [
@@ -1118,42 +1854,367 @@
 "area": "千葉市稲毛区",
 "tel": "043-290-8501",
 "cond": "ほかの利用がない日だけ使えます。1時間100円、月曜休み",
-"url": "https://www.cue-net.or.jp/kouen/sportscenter/annai/arena.html"
+"url": "https://www.cue-net.or.jp/kouen/sportscenter/annai/arena.html",
+"pref": "千葉県"
 },
 {
 "name": "四街道総合公園体育館",
 "area": "四街道市",
 "tel": "043-433-1111",
 "cond": "1時間150円、市外は5割増し。月曜休み",
-"url": "https://www.city.yotsukaido.chiba.jp/kurashi/shisetsu/sports/sougotaikukan.html"
+"url": "https://www.city.yotsukaido.chiba.jp/kurashi/shisetsu/sports/sougotaikukan.html",
+"pref": "千葉県"
 },
 {
 "name": "福太郎アリーナ",
 "area": "鎌ケ谷市",
 "tel": "047-444-8585",
 "cond": "団体の利用がない枠だけ使えます。バスケができるかも確認してください",
-"url": "http://kamagaya.kbm.cc/guide/01.html"
+"url": "http://kamagaya.kbm.cc/guide/01.html",
+"pref": "千葉県"
 },
 {
 "name": "松山下公園総合体育館（サブ）",
 "area": "印西市",
 "tel": "0476-42-8417",
 "cond": "団体の利用がない時間に使えます。2時間 市内310円・市外620円、月曜休み",
-"url": "https://www.city.inzai.lg.jp/0000021737.html"
+"url": "https://www.city.inzai.lg.jp/0000021737.html",
+"pref": "千葉県"
 },
 {
 "name": "バルドラール浦安アリーナ（サブ）",
 "area": "浦安市",
 "tel": "047-355-1110",
 "cond": "貸し切りがない時間に使えます。利用者登録が必要です。1時間 市内230円・市外340円",
-"url": "https://www.urayasu-zaidan.or.jp/taiikukan/1002156/1001564.html"
+"url": "https://www.urayasu-zaidan.or.jp/taiikukan/1002156/1001564.html",
+"pref": "千葉県"
 },
 {
 "name": "キッコーマンアリーナ",
 "area": "流山市",
 "tel": "04-7159-1212",
 "cond": "10人以下は、当日空いている時間に使えます",
-"url": "https://www.city.nagareyama.chiba.jp/faq/1012091/1042333/1012109.html"
+"url": "https://www.city.nagareyama.chiba.jp/faq/1012091/1042333/1012109.html",
+"pref": "千葉県"
+},
+{
+"name": "本山製作所青葉アリーナ（仙台市青葉体育館）",
+"pref": "宮城県",
+"area": "仙台市青葉区",
+"tel": "022-717-1191",
+"url": "https://www.spf-sendai.jp/aoba/",
+"room": "競技場",
+"fee": "一般240円、小中学生120円",
+"note": "一般公開は月に何回か。日は行事予定表か電話で確認",
+"sched": null
+},
+{
+"name": "あづま総合運動公園 体育館",
+"pref": "福島県",
+"area": "福島市",
+"tel": "024-593-1111",
+"url": "https://www.azumapark.or.jp/user-guide/information-for-use/",
+"room": "サブアリーナ（メインアリーナは令和9年3月末まで改修予定）",
+"fee": "メインアリーナは1時間で一般130円、生徒60円。サブアリーナは記載なし",
+"note": "貸切のない時間に当日先着、8時45分から窓口受付。指定エリアのみ。来館前に電話で確認",
+"sched": "https://www.azumapark.or.jp/"
+},
+{
+"name": "JSPI取手グリーンスポーツセンター",
+"pref": "茨城県",
+"area": "取手市",
+"tel": "0297-78-9090",
+"url": "https://www.toride-green-sports.com/howtouse/personal/",
+"room": "第2体育室",
+"fee": "一般360円、小中学生120円（3時間枠、市外は5割増し）",
+"note": "予約不可、券売機で利用券を買う。他の種目と共用。大会等で中止の日あり。月曜休館",
+"sched": null
+},
+{
+"name": "たつのこアリーナ（龍ケ崎市総合体育館）",
+"pref": "茨城県",
+"area": "龍ケ崎市",
+"tel": "0297-64-8674",
+"url": "https://information.konamisportsclub.jp/trust/ryugasakishi/tatsunoko_arena/",
+"room": "サブアリーナ 半面",
+"fee": "一般1時間150円・2時間310円・3時間420円、高校生1時間100円",
+"note": "窓口で申請。電話予約は11:00から。9:00〜22:00、月曜休館",
+"sched": null
+},
+{
+"name": "栃木県立県南体育館",
+"pref": "栃木県",
+"area": "小山市",
+"tel": "0285-21-0021",
+"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kennantaiikukan.html",
+"room": "メインアリーナ、サブアリーナ",
+"fee": "一般430円、高校生等以下220円",
+"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
+"sched": null
+},
+{
+"name": "栃木県立県北体育館",
+"pref": "栃木県",
+"area": "大田原市",
+"tel": "0287-22-8012",
+"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kenhokutaiikukan.html",
+"room": "メインアリーナ、サブアリーナ",
+"fee": "一般430円、高校生等以下220円",
+"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
+"sched": null
+},
+{
+"name": "しんしん大渡体育館",
+"pref": "群馬県",
+"area": "前橋市",
+"tel": "027-253-7811",
+"url": "https://ohwataripool.maebashi-cc.or.jp/taiikukan",
+"room": "体育館 半面単位（1種目ずつ）",
+"fee": "一般310円、中学生以下100円（3時間枠ごと）",
+"note": "貸切がない枠のみ、予約不可。種目が重なれば抽選。全面用ゴールは故障中。ボール持参",
+"sched": null
+},
+{
+"name": "東社会体育館（東運動公園）",
+"pref": "群馬県",
+"area": "みどり市",
+"tel": "0277-97-3031",
+"url": "https://www.city.midori.gunma.jp/_res/projects/default_project/_page_/001/003/762/tebiki07.pdf",
+"room": "フロア",
+"fee": "一般200円、高校生以下100円（市外は一般410円・高校生以下200円）、照明50円",
+"note": "1回3時間以内。登録不要、予約は市内1か月前・市外14日前から。月曜休館",
+"sched": null
+},
+{
+"name": "西スポーツセンター",
+"pref": "埼玉県",
+"area": "川口市",
+"tel": "048-251-6377",
+"url": "https://www.city.kawaguchi.lg.jp/soshiki/04010/070/1/2/kojinriyou/20001.html",
+"room": "体育館",
+"fee": "一般240円、中高生110円、小学生60円（2時間、市外は倍額）",
+"note": "シュート練習のみ。20人を超えると抽選のことあり。ボール貸出あり",
+"sched": null
+},
+{
+"name": "江戸川区総合体育館",
+"pref": "東京都",
+"area": "江戸川区",
+"tel": "03-3653-7441",
+"url": "http://www.edogawa-sotai.com/personaluse/",
+"room": "主競技場",
+"fee": "高校生以上230円、小・中学生50円",
+"note": "月〜木に公開、時間は予定表で確認。他の種目と共用。中止の日あり",
+"sched": null
+},
+{
+"name": "2000年体育館",
+"pref": "富山県",
+"area": "富山市",
+"tel": "076-420-2000",
+"url": "https://www.city.toyama.lg.jp/bunka/sports/1010565/1010566/1011147.html",
+"room": "アリーナ",
+"fee": "2時間 大人110円、小人70円",
+"note": "大会などで個人使用できない日あり。バスケを個人でできるかは事前に電話で確認",
+"sched": null
+},
+{
+"name": "富山市東富山体育館",
+"pref": "富山県",
+"area": "富山市",
+"tel": "076-438-7500",
+"url": "https://www.sportsnet.pref.toyama.jp/facilities/gymnasium/000839.html",
+"room": "アリーナ",
+"fee": "2時間 大人110円、小人70円",
+"note": "大会などで個人使用できない日あり。バスケを個人でできるかは事前に電話で確認",
+"sched": null
+},
+{
+"name": "金沢市総合体育館",
+"pref": "石川県",
+"area": "金沢市",
+"tel": "076-247-0088",
+"url": "https://www.kanazawa-sports.jp/use/search/433/",
+"room": "第1競技場（3面）・第2競技場（1面）",
+"fee": null,
+"note": "移動式ゴールは自分で設営、1回3時間以内。種目の制限があり職員の指示に従う。内履き必要",
+"sched": null
+},
+{
+"name": "野々市市スポーツセンター",
+"pref": "石川県",
+"area": "野々市市",
+"tel": "076-294-5511",
+"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23161.html",
+"room": "アリーナ",
+"fee": null,
+"note": "個人は当日受付のみ。毎週金曜と第2日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
+"sched": null
+},
+{
+"name": "野々市市民体育館",
+"pref": "石川県",
+"area": "野々市市",
+"tel": "076-248-1223",
+"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23040.html",
+"room": "大体育室",
+"fee": null,
+"note": "個人は当日受付のみ。毎週木曜と第3日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
+"sched": null
+},
+{
+"name": "鯖江市総合体育館",
+"pref": "福井県",
+"area": "鯖江市",
+"tel": "0778-51-3176",
+"url": "https://www.city.sabae.fukui.jp/about_city/shinoshokai/kokyoshisetsu/sports_shisetsu/taiikukann/sogotaiikukan.html",
+"room": "第1競技場（バスケ2面）",
+"fee": "個人 2時間100円、月額500円",
+"note": "月曜休館（祝日なら火曜）。バスケを個人でできる時間は電話で確認",
+"sched": null
+},
+{
+"name": "プロシードアリーナHIKONE（彦根市スポーツ・文化交流センター）",
+"pref": "滋賀県",
+"area": "彦根市",
+"tel": "0749-30-9228",
+"url": "https://shisetsu.mizuno.jp/post_upload/files/files/260612%20%E5%80%8B%E4%BA%BA%E5%88%A9%E7%94%A8.pdf",
+"room": "メインアリーナ 半面、サブアリーナ 全面",
+"fee": null,
+"note": "空きを確認し電話で予約。1回2時間、延長は1時間単位。メインの移動式ゴールは別料金",
+"sched": "https://bizmanager.jp/user/schedule?office=238"
+},
+{
+"name": "福山市神辺体育館",
+"pref": "広島県",
+"area": "福山市",
+"tel": "084-962-5000",
+"url": "https://www.city.fukuyama.hiroshima.jp/uploaded/attachment/323731.pdf",
+"room": "アリーナ",
+"fee": "1人1回 一般100円、高校生以上の生徒・学生70円、中学生以下50円",
+"note": "1回2時間以内、当日申請。受付は神辺市民サービス課で月～金8:30～17:15",
+"sched": null
+},
+{
+"name": "三萩野体育館",
+"pref": "福岡県",
+"area": "北九州市小倉北区",
+"tel": "093-921-2761",
+"url": "https://information.konamisportsclub.jp/trust/kitakyushu/mihagino_gymnasium/",
+"room": null,
+"fee": "1回2時間以内：一般390円、高校生190円、小中学生120円、市内65歳以上110円",
+"note": "バスケは月曜・水曜・金曜・第1・3日曜。バレーと同じ枠。予約制（前月1〜10日に窓口、以後の空きは先着）。1回2時間以内",
+"sched": null
+},
+{
+"name": "小倉北体育館",
+"pref": "福岡県",
+"area": "北九州市小倉北区",
+"tel": "093-923-0823",
+"url": "https://information.konamisportsclub.jp/trust/kitakyushu/kokurakita_gymnasium/",
+"room": null,
+"fee": "1回2時間以内：一般390円、高校生190円、小中学生120円、市内65歳以上110円",
+"note": "バスケは火曜・木曜・土曜・第2・4日曜。バレー・新体操と同じ枠。予約制（前月1〜10日に窓口、以後の空きは先着）。1回2時間以内",
+"sched": null
+},
+{
+"name": "大庭産業アリーナ小倉南（小倉南体育館）",
+"pref": "福岡県",
+"area": "北九州市小倉南区",
+"tel": "093-963-2675",
+"url": "https://information.konamisportsclub.jp/trust/kitakyushu/kokuraminami_gymnasium/",
+"room": null,
+"fee": "1回2時間以内：一般390円、高校生190円、小中学生120円、市内65歳以上110円",
+"note": "バスケは火曜・木曜・土曜。バレー・バスケ優先の曜日。日曜は種目指定なし。当日先着で空き時間を利用、1回2時間以内",
+"sched": null
+},
+{
+"name": "久留米アリーナ（久留米総合スポーツセンター）",
+"pref": "福岡県",
+"area": "久留米市",
+"tel": "0942-39-7371",
+"url": "https://shisetsu.mizuno.jp/m-7411/guide",
+"room": "サブアリーナ（メインは5人以上）",
+"fee": "2時間：一般260円、生徒・児童120円",
+"note": "予約不可。当日空きがあるときだけ先着順。当日に電話で確認。ボールと室内シューズ持参",
+"sched": "https://shisetsu.mizuno.jp/m-7411/event/cat/all"
+},
+{
+"name": "ケーブルワン・スポーツパーク（武雄市民体育館）",
+"pref": "佐賀県",
+"area": "武雄市",
+"tel": "0954-28-9850",
+"url": "https://www.city.takeo.lg.jp/sports/shisetsu00.html",
+"room": null,
+"fee": "個人使用2時間：市民100円、市民以外200円、児童・生徒は半額",
+"note": "個人使用に使える部屋と空き時間は電話で確認。開館9〜22時",
+"sched": null
+},
+{
+"name": "ナースパワーアリーナ（熊本市総合体育館）",
+"pref": "熊本県",
+"area": "熊本市",
+"tel": "096-385-1010",
+"url": "https://kc-sks.jp/soutai/price.html",
+"room": "大体育室・中体育室 1面",
+"fee": "1面1時間：一般1,570円、高校生以下790円",
+"note": "1人いくらではなく1面単位。個人の開放枠の記載はなし。開館9〜22時、月曜休館",
+"sched": "https://kc-sks.jp/soutai/calendar.html"
+},
+{
+"name": "熊本県立総合体育館",
+"pref": "熊本県",
+"area": "熊本市西区",
+"tel": "096-356-1233",
+"url": "https://www.kspa.or.jp/sougou_taiku_charge/",
+"room": "大体育室・中体育室 1面",
+"fee": "1面1時間：大人1,590円、高校生以下720円",
+"note": "1人いくらではなく1面単位の一般利用。空きがあれば当日可（当日は電話予約も可）。9〜21時、火曜休館",
+"sched": null
+},
+{
+"name": "ひなた宮崎県総合運動公園 体育館",
+"pref": "宮崎県",
+"area": "宮崎市",
+"tel": "0985-58-5588",
+"url": "http://www.miyazaki-spokyo.jp/sougou/price.php",
+"room": null,
+"fee": "個人使用1時間：一般130円、児童・生徒70円",
+"note": "空きは電話で確認。貸出は9〜17時（事前の申し出で変更可）。ゴールは1組1時間200円。火曜休園",
+"sched": "https://www.miyazaki-spokyo.jp/calendar/"
+},
+{
+"name": "西原商会アリーナ（鹿児島アリーナ）",
+"pref": "鹿児島県",
+"area": "鹿児島市",
+"tel": "099-285-2244",
+"url": "https://nishihara-shokai-arena.jp/facilities/subarena",
+"room": "サブアリーナ 1コート",
+"fee": "1コート、午前・午後・夜間の1区分ごと：一般1,800円、児童・生徒900円",
+"note": "1コート単位。市の予約システムに登録して事前予約。小中学生だけの利用は19時まで",
+"sched": "https://k2.p-kashikan.jp/kagoshima-city/"
+},
+{
+"name": "那覇市民体育館",
+"pref": "沖縄県",
+"area": "那覇市",
+"tel": "098-853-6979",
+"url": "https://nahataikyo.com/guide-naha_civic_gymnasium/usage_flow/",
+"room": null,
+"fee": "1回2時間以内：大人200円、高校生150円、中学生以下100円。ゴール等の器具料は別",
+"note": "全面は10人設定で、足りないと設定人数分の料金。当日は窓口9時から先着、電話は9時半から",
+"sched": "https://nahataikyo.com/guide-naha_civic_gymnasium/check_availability/"
+},
+{
+"name": "21世紀の森体育館",
+"pref": "沖縄県",
+"area": "名護市",
+"tel": "0980-53-6890",
+"url": "https://www.nago21-osi.jp/gym-21.php",
+"room": "アリーナ 1コート",
+"fee": "入場料1人：一般110円、小中高50円。別に1コート2時間：一般440円、小中高220円（18時以降は照明代も）",
+"note": "当日利用は種目の空きを確認して窓口で支払う。「個人利用」という区分の記載はなし。9〜21時",
+"sched": null
 }
 ]
 }

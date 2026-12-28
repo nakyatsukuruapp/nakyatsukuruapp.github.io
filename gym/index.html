@@ -152,7 +152,7 @@ function draw(){const n=jst(),all=pick(day),live=all.filter(s=>alive(s)&&!stale(
  opens();days()}
 function route(){const v=['about','privacy'].find(x=>location.hash==='#'+x);$('find').hidden=!!v;$('about').hidden=v!=='about';$('privacy').hidden=v!=='privacy';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-fetch('data/gyms.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
+fetch('data/gyms.json?v=da1907a0b9').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
  if(n>D.to){$('h').textContent='新しい月の予定を準備しています';$('lead').textContent='載せている予定は'+full(D.to)+'までです。';$('find').hidden=true;return}
  day=n<D.from_?D.from_:n;
  ALL=[...D.gyms,...D.open,...D.plan,...D.call];const N={};for(const g of ALL)N[g.pref]=(N[g.pref]||0)+1;

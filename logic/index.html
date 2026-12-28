@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>論理回路を体験しよう（AND・OR・NOT・真理値表・加算器）｜joholab（情報ラボ）</title>
-<meta name="description" content="AND・OR・NOTのスイッチを実際に動かして、論理回路の仕組みと真理値表を体験できる無料ツール。半加算器で2進数の足し算まで確かめられます。高校の情報Iに対応。">
+<meta name="description" content="AND・OR・NOTのスイッチを実際に動かして、論理回路の仕組みと真理値表を体験できる無料ツール。半加算器で2進数の足し算、フリップフロップで記憶の仕組みまで確かめられます。高校の情報Iに対応。">
 <link rel="canonical" href="https://joholab.net/logic/">
 <meta property="og:title" content="論理回路を体験しよう｜joholab（情報ラボ）">
 <meta property="og:description" content="スイッチを動かして、論理回路と真理値表の仕組みを体験する無料教材。">
@@ -113,6 +113,24 @@
   .res .v{font-size:22px; font-weight:700; font-family:ui-monospace,Consolas,monospace; color:var(--ink);}
   @media (max-width:560px){ .bitbtn{width:40px;height:40px;font-size:17px;} .fa-box{width:56px;} }
 
+  /* 記憶する回路（スマホでもランプまで一度に見えるように、横幅へ合わせて縮める） */
+  .circuit #mSvg{min-width:0; width:100%; max-width:460px; height:auto;}
+  .ff-log{border-collapse:collapse; margin:0 auto; font-size:14px;}
+  .ff-log th{background:var(--navy); color:#fff; padding:6px 12px; border:1px solid var(--line); font-size:13px;}
+  .ff-log td{background:#fff; padding:6px 12px; border:1px solid var(--line); text-align:center;
+    font-family:ui-monospace,Consolas,monospace; font-weight:700;}
+  .ff-log td.w{font-family:inherit; font-weight:400; text-align:left;}
+  .ff-log tr.keep td{background:#FFF6DC;}
+  .ff-log td.o1{color:var(--on);} .ff-log td.o0{color:var(--muted);}
+  .mem-row{display:flex; justify-content:center; gap:8px; margin:8px 0 2px;}
+  .mem-cell{width:52px; text-align:center;}
+  .mem-cell .pos{font-size:11px; color:var(--muted);}
+  .mem-lamp{width:40px; height:40px; border-radius:50%; margin:4px auto; border:3px solid var(--off);
+    background:var(--panel2); color:var(--muted); font-weight:700; font-size:17px; line-height:34px;
+    font-family:ui-monospace,Consolas,monospace;}
+  .mem-lamp.on{background:var(--on); border-color:var(--on); color:#fff;}
+  .mem-lab{text-align:center; font-size:13px; color:var(--muted); margin:10px 0 0;}
+
   .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
   .article h2{font-size:21px; color:var(--ink); margin:0 0 10px;}
   .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
@@ -148,6 +166,7 @@
     <button class="tab" role="tab" id="tabGate" aria-selected="true" aria-controls="toolGate">基本の回路</button>
     <button class="tab" role="tab" id="tabAdd" aria-selected="false" aria-controls="toolAdd">足し算する回路</button>
     <button class="tab" role="tab" id="tabFull" aria-selected="false" aria-controls="toolFull">4ビットの足し算</button>
+    <button class="tab" role="tab" id="tabMem" aria-selected="false" aria-controls="toolMem">記憶する回路</button>
     <button class="tab" role="tab" id="tabQuiz" aria-selected="false" aria-controls="toolQuiz">真理値表クイズ</button>
   </div>
 
@@ -261,6 +280,48 @@
     <div class="msg" id="fMsg"></div>
   </section>
 
+  <!-- ===== 記憶する回路 ===== -->
+  <section class="tool" id="toolMem" role="tabpanel" aria-labelledby="tabMem">
+    <div class="panel">
+      <h2>計算の部品だけで「覚える」回路（フリップフロップ）</h2>
+      <p class="hint" style="margin-top:0;">
+        NOR回路を2つ用意し、お互いの出力を相手の入力に戻しています。
+        <strong>予想してみましょう。S を 1 にしてから 0 に戻すと、ランプ Q はどうなるでしょうか。</strong>
+      </p>
+      <div class="fa-io" id="mIn"></div>
+      <div class="row" style="justify-content:center;margin-top:8px;">
+        <button class="chip" id="mReset">最初の状態に戻す</button>
+      </div>
+    </div>
+
+    <div class="circuit"><svg id="mSvg" viewBox="0 0 400 270" role="img" aria-label="NOR回路2つをたすき掛けにつないだ図"></svg></div>
+    <div class="msg" id="mMsg" aria-live="polite"></div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h2>操作の記録</h2>
+      <table class="ff-log" id="mLog"></table>
+      <p class="hint">黄色い行は、スイッチが両方とも 0 の時です。同じ「0 と 0」なのに、Q が違う行を探してみてください。</p>
+    </div>
+
+    <div class="panel">
+      <h2>4つ並べると、4桁の2進数を覚えられる</h2>
+      <p class="hint" style="margin-top:0;">上の数字を決めて「書き込む」を押します。その後で上の数字を変えても、覚えた数は変わりません。</p>
+      <p class="mem-lab">これから書き込む数（押すと変わる）</p>
+      <div class="mem-row" id="rIn"></div>
+      <div class="row" style="justify-content:center;margin:8px 0;">
+        <button class="chip" id="rWrite">書き込む</button>
+        <button class="chip" id="rInc">覚えた数に 1 を足して、また覚える</button>
+      </div>
+      <p class="mem-lab">回路が覚えている数</p>
+      <div class="mem-row" id="rOut"></div>
+      <div class="result-row">
+        <div class="res"><div class="k">上の数（10進）</div><div class="v" id="rInDec">0</div></div>
+        <div class="res"><div class="k">覚えている数（10進）</div><div class="v" id="rOutDec">0</div></div>
+      </div>
+      <p class="hint" id="rNote" aria-live="polite"></p>
+    </div>
+  </section>
+
   <!-- ===== 解説 ===== -->
   <section class="article">
     <h2>コンピュータは「スイッチの集まり」</h2>
@@ -336,14 +397,25 @@
 
     <h2>記憶する回路</h2>
     <p>ここまでの回路には、共通する性質があります。入力が決まれば出力が決まり、それ以前の状態は関係ありません。こうした回路を組み合わせ回路といいます。</p>
-    <p>しかしコンピュータには、値を覚えておく仕組みも必要です。そこで、出力を入力に戻す構造を作ります。すると回路が状態を保持できるようになり、1ビットの記憶装置になります。これをフリップフロップといい、順序回路と呼ばれます。</p>
-    <p>メモリやレジスタは、この記憶回路を大量に並べたものです。計算する回路と記憶する回路。この2つが揃って、コンピュータが成り立っています。</p>
+    <p>しかしコンピュータには、値を覚えておく仕組みも必要です。そこで、出力を入力に戻す構造を作ります。すると回路が状態を保持できるようになり、1ビットの記憶装置になります。これをフリップフロップといいます。過去の状態によって出力が変わる回路は、順序回路と呼ばれます。</p>
+    <p>上の「記憶する回路」で動かせるのは、最も単純な形の1つで、RSフリップフロップ（RSラッチ）といいます。NOR回路を2つ使い、それぞれの出力を相手の入力に戻しています。S（セット）を1にすると Q が1になり、S を0に戻しても、戻ってきた出力が回路を支え続けるので Q は1のままです。R（リセット）を1にすると Q は0になり、やはりそのまま保たれます。つまり、<strong>最後に押したのがどちらだったかを覚えている</strong>のです。</p>
+    <table>
+      <tr><th>S</th><th>R</th><th>Q</th><th>働き</th></tr>
+      <tr><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td>1を覚える（セット）</td></tr>
+      <tr><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td>0を覚える（リセット）</td></tr>
+      <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">前のまま</td><td>覚えたことを保つ</td></tr>
+      <tr><td class="mono">1</td><td class="mono">1</td><td class="mono">—</td><td>使わない約束（Q と反対の出力が、どちらも0になってしまう）</td></tr>
+    </table>
+    <p>足し算の回路では、同じ入力なら必ず同じ答えが出ました。この回路では、S と R がどちらも0という同じ入力でも、それまでの操作によって Q が変わります。ここが、計算する回路との大きな違いです。</p>
+    <p>CPUの中のレジスタやキャッシュメモリは、このような記憶回路を大量に並べたものです。計算と同じ種類の部品でできているので、とても速く読み書きできます。一方、主記憶装置（メインメモリ）に多く使われるDRAMは、小さなコンデンサに電気をためて0と1を表す、別の方式です。</p>
+    <p>記憶ができると、「1を足した答えに、また1を足す」のように、途中の答えを使って計算を続けられます。計算する回路と記憶する回路。この2つが揃って、コンピュータが成り立っています。</p>
 
     <h2>使い方</h2>
     <ul>
       <li><strong>基本の回路</strong>：回路を選び、スイッチを押すと出力が変わります。真理値表の該当する行が光ります。</li>
       <li><strong>足し算する回路</strong>：半加算器を動かせます。1+1の時に繰り上がりが出る様子を確認してください。</li>
       <li><strong>4ビットの足し算</strong>：全加算器の動きと、それを4つ並べた回路で4桁の2進数を足す様子を確認できます。15+1で桁あふれも確かめられます。</li>
+      <li><strong>記憶する回路</strong>：S と R のスイッチを押して、スイッチを戻しても Q が保たれる様子を確認できます。4つ並べて、4桁の2進数を書き込むこともできます。</li>
       <li><strong>真理値表クイズ</strong>：表を見て、どの回路かを当てる練習ができます。</li>
     </ul>
   <!-- teach:start -->
@@ -357,6 +429,7 @@
       <li>展開2（12分）：「足し算する回路」で半加算器を動かし、1＋1の時に和が0、繰り上がりが1になることを確かめます。</li>
       <li>展開3（13分）：「4ビットの足し算」で全加算器を4つ並べた回路を動かし、15＋1で桁あふれが起きることを確かめます。</li>
       <li>まとめ（8分）：「真理値表クイズ」で回路を当てたあと、身近な機器の動きを AND や OR で言い表します。</li>
+      <li>発展（時間がある時）：「記憶する回路」で、S を1にしてから0に戻すとランプがどうなるかを予想し、動かして確かめます。</li>
     </ul>
     <h3>つまずきやすい点</h3>
     <ul>
@@ -370,6 +443,7 @@
       <li>2つのスイッチのどちらを押しても電気がつく回路は、AND と OR のどちらですか。</li>
       <li>半加算器だけでは、2桁以上の足し算ができないのはなぜですか。</li>
       <li>4ビットの足し算で 9＋8 を計算すると、どうなるでしょうか。</li>
+      <li>発展：「記憶する回路」で S も R も0の時、Q の値はどのように決まりますか。</li>
     </ul>
     <!-- teach:end -->
   <!-- lessons:start -->
@@ -448,7 +522,7 @@
 <script>
 /* ===== タブ ===== */
 (() => {
-  const tabs=[['tabGate','toolGate'],['tabAdd','toolAdd'],['tabFull','toolFull'],['tabQuiz','toolQuiz']];
+  const tabs=[['tabGate','toolGate'],['tabAdd','toolAdd'],['tabFull','toolFull'],['tabMem','toolMem'],['tabQuiz','toolQuiz']];
   tabs.forEach(([tid,pid])=>{
     document.getElementById(tid).addEventListener('click',()=>{
       tabs.forEach(([t,p])=>{
@@ -819,8 +893,149 @@ document.querySelectorAll('[data-ex]').forEach(b=>{
   });
 });
 
+/* ===== 記憶する回路（NOR 2つの RSフリップフロップ） ===== */
+const nor=(a,b)=>(a||b)?0:1;
+// 出力が落ち着くまで、2つのNORを交互に計算する
+function settle(S,R,Q,N){
+  for(let i=0;i<8;i++){
+    const q=nor(R,N), n=nor(S,q);
+    if(q===Q && n===N) break;
+    Q=q; N=n;
+  }
+  return {Q,N};
+}
+let ff, ffLog;
+function ffInit(){ ff={S:0,R:0,Q:0,N:1}; ffLog=[{S:0,R:0,Q:0,w:'最初の状態'}]; }
+function ffPress(k){
+  const before=ff.Q;
+  ff[k]^=1;
+  const r=settle(ff.S,ff.R,ff.Q,ff.N);
+  ff.Q=r.Q; ff.N=r.N;
+  const act=`${k} を ${ff[k]} に`;
+  let w;
+  if(ff.S&&ff.R) w=`${act} → 両方とも1は、使わない約束`;
+  else if(before!==ff.Q) w=`${act} → Q が ${ff.Q} に変わった`;
+  else w=`${act} → Q は ${ff.Q} のまま`;
+  ffLog.push({S:ff.S,R:ff.R,Q:ff.Q,w});
+  if(ffLog.length>8) ffLog.shift();
+  drawMem();
+}
+function drawMem(){
+  const {S,R,Q,N}=ff;
+  const box=document.getElementById('mIn');
+  if(!box.children.length){
+    [['S','S（セット）'],['R','R（リセット）']].forEach(([k,lab])=>{
+      const b=document.createElement('button');
+      b.dataset.k=k;
+      b.innerHTML=`<span class="k">${lab}</span><span class="v"></span>`;
+      b.addEventListener('click',()=>ffPress(k));
+      box.appendChild(b);
+    });
+  }
+  Array.from(box.children).forEach(b=>{
+    const v=ff[b.dataset.k];
+    b.setAttribute('aria-pressed',String(!!v));
+    b.querySelector('.v').textContent=v;
+  });
+
+  const w=(d,v)=>`<path d="${d}" fill="none" stroke="${v?ON:OFF}" stroke-width="${v?4:3}"/>`;
+  const dot=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="5" fill="${v?ON:OFF}"/>`;
+  const sw=(x,y,v,id,lb)=>`
+    <text x="${x}" y="${y-27}" text-anchor="middle" font-size="13" fill="${WIRE}">${lb}</text>
+    <g class="sw" data-sw="${id}">
+      <circle cx="${x}" cy="${y}" r="19" fill="${v?ON:'#fff'}" stroke="${v?ON:OFF}" stroke-width="3"/>
+      <text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700"
+        fill="${v?'#fff':OFF}" font-family="ui-monospace,monospace">${v}</text>
+    </g>`;
+  const lamp=(x,y,v,lb)=>`
+    <circle cx="${x}" cy="${y}" r="22" fill="${v?ON:'#E7ECF5'}" stroke="${v?ON:OFF}" stroke-width="3"/>
+    <text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="700"
+      fill="${v?'#fff':OFF}" font-family="ui-monospace,monospace">${v}</text>
+    <text x="${x}" y="${y+42}" text-anchor="middle" font-size="13" fill="${WIRE}">${lb}</text>`;
+  // 0の線を先に、1の線を後に描いて、交差する所でも赤い線が見えるようにする
+  const wires=[
+    [`M53 63 L162 63`,R],
+    [`M53 209 L162 209`,S],
+    [`M232 76 L308 76`,Q],
+    [`M232 196 L308 196`,N],
+    [`M266 76 L266 118 L112 154 L112 183 L162 183`,Q],
+    [`M266 196 L266 154 L112 118 L112 89 L162 89`,N]
+  ].sort((a,b)=>a[1]-b[1]);
+  let h=wires.map(([d,v])=>w(d,v)).join('');
+  h+=dot(266,76,Q)+dot(266,196,N);
+  h+=gateShape('NOR',150,50,1)+gateShape('NOR',150,170,1);
+  h+=`<text x="188" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="${WIRE}">NOR</text>`;
+  h+=`<text x="188" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="${WIRE}">NOR</text>`;
+  h+=sw(34,63,R,'R','R')+sw(34,209,S,'S','S');
+  h+=lamp(330,76,Q,'Q（覚えている値）')+lamp(330,196,N,'Q の反対');
+  const svg=document.getElementById('mSvg');
+  svg.innerHTML=h;
+  svg.querySelectorAll('[data-sw]').forEach(el=>el.addEventListener('click',()=>ffPress(el.dataset.sw)));
+
+  const m=document.getElementById('mMsg');
+  let t,b;
+  if(S&&R){
+    t='S も R も 1 —　使わない約束の組み合わせです';
+    b='「1を覚えて」と「0を覚えて」を同時に頼んだ状態です。反対になるはずの2つの出力が、<b>どちらも 0</b> になりました。片方を 0 に戻してください。';
+  }else if(S){
+    t='S = 1 → Q は 1';
+    b='下の NOR の出力が 0 になり、それが上の NOR に戻って Q が 1 になりました。<b>S を 0 に戻すと、どうなるでしょうか。</b>';
+  }else if(R){
+    t='R = 1 → Q は 0';
+    b='上の NOR の出力 Q が 0 になりました。<b>R を 0 に戻しても</b> 0 のままか、確かめてください。';
+  }else if(ffLog.length===1){
+    t='S も R も 0 —　ランプは消えています';
+    b='S を 1 にしてから、0 に戻してみてください。';
+  }else{
+    t=`スイッチは両方 0。それでも Q は ${Q} のまま`;
+    b=`最後に押した <b>${Q?'S':'R'}</b> を覚えています。Q の値が相手の NOR に戻り、互いに支え合っているので、スイッチを戻しても変わりません。`;
+  }
+  m.innerHTML=`<div class="t">${t}</div>${b}`;
+
+  document.getElementById('mLog').innerHTML='<tr><th>S</th><th>R</th><th>Q</th><th>操作</th></tr>'+
+    ffLog.map(r=>`<tr${(!r.S&&!r.R)?' class="keep"':''}><td>${r.S}</td><td>${r.R}</td><td class="o${r.Q}">${r.Q}</td><td class="w">${r.w}</td></tr>`).join('');
+}
+document.getElementById('mReset').addEventListener('click',()=>{ ffInit(); drawMem(); });
+
+/* 4ビットの記憶（書き込む時だけ、入力が中へ伝わる） */
+let regIn=[0,1,0,1], regOut=[0,0,0,0];
+function drawReg(note){
+  const W=[8,4,2,1];
+  const inBox=document.getElementById('rIn');
+  if(!inBox.children.length){
+    W.forEach((p,i)=>{
+      const c=document.createElement('div'); c.className='mem-cell';
+      c.innerHTML=`<div class="pos">${p}の位</div>`;
+      const b=document.createElement('button'); b.className='bitbtn';
+      b.setAttribute('aria-label',`書き込む数の${p}の位`);
+      b.addEventListener('click',()=>{ regIn[i]^=1; drawReg('上の数だけが変わりました。覚えている数は、そのままです。'); });
+      c.appendChild(b); inBox.appendChild(c);
+    });
+  }
+  inBox.querySelectorAll('button').forEach((b,i)=>{
+    b.textContent=regIn[i]; b.setAttribute('aria-pressed',String(!!regIn[i]));
+  });
+  document.getElementById('rOut').innerHTML=regOut.map((v,i)=>
+    `<div class="mem-cell"><div class="mem-lamp${v?' on':''}">${v}</div><div class="pos">${W[i]}の位</div></div>`).join('');
+  document.getElementById('rInDec').textContent=toDec(regIn);
+  document.getElementById('rOutDec').textContent=toDec(regOut);
+  document.getElementById('rNote').textContent=note||'まだ何も書き込んでいないので、4つとも 0 です。';
+}
+document.getElementById('rWrite').addEventListener('click',()=>{
+  regOut=regIn.slice();
+  drawReg(`${toDec(regOut)}（${regOut.join('')}）を書き込みました。上の数字を変えて、覚えた数が保たれるか確かめてください。`);
+});
+document.getElementById('rInc').addEventListener('click',()=>{
+  const n=toDec(regOut), next=(n+1)%16;
+  regOut=setFromDec(next);
+  drawReg(n===15
+    ? '15 + 1 = 16 は4桁に収まらないので、0 に戻りました（桁あふれ）。'
+    : `${n} + 1 = ${next}。前の答えを覚えているので、続けて足していけます。`);
+});
+
 /* ===== 初期化 ===== */
-drawGate(); drawAdd(); drawFull(); newQuiz();
+ffInit();
+drawGate(); drawAdd(); drawFull(); drawMem(); drawReg(); newQuiz();
 </script>
 </body>
 </html>

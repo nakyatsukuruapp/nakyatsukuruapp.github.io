@@ -1,0 +1,1159 @@
+{
+"checked": "2026-12-28",
+"vacancyAt": "2026-12-26T15:00",
+"from_": "2026-12-26",
+"to": "2027-01-31",
+"holidays": [
+"2027-01-01",
+"2027-01-11"
+],
+"gyms": [
+{
+"id": "isobe",
+"name": "磯辺スポーツセンター",
+"area": "千葉市美浜区",
+"addr": "美浜区磯辺1-50-1",
+"access": "稲毛海岸駅からバス「磯辺1丁目」すぐ",
+"tel": "043-270-6780",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": true,
+"court": "バスケットコート1面",
+"note": "ボールは1個200円で借りられます",
+"url": "https://www.sc-chiba.com/shisetsu/isobe/",
+"src": "https://page.nas-club.co.jp/page/content/9065",
+"asof": "1月分は12/25時点、12月分は11/28時点"
+},
+{
+"id": "takasu",
+"name": "高洲スポーツセンター",
+"area": "千葉市美浜区",
+"addr": "美浜区高洲4-2-2",
+"access": "稲毛海岸駅から徒歩8分",
+"tel": "043-279-9235",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "半面",
+"note": "2時間ずつの2部制です",
+"url": "https://www.sc-chiba.com/shisetsu/takasucitypool/",
+"src": "https://page.nas-club.co.jp/page/content/9061",
+"asof": "12/22更新"
+},
+{
+"id": "chibapark",
+"name": "千葉公園 YohaSアリーナ（サブ）",
+"area": "千葉市中央区",
+"addr": "中央区弁天4-1-2",
+"access": "千葉公園駅・作草部駅から徒歩約6分",
+"tel": "043-253-8050",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "サブアリーナ",
+"note": "15〜19時は片面がミニバス用のゴールです",
+"url": "https://www.sc-chiba.com/shisetsu/chibapark/",
+"src": "https://page.nas-club.co.jp/page/content/10378",
+"asof": "12/21時点"
+},
+{
+"id": "miyanogi",
+"name": "宮野木スポーツセンター",
+"area": "千葉市稲毛区",
+"addr": "稲毛区宮野木町2150-4",
+"access": "新検見川駅からバス「さつきが丘団地」徒歩13分",
+"tel": "043-258-9690",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "全面",
+"note": "駐車場80台（無料）",
+"url": "https://www.sc-chiba.com/shisetsu/miyanogi/",
+"src": "https://page.nas-club.co.jp/page/content/9062",
+"asof": "1月分は12/2、12月分は11/2の版"
+},
+{
+"id": "mitsuwa",
+"name": "みつわ台体育館",
+"area": "千葉市若葉区",
+"addr": "若葉区みつわ台3-3-1",
+"access": "みつわ台駅から徒歩5分",
+"tel": "043-287-3730",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "バスケットコート1面",
+"note": "駐車場35台（無料）",
+"url": "https://www.sc-chiba.com/shisetsu/mitsuwa2ndpark/",
+"src": "https://page.nas-club.co.jp/page/content/10004",
+"asof": "1月分は12/18時点、12月分は11/20時点"
+},
+{
+"id": "furuichi",
+"name": "古市場公園 体育館",
+"area": "千葉市緑区",
+"addr": "緑区古市場町474-336",
+"access": "浜野駅からバス「スーパーせんどう」徒歩5分",
+"tel": "043-265-3005",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "バスケットコート1面",
+"note": "駐車場72台（無料）",
+"url": "https://www.sc-chiba.com/shisetsu/furuichibapark/",
+"src": "https://page.nas-club.co.jp/page/content/9064",
+"asof": "12/21時点"
+},
+{
+"id": "hanashima",
+"name": "花島公園 体育館",
+"area": "千葉市花見川区",
+"addr": "花見川区花島町308",
+"access": "新検見川駅からバス「花島入口」徒歩15分",
+"tel": "043-286-8825",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "一般ゴール3つ、ミニバスゴール3つ",
+"note": "駐車場211台（4時間まで200円）",
+"url": "https://www.sc-chiba.com/shisetsu/hanashimapark/",
+"src": "https://page.nas-club.co.jp/page/content/9066",
+"asof": "1月分は12/8時点、12月分は12/19時点"
+},
+{
+"id": "kamatori",
+"name": "鎌取コミュニティセンター",
+"area": "千葉市緑区",
+"addr": "緑区おゆみ野3-15-2",
+"tel": "043-292-6131",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "体育館",
+"note": "金曜夜と土曜も、前日までに貸し切りの予約がなければバスケの日になります。ボールは100円",
+"url": "https://www.chibakamatoricc.com/gymnasium/",
+"src": "https://www.chibakamatoricc.com/gymnasium/",
+"asof": "12/28に確認"
+},
+{
+"id": "makuhari",
+"name": "幕張コミュニティセンター",
+"area": "千葉市花見川区",
+"addr": "花見川区幕張町3-7730-4",
+"tel": "043-272-5001",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": true,
+"court": "半面（1人から）",
+"note": "3グループが使っているときは入場を待つことがあります。ボールは100円",
+"url": "https://www.makuhari-cc.net/gymnasium/",
+"src": "https://www.makuhari-cc.net/gymnasium/",
+"asof": "12/28に確認"
+},
+{
+"id": "masago",
+"name": "真砂コミュニティセンター",
+"area": "千葉市美浜区",
+"addr": "美浜区真砂2-3-1",
+"tel": "043-277-2512",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "A面",
+"note": "当日の朝に電話で確かめるよう案内されています",
+"url": "https://www.chibamasagocc.com/guide.html",
+"src": "https://www.chibamasagocc.com/guide.html",
+"asof": "12/28に確認"
+},
+{
+"id": "toke",
+"name": "土気あすみが丘プラザ",
+"area": "千葉市緑区",
+"addr": "緑区あすみが丘7-2-4",
+"tel": "043-295-0301",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": null,
+"court": "ゴール2つ、定員20人",
+"note": "中高生と大人の時間です。混雑した日は抽選になります",
+"url": "https://www.toke-asumigaokaplaza.jp/gymnasium/",
+"src": "https://www.toke-asumigaokaplaza.jp/gymnasium/",
+"asof": "12/28に確認"
+},
+{
+"id": "hata",
+"name": "畑コミュニティセンター",
+"area": "千葉市花見川区",
+"addr": "花見川区畑町1336-2",
+"tel": "043-273-5454",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": true,
+"court": "体育館",
+"note": "ボールは持参です。混雑した日は入場を待つことがあります",
+"url": "https://www.hata-cc.net/gymnasium/",
+"src": "https://www.hata-cc.net/gymnasium/",
+"asof": "12/28に確認"
+},
+{
+"id": "naganuma",
+"name": "長沼コミュニティセンター",
+"area": "千葉市稲毛区",
+"addr": "稲毛区長沼町461-8",
+"tel": "043-257-6731",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"solo": false,
+"min": 2,
+"court": "全面共用、ゴール2つ",
+"note": "2人以上で受け付けます。ボールは50円",
+"url": "https://naganumacc.jp/gym.html",
+"src": "https://naganumacc.jp/gym.html",
+"asof": "12/28に確認"
+},
+{
+"id": "kashiwanoha",
+"name": "柏の葉公園 コミュニティ体育館",
+"area": "柏市",
+"addr": "柏市柏の葉4-1",
+"tel": "04-7134-3500",
+"fee": "1時間110円、高校生以下50円。最大2時間",
+"solo": null,
+"court": "半面",
+"note": "窓口で前日か当日に申し込みます。受付は20時まで。団体の予約が入ると使えなくなります",
+"url": "https://www.cue-net.or.jp/kouen/kasiwa/annai/gymnasium.html",
+"src": "https://www.cue-net.or.jp/kouen/kasiwa/annai/gymnasium.html",
+"asof": "空きは12/26 15時時点"
+},
+{
+"id": "konodai",
+"name": "国府台市民体育館",
+"area": "市川市",
+"tel": "047-373-3111",
+"fee": "1回 市内230円・市外690円。学生は110円・340円",
+"solo": null,
+"court": "第1体育館",
+"note": "第2・第4水曜。市内料金には住所の分かるものが必要です",
+"url": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"src": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"asof": "12/28に確認"
+},
+{
+"id": "shiohama",
+"name": "塩浜市民体育館",
+"area": "市川市",
+"tel": "047-398-2311",
+"fee": "1回 市内230円・市外690円。学生は110円・340円",
+"solo": null,
+"court": "第1体育館",
+"note": "第1・第3木曜。市内料金には住所の分かるものが必要です",
+"url": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"src": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"asof": "12/28に確認"
+},
+{
+"id": "shintoku",
+"name": "信篤市民体育館",
+"area": "市川市",
+"tel": "047-327-6336",
+"fee": "1回 市内230円・市外690円。学生は110円・340円",
+"solo": null,
+"court": "バスケットコート1面",
+"note": "第2・第4金曜。市内料金には住所の分かるものが必要です",
+"url": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"src": "https://www.city.ichikawa.lg.jp/page/3910.html",
+"asof": "12/28に確認"
+},
+{
+"id": "yachiyo",
+"name": "八千代市市民体育館",
+"area": "八千代市",
+"tel": "047-485-7200",
+"fee": "2時間 市内250円、市外は5割増し",
+"solo": false,
+"min": 5,
+"court": "5人以上でゴール1つ、10人以上で2つ",
+"note": "全員そろってから窓口で受け付けます",
+"url": "https://ycp.or.jp/sports-gym/use/",
+"src": "https://ycp.or.jp/sports-gym/use/",
+"asof": "12/28に確認"
+}
+],
+"slots": [
+{
+"g": "toke",
+"d": "2026-12-26",
+"s": 9,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "isobe",
+"d": "2026-12-26",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2026-12-26",
+"s": 17,
+"e": 21,
+"k": "dated",
+"n": "公式の今日のお知らせで確認しました"
+},
+{
+"g": "kamatori",
+"d": "2026-12-27",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2026-12-28",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "hanashima",
+"d": "2026-12-28",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2026-12-28",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "mitsuwa",
+"d": "2026-12-28",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2026-12-28",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "makuhari",
+"d": "2027-01-04",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "hanashima",
+"d": "2027-01-04",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-04",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-04",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-04",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-05",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-05",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "yachiyo",
+"d": "2027-01-06",
+"s": 9,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-06",
+"s": 13,
+"e": 15,
+"k": "vacancy"
+},
+{
+"g": "naganuma",
+"d": "2027-01-06",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-07",
+"s": 9,
+"e": 11,
+"k": "vacancy"
+},
+{
+"g": "shiohama",
+"d": "2027-01-07",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-07",
+"s": 15,
+"e": 17,
+"k": "vacancy"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-07",
+"s": 15,
+"e": 21,
+"k": "dated",
+"n": "15〜17時は半面です"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-07",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "furuichi",
+"d": "2027-01-07",
+"s": 16,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-07",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "isobe",
+"d": "2027-01-07",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-07",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-07",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-08",
+"s": 9,
+"e": 17,
+"k": "vacancy"
+},
+{
+"g": "masago",
+"d": "2027-01-08",
+"s": 9,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2027-01-08",
+"s": 13,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "shintoku",
+"d": "2027-01-08",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "chibapark",
+"d": "2027-01-08",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hata",
+"d": "2027-01-08",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-08",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-09",
+"s": 9,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "isobe",
+"d": "2027-01-09",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-10",
+"s": 9,
+"e": 21,
+"k": "vacancy",
+"n": "終日、個人で使える日です"
+},
+{
+"g": "kamatori",
+"d": "2027-01-10",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-11",
+"s": 9,
+"e": 11,
+"k": "vacancy"
+},
+{
+"g": "makuhari",
+"d": "2027-01-11",
+"s": 13,
+"e": 21,
+"k": "rule",
+"n": "祝日なので、ふだんと違うことがあります"
+},
+{
+"g": "kamatori",
+"d": "2027-01-11",
+"s": 17,
+"e": 21,
+"k": "rule",
+"n": "祝日なので、ふだんと違うことがあります"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-11",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-12",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-12",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "yachiyo",
+"d": "2027-01-13",
+"s": 9,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-13",
+"s": 13,
+"e": 15,
+"k": "vacancy"
+},
+{
+"g": "konodai",
+"d": "2027-01-13",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "naganuma",
+"d": "2027-01-13",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-14",
+"s": 9,
+"e": 13,
+"k": "vacancy"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-14",
+"s": 15,
+"e": 21,
+"k": "dated",
+"n": "15〜17時は半面です"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-14",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "furuichi",
+"d": "2027-01-14",
+"s": 16,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-14",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "isobe",
+"d": "2027-01-14",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-14",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-14",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "kashiwanoha",
+"d": "2027-01-15",
+"s": 9,
+"e": 15,
+"k": "vacancy"
+},
+{
+"g": "masago",
+"d": "2027-01-15",
+"s": 9,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2027-01-15",
+"s": 13,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "hata",
+"d": "2027-01-15",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-15",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-16",
+"s": 9,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "isobe",
+"d": "2027-01-16",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-17",
+"s": 9,
+"e": 13,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-17",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "hanashima",
+"d": "2027-01-18",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-18",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-18",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-18",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-19",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "yachiyo",
+"d": "2027-01-20",
+"s": 9,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "shiohama",
+"d": "2027-01-21",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-21",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-21",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "furuichi",
+"d": "2027-01-21",
+"s": 16,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-21",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "isobe",
+"d": "2027-01-21",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-21",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-21",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-22",
+"s": 9,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2027-01-22",
+"s": 13,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "shintoku",
+"d": "2027-01-22",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "chibapark",
+"d": "2027-01-22",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hata",
+"d": "2027-01-22",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-22",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-23",
+"s": 9,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "isobe",
+"d": "2027-01-23",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-24",
+"s": 9,
+"e": 13,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-24",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2027-01-25",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "hanashima",
+"d": "2027-01-25",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-25",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-25",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-26",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-26",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "yachiyo",
+"d": "2027-01-27",
+"s": 9,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "konodai",
+"d": "2027-01-27",
+"s": 13,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "naganuma",
+"d": "2027-01-27",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "mitsuwa",
+"d": "2027-01-28",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "miyanogi",
+"d": "2027-01-28",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "furuichi",
+"d": "2027-01-28",
+"s": 16,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hanashima",
+"d": "2027-01-28",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "isobe",
+"d": "2027-01-28",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-28",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-28",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "masago",
+"d": "2027-01-29",
+"s": 9,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "makuhari",
+"d": "2027-01-29",
+"s": 13,
+"e": 17,
+"k": "rule"
+},
+{
+"g": "chibapark",
+"d": "2027-01-29",
+"s": 15,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "hata",
+"d": "2027-01-29",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-29",
+"s": 17,
+"e": 21,
+"k": "rule"
+},
+{
+"g": "toke",
+"d": "2027-01-30",
+"s": 9,
+"e": 13,
+"k": "rule"
+},
+{
+"g": "isobe",
+"d": "2027-01-30",
+"s": 17,
+"e": 21,
+"k": "dated"
+},
+{
+"g": "takasu",
+"d": "2027-01-31",
+"s": 9,
+"e": 13,
+"k": "dated"
+},
+{
+"g": "kamatori",
+"d": "2027-01-31",
+"s": 17,
+"e": 21,
+"k": "rule"
+}
+],
+"open": [
+{
+"name": "幕張勤労市民プラザ",
+"area": "千葉市美浜区",
+"tel": "043-274-0027",
+"court": "ゴール6つ",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"url": "https://chibaksp.jp/makuhari/facility/",
+"sys": "https://www.cm1.eprs.jp/yoyaku-chiba/w/index.jsp?communitycd=Q8",
+"shut": [
+"2027-01-12"
+]
+},
+{
+"name": "長沼原勤労市民プラザ",
+"area": "千葉市稲毛区",
+"tel": "043-257-1863",
+"court": "バスケットコート1面",
+"fee": "一般2時間280円、延長1時間140円。中高生140円、小学生以下90円",
+"url": "https://chibaksp.jp/naganumahara/facility/",
+"sys": "https://www.cm1.eprs.jp/yoyaku-chiba/w/index.jsp?communitycd=Q8",
+"shut": [
+"2027-01-12"
+]
+}
+],
+"call": [
+{
+"name": "千葉県総合スポーツセンター 多目的アリーナ",
+"area": "千葉市稲毛区",
+"tel": "043-290-8501",
+"cond": "ほかの利用がない日だけ使えます。1時間100円、月曜休み",
+"url": "https://www.cue-net.or.jp/kouen/sportscenter/annai/arena.html"
+},
+{
+"name": "四街道総合公園体育館",
+"area": "四街道市",
+"tel": "043-433-1111",
+"cond": "1時間150円、市外は5割増し。月曜休み",
+"url": "https://www.city.yotsukaido.chiba.jp/kurashi/shisetsu/sports/sougotaikukan.html"
+},
+{
+"name": "福太郎アリーナ",
+"area": "鎌ケ谷市",
+"tel": "047-444-8585",
+"cond": "団体の利用がない枠だけ使えます。バスケができるかも確認してください",
+"url": "http://kamagaya.kbm.cc/guide/01.html"
+},
+{
+"name": "松山下公園総合体育館（サブ）",
+"area": "印西市",
+"tel": "0476-42-8417",
+"cond": "団体の利用がない時間に使えます。2時間 市内310円・市外620円、月曜休み",
+"url": "https://www.city.inzai.lg.jp/0000021737.html"
+},
+{
+"name": "バルドラール浦安アリーナ（サブ）",
+"area": "浦安市",
+"tel": "047-355-1110",
+"cond": "貸し切りがない時間に使えます。利用者登録が必要です。1時間 市内230円・市外340円",
+"url": "https://www.urayasu-zaidan.or.jp/taiikukan/1002156/1001564.html"
+},
+{
+"name": "キッコーマンアリーナ",
+"area": "流山市",
+"tel": "04-7159-1212",
+"cond": "10人以下は、当日空いている時間に使えます",
+"url": "https://www.city.nagareyama.chiba.jp/faq/1012091/1042333/1012109.html"
+}
+]
+}

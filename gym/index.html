@@ -57,21 +57,34 @@ details{font-size:15px;margin:10px 0}summary{cursor:pointer;font-weight:700;padd
 .no{border-top:3px solid var(--ink);padding:20px 0;font-size:17px}.no button,.more{min-height:44px;font:700 16px "Zen Kaku Gothic New",sans-serif;background:var(--key);color:#fff;border:0;border-radius:6px;padding:0 18px;cursor:pointer;margin-top:10px}
 .doc{max-width:42em;padding-top:12px;padding-bottom:30px}.doc h3{margin-top:22px}
 footer{background:var(--key);color:#fff;margin-top:44px;padding:26px 0 34px;font-size:15px}footer a{color:#fff;margin-right:20px;display:inline-block;padding:6px 0}
+.pk{height:44px;border:0;border-radius:6px;background:var(--key);color:#fff;font:700 16px "Zen Kaku Gothic New",sans-serif;padding:0 16px;cursor:pointer}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px;align-items:center}
+#chips button{white-space:nowrap;min-height:44px;border:1px solid var(--slot);border-radius:6px;background:var(--bg);color:var(--ink);font:700 15px "Zen Kaku Gothic New",sans-serif;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:8px}
+#chips button:not(.cl)::after{content:"×";font-size:20px;line-height:1;color:var(--slot)}#chips .cl,.lk{flex:none;white-space:nowrap;border:0!important;background:none;color:var(--slot)!important;text-decoration:underline;text-underline-offset:3px;font:700 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;cursor:pointer;padding:0 6px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:0 16px}.hd select{margin-bottom:8px}
+.gh{font-size:17px;font-weight:900;margin:26px 0 8px}.gh:first-child{margin-top:8px}.gh span,.pf span{font-weight:500;color:var(--sub);font-size:15px;margin-left:8px}
+.pf{border-top:1px solid var(--line);margin:0}.pf:last-of-type{border-bottom:1px solid var(--line)}.pf>summary{font-size:17px;padding:12px 0;min-height:48px}.pf .call div:first-child{border-top:0;padding-top:4px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(720px,100%);max-width:none;height:min(820px,92dvh);max-height:none;border-radius:10px;overflow:hidden}dialog::backdrop{background:#120d08a6}
+html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:column}.dh,.df{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:21px}.df{border:0;border-top:1px solid var(--line)}
+#regs{flex:1;overflow-y:auto;padding:0 18px 20px;overscroll-behavior:contain}.rg{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-bottom:3px solid var(--ink)}.rg h3{font-size:18px;font-weight:900}
+.pr{border-bottom:1px solid var(--line)}.ln{display:flex;justify-content:space-between;align-items:center;gap:8px}.ck{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;flex:1;font-weight:700}.ck input{width:22px;height:22px;flex:none;accent-color:var(--key)}.ck b{font-weight:inherit;white-space:nowrap}.ck span{white-space:nowrap;font-weight:500;color:var(--sub);font-size:15px}
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:0 0 10px 32px;gap:0 14px}.sb .ck{font-weight:500;min-height:44px}.sb .ct{grid-column:1/-1;font-weight:700}.wait{color:var(--sub);font-size:15px;margin:10px 0 0}
 [hidden]{display:none!important}
-@media(max-width:700px){header .w{min-height:206px}.g{grid-template-columns:minmax(0,1fr)}.t{font-size:32px}.st{margin:2px 0 4px}header svg{right:-112px;width:300px}h1,#lead{max-width:min(12em,calc(100% - 20px))}#lead{max-width:calc(100% - 20px)}}
+@media(max-width:700px){.sb{grid-template-columns:minmax(0,1fr)}dialog{width:100%;height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}header .w{min-height:206px}.g{grid-template-columns:minmax(0,1fr)}.t{font-size:32px}.st{margin:2px 0 4px}header svg{right:-112px;width:300px}h1,#lead{max-width:min(12em,calc(100% - 20px))}#lead{max-width:calc(100% - 20px)}}
 </style></head><body>
 <header><svg viewBox="0 0 300 236" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><rect x="180" y="72" width="122" height="92" class="ky"/><circle cx="180" cy="118" r="34"/><path d="M302 14H262A132 132 0 0 0 262 222H302"/><path d="M286 98v40" class="bd"/><circle cx="277" cy="118" r="8" class="rm"/></svg>
 <div class="w"><div class="brand"><span>今日シュー練</span><a href="#about">このサイトについて</a></div><h1 id="h">予定を読み込んでいます</h1><p id="lead"></p></div></header>
 <div class="bar"><div class="w"><div id="days" role="group" aria-label="日にち"></div></div></div>
 <main class="w" id="find">
-<form onsubmit="return false"><select id="pref" aria-label="都道府県"></select><select id="area" aria-label="地域"></select>
+<form onsubmit="return false"><button type="button" class="pk" id="pk" aria-haspopup="dialog">都道府県・地域を選ぶ</button>
 <select id="time" aria-label="何時以降"><option value="">時間は指定なし</option><option value="n">今からでも間に合う</option><option value="10">10時以降</option><option value="11">11時以降</option><option value="12">12時以降</option><option value="13">13時以降</option><option value="14">14時以降</option><option value="15">15時以降</option><option value="16">16時以降</option><option value="17">17時以降</option><option value="18">18時以降</option><option value="19">19時以降</option><option value="20">20時以降</option></select>
 <label class="c"><input type="checkbox" id="solo">2人以上が条件の体育館を外す</label></form>
-<section aria-live="polite" id="slots"><h2 id="lh"></h2><p class="sub" id="ls"></p><div id="list"></div></section>
-<section><h2>予定表で確かめる体育館</h2><p class="sub">個人でバスケができる日が、月ごとの予定表で決まる体育館です。このサイトには日ごとの枠をまだ載せていないので、公式の予定表で確かめてください。</p><div class="call" id="plan"></div></section>
+<div id="chips" role="group" aria-label="選んだ条件"></div>
+<section aria-live="polite" id="slots"><div class="hd"><h2 id="lh"></h2><select id="sort" aria-label="並べ方"><option value="">早い順</option><option value="p">都道府県ごと</option></select></div><p class="sub" id="ls"></p><div id="list"></div></section>
+<section><h2>予定表で確かめる体育館</h2><p class="sub">個人でバスケができる日が、月ごとの予定表で決まる体育館です。このサイトには日ごとの枠をまだ載せていないので、公式の予定表で確かめてください。</p><div id="plan"></div></section>
 <section><h2>予約の空きで決まる体育館</h2><p class="sub">個人の日が決まっていない体育館です。団体の予約がない時間だけ、個人で使えます。空きは、公式の予約システムで見てください。</p><div id="open"></div>
 <details><summary>空きの見かた（登録なしで見られます）</summary><ol><li>「予約システムで空きを見る」を開き、「施設名から」を押す</li><li>体育館の名前を入れて検索し、「選択」を押す</li><li>日にちを選び、「体育館」の欄を見る</li></ol><p>○は空き、×は予約ありです。体育館の欄が別のページにあるときは、「次の5件」を押してください。</p></details></section>
-<section><h2>電話で確かめる体育館</h2><p class="sub">空いている時間だけ使える体育館や、個人でバスケができるかを電話で確かめたい体育館です。</p><div class="call" id="call"></div></section>
+<section><h2>電話で確かめる体育館</h2><p class="sub">空いている時間だけ使える体育館や、個人でバスケができるかを電話で確かめたい体育館です。</p><div id="call"></div></section>
 </main>
 <main class="w doc" id="about" hidden><h2>このサイトについて</h2>
 <p>全国の公共体育館で、個人でバスケができる日と時間をまとめています。市や体育館が運営する公式サイトではありません。</p>
@@ -89,6 +102,8 @@ footer{background:var(--key);color:#fff;margin-top:44px;padding:26px 0 34px;font
 <h3>免責</h3><p>予定の正しさには気をつけていますが、変更や間違いで生じた損害の責任は負えません。</p>
 <h3>運営者と連絡先</h3><p>nakyatsukuruapp（個人）。連絡先は <a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a> です。</p>
 <p><a href="#top">予定にもどる</a></p></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">都道府県・地域を選ぶ</h2><button type="button" class="lk" id="dc">閉じる</button></div>
+<div id="regs"></div><div class="df"><button type="button" class="lk" id="dx">選択を消す</button><button type="button" class="pk" id="dk"></button></div></dialog>
 <footer><div class="w"><a href="#top">予定をさがす</a><a href="#about">このサイトについて</a><a href="#privacy">プライバシーポリシー</a><p id="fx"></p></div></footer>
 <script>
 {
@@ -97,17 +112,24 @@ W='日月火水木金土',jst=()=>{const p=Object.fromEntries(new Intl.DateTimeF
 wd=d=>new Date(d+'T00:00Z').getUTCDay(),next=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10),md=d=>+d.slice(5,7)+'/'+ +d.slice(8,10),full=d=>`${md(d)}（${W[wd(d)]}）`,
 pct=h=>(h-9)/12*100+'%',hh=h=>Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0'),hj=h=>Math.floor(h)+'時'+(h%1?Math.round(h%1*60)+'分':'');
 const PREFS='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+const REG=[['北海道・東北',0,7],['関東',7,14],['甲信越・北陸',14,20],['東海',20,24],['近畿',24,30],['中国・四国',30,39],['九州・沖縄',39,47]].map(([n,a,b])=>[n,PREFS.slice(a,b)]);
 let ALL,D,G,day,KEY='shuren1';
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}})();
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({pref:$('pref').value,area:$('area').value,solo:$('solo').checked,time:$('time').value}))}catch{}};
-const inArea=g=>{const p=$('pref').value,v=$('area').value;return(!p||g.pref===p)&&(!v||g.area===v||v.endsWith('市')&&g.area.startsWith(v))};
-const place=g=>($('pref').value?'':g.pref+' ')+g.area;
-const pick=(d,t=$('time').value)=>{const n=jst();return D.slots.filter(s=>s.d===d&&inArea(G[s.g])&&!($('solo').checked&&G[s.g].solo===false)&&(t==='n'?(d>n.d||d===n.d&&s.e-n.h>=.5):t?s.e>+t:true))};
+// 選んだ地域は「都道府県/市区町村」の最小の単位で持つ。空なら全国
+const sel=new Set(),AR={},leaf=g=>g.pref+'/'+g.area,city=l=>(l.match(/^(.+?\/.+?市)(?:.+区)?$/)||[])[1],sub=c=>AR[c.split('/')[0]].filter(l=>city(l)===c);
+const expand=t=>!t.includes('/')?AR[t]||[]:AR[t.split('/')[0]]?.includes(t)&&!t.endsWith('市')?[t]:(AR[t.split('/')[0]]||[]).filter(l=>l===t||city(l)===t);
+const tokens=()=>{const o=[];for(const p of PREFS){const A=AR[p];if(!A)continue;const S=A.filter(l=>sel.has(l));if(!S.length)continue;if(S.length===A.length){o.push(p);continue}
+  const done=new Set();for(const l of S){const c=city(l),B=c?sub(c):[];if(B.length>1&&B.every(x=>sel.has(x))){if(!done.has(c)){done.add(c);o.push(c)}}else o.push(l)}}return o};
+const nm=t=>t.split('/').pop(),prefs=()=>[...new Set([...sel].map(l=>l.split('/')[0]))];
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({areas:tokens(),solo:$('solo').checked,time:$('time').value,sort:$('sort').value}))}catch{}};
+const inArea=g=>!sel.size||sel.has(leaf(g)),solo=g=>!$('solo').checked||!(g.solo===false||g.min>1);
+const place=g=>(prefs().length===1?'':g.pref+' ')+g.area;
+const pick=(d,t=$('time').value)=>{const n=jst();return D.slots.filter(s=>s.d===d&&inArea(G[s.g])&&solo(G[s.g])&&(t==='n'?(d>n.d||d===n.d&&s.e-n.h>=.5):t?s.e>+t:true))};
 const stale=s=>s.k==='vacancy'&&Date.now()-Date.parse(D.vacancyAt+'+09:00')>864e5;
 const alive=s=>{const n=jst();return s.d>n.d||s.d===n.d&&s.e>n.h};
 function days(){const n=jst().d,a=n<D.from_?D.from_:n,box=$('days');box.textContent='';
  for(let d=a;d<=D.to;d=next(d,1)){const b=E('button');b.type='button';b.setAttribute('aria-pressed',d===day);const c=pick(d).filter(s=>alive(s)&&!stale(s)).length;
-  b.append(E('span','',d===n?'今日':W[wd(d)]+(D.holidays.includes(d)?'・祝':'')),E('b','n',md(d)),E('i','',c?c+'枠':'なし'));b.onclick=()=>{day=d;draw()};box.append(b)}}
+  b.append(E('span','',d===n?'今日':W[wd(d)]+(D.holidays.includes(d)?'・祝':'')),E('b','n',md(d)),E('i','',c?c+'枠':'なし'));b.onclick=()=>{day=d;delete more.list;draw()};box.append(b)}}
 function card(s){const g=G[s.g],n=jst(),now=s.d===n.d,r=E('article','g '+(s.k==='rule'||stale(s)?'rule':'')),l=E('div'),m=E('div');
  l.append(E('div','t n',hh(s.s)+'–'+hh(s.e)));
  if(now)l.append(E('div','st'+(n.h<s.e?' now':''),n.h>=s.e?'終わりました':stale(s)?'要確認':n.h>=s.s?`いま開放中、あと${Math.floor(s.e-n.h)?Math.floor(s.e-n.h)+'時間':''}${Math.round((s.e-n.h)%1*60)}分`:'このあと'));
@@ -123,44 +145,68 @@ function opens(){const O=D.open.filter(inArea),q=$('open');q.textContent='';q.pa
   if(o.shut.includes(day))e.append(E('p','k',full(day)+'は休館日です。'));else if(ny)e.append(E('p','k','年末年始は休館です。休みの日にちは体育館に確かめてください。'));
   e.append(E('p','',`${o.court}。${o.fee}。`),E('p','sub','予約は9〜13時、13〜17時、17〜21時の3つに分かれています。'));
   const a=E('div','a');for(const[x,u]of[['予約システムで空きを見る',o.sys],['電話 '+o.tel,'tel:'+o.tel.replace(/-/g,'')],['公式ページ',o.url]]){const l=E('a','',x);l.href=u;a.append(l)}e.append(a);q.append(e)}}
-const more={};
-function list(id,src){const q=$(id),C=src.filter(inArea).sort((a,b)=>(a.un||0)-(b.un||0)),N=8,all=more[id]||C.length<=N+2;q.textContent='';q.parentElement.hidden=!C.length;
- for(const c of all?C:C.slice(0,N)){const e=E('div'),h=E('h3','',c.name);h.append(E('small','',place(c)));e.append(h);
+const more={},opened={},group=L=>PREFS.map(p=>[p,L.filter(g=>g.pref===p)]).filter(x=>x[1].length);
+function item(c,id,w){const e=E('div'),h=E('h3','',c.name);h.append(E('small','',w||c.area));e.append(h);
   if(c.cond)e.append(E('p','',c.cond+'。'));else{if(c.un)e.append(E('p','k','個人でバスケができるかは未確認です。電話で確かめてください。'));e.append(E('p','',(c.min?c.min+'人以上で使えます。':'')+[c.room,c.fee].filter(Boolean).map(x=>x+'。').join('')),E('p','',c.note+'。'))}
   const a=E('p');for(const[x,u]of[[id==='plan'&&'予定表を見る',c.sched],[c.tel&&'電話 '+c.tel,c.tel&&'tel:'+c.tel.replace(/-/g,'')],['公式ページ',c.url]])if(x&&u&&!(x==='公式ページ'&&id==='plan'&&u===c.sched)){const l=E('a','',x);l.href=u;l.style.marginRight='1em';a.append(l)}
-  e.append(a);q.append(e)}
- if(!all){const b=E('button','more','残り'+(C.length-N)+'施設も見る');b.type='button';b.onclick=()=>{more[id]=1;list(id,src)};q.append(b)}}
-function areas(keepV){const p=$('pref').value,s=$('area');s.textContent='';s.hidden=!p;const A=[...new Set(ALL.filter(g=>g.pref===p).map(g=>g.area))],C={};
- for(const a of A){const m=a.match(/^(.+?市).+区$/);if(m)C[m[1]]=(C[m[1]]||0)+1}
- const O=[['',p?p+'ぜんぶ':'']];for(const c in C)if(C[c]>1)O.push([c,c+'ぜんぶ']);A.sort((a,b)=>/区$/.test(b)-/区$/.test(a)||a.localeCompare(b,'ja'));for(const a of A)O.push([a,a]);
- for(const[v,t]of O){const o=E('option','',t);o.value=v;s.append(o)}s.value=keepV||'';if(s.selectedIndex<0)s.value=''}
+  e.append(a);return e}
+function list(id,src){const q=$(id),C=src.filter(g=>inArea(g)&&solo(g)).sort((a,b)=>(a.un||0)-(b.un||0)),N=8,P=group(C),all=more[id]||C.length<=N+2;q.textContent='';q.parentElement.hidden=!C.length;
+ if(P.length<2){const b=E('div','call');for(const c of all?C:C.slice(0,N))b.append(item(c,id,place(c)));q.append(b);
+  if(!all){const b=E('button','more','残り'+(C.length-N)+'施設も見る');b.type='button';b.onclick=()=>{more[id]=1;list(id,src)};q.append(b)}return}
+ for(const[p,L]of P){const k=id+p,d=E('details','pf'),s=E('summary','',p),un=L.filter(c=>c.un).length,b=E('div','call');s.append(E('span','',L.length+'施設'+(un?`、うち未確認${un}`:'')));d.open=opened[k]??C.length<=N;d.ontoggle=()=>{opened[k]=d.open};
+  for(const c of L)b.append(item(c,id));d.append(s,b);q.append(d)}}
+const count=()=>ALL.filter(g=>inArea(g)&&solo(g)).length;
+function change(){for(const o of[more,opened])for(const k in o)delete o[k];keep();draw();sync()}
+function chips(has){const q=$('chips'),T=tokens();q.textContent='';const add=(x,f)=>{const b=E('button','',x);b.type='button';b.setAttribute('aria-label',x+'を外す');b.onclick=()=>{const n=[...q.children].indexOf(b);f();change();(q.children[n]||$('pk')).focus()};q.append(b)},M=T.length>8?6:8;
+ for(const t of T.slice(0,M))add(nm(t),()=>expand(t).forEach(l=>sel.delete(l)));
+ if(T.length>M){const b=E('button','cl',`ほか${T.length-M}地域`);b.type='button';b.onclick=()=>$('pk').click();q.append(b)}
+ if($('time').value&&has)add($('time').selectedOptions[0].textContent,()=>{$('time').value=''});if($('solo').checked)add('1人で使える',()=>{$('solo').checked=false});
+ q.hidden=!q.children.length;if(q.children.length>1){const b=E('button','cl','すべて消す');b.type='button';b.onclick=()=>{sel.clear();$('time').value='';$('solo').checked=false;change()};q.append(b)}
+ $('pk').textContent=T.length?`都道府県・地域を変える（${T.length}）`:'都道府県・地域を選ぶ'}
+// 地域を選ぶ画面。チェックを付けるたびに、後ろの一覧と件数も変わる
+const boxes=[],subs={};
+function check(t,label,n,cls){const l=E('label','ck'+(cls?' '+cls:'')),i=E('input');i.type='checkbox';i.dataset.t=t;i.onchange=()=>{expand(t).forEach(x=>i.checked?sel.add(x):sel.delete(x));change()};boxes.push(i);const s=E('span','',n+'施設');l.append(i,E('b','',label),s);return l}
+function panel(){const q=$('regs'),num=L=>ALL.filter(g=>L.includes(leaf(g))).length;
+ for(const[r,P]of REG){const on=P.filter(p=>AR[p]),off=P.filter(p=>!AR[p]),h=E('div','rg'),b=E('button','lk');b.type='button';b.dataset.r=on.join();b.onclick=()=>{const L=on.flatMap(p=>AR[p]),a=L.every(l=>sel.has(l));L.forEach(l=>a?sel.delete(l):sel.add(l));change()};h.append(E('h3','',r),b);q.append(h);
+  for(const p of on){const d=E('div','pr'),l=E('div','ln');l.append(check(p,p,num(AR[p])));d.append(l);
+   if(AR[p].length>1){const s=E('div','sb'),m=E('button','lk','市区町村');m.type='button';m.setAttribute('aria-label',p+'の市区町村');const show=v=>{s.hidden=!v;m.setAttribute('aria-expanded',v)};m.onclick=()=>show(s.hidden);subs[p]=show;l.append(m);
+    const seen=new Set();for(const a of AR[p]){const c=city(a);if(c&&sub(c).length>1&&!seen.has(c)){seen.add(c);s.append(check(c,nm(c)+'ぜんぶ',num(sub(c)),'ct'))}s.append(check(a,nm(a),num([a])))}
+    d.append(s)}q.append(d)}
+  if(off.length)q.append(E('p','wait',off.join('、')+'は準備中です。'))}}
+function sync(){for(const i of boxes){const t=i.dataset.t,L=AR[t.split('/')[0]].includes(t)&&i.closest('label').className==='ck'?[t]:expand(t),n=L.filter(l=>sel.has(l)).length;i.checked=n===L.length;i.indeterminate=n>0&&n<L.length}
+ for(const b of document.querySelectorAll('.rg button'))b.textContent=b.dataset.r.split(',').flatMap(p=>AR[p]).every(l=>sel.has(l))?'ぜんぶ外す':'ぜんぶ選ぶ';
+ $('dk').textContent=(sel.size?'':'全国の')+count()+'施設を見る';$('dx').hidden=!sel.size}
 const from=s=>Math.max(s.s,+$('time').value||0);
-function draw(){const n=jst(),all=pick(day),live=all.filter(s=>alive(s)&&!stale(s)),L=all.slice().sort((a,b)=>alive(b)-alive(a)||stale(a)-stale(b)||from(a)-from(b)||a.s-b.s||(a.k==='rule')-(b.k==='rule'));
- const P=$('pref').value,has=D.slots.some(s=>inArea(G[s.g])),halls=new Set(live.map(s=>s.g)).size,T=(day===n.d?'今日':full(day))+(+$('time').value?`の${$('time').value}時以降`:'')+(P?`、${$('area').value||P}で`:'');
- $('h').textContent=halls?`${T}${P?'':'、'}バスケができるのは${halls}施設`:`${day===n.d?'今日':full(day)}の枠は見つかりません`;
+function draw(){const n=jst(),all=pick(day),by=$('sort').value,live=all.filter(s=>alive(s)&&!stale(s)),L=all.slice().sort((a,b)=>alive(b)-alive(a)||stale(a)-stale(b)||from(a)-from(b)||a.s-b.s||(a.k==='rule')-(b.k==='rule'));
+ const T=tokens(),P=prefs(),dn=day===n.d?'今日':full(day),where=!T.length?'':T.length<3?T.map(nm).join('と'):`選んだ${T.length}地域`,slotP=new Set(D.slots.map(s=>G[s.g]).filter(inArea).map(g=>g.pref)),has=slotP.size>0,halls=new Set(live.map(s=>s.g)).size;
+ $('h').textContent=halls?`${dn}${+$('time').value?`の${$('time').value}時以降`:''}、${where&&where+'で'}バスケができるのは${halls}施設`:`${dn}の枠は見つかりません`;
  const f=live.slice().sort((a,b)=>from(a)-from(b)||a.s-b.s)[0];
  $('lead').textContent=f?(day===n.d&&from(f)<=n.h?`いま${G[f.g].name}が開いています。`:(tie=>tie===halls&&halls>1?`どこも${hj(from(f))}から使えます。`:tie>1?`いちばん早いのは${hj(from(f))}からで、${G[f.g].name}など${tie}施設です。`:`いちばん早いのは${G[f.g].name}の${hj(from(f))}からです。`)(new Set(live.filter(s=>from(s)===from(f)).map(s=>s.g)).size)):'';
- $('slots').hidden=!has;$('days').closest('.bar').hidden=!has;$('time').hidden=!has;$('solo').parentElement.hidden=!has;
- if(!P&&halls)$('lead').textContent+='都道府県を選ぶと、しぼり込めます。';
- if(!has){const c=ALL.filter(inArea).length;$('h').textContent=`${$('area').value||P}の体育館は${c}施設`;$('lead').textContent='日ごとの枠はまだ載せていません。下の予定表か電話で確かめてください。'}
- $('lh').textContent=full(day)+'の枠';$('ls').textContent='早い順です。変わることがあるので、行く前に電話で確かめてください。';
+ $('slots').hidden=!has;$('days').closest('.bar').hidden=!has;$('time').hidden=!has;$('sort').hidden=slotP.size<2;
+ if(!T.length&&halls)$('lead').textContent+='都道府県や地域を選ぶと、しぼり込めます。';
+ if(!has){$('h').textContent=`${where}の体育館は${count()}施設`;$('lead').textContent='日ごとの枠はまだ載せていません。下の予定表か電話で確かめてください。'}
+ const no=P.filter(p=>!slotP.has(p)),early=day<'2027-01-05'&&[...slotP].some(p=>p!=='千葉県');
+ $('lh').textContent=full(day)+'の枠';$('ls').textContent='変わることがあるので、行く前に電話で確かめてください。'+(no.length&&has?(no.length>3?`選んだうち${no.length}都道府県`:no.join('、'))+'は日ごとの枠がまだないので、下の一覧を見てください。':'')+(early&&L.length?'千葉県のほかは、1/5からの枠を載せています。':'');
  const box=$('list');box.textContent='';
- if(!L.length){const e=E('div','no',P&&P!=='千葉県'&&day<'2027-01-05'?'年末年始の休みは体育館ごとに違うので、この日の枠は載せていません。':D.slots.some(s=>s.d===day)?'この条件に合う枠はありません。':'この日に使える体育館は見つかりませんでした。');const nx=(()=>{for(let d=next(day,1);d<=D.to;d=next(d,1))if(pick(d).length)return d})();
+ if(!L.length){const e=E('div','no',early&&!slotP.has('千葉県')?'年末年始の休みは体育館ごとに違うので、この日の枠は載せていません。':D.slots.some(s=>s.d===day)?'この条件に合う枠はありません。':'この日に使える体育館は見つかりませんでした。');const nx=(()=>{for(let d=next(day,1);d<=D.to;d=next(d,1))if(pick(d).length)return d})();
   if(nx){const b=E('button','','次に打てる '+full(nx)+' を見る');b.onclick=()=>{day=nx;draw();scrollTo(0,0)};e.append(E('br'),b)}box.append(e)}
- L.forEach(s=>box.append(card(s)));
- list('plan',D.plan);list('call',D.call);
+ const N=8,cut=!more.list&&L.length>N+2,S=by&&slotP.size>1?PREFS.flatMap(p=>L.filter(s=>G[s.g].pref===p)):L;let pp;
+ for(const s of cut?S.slice(0,N):S){const p=G[s.g].pref;if(S!==L&&p!==pp){const c=E('h3','gh',pp=p);c.append(E('span','',S.filter(x=>G[x.g].pref===p).length+'枠'));box.append(c)}const c=card(s);if(S!==L)c.querySelector('h3 small').textContent=G[s.g].area;box.append(c)}
+ if(cut){const b=E('button','more','残り'+(S.length-N)+'枠も見る');b.type='button';b.onclick=()=>{more.list=1;draw()};box.append(b)}
+ list('plan',D.plan);list('call',D.call);chips(has);
  opens();days()}
 function route(){const v=['about','privacy'].find(x=>location.hash==='#'+x);$('find').hidden=!!v;$('about').hidden=v!=='about';$('privacy').hidden=v!=='privacy';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-fetch('data/gyms.json?v=3710ccacb2').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
+fetch('data/gyms.json?v=263cef555d').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
  if(n>D.to){$('h').textContent='新しい月の予定を準備しています';$('lead').textContent='載せている予定は'+full(D.to)+'までです。';$('find').hidden=true;return}
  day=n<D.from_?D.from_:n;
  ALL=[...D.gyms,...D.open,...D.plan,...D.call];const N={};for(const g of ALL)N[g.pref]=(N[g.pref]||0)+1;
- for(const p of['',...PREFS]){const o=E('option','',p?p+(N[p]?`（${N[p]}施設）`:'（準備中）'):'すべての都道府県');o.value=p;o.disabled=!!p&&!N[p];$('pref').append(o)}
- $('pref').value=N[saved.pref]?saved.pref:saved.area&&saved.pref==null?'千葉県':'';areas(saved.area);$('solo').checked=!!saved.solo;$('time').value=saved.time||'';if($('time').selectedIndex<0)$('time').value='';
+ for(const p of PREFS){const A=[...new Set(ALL.filter(g=>g.pref===p).map(leaf))].sort((a,b)=>/区$/.test(b)-/区$/.test(a)||a.localeCompare(b,'ja'));if(A.length)AR[p]=A}
+ for(const t of saved.areas||(saved.pref?[saved.area?saved.pref+'/'+saved.area:saved.pref]:[]))expand(String(t)).forEach(l=>sel.add(l));
+ $('solo').checked=!!saved.solo;$('time').value=saved.time||'';if($('time').selectedIndex<0)$('time').value='';$('sort').value=saved.sort||'';if($('sort').selectedIndex<0)$('sort').value='';
  $('cover').textContent=`いまは${Object.keys(N).length}都道府県の${ALL.length}施設です。このうち${D.call.filter(c=>c.un).length}施設は、個人でバスケができるかをまだ確かめられていません（一覧に「未確認」と出ます）。全部の体育館は載せきれていません。確かめた体育館から順に足しています。`;
- $('pref').onchange=()=>{for(const k in more)delete more[k];areas();keep();draw()};
- for(const i of['area','time','solo'])$(i).onchange=()=>{keep();draw()};
+ for(const i of['time','solo','sort'])$(i).onchange=change;
+ panel();sync();const g=$('dlg');$('pk').onclick=()=>{const O=prefs();for(const p in subs)subs[p](O.includes(p)&&AR[p].some(l=>!sel.has(l)));g.showModal();$('regs').scrollTop=0};$('dc').onclick=$('dk').onclick=()=>g.close();$('dx').onclick=()=>{sel.clear();change()};g.onclick=e=>{if(e.target===g)g.close()};
  $('fx').textContent=`${Object.keys(N).length}都道府県の${ALL.length}施設。予定を確かめた日：${md(D.checked)}。載せている予定は${full(D.to)}まで。体育館の公式サイトではありません。`;draw();setInterval(()=>{if(!document.hidden)draw()},3e5)
 }).catch(()=>{$('h').textContent='予定を読み込めませんでした';$('lead').textContent='少し待ってから開き直してください。'});
 }

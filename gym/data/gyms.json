@@ -408,6 +408,20 @@
 "note": "申し込みは不要で、当日そのまま会場へ行く形です",
 "src": "https://www.city.hamamatsu.shizuoka.jp/koho2/pr/kouhou_all/2612/4info-08sports.html",
 "asof": "市の広報の1月分"
+},
+{
+"id": "sanjusan",
+"name": "三十三銀行アリーナ",
+"pref": "三重県",
+"area": "松阪市",
+"tel": "0598-26-7155",
+"url": "https://www.city.matsusaka.mie.jp/site/sports/ippankoukai.html",
+"fee": "料金は施設に確認",
+"solo": null,
+"court": "競技場",
+"note": "先着順です。用具とシューズは持参。月の残りの予定は公式ページに順に載ります",
+"src": "https://www.city.matsusaka.mie.jp/site/sports/ippankoukai.html",
+"asof": "12/28更新の予定"
 }
 ],
 "slots": [
@@ -572,6 +586,13 @@
 "s": 9,
 "e": 11,
 "k": "vacancy"
+},
+{
+"g": "sanjusan",
+"d": "2027-01-07",
+"s": 13,
+"e": 17,
+"k": "dated"
 },
 {
 "g": "shiohama",
@@ -1869,7 +1890,8 @@
 "name": "福太郎アリーナ",
 "area": "鎌ケ谷市",
 "tel": "047-444-8585",
-"cond": "団体の利用がない枠だけ使えます。バスケができるかも確認してください",
+"cond": "団体の利用がない枠だけ使えます。個人でバスケができるかは未確認です",
+"un": 1,
 "url": "http://kamagaya.kbm.cc/guide/01.html",
 "pref": "千葉県"
 },
@@ -1942,28 +1964,6 @@
 "sched": null
 },
 {
-"name": "栃木県立県南体育館",
-"pref": "栃木県",
-"area": "小山市",
-"tel": "0285-21-0021",
-"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kennantaiikukan.html",
-"room": "メインアリーナ、サブアリーナ",
-"fee": "一般430円、高校生等以下220円",
-"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
-"sched": null
-},
-{
-"name": "栃木県立県北体育館",
-"pref": "栃木県",
-"area": "大田原市",
-"tel": "0287-22-8012",
-"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kenhokutaiikukan.html",
-"room": "メインアリーナ、サブアリーナ",
-"fee": "一般430円、高校生等以下220円",
-"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
-"sched": null
-},
-{
 "name": "しんしん大渡体育館",
 "pref": "群馬県",
 "area": "前橋市",
@@ -2008,72 +2008,6 @@
 "sched": null
 },
 {
-"name": "2000年体育館",
-"pref": "富山県",
-"area": "富山市",
-"tel": "076-420-2000",
-"url": "https://www.city.toyama.lg.jp/bunka/sports/1010565/1010566/1011147.html",
-"room": "アリーナ",
-"fee": "2時間 大人110円、小人70円",
-"note": "大会などで個人使用できない日あり。バスケを個人でできるかは事前に電話で確認",
-"sched": null
-},
-{
-"name": "富山市東富山体育館",
-"pref": "富山県",
-"area": "富山市",
-"tel": "076-438-7500",
-"url": "https://www.sportsnet.pref.toyama.jp/facilities/gymnasium/000839.html",
-"room": "アリーナ",
-"fee": "2時間 大人110円、小人70円",
-"note": "大会などで個人使用できない日あり。バスケを個人でできるかは事前に電話で確認",
-"sched": null
-},
-{
-"name": "金沢市総合体育館",
-"pref": "石川県",
-"area": "金沢市",
-"tel": "076-247-0088",
-"url": "https://www.kanazawa-sports.jp/use/search/433/",
-"room": "第1競技場（3面）・第2競技場（1面）",
-"fee": null,
-"note": "移動式ゴールは自分で設営、1回3時間以内。種目の制限があり職員の指示に従う。内履き必要",
-"sched": null
-},
-{
-"name": "野々市市スポーツセンター",
-"pref": "石川県",
-"area": "野々市市",
-"tel": "076-294-5511",
-"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23161.html",
-"room": "アリーナ",
-"fee": null,
-"note": "個人は当日受付のみ。毎週金曜と第2日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
-"sched": null
-},
-{
-"name": "野々市市民体育館",
-"pref": "石川県",
-"area": "野々市市",
-"tel": "076-248-1223",
-"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23040.html",
-"room": "大体育室",
-"fee": null,
-"note": "個人は当日受付のみ。毎週木曜と第3日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
-"sched": null
-},
-{
-"name": "鯖江市総合体育館",
-"pref": "福井県",
-"area": "鯖江市",
-"tel": "0778-51-3176",
-"url": "https://www.city.sabae.fukui.jp/about_city/shinoshokai/kokyoshisetsu/sports_shisetsu/taiikukann/sogotaiikukan.html",
-"room": "第1競技場（バスケ2面）",
-"fee": "個人 2時間100円、月額500円",
-"note": "月曜休館（祝日なら火曜）。バスケを個人でできる時間は電話で確認",
-"sched": null
-},
-{
 "name": "プロシードアリーナHIKONE（彦根市スポーツ・文化交流センター）",
 "pref": "滋賀県",
 "area": "彦根市",
@@ -2083,17 +2017,6 @@
 "fee": null,
 "note": "空きを確認し電話で予約。1回2時間、延長は1時間単位。メインの移動式ゴールは別料金",
 "sched": "https://bizmanager.jp/user/schedule?office=238"
-},
-{
-"name": "福山市神辺体育館",
-"pref": "広島県",
-"area": "福山市",
-"tel": "084-962-5000",
-"url": "https://www.city.fukuyama.hiroshima.jp/uploaded/attachment/323731.pdf",
-"room": "アリーナ",
-"fee": "1人1回 一般100円、高校生以上の生徒・学生70円、中学生以下50円",
-"note": "1回2時間以内、当日申請。受付は神辺市民サービス課で月～金8:30～17:15",
-"sched": null
 },
 {
 "name": "三萩野体育館",
@@ -2140,17 +2063,6 @@
 "sched": "https://shisetsu.mizuno.jp/m-7411/event/cat/all"
 },
 {
-"name": "ケーブルワン・スポーツパーク（武雄市民体育館）",
-"pref": "佐賀県",
-"area": "武雄市",
-"tel": "0954-28-9850",
-"url": "https://www.city.takeo.lg.jp/sports/shisetsu00.html",
-"room": null,
-"fee": "個人使用2時間：市民100円、市民以外200円、児童・生徒は半額",
-"note": "個人使用に使える部屋と空き時間は電話で確認。開館9〜22時",
-"sched": null
-},
-{
 "name": "ナースパワーアリーナ（熊本市総合体育館）",
 "pref": "熊本県",
 "area": "熊本市",
@@ -2171,17 +2083,6 @@
 "fee": "1面1時間：大人1,590円、高校生以下720円",
 "note": "1人いくらではなく1面単位の一般利用。空きがあれば当日可（当日は電話予約も可）。9〜21時、火曜休館",
 "sched": null
-},
-{
-"name": "ひなた宮崎県総合運動公園 体育館",
-"pref": "宮崎県",
-"area": "宮崎市",
-"tel": "0985-58-5588",
-"url": "http://www.miyazaki-spokyo.jp/sougou/price.php",
-"room": null,
-"fee": "個人使用1時間：一般130円、児童・生徒70円",
-"note": "空きは電話で確認。貸出は9〜17時（事前の申し出で変更可）。ゴールは1組1時間200円。火曜休園",
-"sched": "https://www.miyazaki-spokyo.jp/calendar/"
 },
 {
 "name": "西原商会アリーナ（鹿児島アリーナ）",
@@ -2215,6 +2116,421 @@
 "fee": "入場料1人：一般110円、小中高50円。別に1コート2時間：一般440円、小中高220円（18時以降は照明代も）",
 "note": "当日利用は種目の空きを確認して窓口で支払う。「個人利用」という区分の記載はなし。9〜21時",
 "sched": null
+},
+{
+"name": "福祉体育館",
+"pref": "山形県",
+"area": "山形市",
+"tel": "023-635-1771",
+"url": "https://www.yamagatasi-taikyou.jp/i-file/shisetsu/riyouannai-kojinshiyou4_5_6.pdf",
+"room": "体育館（ゴール1つだけ使用）",
+"fee": "1区分3時間：一般250円、高校生100円、中学生以下50円（照明は別料金）",
+"note": "9時から3時間ごとの4区分。希望者が多いと抽選。部活動は不可。月曜休館",
+"sched": null
+},
+{
+"name": "南部体育館",
+"pref": "山形県",
+"area": "山形市",
+"tel": "023-641-6705",
+"url": "https://www.yamagatasi-taikyou.jp/i-file/shisetsu/riyouannai-kojinshiyou4_5_6.pdf",
+"room": "体育館（ゴール1つだけ使用）",
+"fee": "1区分3時間：一般250円、高校生100円、中学生以下50円（照明は別料金）",
+"note": "9時から3時間ごとの4区分。希望者が多いと抽選。部活動は不可。月曜休館",
+"sched": null
+},
+{
+"name": "小瀬スポーツ公園 体育館",
+"pref": "山梨県",
+"area": "甲府市",
+"tel": "055-243-3112",
+"url": "https://www.kose-sp.pref.yamanashi.jp/guide/739/",
+"room": "サブアリーナ 半面",
+"fee": "半日：一般・大学生280円、高校生140円、中学生以下60円",
+"note": "半面はシュートなど個人練習のみ、試合形式は不可。予約はID登録が必要。器具代は別",
+"sched": null
+},
+{
+"name": "ナルキュウ体育センター（大府体育センター）",
+"pref": "愛知県",
+"area": "大府市",
+"tel": "0562-47-0102",
+"url": "https://www.city.obu.aichi.jp/bunka/sports/sports_shisetsu/1015013.html",
+"room": "競技場 全面",
+"fee": "高校生以上110円、小中学生50円",
+"note": "案内は木曜18〜21時（2020年の更新）。今の日程は電話で確認。大会などで中止あり",
+"sched": null
+},
+{
+"name": "西野公園体育館",
+"pref": "三重県",
+"area": "亀山市",
+"tel": "0595-82-1144",
+"url": "https://www.city.kameyama.mie.jp/kosodate_yuyu/events/2026042700386/",
+"room": null,
+"fee": "一般100円、中学生以下50円",
+"note": "個人使用デーの日程は月ごとに市の行事ページで案内。ほかの日は専用予約がなければ可、要問い合わせ",
+"sched": null
+},
+{
+"name": "東淀川体育館",
+"pref": "大阪府",
+"area": "大阪市東淀川区",
+"tel": "06-6321-0003",
+"url": "https://www.city.osaka.lg.jp/higashiyodogawa/cmsfiles/contents/0000055/55111/R802.pdf",
+"room": "バスケットボール2面",
+"fee": null,
+"note": "空いている枠なら誰でも使え、個人利用は体育館へ直接問い合わせる形。料金も電話で確認。第3月曜休館",
+"sched": null,
+"un": 1
+},
+{
+"name": "栃木県立県南体育館",
+"pref": "栃木県",
+"area": "小山市",
+"tel": "0285-21-0021",
+"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kennantaiikukan.html",
+"room": "メインアリーナ、サブアリーナ",
+"fee": "一般430円、高校生等以下220円",
+"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
+"sched": null,
+"un": 1
+},
+{
+"name": "栃木県立県北体育館",
+"pref": "栃木県",
+"area": "大田原市",
+"tel": "0287-22-8012",
+"url": "https://www.pref.tochigi.lg.jp/c09/education/sports/shisetsu/kenhokutaiikukan.html",
+"room": "メインアリーナ、サブアリーナ",
+"fee": "一般430円、高校生等以下220円",
+"note": "前月20日から予約可（電話も可）。個人でのバスケは予約時に確認。第1月曜休館",
+"sched": null,
+"un": 1
+},
+{
+"name": "2000年体育館",
+"pref": "富山県",
+"area": "富山市",
+"tel": "076-420-2000",
+"url": "https://www.city.toyama.lg.jp/bunka/sports/1010565/1010566/1011147.html",
+"room": "アリーナ",
+"fee": "2時間 大人110円、小人70円",
+"note": "大会などで個人使用できない日あり",
+"sched": null,
+"un": 1
+},
+{
+"name": "富山市東富山体育館",
+"pref": "富山県",
+"area": "富山市",
+"tel": "076-438-7500",
+"url": "https://www.sportsnet.pref.toyama.jp/facilities/gymnasium/000839.html",
+"room": "アリーナ",
+"fee": "2時間 大人110円、小人70円",
+"note": "大会などで個人使用できない日あり",
+"sched": null,
+"un": 1
+},
+{
+"name": "金沢市総合体育館",
+"pref": "石川県",
+"area": "金沢市",
+"tel": "076-247-0088",
+"url": "https://www.kanazawa-sports.jp/use/search/433/",
+"room": "第1競技場（3面）・第2競技場（1面）",
+"fee": null,
+"note": "移動式ゴールは自分で設営、1回3時間以内。種目の制限があり職員の指示に従う。内履き必要",
+"sched": null,
+"un": 1
+},
+{
+"name": "野々市市スポーツセンター",
+"pref": "石川県",
+"area": "野々市市",
+"tel": "076-294-5511",
+"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23161.html",
+"room": "アリーナ",
+"fee": null,
+"note": "個人は当日受付のみ。毎週金曜と第2日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
+"sched": null,
+"un": 1
+},
+{
+"name": "野々市市民体育館",
+"pref": "石川県",
+"area": "野々市市",
+"tel": "076-248-1223",
+"url": "https://www.city.nonoichi.lg.jp/soshiki/38/23040.html",
+"room": "大体育室",
+"fee": null,
+"note": "個人は当日受付のみ。毎週木曜と第3日曜は一般開放日で貸切なし。中学生以下は18時以降保護者同伴",
+"sched": null,
+"un": 1
+},
+{
+"name": "鯖江市総合体育館",
+"pref": "福井県",
+"area": "鯖江市",
+"tel": "0778-51-3176",
+"url": "https://www.city.sabae.fukui.jp/about_city/shinoshokai/kokyoshisetsu/sports_shisetsu/taiikukann/sogotaiikukan.html",
+"room": "第1競技場（バスケ2面）",
+"fee": "個人 2時間100円、月額500円",
+"note": "月曜休館（祝日なら火曜）",
+"sched": null,
+"un": 1
+},
+{
+"name": "福山市神辺体育館",
+"pref": "広島県",
+"area": "福山市",
+"tel": "084-962-5000",
+"url": "https://www.city.fukuyama.hiroshima.jp/uploaded/attachment/323731.pdf",
+"room": "アリーナ",
+"fee": "1人1回 一般100円、高校生以上の生徒・学生70円、中学生以下50円",
+"note": "1回2時間以内、当日申請。受付は神辺市民サービス課で月～金8:30～17:15",
+"sched": null,
+"un": 1
+},
+{
+"name": "ケーブルワン・スポーツパーク（武雄市民体育館）",
+"pref": "佐賀県",
+"area": "武雄市",
+"tel": "0954-28-9850",
+"url": "https://www.city.takeo.lg.jp/sports/shisetsu00.html",
+"room": null,
+"fee": "個人使用2時間：市民100円、市民以外200円、児童・生徒は半額",
+"note": "個人使用に使える部屋と空き時間は電話で確認。開館9〜22時",
+"sched": null,
+"un": 1
+},
+{
+"name": "ひなた宮崎県総合運動公園 体育館",
+"pref": "宮崎県",
+"area": "宮崎市",
+"tel": "0985-58-5588",
+"url": "http://www.miyazaki-spokyo.jp/sougou/price.php",
+"room": null,
+"fee": "個人使用1時間：一般130円、児童・生徒70円",
+"note": "空きは電話で確認。貸出は9〜17時（事前の申し出で変更可）。ゴールは1組1時間200円。火曜休園",
+"sched": "https://www.miyazaki-spokyo.jp/calendar/",
+"un": 1
+},
+{
+"name": "弘前市民体育館",
+"pref": "青森県",
+"area": "弘前市",
+"tel": "0172-36-2515",
+"url": "https://www.city.hirosaki.aomori.jp/gaiyou/shisetsu/2014-1224-1422-28.html",
+"room": "競技場",
+"fee": "1時間：一般60円、児童・生徒30円",
+"note": "火・金の17〜21時（大会等のない日）。予約不可",
+"sched": null,
+"un": 1
+},
+{
+"name": "浪岡体育館",
+"pref": "青森県",
+"area": "青森市",
+"tel": "0172-62-6116",
+"url": "https://www.city.aomori.aomori.jp/shisetsu/1005652/1005665.html",
+"room": "本館アリーナ（開放の対象の部屋は要確認）",
+"fee": "無料（市民向けの開放）",
+"note": "月〜土の19〜21時に市民へ無料開放",
+"sched": null,
+"un": 1
+},
+{
+"name": "ナイスアリーナ（由利本荘アリーナ）",
+"pref": "秋田県",
+"area": "由利本荘市",
+"tel": "0184-22-0001",
+"url": "https://shisetsu.mizuno.jp/m-7619/guide/",
+"room": "メインアリーナ／サブアリーナ",
+"fee": "1回：一般330円、高校生220円、児童生徒110円",
+"note": "当日、窓口で空きを確認して券売機で購入（現金のみ）",
+"sched": null,
+"un": 1
+},
+{
+"name": "横手市立体育館（IRISOアリーナ横手）",
+"pref": "秋田県",
+"area": "横手市",
+"tel": "0182-35-2173",
+"url": "https://www.city.yokote.lg.jp/kurashi/1001140/1010772/1012039/1012030.html",
+"room": "第1・第2アリーナ",
+"fee": "1区分2時間30分：一般400円、高校生200円、中学生以下無料",
+"note": "予約のない区分を共用、予約不要（番号は市スポーツ振興課）",
+"sched": null,
+"un": 1
+},
+{
+"name": "寒河江市民体育館",
+"pref": "山形県",
+"area": "寒河江市",
+"tel": "0237-86-5113",
+"url": "https://www.city.sagae.yamagata.jp/kurashi/shisetsu/sportsshisetsu/shimintaikukan.html",
+"room": "体育館",
+"fee": "1回（市内）：一般150円、高校生80円、小中学生50円",
+"note": "市外の一般は220円。当日窓口で支払い",
+"sched": null,
+"un": 1
+},
+{
+"name": "塩尻市立体育館",
+"pref": "長野県",
+"area": "塩尻市",
+"tel": "0263-53-1001",
+"url": "https://www.city.shiojiri.lg.jp/site/sprts/3306.html",
+"room": null,
+"fee": "専用しない場合：高校生以上120円、中学生以下60円（1人）",
+"note": "照明料は別",
+"sched": null,
+"un": 1
+},
+{
+"name": "飛騨高山ビッグアリーナ",
+"pref": "岐阜県",
+"area": "高山市",
+"tel": "0577-34-3333",
+"url": "https://www.city.takayama.lg.jp/shisetsu/1004139/1000043/1001726.html",
+"room": "サブアリーナ",
+"fee": "1時間：高校生以上210円、中学生以下100円（2023年4月の案内）",
+"note": "個人利用は当日申込、支障のない場合のみ",
+"sched": null,
+"un": 1
+},
+{
+"name": "春日井市総合体育館",
+"pref": "愛知県",
+"area": "春日井市",
+"tel": null,
+"url": "https://www.spofure-kasugai.or.jp/sports/gymnasium/charge/",
+"room": "第1・第2競技場",
+"fee": "一般・高校生400円、中学生以下150円（市外は2倍）",
+"note": "専用利用がない時だけ、予約不可、当日の空きは電話で確認",
+"sched": "https://www.spofure-kasugai.or.jp/sports/gymnasium/calendar/",
+"un": 1
+},
+{
+"name": "ヴィクトリーナ・ウインク体育館（姫路市立中央体育館）",
+"pref": "兵庫県",
+"area": "姫路市",
+"tel": "079-298-0951",
+"url": "https://himeji-machishin.jp/sports/shisetsu/chuotai/ryokin/",
+"room": "第一・第二競技場",
+"fee": "1時間 大人240円、小人120円（バスケ器具は別に1回500〜1,010円）",
+"note": "予約不可、当日の空きに受付。用具と体育館シューズ持参",
+"sched": null,
+"un": 1
+},
+{
+"name": "姫路市立総合スポーツ会館",
+"pref": "兵庫県",
+"area": "姫路市",
+"tel": "079-293-1321",
+"url": "https://himeji-machishin.jp/sports/shisetsu/spokan/ryokin",
+"room": "大競技場",
+"fee": "1時間 大人180円、小人90円（バスケ器具は1組500円の設定あり）",
+"note": "予約不可、最大2時間。用具とシューズ持参。一部休館の案内あり",
+"sched": "https://himeji-machishin.jp/sports/shisetsu/yoyaku",
+"un": 1
+},
+{
+"name": "田辺スポーツパーク体育館",
+"pref": "和歌山県",
+"area": "田辺市",
+"tel": "0739-25-2531",
+"url": "https://www.city.tanabe.lg.jp/soshiki/kyoikuiinkai/5/1_1/4/1862.html",
+"room": null,
+"fee": "1回2時間まで220円",
+"note": "専用利用がない時だけ",
+"sched": null,
+"un": 1
+},
+{
+"name": "新宮市総合体育館",
+"pref": "和歌山県",
+"area": "新宮市",
+"tel": "0735-22-3956",
+"url": "https://www.city.shingu.lg.jp/Info/215",
+"room": null,
+"fee": "午前・午後・夜間 各220円、小中高生は半額",
+"note": "9〜21時、月曜と年末年始は休み",
+"sched": null,
+"un": 1
+},
+{
+"name": "松江市総合体育館",
+"pref": "島根県",
+"area": "松江市",
+"tel": "0852-25-1700",
+"url": "https://www.so-tai.jp/use/kojin.html",
+"room": "サブアリーナ",
+"fee": "1枠 一般300円、高校生以下150円",
+"note": "占用利用がない時だけ、予約不可",
+"sched": "https://www.so-tai.jp/space/",
+"un": 1
+},
+{
+"name": "島根県立体育館",
+"pref": "島根県",
+"area": "浜田市",
+"tel": "0855-23-1201",
+"url": "https://hamada.shimane-sports.or.jp/usage",
+"room": "アリーナ",
+"fee": "一般170円、大学生120円、高校生以下50円",
+"note": "予約不可、空きがあれば2時間以内",
+"sched": "https://hamada.shimane-sports.or.jp/reserve",
+"un": 1
+},
+{
+"name": "鳥取県立米子産業体育館",
+"pref": "鳥取県",
+"area": "米子市",
+"tel": "0859-35-0611",
+"url": "https://yonago-santai.jp/about/facility/subarena/",
+"room": "メインアリーナ、サブアリーナ",
+"fee": "1人1回70円（一般利用）",
+"note": "第3水曜休館。9〜22時開館",
+"sched": null,
+"un": 1
+},
+{
+"name": "鳥取県立鳥取産業体育館",
+"pref": "鳥取県",
+"area": "鳥取市",
+"tel": "0857-24-2815",
+"url": "https://t-santai.tottori-sf.net/gym_price/",
+"room": null,
+"fee": "1人1回70円（一般利用）",
+"note": "第4水曜休館。9〜22時開館",
+"sched": null,
+"un": 1
+},
+{
+"name": "とくぎんトモニアリーナ（徳島市立体育館）",
+"pref": "徳島県",
+"area": "徳島市",
+"tel": "088-654-5188",
+"url": "https://www.city.tokushima.tokushima.jp/smph/shisetsu/sports/taiikukan.html",
+"room": "第1・第2競技場",
+"fee": "1人1時間100円、17〜22時は300円（高校生以下半額）",
+"note": "料金は条例の額",
+"sched": null,
+"un": 1
+},
+{
+"name": "愛媛県総合運動公園 体育館",
+"pref": "愛媛県",
+"area": "松山市",
+"tel": "089-963-3211",
+"url": "https://ehime-spa.jp/wp-content/uploads/2023/03/4441.pdf",
+"room": "体育館、補助体育館",
+"fee": null,
+"note": "貸切がない時だけ17時まで、当日申請",
+"sched": null,
+"un": 1
 }
 ]
 }

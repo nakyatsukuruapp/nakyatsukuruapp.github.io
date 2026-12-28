@@ -4,21 +4,212 @@ layout: null
 sitemap: false
 ---
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-l="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>マルチスポーツスコアボード</title>
 <meta name="description" content="バスケットボールと3x3を土台に、15競技と自分で決めた形で使える、iPhoneとiPadの無料スコアボードです。">
-<style>body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;max-width:680px;margin:auto;padding:24px 20px 64px;color:#15171A;background:#fff}h1{font-size:26px;line-height:1.35}h2{font-size:19px;margin:32px 0 6px}p,ul{margin:0 0 12px}nav{display:flex;gap:18px;margin-bottom:24px}@media(prefers-color-scheme:dark){body{background:#101214;color:#F5F5F2}a{color:#8fb8ff}}</style>
+<style>
+@font-face{font-family:Digits;src:url(img/digits.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191c);--ink:light-dark(#15171a,#f3f4f5);--sub:light-dark(#565c63,#b1b7bd);--line:light-dark(#d5d8db,#3a3f45);--k:#101214;--l:#c4161c;--r:#1650b4;--gut:max(16px,5vw)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+[data-l=ja] :lang(en):not(.keep),[data-l=en] :lang(ja):not(.keep){display:none!important}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(36px,6vw,72px) var(--gut)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.25;font-weight:800;text-wrap:balance}
+h1 span,h2 span{word-break:auto-phrase}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #ffcb05;outline-offset:3px;box-shadow:0 0 0 3px #101214}
+
+.top{display:flex;align-items:center;gap:12px;padding:12px var(--gut)}
+.top img{width:40px;height:40px;border-radius:9px}
+.top b{flex:1;font-size:15px;line-height:1.3}
+.top button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font-weight:700}
+.lead{padding:clamp(10px,2vw,22px) var(--gut) clamp(20px,3vw,32px)}
+.lead .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 40px;align-items:end}
+.lead p{max-width:36em}.lead small{display:block;margin-top:4px;font-size:15px;color:var(--sub)}
+@media(max-width:760px){.lead .in{grid-template-columns:minmax(0,1fr)}}
+
+/* 画面を横に流して見る */
+.show{position:relative;background:linear-gradient(90deg,var(--l) 50%,var(--r) 50%);padding:clamp(20px,3vw,40px) 0 clamp(16px,2vw,24px);isolation:isolate}
+.reel{--w:min(86vw,900px,calc((100svh - 330px)*2.17));display:flex;gap:clamp(12px,2.4vw,32px);margin:0;padding:4px calc((100% - max(var(--w),280px))/2);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel:focus-visible{outline-offset:-4px;box-shadow:none}
+.reel li{flex:none;width:max(var(--w),280px);scroll-snap-align:center;display:flex;flex-direction:column}
+.reel figure{margin:0;display:flex;flex-direction:column;flex:1}
+.scr{aspect-ratio:956/440;display:grid;place-items:center}
+.scr img{display:block;width:100%;height:auto;background:var(--k)}.scr>img{height:100%;object-fit:cover}
+.ph{border:clamp(5px,.9vw,10px) solid #000;border-radius:clamp(16px,3.4vw,38px);box-shadow:0 0 0 1px #ffffff40}
+.tv{position:relative;width:100%;height:100%}
+.tv .a{position:absolute;left:0;top:0;width:74%;border:clamp(3px,.5vw,6px) solid #000;box-shadow:0 0 0 1px #ffffff40}
+.tv i{position:absolute;left:25%;width:24%;top:94%;height:3%;background:#000}
+.tv .b{position:absolute;right:0;bottom:0;width:36%;border-width:clamp(3px,.5vw,6px);border-radius:clamp(9px,1.6vw,18px)}
+figcaption{margin-top:clamp(12px,1.6vw,18px);padding:12px 18px 14px;border-radius:12px;background:var(--k);color:#fff;flex:1}
+figcaption b{display:block;font-size:clamp(18px,2.2vw,24px);line-height:1.35}
+figcaption>span{font-size:15px;line-height:1.6;color:#d5d9dd}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.ctl button{width:52px;height:52px;border:0;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px #ffffff40}
+.ctl button[aria-disabled=true]{opacity:.45;cursor:default}
+.ctl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ctl output{min-width:4.6em;padding:9px 0;border-radius:99px;background:var(--k);color:#fff;text-align:center;font:700 20px/1.2 Digits,sans-serif;letter-spacing:.04em}
+
+/* 競技 */
+.courts{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:22px 0 16px;padding:0;list-style:none}
+@media(max-width:1000px){.courts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.courts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.courts svg{display:block;width:100%;aspect-ratio:16/9;border-radius:9px}
+.courts li{font-weight:700;font-size:15px;line-height:1.35}.courts span{display:block;padding:6px 2px 4px}
+.note{color:var(--sub);max-width:46em}
+
+/* バスケットボールと3x3 */
+.hoop{background:var(--k);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;margin-top:22px}
+.nums p{color:#d5d9dd;font-size:15px;line-height:1.6}
+.nums b{display:block;color:#ffcb05;font:700 clamp(60px,11vw,132px)/.95 Digits,"Arial Narrow",sans-serif}
+.nums strong{display:block;color:#fff;font-size:17px;margin-top:8px}
+@media(max-width:640px){.nums{grid-template-columns:minmax(0,1fr)}.nums p{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:center}.nums b{grid-row:span 2;font-size:50px}.nums strong{align-self:end;margin:0}.nums span{align-self:start}}
+.more{margin-top:20px;padding-top:16px;border-top:1px solid #3a3f45;color:#d5d9dd}
+
+/* 会場で */
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:18px 0 0;padding:0;list-style:none}
+@media(max-width:760px){.use{grid-template-columns:minmax(0,1fr)}}
+.use li{padding:14px 0;border-top:1px solid var(--line)}
+.use b{display:block;font-size:18px;line-height:1.45}.use li>span{color:var(--sub);font-size:15px}
+footer{background:linear-gradient(90deg,#c4161c 50%,#1650b4 50%);padding-top:12px}
+footer>div{background:var(--k);color:#fff;padding:28px var(--gut) 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}footer p{flex:1 1 100%;color:#b1b7bd;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.reel{scroll-behavior:smooth}}
+</style>
 </head>
 <body>
-<h1>マルチスポーツスコアボード</h1>
-<p>練習試合でも、球技大会でも。iPhoneとiPadが、そのままスコアボードになります。バスケットボールと3x3を土台に、15競技と「自分で決める」で使えます。無料、登録なしです。</p>
-<ul><li><a href="support.html">サポート</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul>
-<h2 lang="en">Every Sport Scoreboard</h2>
-<p lang="en">Turn your iPhone or iPad into a scoreboard for 15 sports, or set up your own. Free, with no sign-up.</p>
-<ul lang="en"><li><a href="support-en.html">Support</a></li><li><a href="privacy-en.html">Privacy policy</a></li></ul>
-<p>nakyatsukuruapp<br><a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a></p>
+<header class="top">
+  <img src="img/icon.png" alt="">
+  <b><span lang="ja">マルチスポーツスコアボード</span><span lang="en">Every Sport Scoreboard</span></b>
+  <button id="lang" type="button" lang="en" class="keep">English</button>
+</header>
+<main>
+<section class="lead"><div class="in">
+  <h1><span lang="ja">iPhoneとiPadが、そのままスコアボードに</span><span lang="en">Your iPhone or iPad, now a scoreboard</span></h1>
+  <p><span lang="ja">練習試合でも、球技大会でも。バスケットボールと3x3を土台に、15競技と「自分で決める」で使えます。無料、登録なしです。<small>App Storeでの公開を準備しています。</small></span><span lang="en">For practice games, school events and tournaments. Built around basketball and 3x3, ready for 15 sports and your own rules. Free, with no sign-up.<small>Coming to the App Store.</small></span></p>
+</div></section>
+
+<section class="show" id="show" aria-label="アプリの画面">
+  <ul class="reel" id="reel" tabindex="0" aria-label="アプリの画面。左右の矢印キーで送れます"></ul>
+  <div class="ctl"><button id="prev" type="button" aria-label="前の画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><output id="pos" aria-live="polite">1 / 6</output><button id="next" type="button" aria-label="次の画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="band"><div class="in">
+  <h2><span lang="ja">競技を選ぶと、きまりも入っています</span><span lang="en">Pick a sport and its rules are already set</span></h2>
+  <ul class="courts" id="courts"></ul>
+  <p class="note"><span lang="ja">一覧にない競技は「自分で決める」で、点の種類、時間、区切りの数、ファウル、タイムアウトなどを決めて、名前を付けて残せます。競技のきまりは年代や大会で違うので、大会の要項を優先してください。</span><span lang="en">Sport not listed? Choose Custom to set your own points, clock, periods, fouls and timeouts, then save it with a name. Rules differ by age group and competition, so please follow the rules of your event.</span></p>
+</div></section>
+
+<section class="band hoop"><div class="in">
+  <h2><span lang="ja">バスケットボールと3x3は、とくに細かく</span><span lang="en">Extra detail for basketball and 3x3</span></h2>
+  <div class="nums">
+    <p><b>24/14</b><strong><span lang="ja">ショットクロック</span><span lang="en">Shot clock</span></strong><span lang="ja">24秒と14秒を、1回押すだけで入れ直せます。</span><span lang="en">Reset to 24 or 14 seconds with one tap.</span></p>
+    <p><b>12</b><strong><span lang="ja">3x3の12秒</span><span lang="en">3x3 clock</span></strong><span lang="ja">3x3を選ぶと、はじめから12秒です。</span><span lang="en">Pick 3x3 and it starts at 12 seconds.</span></p>
+    <p><b>21</b><strong><span lang="ja">21点で決着</span><span lang="en">First to 21</span></strong><span lang="ja">3x3で21点に届くと、試合が決まります。</span><span lang="en">A 3x3 game is won at 21 points.</span></p>
+  </div>
+  <p class="more"><span lang="ja">チームファウルとフリースローの知らせ、攻撃権の矢印、延長、選手ごとの得点とファウルも記録できます。</span><span lang="en">Also: team fouls with a free throw reminder, possession arrow, overtime, and points and fouls by player.</span></p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2><span lang="ja">体育館で困らないように</span><span lang="en">Made for a busy gym</span></h2>
+  <ul class="use" id="use"></ul>
+</div></section>
+</main>
+<footer><div><div class="in">
+  <a href="support.html" lang="ja">サポート</a><a href="privacy.html" lang="ja">プライバシーポリシー</a>
+  <a href="support-en.html" lang="en">Support</a><a href="privacy-en.html" lang="en">Privacy policy</a>
+  <a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a>
+  <p>nakyatsukuruapp</p>
+</div></div></footer>
+<script>
+{
+// 競技のコートを上から見た図。寸法は見やすさ優先のだいたいの形。
+const L = (d, w = 1.6) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}"/>`;
+const R = (x, y, w, h, f = 'none', s = '#fff') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}" stroke-width="1.6"/>`;
+const C = (x, y, r, f = 'none') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="#fff" stroke-width="1.6"/>`;
+const stripes = (c) => [0, 2, 4, 6].map((i) => `<rect x="${i * 20}" width="20" height="90" fill="${c}"/>`).join('');
+const net = (x) => `<path d="M${x} 6V84" stroke="#fff" stroke-width="3" stroke-dasharray="3 1.5"/>`;
+const COURT = {
+  basket: ['#C9702C', R(10, 9, 140, 72) + L('M80 9V81') + C(80, 45, 10, '#A8531A') + R(10, 33, 28, 24, '#A8531A') + R(122, 33, 28, 24, '#A8531A') + L('M10 14H20A34 31 0 0 1 20 76H10M150 14H140A34 31 0 0 0 140 76H150M38 35A10 10 0 0 1 38 55M122 35A10 10 0 0 0 122 55')],
+  b3x3: ['#1D6FB8', R(26, 9, 108, 100) + R(65, 9, 30, 40, '#E2452B') + L('M34 9V22A46 46 0 0 0 126 22V9M65 49A15 13 0 0 0 95 49') + C(80, 17, 4)],
+  soccer: ['#2F8F46', stripes('#2A8440') + R(10, 7, 140, 76) + L('M80 7V83M10 24H32V66H10M150 24H128V66H150M10 34H19V56H10M150 34H141V56H150') + C(80, 45, 13)],
+  futsal: ['#2B6CB0', R(10, 9, 140, 72) + L('M80 9V81M10 19A27 27 0 0 1 37 40V50A27 27 0 0 1 10 71M150 19A27 27 0 0 0 123 40V50A27 27 0 0 0 150 71') + C(80, 45, 11)],
+  handball: ['#1E8A93', `<path d="M10 17A28 28 0 0 1 38 41V49A28 28 0 0 1 10 73ZM150 17A28 28 0 0 0 122 41V49A28 28 0 0 0 150 73Z" fill="#E9A83A"/>` + R(10, 9, 140, 72) + L('M80 9V81M10 17A28 28 0 0 1 38 41V49A28 28 0 0 1 10 73M150 17A28 28 0 0 0 122 41V49A28 28 0 0 0 150 73') + `<path d="M22 9A40 36 0 0 1 50 41V49A40 36 0 0 1 22 81M138 9A40 36 0 0 0 110 41V49A40 36 0 0 0 138 81" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 3"/>`],
+  rugby: ['#2C7A3F', stripes('#28703A') + R(8, 8, 144, 74) + L('M24 8V82M136 8V82M80 8V82M50 8V82M110 8V82') + `<path d="M62 8V82M98 8V82M8 20H152M8 70H152" stroke="#fff" stroke-width="1.1" stroke-dasharray="4 4" fill="none"/>`],
+  icehockey: ['#DCE9F1', '<rect x="8" y="9" width="144" height="72" rx="20" fill="#F7FBFD" stroke="#55707F" stroke-width="1.6"/><path d="M60 9V81M100 9V81" stroke="#1B5FAE" stroke-width="3"/><path d="M80 9V81" stroke="#C8242B" stroke-width="3"/><path d="M20 14V76M140 14V76" stroke="#C8242B" stroke-width="1.2"/><circle cx="80" cy="45" r="11" fill="none" stroke="#1B5FAE" stroke-width="1.6"/><path d="M20 38A7 7 0 0 1 20 52M140 38A7 7 0 0 0 140 52" fill="#8CC4E8" stroke="#C8242B" stroke-width="1.2"/><g fill="none" stroke="#C8242B" stroke-width="1.4"><circle cx="38" cy="27" r="9"/><circle cx="38" cy="63" r="9"/><circle cx="122" cy="27" r="9"/><circle cx="122" cy="63" r="9"/></g>'],
+  volley: ['#2867B2', R(16, 13, 128, 64, '#E0762E') + L('M59 13V77M101 13V77') + net(80)],
+  beach: ['#E3BE7A', '<rect x="16" y="13" width="128" height="64" fill="#D9A754" stroke="#1C4F9C" stroke-width="2.4"/><path d="M80 6V84" stroke="#1C4F9C" stroke-width="3" stroke-dasharray="3 1.5"/>'],
+  badminton: ['#17764F', R(14, 13, 132, 64) + L('M14 18H146M14 72H146M20 13V77M140 13V77M62 13V77M98 13V77M14 45H62M98 45H146') + net(80)],
+  tt: ['#33383E', `<rect x="22" y="14" width="116" height="62" fill="#1E5FA8"/>` + R(22, 14, 116, 62) + L('M22 45H138', 1) + net(80)],
+  tennis: ['#2F7D5B', `<rect x="14" y="11" width="132" height="68" fill="#2A5CA8"/>` + R(14, 11, 132, 68) + L('M14 20H146M14 70H146M46 20V70M114 20V70M46 45H114') + net(80)],
+  soft: ['#7A4A2A', `<rect x="14" y="11" width="132" height="68" fill="#A9683C"/>` + R(14, 11, 132, 68) + L('M14 20H146M14 70H146M46 20V70M114 20V70M46 45H114') + net(80)],
+  baseball: ['#3A8B45', `<path d="M80 84L38 42A60 60 0 0 1 122 42Z" fill="#B9774A"/><path d="M80 74L55 49L80 24L105 49Z" fill="#3A8B45"/>` + C(80, 49, 5, '#B9774A') + L('M80 84L14 18M80 84L146 18') + `<path d="M80 80l-4-4 4-4 4 4zM52 49l3-3 3 3-3 3zM102 49l3-3 3 3-3 3zM77 24l3-3 3 3-3 3z" fill="#fff"/>`],
+  softball: ['#4A9A3E', `<path d="M80 84L34 38A64 64 0 0 1 126 38Z" fill="#C98B5B"/>` + C(80, 52, 9) + L('M80 84L14 18M80 84L146 18') + `<path d="M80 80l-4-4 4-4 4 4zM56 53l3-3 3 3-3 3zM98 53l3-3 3 3-3 3zM77 31l3-3 3 3-3 3z" fill="#fff"/>`],
+  free: ['#5A4BA3', `<g font-family="Digits,sans-serif" font-weight="700" font-size="58" text-anchor="middle"><rect x="24" y="14" width="50" height="62" rx="5" fill="#fff"/><rect x="86" y="14" width="50" height="62" rx="5" fill="#fff"/><text x="49" y="66" fill="#5A4BA3">7</text><text x="111" y="66" fill="#5A4BA3">5</text></g>`],
+};
+const courtSvg = (k) => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${COURT[k][0]}"/>${COURT[k][1]}</svg>`;
+const $=(i)=>document.getElementById(i), root=document.documentElement;
+const two=(ja,en)=>`<span lang="ja">${ja}</span><span lang="en">${en}</span>`;
+// [画像, 左の色, 右の色, 見出し, 説明, 見出し（英）, 説明（英）]
+const SHOTS=[
+ ['basket','#c4161c','#1650b4','大きな数字を押すだけ','数字の面を押すと1点、下のボタンで2点と3点。まちがえても、試合の最初まで取り消せます。','Big numbers. Just tap.','Tap a number for 1 point, or use the buttons for 2 and 3. Undo goes all the way back to the start.'],
+ ['home','#c9702c','#1d6fb8','15競技と、自分で決める形','最初の画面でコートの絵を選ぶと、その競技のスコアボードが開きます。','15 sports, plus your own rules','Pick a court on the first screen and that sport’s scoreboard opens.'],
+ ['b3x3','#f27019','#5f2d91','3x3の12秒も21点も自動で','ショットクロックは12秒、21点で決着。チームファウルも数えます。','3x3 ready: 12-second clock, 21 to win','The shot clock starts at 12, the game ends at 21, and team fouls are counted.'],
+ ['volley','#0d7040','#ffcb05','セットもサーブ権もおまかせ','点を入れると、サーブ権が移ります。セットポイントも画面に出ます。','Sets and serve, handled for you','The serve moves as you score, and set point shows on screen.'],
+ ['tv','#33383e','#33383e','テレビにつなげば、会場の表示に','テレビには大きなスコアボードだけが映り、操作は手元のiPhoneやiPadで続けられます。','Connect a TV for the whole gym','The TV shows only the big scoreboard while you keep the controls in your hand.'],
+ ['result','#c4161c','#1650b4','結果は画像でそのまま共有','試合が終わると、結果が1枚の画像になります。共有も、写真への保存もできます。','Share the result as an image','When the game ends, the result becomes one image to share or save to Photos.'],
+];
+const GAMES=[['basket','バスケットボール','Basketball'],['b3x3','3x3','3x3'],['soccer','サッカー','Soccer'],['futsal','フットサル','Futsal'],['handball','ハンドボール','Handball'],['rugby','ラグビー','Rugby'],['icehockey','アイスホッケー','Ice hockey'],['volley','バレーボール','Volleyball'],['beach','ビーチバレー','Beach volleyball'],['badminton','バドミントン','Badminton'],['tt','卓球','Table tennis'],['tennis','テニス','Tennis'],['soft','ソフトテニス','Soft tennis'],['baseball','野球','Baseball'],['softball','ソフトボール','Softball'],['free','自分で決める','Custom']];
+const U=[
+ ['0になった瞬間にブザー','マナーモードでも鳴ります。','A horn the moment the clock hits zero','It sounds even in silent mode.'],
+ ['電波がなくても使える','通信はしません。チーム名や結果は、端末の中だけに残ります。','Works with no signal','The app never connects to the internet. Names and results stay on your device.'],
+ ['手が触れても動かない','ロックすると、点も時計もそのままです。','A lock for stray touches','Lock the screen and nothing changes by accident.'],
+ ['画面が消えない','スコアボードを開いているあいだ、画面はついたままです。','The screen stays on','It never sleeps while the scoreboard is open.'],
+ ['キーボードやリモコンでも','離れた場所からでも、点を入れられます。','Keyboard or presentation remote','Add points from across the table.'],
+ ['日本語と英語をいつでも切り替え','試合の途中でも変えられます。','Switch between English and Japanese','Any time, inside the app.'],
+];
+const img=(k,c='ph')=>`<img class="${c}" data-k="${k}" alt="" width="1434" height="660">`;
+$('reel').innerHTML=SHOTS.map(([k,,,a,b,c,d],i)=>`<li id="s-${k}"><figure><div class="scr">${k==='tv'?`<div class="tv">${img('tv','a')}<i></i>${img('basket','ph b')}</div>`:img(k)}</div><figcaption><b>${two(a,c)}</b>${two(b,d)}</figcaption></figure></li>`).join('');
+$('courts').innerHTML=GAMES.map(([k,a,b])=>`<li>${courtSvg(k)}${two(a,b)}</li>`).join('');
+$('use').innerHTML=U.map(([a,b,c,d])=>`<li><b>${two(a,c)}</b>${two(b,d)}</li>`).join('');
+
+const reel=$('reel'), items=[...reel.children]; let now=0;
+const mid=(e)=>e.offsetLeft+e.offsetWidth/2;
+const nearest=()=>{const c=reel.scrollLeft+reel.clientWidth/2;let n=0;items.forEach((e,i)=>{if(Math.abs(mid(e)-c)<Math.abs(mid(items[n])-c))n=i});return n};
+const paint=()=>{const s=SHOTS[now];$('show').style.setProperty('--l',s[1]);$('show').style.setProperty('--r',s[2]);$('pos').textContent=`${now+1} / ${SHOTS.length}`;$('prev').setAttribute('aria-disabled',now===0);$('next').setAttribute('aria-disabled',now===SHOTS.length-1)};
+const go=(i,jump)=>{i=Math.max(0,Math.min(SHOTS.length-1,i));reel.scrollTo({left:mid(items[i])-reel.clientWidth/2,behavior:jump||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+let want=null,quiet;
+reel.addEventListener('scroll',()=>{const n=nearest();if(n!==now){now=n;paint()}clearTimeout(quiet);quiet=setTimeout(()=>{want=null},140)},{passive:true});
+const step=(d)=>{want=Math.max(0,Math.min(SHOTS.length-1,(want??now)+d));go(want)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+reel.addEventListener('keydown',(e)=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();want=e.key==='Home'?0:SHOTS.length-1;go(want)}});
+addEventListener('resize',()=>go(now,true));
+
+const setL=(l,keep)=>{
+  root.dataset.l=root.lang=l; const en=l==='en';
+  $('lang').textContent=en?'日本語':'English';$('lang').lang=en?'ja':'en';
+  document.title=en?'Every Sport Scoreboard':'マルチスポーツスコアボード';
+  document.querySelectorAll('img[data-k]').forEach((m)=>{const s=SHOTS.find((x)=>x[0]===m.dataset.k);m.src=`img/${l}-${m.dataset.k}.webp`;m.alt=m.classList.contains('b')?'':(en?s[5]:s[3])});
+  $('show').ariaLabel=en?'App screens':'アプリの画面';reel.ariaLabel=en?'App screens. Use the left and right arrow keys':'アプリの画面。左右の矢印キーで送れます';
+  $('prev').ariaLabel=en?'Previous screen':'前の画面';$('next').ariaLabel=en?'Next screen':'次の画面';
+  if(keep)history.replaceState(null,'','#'+l);
+  go(now,true);
+};
+const first=location.hash.slice(1); // #en と #ja で言葉を決められる
+setL(first==='en'||first==='ja'?first:/^ja/i.test(navigator.language||'ja')?'ja':'en');paint();
+$('lang').onclick=()=>setL(root.dataset.l==='ja'?'en':'ja',true);
+}
+</script>
 </body>
 </html>

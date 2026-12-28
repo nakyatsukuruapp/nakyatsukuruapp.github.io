@@ -55,7 +55,7 @@ details{font-size:15px;margin:10px 0}summary{cursor:pointer;font-weight:700;padd
 .call{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 32px}
 .call div{border-top:1px solid var(--line);padding:14px 0}.call p{margin:4px 0;font-size:15px}
 .no{border-top:3px solid var(--ink);padding:20px 0;font-size:17px}.no button,.more{min-height:44px;font:700 16px "Zen Kaku Gothic New",sans-serif;background:var(--key);color:#fff;border:0;border-radius:6px;padding:0 18px;cursor:pointer;margin-top:10px}
-.doc{max-width:42em;padding-top:12px;padding-bottom:30px}.doc h3{margin-top:22px}
+.doc{max-width:42em;padding-top:12px;padding-bottom:30px}.doc h3{margin-top:22px}.gd{border-top:3px solid var(--ink);margin-top:44px}.gd h2{margin-top:20px}.gd li{margin:6px 0}.gd ul,.gd ol{padding-left:1.3em}
 footer{background:var(--key);color:#fff;margin-top:44px;padding:26px 0 34px;font-size:15px}footer a{color:#fff;margin-right:20px;display:inline-block;padding:6px 0}
 .pk{height:44px;border:0;border-radius:6px;background:var(--key);color:#fff;font:700 16px "Zen Kaku Gothic New",sans-serif;padding:0 16px;cursor:pointer}
 #chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px;align-items:center}
@@ -85,6 +85,27 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <section><h2>予約の空きで決まる体育館</h2><p class="sub">個人の日が決まっていない体育館です。団体の予約がない時間だけ、個人で使えます。空きは、公式の予約システムで見てください。</p><div id="open"></div>
 <details><summary>空きの見かた（登録なしで見られます）</summary><ol><li>「予約システムで空きを見る」を開き、「施設名から」を押す</li><li>体育館の名前を入れて検索し、「選択」を押す</li><li>日にちを選び、「体育館」の欄を見る</li></ol><p>○は空き、×は予約ありです。体育館の欄が別のページにあるときは、「次の5件」を押してください。</p></details></section>
 <section><h2>電話で確かめる体育館</h2><p class="sub">空いている時間だけ使える体育館や、個人でバスケができるかを電話で確かめたい体育館です。</p><div id="call"></div></section>
+<section class="doc gd" id="guide"><h2>はじめての個人利用ガイド</h2>
+<p>公共の体育館には、チームで借りる「団体利用」と、1人でも入れる「個人利用」があります。シュート練習だけなら、個人利用が手軽です。ここでは、載せている体育館の公式ページを読んで分かった、よくある決まりをまとめます。</p>
+<h3>使える日は、4つの決まり方がある</h3>
+<ul><li><b>日にちが決まっている：</b>「毎週金曜の夜」「第2・第4水曜」のように、種目ごとの開放日があります。前もって予定を立てやすい形です。</li>
+<li><b>月ごとの予定表で決まる：</b>大会や団体の予約を入れたあと、残った時間を予定表に載せる体育館です。月が変わったら、予定表を見直してください。</li>
+<li><b>空いている時間だけ使える：</b>貸し切りがない時間に、窓口で申し込みます。むだ足にならないよう、出かける前に電話で空きを聞くのがおすすめです。</li>
+<li><b>コートの面ごとに借りる：</b>1人でも、コート1面や半面の料金を払う体育館があります。友だちと分け合うと、1人分は安くなります。</li></ul>
+<h3>料金は1回数百円のところが多い</h3>
+<p>一般の料金は、2時間で100円から400円くらいの体育館が目立ちます。たとえば千葉市のスポーツセンターは、一般が2時間280円、中高生が140円です。時間の区切りは、1時間、2時間、3時間、午前・午後・夜間など、体育館によって違います。</p>
+<p>市外に住んでいる人は、料金が高くなることがあります。千葉県市川市の体育館では、市内230円に対して市外は690円です。市内の料金で入るには、住所の分かるものが要ります。照明やゴールの料金が別にかかる体育館もあります。</p>
+<h3>「バスケの日」でも、試合はできないことがある</h3>
+<p>個人利用の時間は、ほかの人とゴールを分け合います。そのため、シュート練習だけに限り、1on1や3on3を断っている体育館があります。対人の練習をしたいときは、先に電話で聞いてください。</p>
+<p>反対に、2人以上や5人以上でないと受け付けない体育館もあります。1人で行くときは、上の「2人以上が条件の体育館を外す」にチェックを入れると、その体育館を一覧から外せます。</p>
+<h3>持ち物</h3>
+<ul><li><b>室内用のシューズ：</b>ほとんどの体育館で要ります。外で履いた靴とは別に用意します。</li><li><b>ボール：</b>貸し出しがある体育館と、持参の体育館があります。借りる場合に50円から200円かかる所もあります。</li><li><b>小銭：</b>券売機や窓口が現金だけの体育館があります。</li><li><b>住所の分かるもの：</b>市内の料金で入るときに使います。</li></ul>
+<h3>行く前に、電話で聞く3つのこと</h3>
+<ol><li>今日のその時間に、バスケで使えるか。大会や工事で、急に休みになることがあります。</li><li>受付は何時までか。混んだときに、抽選や入れ替えがあるか。</li><li>1人で使えるか。対人の練習をしてもよいか。</li></ol>
+<h3>よくある質問</h3>
+<p><b>予約は要りますか。</b>当日に窓口で受け付ける体育館が多いですが、予約や利用者登録が要る体育館もあります。各体育館の説明を見てください。</p>
+<p><b>中学生だけで行けますか。</b>時間や保護者の付き添いに決まりがある体育館があります。夜に使うときは、先に確かめてください。</p>
+<p><b>載っていない体育館は、使えないのですか。</b>そうとは限りません。公式ページで確かめられた体育館から順に載せているので、近くの体育館にも聞いてみてください。</p></section>
 </main>
 <main class="w doc" id="about" hidden><h2>このサイトについて</h2>
 <p>全国の公共体育館で、個人でバスケができる日と時間をまとめています。市や体育館が運営する公式サイトではありません。</p>
@@ -93,7 +114,7 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <h3>予約の空きで決まる体育館</h3><p>空きはこのサイトには載せていません。変わりやすいので、公式の予約システムで見る形にしています。</p>
 <h3>行く前に</h3><p>予定は急に変わります。使えることを約束するものではないので、体育館に電話で確かめてから出かけてください。</p>
 <h3>間違いを見つけたら</h3><p><a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a> へ教えてください。確かめて直します。</p>
-<h3>運営</h3><p>nakyatsukuruapp（個人）</p>
+<h3>運営</h3><p>nakyatsukuruapp（個人）。高校「情報」の教材サイト<a href="https://joholab.net/">情報ラボ</a>と同じ運営者です。くわしくは<a href="https://joholab.net/about/">運営者情報</a>を見てください。</p>
 <p><a href="#top">予定にもどる</a></p></main>
 <main class="w doc" id="privacy" hidden><h2>プライバシーポリシー</h2>
 <h3>集める情報</h3><p>名前やメールアドレスは集めません。選んだ地域と条件は、次に開いたときのために、お使いのブラウザの中だけに保存します。</p>
@@ -104,7 +125,7 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <p><a href="#top">予定にもどる</a></p></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">都道府県・地域を選ぶ</h2><button type="button" class="lk" id="dc">閉じる</button></div>
 <div id="regs"></div><div class="df"><button type="button" class="lk" id="dx">選択を消す</button><button type="button" class="pk" id="dk"></button></div></dialog>
-<footer><div class="w"><a href="#top">予定をさがす</a><a href="#about">このサイトについて</a><a href="#privacy">プライバシーポリシー</a><p id="fx"></p></div></footer>
+<footer><div class="w"><a href="#top">予定をさがす</a><a href="#about">このサイトについて</a><a href="#privacy">プライバシーポリシー</a><a href="https://joholab.net/about/">運営者情報</a><a href="https://joholab.net/contact/">お問い合わせ</a><p id="fx"></p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},

@@ -2,10 +2,10 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>今日シュー練｜体育館のバスケ個人利用を全国からさがす</title>
-<meta name="description" content="全国の公共体育館で、個人でバスケのシュート練習ができる日と時間をさがせます。日にち、都道府県、地域、何時以降かで絞り込み、料金、電話番号、公式ページも見られます。">
+<meta name="description" content="全国の公共体育館で、個人でバスケのシュート練習ができる日と時間をさがせます。日にち、都道府県、地域、何時以降かで絞り込み、料金、電話番号、公式ページも見られます。地図では現在地から近い順に並べられます。">
 <link rel="canonical" href="https://joholab.net/gym/">
 <meta property="og:title" content="今日シュー練｜体育館のバスケ個人利用を全国からさがす">
-<meta property="og:description" content="全国の公共体育館で、個人でバスケのシュート練習ができる日と時間をさがせます。日にち、都道府県、地域、何時以降かで絞り込み、料金、電話番号、公式ページも見られます。">
+<meta property="og:description" content="全国の公共体育館で、個人でバスケのシュート練習ができる日と時間をさがせます。日にち、都道府県、地域、何時以降かで絞り込み、料金、電話番号、公式ページも見られます。地図では現在地から近い順に並べられます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joholab.net/gym/">
 <meta property="og:site_name" content="今日シュー練">
@@ -69,6 +69,18 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 #regs{flex:1;overflow-y:auto;padding:0 18px 20px;overscroll-behavior:contain}.rg{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-bottom:3px solid var(--ink)}.rg h3{font-size:18px;font-weight:900}
 .pr{border-bottom:1px solid var(--line)}.ln{display:flex;justify-content:space-between;align-items:center;gap:8px}.ck{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;flex:1;font-weight:700}.ck input{width:22px;height:22px;flex:none;accent-color:var(--key)}.ck b{font-weight:inherit;white-space:nowrap}.ck span{white-space:nowrap;font-weight:500;color:var(--sub);font-size:15px}
 .sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:0 0 10px 32px;gap:0 14px}.sb .ck{font-weight:500;min-height:44px}.sb .ct{grid-column:1/-1;font-weight:700}.wait{color:var(--sub);font-size:15px;margin:10px 0 0}
+#view{display:flex;margin:14px 0 0;border:2px solid var(--key);border-radius:8px;overflow:hidden;max-width:420px}#view button{flex:1;min-height:46px;border:0;background:var(--bg);color:var(--ink);font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}#view button[aria-pressed=true]{background:var(--key);color:#fff}#view button:focus-visible{outline-offset:-5px}
+#find.mv>#slots,#find.mv>.ls{display:none}
+.mh{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:14px 0 10px}#ms{margin:0;font-size:15px;flex:1 1 200px}
+#map{height:min(54vh,460px);min-height:300px;border:1px solid var(--line);border-radius:8px;background:#cfe0ea;position:relative;z-index:0;isolation:isolate;font:14px/1.5 "Zen Kaku Gothic New",sans-serif;color:#1d1713}
+.mk{display:block;width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #1b4b9b;box-shadow:0 0 0 1.5px #fff,0 1px 4px #0007}.mk.on{background:#fff;border-color:#c93a12;border-width:9px}.mk.ro{border-style:dashed;border-width:3px;background:#fffc}.mk.ro.on{background:#f7c9b6}
+.mc.mc{display:grid;place-items:center;border-radius:50%;background:#1b4b9b;color:#fff;font:700 21px "Barlow Condensed",sans-serif;box-shadow:0 0 0 4px #1b4b9b55,0 1px 5px #0006}.mc.on{background:#c93a12;box-shadow:0 0 0 4px #c93a1255,0 1px 5px #0006}
+.me{border-radius:50%;background:#0a84ff;border:4px solid #fff;box-shadow:0 0 0 7px #0a84ff40,0 1px 5px #0008}
+.lg{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;margin:10px 0 0;font-size:14px}.lg li{display:flex;align-items:center;gap:8px}.lg .mk{width:18px;height:18px;border-width:4px;flex:none}.lg .mk.on{border-width:6px}.lg .mk.ro{border-width:2px}
+.cr{font-size:13px;margin:4px 0;color:var(--sub)}.cr p{margin:0;overflow-wrap:anywhere}
+.leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.5}.leaflet-popup-content h3{font-size:16px;padding-right:12px}.leaflet-popup-content h3 small{display:block;margin:0;color:#675a4e}.leaflet-popup-content p{margin:6px 0 0}.leaflet-popup-content a{color:#1b4b9b;font-weight:700;margin-right:14px;display:inline-block;padding:6px 0}
+#map .leaflet-popup-close-button{width:36px;height:36px;line-height:34px}
+.ni{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px}.ni:first-child{border-top:3px solid var(--ink)}.ni .km{font-size:26px;line-height:1.2}.ni .km small{font-size:15px}.ni p{margin:4px 0 0;font-size:15px}.ni .hit{color:var(--hot);font-weight:700}.ni .a{display:flex;flex-wrap:wrap;gap:0 18px}.ni .a a,.ni .a .lk{padding:8px 0;font-weight:700}
 [hidden]{display:none!important}
 @media(max-width:700px){.sb{grid-template-columns:minmax(0,1fr)}dialog{width:100%;height:92dvh;margin:auto 0 0;border-radius:12px 12px 0 0}header .w{min-height:206px}.g{grid-template-columns:minmax(0,1fr)}.t{font-size:32px}.st{margin:2px 0 4px}header svg{right:-112px;width:300px}h1,#lead{max-width:min(12em,calc(100% - 20px))}#lead{max-width:calc(100% - 20px)}}
 </style></head><body>
@@ -80,11 +92,17 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <select id="time" aria-label="何時以降"><option value="">時間は指定なし</option><option value="n">今からでも間に合う</option><option value="10">10時以降</option><option value="11">11時以降</option><option value="12">12時以降</option><option value="13">13時以降</option><option value="14">14時以降</option><option value="15">15時以降</option><option value="16">16時以降</option><option value="17">17時以降</option><option value="18">18時以降</option><option value="19">19時以降</option><option value="20">20時以降</option></select>
 <label class="c"><input type="checkbox" id="solo">2人以上が条件の体育館を外す</label></form>
 <div id="chips" role="group" aria-label="選んだ条件"></div>
+<div id="view" role="group" aria-label="見せ方"><button type="button" data-v="">一覧</button><button type="button" data-v="m">地図・近い順</button></div>
+<section id="mapv" hidden><div class="mh"><button type="button" class="pk" id="here">現在地へ</button><p id="ms" role="status"></p></div>
+<div id="map" role="region" aria-label="体育館の地図"></div>
+<ul class="lg"><li><i class="mk on"></i><span id="lgd">この日、枠がある</span></li><li><i class="mk"></i>枠なし、または電話などで確かめる</li><li><i class="mk ro"></i>点線は、場所が町や市までの目安</li></ul>
+<details class="cr"><summary>地図の出典</summary><p>背景の地図は<a href="https://maps.gsi.go.jp/development/ichiran.html" rel="noopener">国土地理院の地理院タイル</a>（淡色地図）です。広い範囲の地図では、次のデータも使われています。Shoreline data is derived from: United States. National Imagery and Mapping Agency. "Vector Map Level 0 (VMAP0)." Bethesda, MD: Denver, CO: The Agency; USGS Information Services, 1997.</p></details>
+<h2 id="nh"></h2><p class="sub" id="ns"></p><div id="near"></div></section>
 <section aria-live="polite" id="slots"><div class="hd"><h2 id="lh"></h2><select id="sort" aria-label="並べ方"><option value="">早い順</option><option value="p">都道府県ごと</option></select></div><p class="sub" id="ls"></p><div id="list"></div></section>
-<section><h2>予定表で確かめる体育館</h2><p class="sub">個人でバスケができる日が、月ごとの予定表で決まる体育館です。このサイトには日ごとの枠をまだ載せていないので、公式の予定表で確かめてください。</p><div id="plan"></div></section>
-<section><h2>予約の空きで決まる体育館</h2><p class="sub">個人の日が決まっていない体育館です。団体の予約がない時間だけ、個人で使えます。空きは、公式の予約システムで見てください。</p><div id="open"></div>
+<section class="ls"><h2>予定表で確かめる体育館</h2><p class="sub">個人でバスケができる日が、月ごとの予定表で決まる体育館です。このサイトには日ごとの枠をまだ載せていないので、公式の予定表で確かめてください。</p><div id="plan"></div></section>
+<section class="ls"><h2>予約の空きで決まる体育館</h2><p class="sub">個人の日が決まっていない体育館です。団体の予約がない時間だけ、個人で使えます。空きは、公式の予約システムで見てください。</p><div id="open"></div>
 <details><summary>空きの見かた（登録なしで見られます）</summary><ol><li>「予約システムで空きを見る」を開き、「施設名から」を押す</li><li>体育館の名前を入れて検索し、「選択」を押す</li><li>日にちを選び、「体育館」の欄を見る</li></ol><p>○は空き、×は予約ありです。体育館の欄が別のページにあるときは、「次の5件」を押してください。</p></details></section>
-<section><h2>電話で確かめる体育館</h2><p class="sub">空いている時間だけ使える体育館や、個人でバスケができるかを電話で確かめたい体育館です。</p><div id="call"></div></section>
+<section class="ls"><h2>電話で確かめる体育館</h2><p class="sub">空いている時間だけ使える体育館や、個人でバスケができるかを電話で確かめたい体育館です。</p><div id="call"></div></section>
 <section class="doc gd" id="guide"><h2>はじめての個人利用ガイド</h2>
 <p>公共の体育館には、チームで借りる「団体利用」と、1人でも入れる「個人利用」があります。シュート練習だけなら、個人利用が手軽です。ここでは、載せている体育館の公式ページを読んで分かった、よくある決まりをまとめます。</p>
 <h3>使える日は、4つの決まり方がある</h3>
@@ -112,6 +130,7 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <h3>載せている地域</h3><p id="cover"></p><h3>予定の出どころ</h3><p>体育館や市が公開している予定表を読み、日にち・時間・種目・料金を自分たちの言葉で載せています。それぞれに、もとの公式ページと、いつの予定表かを付けています。</p>
 <h3>時間の帯の見方</h3><p>塗りつぶした帯は、日付の入った予定表か空き表で確かめた枠です。斜線の帯は、毎週の決まりから出した枠か、確かめてから時間がたった枠です。行事や予約で変わることがあります。</p>
 <h3>予約の空きで決まる体育館</h3><p>空きはこのサイトには載せていません。変わりやすいので、公式の予約システムで見る形にしています。</p>
+<h3>地図の場所</h3><p>体育館の公式ページや市の資料にある住所を、国土地理院の住所検索で地図の場所に直しています。点線の丸は、町や市までしか分からない体育館です。距離は直線で測ったもので、道のりではありません。</p>
 <h3>行く前に</h3><p>予定は急に変わります。使えることを約束するものではないので、体育館に電話で確かめてから出かけてください。</p>
 <h3>間違いを見つけたら</h3><p><a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a> へ教えてください。確かめて直します。</p>
 <h3>運営</h3><p>nakyatsukuruapp（個人）。高校「情報」の教材サイト<a href="https://joholab.net/">情報ラボ</a>と同じ運営者です。くわしくは<a href="https://joholab.net/about/">運営者情報</a>を見てください。</p>
@@ -119,6 +138,8 @@ html:has(dialog[open]){overflow:hidden}dialog[open]{display:flex;flex-direction:
 <main class="w doc" id="privacy" hidden><h2>プライバシーポリシー</h2>
 <h3>集める情報</h3><p>名前やメールアドレスは集めません。選んだ地域と条件は、次に開いたときのために、お使いのブラウザの中だけに保存します。</p>
 <h3>外部のサービス</h3><p>文字の表示に Google Fonts を使っています。ページを開くと、お使いの端末のIPアドレスなどがGoogleに送られます。</p>
+<h3>地図</h3><p>「地図・近い順」を開くと、国土地理院のサーバーから地図の絵を読み込みます。このとき、お使いの端末のIPアドレスと、表示している地図の範囲が国土地理院に送られます。</p>
+<h3>現在地</h3><p>「現在地へ」を押して、位置情報を許可したときだけ使います。近い順に並べる計算は、お使いの端末の中で行います。現在地は保存せず、このサイトの運営者にも送りません。ただし、現在地のまわりの地図の絵を読み込むので、おおよその範囲は国土地理院のサーバーに伝わります。</p>
 <h3>広告</h3><p>いまは広告を載せていません。載せるときは、広告会社のCookieの使い方と止め方を、先にここへ書きます。</p>
 <h3>免責</h3><p>予定の正しさには気をつけていますが、変更や間違いで生じた損害の責任は負えません。</p>
 <h3>運営者と連絡先</h3><p>nakyatsukuruapp（個人）。連絡先は <a href="mailto:nakyatsukuruapp@gmail.com">nakyatsukuruapp@gmail.com</a> です。</p>
@@ -142,7 +163,7 @@ const expand=t=>!t.includes('/')?AR[t]||[]:AR[t.split('/')[0]]?.includes(t)&&!t.
 const tokens=()=>{const o=[];for(const p of PREFS){const A=AR[p];if(!A)continue;const S=A.filter(l=>sel.has(l));if(!S.length)continue;if(S.length===A.length){o.push(p);continue}
   const done=new Set();for(const l of S){const c=city(l),B=c?sub(c):[];if(B.length>1&&B.every(x=>sel.has(x))){if(!done.has(c)){done.add(c);o.push(c)}}else o.push(l)}}return o};
 const nm=t=>t.split('/').pop(),prefs=()=>[...new Set([...sel].map(l=>l.split('/')[0]))];
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({areas:tokens(),solo:$('solo').checked,time:$('time').value,sort:$('sort').value}))}catch{}};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({areas:tokens(),solo:$('solo').checked,time:$('time').value,sort:$('sort').value,view}))}catch{}};
 const inArea=g=>!sel.size||sel.has(leaf(g)),solo=g=>!$('solo').checked||!(g.solo===false||g.min>1);
 const place=g=>(prefs().length===1?'':g.pref+' ')+g.area;
 const pick=(d,t=$('time').value)=>{const n=jst();return D.slots.filter(s=>s.d===d&&inArea(G[s.g])&&solo(G[s.g])&&(t==='n'?(d>n.d||d===n.d&&s.e-n.h>=.5):t?s.e>+t:true))};
@@ -215,10 +236,49 @@ function draw(){const n=jst(),all=pick(day),by=$('sort').value,live=all.filter(s
  for(const s of cut?S.slice(0,N):S){const p=G[s.g].pref;if(S!==L&&p!==pp){const c=E('h3','gh',pp=p);c.append(E('span','',S.filter(x=>G[x.g].pref===p).length+'枠'));box.append(c)}const c=card(s);if(S!==L)c.querySelector('h3 small').textContent=G[s.g].area;box.append(c)}
  if(cut){const b=E('button','more','残り'+(S.length-N)+'枠も見る');b.type='button';b.onclick=()=>{more.list=1;draw()};box.append(b)}
  list('plan',D.plan);list('call',D.call);chips(has);
- opens();days()}
+ opens();days();if(view)mapDraw()}
+// 地図と近い順。「地図・近い順」を押したときに、はじめて地図の部品を読み込む
+let view='',PL,map,cl,me,org=null,mSig='',fSig='',mLoad;const marks=new Map();
+const js=u=>new Promise((ok,no)=>{const s=E('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)}),
+km=(a,b)=>{const R=Math.PI/180,x=Math.sin((b[0]-a[0])*R/2),y=Math.sin((b[1]-a[1])*R/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*R)*Math.cos(b[0]*R)*y*y))},
+kmt=d=>d<10?d.toFixed(1):String(Math.round(d)),rough=['','場所は町までの目安です。','場所は市や町の中心で、体育館の位置ではありません。'];
+function setView(v,first){view=v;for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('find').classList.toggle('mv',!!v);$('mapv').hidden=!v;if(v&&!first)mapDraw()}
+async function mapInit(){const c=E('link');c.rel='stylesheet';c.href='lib/leaflet.css';document.head.append(c);
+ const[p]=await Promise.all([fetch('data/places.json?v=e4f80d61f6').then(r=>{if(!r.ok)throw 0;return r.json()}),js('lib/leaflet.js').then(()=>js('lib/leaflet.markercluster.js'))]);PL=p;
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ map=L.map('map',{minZoom:4,maxZoom:18,maxBounds:[[18,116],[50,156]],zoomAnimation:!still,fadeAnimation:!still,markerZoomAnimation:!still}).setView([36.5,137.5],5);
+ map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');map.zoomControl._zoomInButton.title='大きくする';map.zoomControl._zoomOutButton.title='小さくする';
+ L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{minZoom:5,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'}).addTo(map),map.setMinZoom(5);
+ cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:z=>z<7?34:44,animate:!still,iconCreateFunction:c=>{const M=c.getAllChildMarkers();return L.divIcon({className:'mc'+(M.some(m=>m.hit)?' on':''),html:String(M.length),iconSize:M.length>9?[42,42]:[36,36]})}}).addTo(map);
+ map.on('moveend',()=>{if(!org)near()});$('here').onclick=locate}
+const shown=()=>ALL.filter(g=>inArea(g)&&solo(g)),slotsOf=g=>g.id?pick(day).filter(s=>s.g===g.id&&alive(s)&&!stale(s)).sort((a,b)=>a.s-b.s):[],
+when=g=>{const S=slotsOf(g),n=jst(),t=day===n.d?'今日':full(day);return S.length?[t+'は'+S.map(s=>hh(s.s)+'–'+hh(s.e)).join('、')+(S.some(s=>s.k==='rule')?'（毎週の決まりから）':''),1]:[g.id?t+'の枠は見つかりません。':D.open.includes(g)?'空きは公式の予約システムで見てください。':g.un?'個人でバスケができるかは未確認です。電話で確かめてください。':D.plan.includes(g)?'使える日は公式の予定表で確かめてください。':'使えるかは電話で確かめてください。',0]};
+function links(g,o){const a=E('div','a');for(const[x,u]of[[g.sched&&'予定表を見る',g.sched],[g.sys&&'予約システムで空きを見る',g.sys],[g.tel&&'電話 '+g.tel,g.tel&&'tel:'+g.tel.replace(/-/g,'')],['公式ページ',g.url],['地図アプリで開く','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.name.replace(/（.*?）/g,'')+' '+PL[g.name].a)]])if(x&&u){const l=E('a','',x);l.href=u;a.append(l)}if(o)a.append(o);return a}
+function pop(g){const e=E('div'),h=E('h3','',g.name),[w,y]=when(g);h.append(E('small','',PL[g.name].a));e.append(h,E('p',y?'k':'',w));if(PL[g.name].r)e.append(E('p','',rough[PL[g.name].r]));e.append(links(g));return e}
+function mapDraw(){if(!map){if(!mLoad){$('ms').textContent='地図を読み込んでいます。';mLoad=mapInit().then(()=>{$('ms').textContent='';mapDraw()}).catch(()=>{mLoad=map=null;$('ms').textContent='地図を読み込めませんでした。「一覧」から探せます。'})}return}
+ map.invalidateSize();const F=shown().filter(g=>PL[g.name]),miss=shown().length-F.length,f=F.map(g=>g.name).join(),s=day+$('time').value+f+F.map(g=>slotsOf(g).length).join();
+ $('lgd').textContent=(day===jst().d?'今日':full(day))+'、枠がある';
+ if(s!==mSig){mSig=s;cl.clearLayers();marks.clear();for(const g of F){const p=PL[g.name],hit=slotsOf(g).length>0,m=L.marker(p.p,{title:g.name,alt:g.name,icon:L.divIcon({className:'mk'+(hit?' on':'')+(p.r?' ro':''),iconSize:p.r>1?[38,38]:[26,26]})});m.hit=hit;m.bindPopup(()=>pop(g),{maxWidth:260,minWidth:200});marks.set(g.name,m);cl.addLayer(m)}}
+ if(f!==fSig){fSig=f;if(F.length)map.fitBounds(L.latLngBounds(F.map(g=>PL[g.name].p)),{padding:[34,34],maxZoom:13,animate:false})}
+ near(miss)}
+let missN=0,nMore=0;
+function near(miss){if(miss!=null)missN=miss;const q=$('near'),z=map.getZoom(),c=map.getCenter(),o=org||(z>7?[c.lat,c.lng]:null);q.textContent='';
+ $('nh').textContent=org?'現在地から近い順':o?'地図の真ん中から近い順':'近い順に並べる';
+ $('ns').textContent=(o?'距離は直線です。':'「現在地へ」を押すか、地図を大きくすると、近い順に並びます。')+(missN?`${missN}施設は場所が分からず、地図に出ていません。`:'');
+ if(!o)return;const A=shown().filter(g=>PL[g.name]).map(g=>[km(o,PL[g.name].p),g]).sort((a,b)=>a[0]-b[0]),N=nMore||6;
+ if(!A.length){q.append(E('div','no','この条件に合う体育館はありません。'));return}
+ for(const[d,g]of A.slice(0,N)){const e=E('article','ni'),l=E('div'),k=E('div','km n','約'+kmt(d)),m=E('div'),h=E('h3','',g.name),[w,y]=when(g),r=PL[g.name].r;k.append(E('small','','km'));l.append(k);h.append(E('small','',g.pref+' '+g.area));
+  const b=E('button','lk','地図で見る');b.type='button';b.onclick=()=>{const t=marks.get(g.name);$('map').scrollIntoView({block:'center'});cl.zoomToShowLayer(t,()=>t.openPopup())};
+  m.append(h,E('p',y?'hit':'',w));if(r)m.append(E('p','sub',rough[r]));m.append(links(g,b));e.append(l,m);q.append(e)}
+ if(A.length>N){const b=E('button','more',`もう${Math.min(10,A.length-N)}施設見る`);b.type='button';b.onclick=()=>{nMore=N+10;near()};q.append(b)}
+ if(org){const b=E('button','lk','地図の真ん中から近い順に変える');b.type='button';b.onclick=()=>{org=null;me?.remove();$('ms').textContent='';near()};q.append(E('br'),b)}}
+function setOrg(p,t){org=p;nMore=0;$('ms').textContent=t;me?.remove();me=L.marker(p,{icon:L.divIcon({className:'me',iconSize:[22,22]}),interactive:false,keyboard:false,zIndexOffset:999}).addTo(map);
+ const A=shown().filter(g=>PL[g.name]).map(g=>PL[g.name].p).sort((a,b)=>km(p,a)-km(p,b)),N=A.slice(0,5).filter(x=>km(p,x)<=Math.max(8,km(p,A[0])*1.5));map.fitBounds(L.latLngBounds([p,...N]),{padding:[40,40],maxZoom:13});near()}
+function locate(){const no=e=>{  $('ms').textContent=(e?.code===1?'位置情報が許可されていません。':'現在地が分かりませんでした。')+'地図を動かすと、真ん中から近い順に並びます。'};
+ if(!navigator.geolocation)return no();$('ms').textContent='現在地を調べています。';navigator.geolocation.getCurrentPosition(r=>setOrg([r.coords.latitude,r.coords.longitude],'現在地のまわりを表示しています。'),no,{timeout:1e4,maximumAge:6e5})}
 function route(){const v=['about','privacy'].find(x=>location.hash==='#'+x);$('find').hidden=!!v;$('about').hidden=v!=='about';$('privacy').hidden=v!=='privacy';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-fetch('data/gyms.json?v=263cef555d').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
+fetch('data/gyms.json?v=75588dbdd7').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;G=Object.fromEntries(j.gyms.map(g=>[g.id,g]));const n=jst().d;
  if(n>D.to){$('h').textContent='新しい月の予定を準備しています';$('lead').textContent='載せている予定は'+full(D.to)+'までです。';$('find').hidden=true;return}
  day=n<D.from_?D.from_:n;
  ALL=[...D.gyms,...D.open,...D.plan,...D.call];const N={};for(const g of ALL)N[g.pref]=(N[g.pref]||0)+1;
@@ -227,6 +287,7 @@ fetch('data/gyms.json?v=263cef555d').then(r=>{if(!r.ok)throw 0;return r.json()})
  $('solo').checked=!!saved.solo;$('time').value=saved.time||'';if($('time').selectedIndex<0)$('time').value='';$('sort').value=saved.sort||'';if($('sort').selectedIndex<0)$('sort').value='';
  $('cover').textContent=`いまは${Object.keys(N).length}都道府県の${ALL.length}施設です。このうち${D.call.filter(c=>c.un).length}施設は、個人でバスケができるかをまだ確かめられていません（一覧に「未確認」と出ます）。全部の体育館は載せきれていません。確かめた体育館から順に足しています。`;
  for(const i of['time','solo','sort'])$(i).onchange=change;
+ for(const b of $('view').children)b.onclick=()=>{setView(b.dataset.v);keep()};setView(saved.view==='m'?'m':'',1);
  panel();sync();const g=$('dlg');$('pk').onclick=()=>{const O=prefs();for(const p in subs)subs[p](O.includes(p)&&AR[p].some(l=>!sel.has(l)));g.showModal();$('regs').scrollTop=0};$('dc').onclick=$('dk').onclick=()=>g.close();$('dx').onclick=()=>{sel.clear();change()};g.onclick=e=>{if(e.target===g)g.close()};
  $('fx').textContent=`${Object.keys(N).length}都道府県の${ALL.length}施設。予定を確かめた日：${md(D.checked)}。載せている予定は${full(D.to)}まで。体育館の公式サイトではありません。`;draw();setInterval(()=>{if(!document.hidden)draw()},3e5)
 }).catch(()=>{$('h').textContent='予定を読み込めませんでした';$('lead').textContent='少し待ってから開き直してください。'});

@@ -45,6 +45,8 @@
   .exam a{display:inline-flex; align-items:center; min-height:46px; padding:8px 20px; border-radius:10px; background:#fff; color:var(--ink);
     font-size:15px; font-weight:700; text-decoration:none; margin-left:auto;}
   .exam a:hover{background:#E7ECF5;}
+  .exam a.sub{margin-left:0; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6);}
+  .exam a.sub:hover{background:rgba(255,255,255,.14);}
   @media (max-width:560px){.exam a{margin-left:0;}}
 
   .cat{margin-bottom:40px;}
@@ -105,6 +107,7 @@
     <div class="exam">
       <p id="examP"><span id="examT">共通テスト「情報Ⅰ」の試験日</span><b id="examD">2027年1月17日（日）</b>17:00〜18:00</p>
       <a href="/mock/">直前ミニ模試（20問）を解く →</a>
+      <a class="sub" id="examS" href="/examday/">本番の日の1枚（A4の確認表）→</a>
     </div>
     <p style="margin:0 0 18px;">
       <a href="/curriculum/" style="display:inline-flex;align-items:center;gap:8px;
@@ -551,6 +554,7 @@
   <div class="news">
     <h2>最近の更新</h2>
     <ul>
+      <li><time datetime="2027-01-02">1月2日</time><span><a href="/examday/">共通テスト「情報Ⅰ」本番の日の1枚</a>（A4で印刷できる確認表）を公開しました</span></li>
       <li><time datetime="2026-12-28">12月28日</time><span><a href="/ai-inside/">AIの中身を見てみよう</a>を公開しました</span></li>
       <li><time datetime="2026-12-28">12月28日</time><span><a href="/mock/">共通テスト直前ミニ模試</a>（情報Ⅰ・20問）を公開しました</span></li>
       <li><time datetime="2026-12-23">12月23日</time><span><a href="/lan/">LAN環境構築シミュレーター</a>・<a href="/qr/">QRコードとバーコード</a>・<a href="/charref/">文字参照</a>・<a href="/webapi/">WebAPI</a>・<a href="/apps/">サンプルアプリ集</a>を公開しました</span></li>
@@ -603,6 +607,7 @@
       <a href="/program/">プログラム表記を動かす</a>
       <a href="/dncl-quiz/">プログラム穴埋め演習</a>
       <a href="/mock/">直前ミニ模試</a>
+      <a href="/examday/">本番の日の1枚</a>
       <a href="/apps/">サンプルアプリ集</a>
       <a href="/network/">ネットワークの仕組み</a>
       <a href="/lan/">LAN環境構築シミュレーター</a>
@@ -646,7 +651,7 @@
 (() => {
   const j=new Date(Date.now()+9*3600000), $=id=>document.getElementById(id);
   const d=Math.round((Date.UTC(2027,0,17)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/86400000);
-  if(d<0){ $('examP').textContent='情報Ⅰの4つの分野を、20問で振り返る'; return; }
+  if(d<0){ $('examS').hidden=true; $('examS').style.display='none'; $('examP').textContent='情報Ⅰの4つの分野を、20問で振り返る'; return; }
   $('examT').textContent= d ? '共通テスト「情報Ⅰ」まで' : '共通テスト「情報Ⅰ」は';
   $('examD').textContent= d ? 'あと '+d+' 日' : '今日が本番です';
   $('examP').lastChild.textContent='1月17日（日）17:00〜18:00';

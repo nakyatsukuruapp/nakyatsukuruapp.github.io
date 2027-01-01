@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共通テスト「情報Ⅰ」本番の日の1枚（確認表・時間配分・A4印刷）｜joholab（情報ラボ）</title>
+<meta name="description" content="2027年1月17日の大学入学共通テスト「情報Ⅰ」に向けた、A4で1枚の確認表。1週間前・3日前・前日・当日にすること、持ち物、60分の時間配分の目安、14項目の「できる？」チェックをまとめました。無料・登録不要で、そのまま印刷できます。">
+<link rel="canonical" href="https://joholab.net/examday/">
+<meta property="og:title" content="共通テスト「情報Ⅰ」本番の日の1枚｜joholab（情報ラボ）">
+<meta property="og:description" content="1週間前から当日までの確認表、60分の時間配分、14項目のチェックをA4の1枚に。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/examday/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>
+  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important;}
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+  button{font-family:inherit; touch-action:manipulation;}
+  :focus-visible{outline:3px solid #7FA3E0; outline-offset:2px;}
+
+  .count{display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap; background:linear-gradient(180deg,#22345a,#1b2c4d); color:#dbe4f5;
+    border-radius:12px; padding:12px 18px; margin-bottom:14px; font-size:14.5px;}
+  .count b{color:#fff; font-size:22px;}
+  .count .d{color:#aebbd6; font-size:13px;}
+  .acts{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 14px;}
+  .acts p{margin:0; font-size:13px; color:var(--muted); flex:1 1 240px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 20px; border-radius:10px; border:1px solid var(--navy);
+    background:#fff; color:var(--navy); font-size:15px; font-weight:700; cursor:pointer;}
+  .btn:hover{background:var(--panel2);}
+  .btn.main{background:var(--navy); color:#fff;}
+  .btn.main:hover{background:#3a63ad;}
+
+  /* ===== 印刷する1枚 ===== */
+  .phead{display:none;}
+  .box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px;}
+  .box h2{font-size:18px; margin:0 0 8px; color:var(--ink);}
+  .box h2 small{font-size:13px; font-weight:400; color:var(--muted); margin-left:8px;}
+  .flow{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+  .flow li{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:13.5px; line-height:1.5;}
+  .flow b{display:block; font-size:21px; color:var(--ink); font-family:var(--mono); line-height:1.3;}
+  .flow li.key{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .flow li.key b{color:#fff;}
+  .days{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;}
+  .day{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .day h3{margin:0 0 6px; font-size:15.5px; color:var(--navy); border-bottom:2px solid var(--panel2); padding-bottom:4px;}
+  .day h3 span{font-size:12.5px; font-weight:400; color:var(--muted); margin-left:6px;}
+  .ck{display:flex; align-items:flex-start; gap:8px; padding:6px 0; font-size:14px; line-height:1.55; cursor:pointer;}
+  .ck input{flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--navy);}
+  .ck span{min-width:0;}
+  .things{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:0;}
+  .things div{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px;}
+  .things dt{font-weight:700; color:var(--ink); font-size:14.5px;}
+  .things dd{margin:0; font-size:12.5px; line-height:1.55; color:#3d4757;}
+  .bag{margin:10px 0 0; padding:8px 12px; border:2px solid var(--ng); border-radius:10px; background:#fff; font-size:14px; line-height:1.6;}
+  .bag b{color:var(--ng);}
+  .plan{display:flex; border-radius:8px; overflow:hidden; border:1px solid var(--ink);}
+  .plan div{min-width:0; padding:7px 2px; text-align:center; color:#fff; font-size:13.5px; line-height:1.35; background:var(--navy); border-left:1px solid #fff;}
+  .plan div:first-child{border-left:none;}
+  .plan div:nth-child(even){background:var(--ink);}
+  .plan div.last{background:#FFF1CC; color:#5d4507;}
+  .plan b{display:block; font-size:16px;}
+  .ticks{display:flex; font-family:var(--mono); font-size:12px; color:var(--muted); margin:3px 0 8px;}
+  .ticks span{text-align:right; min-width:0; white-space:nowrap;}
+  .tips{margin:0; padding-left:1.4em; font-size:14px; line-height:1.65;}
+  .mine{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; margin:10px 0 0; padding:8px 12px; background:#fff; border:1px dashed var(--gold); border-radius:8px; font-size:14px;}
+  .mine i{display:inline-block; width:44px; border-bottom:1px solid var(--ink);}
+  .can{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px;}
+  .can h3{margin:6px 0 2px; font-size:13.5px; color:var(--navy);}
+  .ck a{color:var(--navy); font-size:12.5px; white-space:nowrap;}
+  .note{margin:8px 0 0; font-size:12.5px; color:var(--muted);}
+  @media (max-width:860px){ .days,.flow{grid-template-columns:repeat(2,minmax(0,1fr));} .things{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:560px){ .days,.can{grid-template-columns:minmax(0,1fr);} .box{padding:14px 12px;} .plan div{font-size:11.5px;} .plan b{font-size:13px;} .plan div.last{font-size:10px;} .ticks{font-size:10.5px;} .ticks span:last-child{visibility:hidden;} .things div:last-child{grid-column:1/-1;} .ck{min-height:44px; align-items:center;} }
+
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article table{border-collapse:collapse; margin:0 0 16px; font-size:14px; display:block; max-width:100%; overflow-x:auto;}
+  .article th,.article td{border:1px solid var(--line); padding:6px 14px; text-align:left;}
+  .article th{background:var(--panel); color:var(--ink);}
+  .src{font-size:13px !important; color:var(--muted);}
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--muted);}
+  .sitefoot a{color:var(--muted); text-decoration:none;}
+  .sitefoot a:hover{color:var(--navy); text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+  @page{size:A4 portrait; margin:9mm 10mm;}
+  @media print{
+    header,.count,.acts,.article,.sitefoot,.ad-slot,.noprint{display:none !important;}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    body{line-height:1.45;}
+    .wrap{max-width:none; padding:0;}
+    .phead{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5px solid var(--navy); padding-bottom:4px; margin-bottom:7px;}
+    .phead b{font-size:19.7px; color:var(--navy); line-height:1.3;}
+    .phead span{font-size:10.9px; color:#3d4757;}
+    .box{background:#fff; border:none; border-radius:0; padding:0; margin:0 0 9px; break-inside:avoid;}
+    .box h2{font-size:13.5px; margin:0 0 4px; padding-left:7px; border-left:5px solid var(--navy); line-height:1.35;}
+    .box h2 small{font-size:10.4px;}
+    .flow{grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px;}
+    .flow li{padding:3px 8px; font-size:10.4px; border-radius:6px;}
+    .flow b{font-size:15.6px;}
+    .days{grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;}
+    .day{padding:5px 7px; border-radius:6px;}
+    .day h3{font-size:12.5px; margin:0 0 3px; padding-bottom:2px;}
+    .day h3 span{font-size:9.9px; margin-left:4px;}
+    .ck{min-height:0; align-items:flex-start; padding:3px 0; gap:5px; font-size:10.7px; line-height:1.42;}
+    .ck input{width:11px; height:11px; margin:1.5px 0 0;}
+    .things{grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px;}
+    .things div{padding:3px 7px; border-radius:6px;}
+    .things dt{font-size:11.5px;} .things dd{font-size:9.6px; line-height:1.4;}
+    .bag{margin-top:5px; padding:4px 8px; font-size:10.7px; line-height:1.45; border-width:1.5px; border-radius:6px;}
+    .plan div{font-size:10.4px; padding:4px 1px;} .plan b{font-size:12.5px;}
+    .ticks{font-size:9.9px; margin:1px 0 4px; color:#3d4757;}
+    .tips{font-size:10.7px; line-height:1.5;}
+    .things div:last-child{grid-column:auto;} .ticks span:last-child{visibility:visible;}
+    .mine{font-size:10.6px; margin:5px 0 0; padding:4px 8px; gap:0 10px;} .mine i{width:30px;}
+    .can{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px;}
+    .can h3{font-size:10.9px; margin:3px 0 0;}
+    .ck a{font-size:9.6px; color:var(--muted); text-decoration:none;}
+    .note{font-size:9.3px; margin:4px 0 0;}
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ <a href="/mock/">直前ミニ模試</a> ＞ 本番の日の1枚</p>
+    <h1>共通テスト「情報Ⅰ」本番の日の1枚</h1>
+    <p class="lead">1週間前から当日までの確認と、60分の時間配分を、A4の1枚にまとめました。印刷して、終わった所に印を付けて使います。</p>
+  </header>
+
+  <div class="count" id="count"><span>共通テスト「情報Ⅰ」<span id="cUntil">の試験日</span></span><b id="cDays">2027年1月17日（日）</b><span class="d" id="cDate">17:00〜18:00</span></div>
+
+  <div class="acts">
+    <button class="btn main" id="btnPrint" type="button">A4で印刷する</button>
+    <button class="btn" id="btnClear" type="button">印を全部外す</button>
+    <p>印はこの画面の中だけで、ページを閉じると消えます。付けたまま印刷すると、印も紙に出ます。</p>
+  </div>
+
+  <!-- ===== ここから印刷する1枚 ===== -->
+  <main id="sheet">
+    <div class="phead"><b>共通テスト「情報Ⅰ」本番の日の1枚</b><span>2027年1月17日（日）17:00〜18:00　joholab.net/examday/</span></div>
+
+    <section class="box">
+      <h2>当日の時刻</h2>
+      <ol class="flow">
+        <li><b>16:10</b>数学②が終わる（受ける人）</li>
+        <li class="key"><b>16:45</b>入室終了。席に着いておく</li>
+        <li><b>17:00</b>情報Ⅰ 開始（60分・100点）</li>
+        <li><b>18:00</b>終了。途中で退室はできない</li>
+      </ol>
+    </section>
+
+    <section class="box">
+      <h2>日ごとの確認</h2>
+      <div class="days">
+        <div class="day"><h3>1週間前<span>1/10（日）ごろ</span></h3>
+          <label class="ck"><input type="checkbox"><span>受験票をA4の白い紙に、縦向き・等倍で印刷した（何も書き込まない）</span></label>
+          <label class="ck"><input type="checkbox"><span>受験票にある「問合せ大学」の連絡先を、別の紙に控えた</span></label>
+          <label class="ck"><input type="checkbox"><span>試験場までの道順と、掛かる時間を調べた</span></label>
+          <label class="ck"><input type="checkbox"><span>過去の問題を60分計って解いた</span></label>
+          <label class="ck"><input type="checkbox"><span>下の「できる？」で、印が付かない所を3つまで選んだ</span></label>
+        </div>
+        <div class="day"><h3>3日前<span>1/14（木）</span></h3>
+          <label class="ck"><input type="checkbox"><span>持ち物をそろえて、かばんに入れた</span></label>
+          <label class="ck"><input type="checkbox"><span>選んだ3つを、教材で動かして確かめた</span></label>
+          <label class="ck"><input type="checkbox"><span>自分の時間配分を決めて、下の欄に書いた</span></label>
+          <label class="ck"><input type="checkbox"><span>起きる時刻を、試験の日に合わせ始めた</span></label>
+        </div>
+        <div class="day"><h3>前日<span>1/16（土）1日目</span></h3>
+          <label class="ck"><input type="checkbox"><span>1日目を受けた人は、受験票と筆記用具をかばんに戻した</span></label>
+          <label class="ck"><input type="checkbox"><span>新しい問題は解かず、前に間違えた所だけ見直した</span></label>
+          <label class="ck"><input type="checkbox"><span>時計の時刻を合わせた</span></label>
+          <label class="ck"><input type="checkbox"><span>18:00に終わった後の帰り方を決めた</span></label>
+        </div>
+        <div class="day"><h3>当日<span>1/17（日）</span></h3>
+          <label class="ck"><input type="checkbox"><span>出る前に、受験票・身分証明書・鉛筆・消しゴム・時計を見た</span></label>
+          <label class="ck"><input type="checkbox"><span>情報の前に、トイレと軽い飲食を済ませた</span></label>
+          <label class="ck"><input type="checkbox"><span>スマホなどはアラームを切り、電源を切って、かばんに入れた</span></label>
+          <label class="ck"><input type="checkbox"><span>この紙も、かばんにしまった</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>持ち物</h2>
+      <dl class="things">
+        <div><dt>受験票</dt><dd>印刷した物。スマホの画面では入場できない</dd></div>
+        <div><dt>身分証明書</dt><dd>生徒証など。氏名・生年月日・顔写真があり、期限内の物</dd></div>
+        <div><dt>黒鉛筆</dt><dd>H・F・HB。シャープペンシルはメモと計算だけ</dd></div>
+        <div><dt>消しゴム</dt><dd>プラスチック製の物</dd></div>
+        <div><dt>時計</dt><dd>時刻を見るだけの物。スマートウォッチや秒針の音がする物は使えない</dd></div>
+      </dl>
+      <p class="bag"><b>電源を切っていても、かばんの外にあれば不正行為です。</b>スマホ・スマートウォッチ・ワイヤレスイヤホンなどは、ポケット、椅子に掛けたコート、机の中にも入れません。</p>
+      <p class="note">受験票に「上履き持参」とある人は、上履きと、下履きを入れる袋も持って行きます。</p>
+    </section>
+
+    <section class="box">
+      <h2>60分の使い方<small>目安。令和8年度の配点（20・30・25・25点）に合わせて55分を分けた例</small></h2>
+      <div class="plan" id="plan"></div>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <ol class="tips">
+        <li>始まったら、先に最後のページまでめくり、大問の数と配点を見る。去年と違えば、時間も配点に合わせて変える。</li>
+        <li>1つの問いで2分ほど手が止まったら、問題冊子に印を付けて次へ進む。飛ばした時は、マークする欄がずれていないか確かめる。</li>
+        <li>プログラムは、変数の値を1行ずつ余白に書いて追う。残り5分で、空いている欄とマークのずれを見直す。</li>
+      </ol>
+      <p class="mine"><b>自分の配分</b><span>第1問 <i></i>分</span><span>第2問 <i></i>分</span><span>第3問 <i></i>分</span><span>第4問 <i></i>分</span><span>見直し <i></i>分</span><span>合計60分</span></p>
+    </section>
+
+    <section class="box">
+      <h2>「できる？」14項目<small id="canN">印が付かない所だけを復習する</small></h2>
+      <div class="can" id="can"></div>
+    </section>
+    <p class="note">日程・持ち物・電子機器の決まりは、大学入試センター「令和9年度 受験上の注意」による（2027年1月1日確認）。時間配分と確認の順番は情報ラボの目安です。</p>
+  </main>
+  <!-- ===== ここまで印刷する1枚 ===== -->
+
+  <section class="article">
+    <h2>この1枚の使い方</h2>
+    <p>本番が近づくと、「まだ覚えていないこと」が気になって、新しい問題集を開きたくなります。けれども、残りが1週間なら、できることを増やすより、できることを本番で確実に出せるようにする方が点につながります。この1枚は、そのために「する事」を日ごとに分けたものです。</p>
+    <ol>
+      <li><strong>まず「できる？」の14項目に印を付けます。</strong>用語を見たことがあるかではなく、「友達に説明できるか」「自分の手で解けるか」で決めます。</li>
+      <li><strong>印が付かない所から、3つまで選びます。</strong>全部を直そうとすると、どれも中途半端になります。項目の右にある教材を開き、数値を変えて動かしながら確かめましょう。</li>
+      <li><strong>残りは、日ごとの確認に沿って進めます。</strong>「情報Ⅰ」は2日目の最後の科目です。1日目から受ける人は、1日目の前日までに持ち物をそろえておきます。</li>
+    </ol>
+    <p>どこが苦手か分からない時は、先に「<a href="/mock/">直前ミニ模試</a>」の20問を解くと、分野ごとの正答率が出ます。一番低い分野の項目から選んでください。</p>
+
+    <h2>60分の時間配分の考え方</h2>
+    <p>令和8年度の本試験『情報Ⅰ』は、大問が4つで、配点は第1問20点、第2問30点、第3問25点、第4問25点でした。見直しに5分を残し、55分をこの配点の割合で分けると、およそ11分・16分・14分・14分になります。上の図は、この計算で作った目安です。</p>
+    <table>
+      <tr><th>大問</th><th>配点（令和8年度）</th><th>目安</th><th>終える時刻</th></tr>
+      <tr><td>第1問</td><td>20点</td><td>11分</td><td>17:11</td></tr>
+      <tr><td>第2問</td><td>30点</td><td>16分</td><td>17:27</td></tr>
+      <tr><td>第3問</td><td>25点</td><td>14分</td><td>17:41</td></tr>
+      <tr><td>第4問</td><td>25点</td><td>14分</td><td>17:55</td></tr>
+      <tr><td>見直し</td><td>−</td><td>5分</td><td>18:00</td></tr>
+    </table>
+    <p>これは去年の配点から出した計算で、今年の大問の数や配点が同じとは限りません。プログラムが得意なら第3問を短くして、その分を苦手な大問に回してもかまいません。大切なのは、「何時何分に次の大問へ移るか」を前もって決めておくことです。過去の問題を60分計って解き、自分に合う配分に直しておきましょう。</p>
+    <p>大学入試センターは、令和8年度の問題について、第1問の後半は手間が掛かるために正答率が低かった可能性がある、という指摘があったとまとめています。第2問でも、画像を重ねるビット演算に時間が掛かった受験者が多かったと見ています。最初の大問で時間を使い過ぎないためにも、手が止まったら印を付けて先へ進みましょう。</p>
+
+    <h2>持ち物と、試験室での決まり</h2>
+    <p>令和9年度の試験では、通信機能のある電子機器の決まりが厳しくなりました。試験時間中にかばんの中へしまっていなければ、<strong>電源を切っていても不正行為</strong>になります。衣類のポケット、椅子に掛けたコートのポケット、机の引き出しに入れていた場合も同じです。入室終了時刻の16:45までに、アラームを解除し、電源を切って、かばんに入れます。</p>
+    <p>解答のマークには、H・F・HBの黒鉛筆を使います。シャープペンシルは、メモや計算に使えますが、マークに使うと読み取れないことがあります。受験票には、メモを含めて何も書き込んではいけません。時間配分などを書きたい時は、この紙に書き、試験が始まる前にかばんへしまってください。</p>
+
+    <h2>困った時は</h2>
+    <ul>
+      <li><strong>受験票を忘れた・なくした：</strong>試験場本部へ行き、仮受験票の交付を受けます。</li>
+      <li><strong>電車が遅れている：</strong>受験票にある「問合せ大学」へ連絡してから、試験場へ向かいます。</li>
+      <li><strong>開始に遅れた：</strong>「情報」は、開始から20分以内（17:20まで）の遅刻なら受験できます。</li>
+      <li><strong>熱やせきがある：</strong>無理に受験せず、「問合せ大学」に電話をして、追試験の申請について聞きます。申請には受付の日時があるので、早めに連絡しましょう。追試験は1月23日（土）・24日（日）です。</li>
+      <li><strong>試験中に具合が悪くなった：</strong>黙って手を挙げて、監督者の指示に従います。</li>
+    </ul>
+
+    <h2>終わった後</h2>
+    <p>本試験の正解と配点は、その日の全ての試験が終わった後に、大学入試センターのウェブサイトで発表されます。自己採点をする人は、問題冊子に自分の答えを書き残しておきましょう。平均点の中間発表は1月20日（水）、得点調整をするかどうかの発表は1月22日（金）、平均点の最終発表は2月4日（木）の予定です。</p>
+    <p class="src">出典：大学入試センター「令和9年度大学入学者選抜に係る大学入学共通テスト 受験上の注意」「通信機能のある電子機器類について」「令和9年度 大学入学共通テストQ&amp;A」「令和8年度 本試験『情報Ⅰ』の正解」「同 問題作成部会の見解」（2027年1月1日確認）。最新の案内は、<a href="https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/">大学入試センターの「令和9年度試験」のページ</a>で確かめてください。</p>
+
+    <!-- teach:start -->
+    <h2>授業で使う時のポイント</h2>
+    <h3>ねらい</h3>
+    <p>自分の理解の状態を項目ごとに確かめ、残りの日数と時間から、する事の順番を自分で決められるようにします。限られた時間を割り振ることは、情報Ⅰの「問題解決」の練習にもなります。</p>
+    <h3>進め方の例（50分）</h3>
+    <ul>
+      <li>導入（5分）：1枚を配り、「できる？」の14項目に、説明できる物だけ印を付けます。</li>
+      <li>展開1（10分）：隣の人と、印を付けた項目を1つずつ説明し合います。説明できなければ印を外します。</li>
+      <li>展開2（25分）：印が付かない所から1つ選び、教材を動かして確かめます。</li>
+      <li>まとめ（10分）：自分の時間配分を紙に書き、試験の日までの予定を決めます。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li>「聞いたことがある」を「できる」と数えてしまいがちです。例を1つ言えるかどうかで判断させます。</li>
+      <li>時間配分の数値をそのまま覚えようとする生徒がいます。配点から計算した目安であることを伝え、自分の得意・不得意で直させます。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>隣の人に説明してみて、印が変わった項目はありましたか。それはなぜでしょう。</li>
+      <li>60分のうち、自分はどの大問に一番多く時間を使うつもりですか。その理由は何ですか。</li>
+    </ul>
+    <!-- teach:end -->
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データは全て0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータの仕組み</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/mock/">直前ミニ模試</a>
+    <a href="/examday/">本番の日の1枚</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークの仕組み</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールの仕組み</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/ai-inside/">AIの中身</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号の仕組み</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 本番までの日数（日本時間で数える。mock/ と同じ。年度が変わったら直す） ===== */
+function daysLeft(now){
+  const j=new Date(now.getTime()+9*3600000);
+  return Math.round((Date.UTC(2027,0,17)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/86400000);
+}
+(() => {
+  const d=daysLeft(new Date());
+  if(d<0){ $('count').hidden=true; return; }
+  $('cUntil').textContent= d===0 ? 'は' : 'まで';
+  $('cDays').textContent= d===0 ? '今日が本番です' : 'あと '+d+' 日';
+  $('cDate').textContent='2027年1月17日（日）17:00〜18:00';
+})();
+
+/* ===== 60分の使い方：分は令和8年度の配点で55分を分けた値 ===== */
+const PLAN=[['第1問',11],['第2問',16],['第3問',14],['第4問',14],['見直し',5]];
+(() => {
+  let t=0;
+  $('plan').innerHTML=PLAN.map((p,i)=>`<div style="flex:${p[1]} 1 0"${i===PLAN.length-1?' class="last"':''}><b>${p[1]}分</b>${p[0]}</div>`).join('');
+  $('ticks').innerHTML=PLAN.map(p=>{ t+=p[1]; return `<span style="flex:${p[1]} 1 0">${t===60?'18:00':'17:'+t}</span>`; }).join('');
+})();
+
+/* ===== 「できる？」：[分野, 項目, 教材のフォルダ, 教材名] ===== */
+const AREAS=['情報社会の問題解決','コミュニケーションと情報デザイン','コンピュータとプログラミング','ネットワークとデータの活用'];
+const CAN=[
+  [0,'著作物を許可なく使える場面と、使えない場面を見分けられる','copyright','著作権'],
+  [0,'二要素認証を「知識・所持・生体」の違いで説明できる','hash','ハッシュと電子署名'],
+  [0,'暗号で、送る人と受け取る人が使う鍵の違いを説明できる','crypto','暗号の仕組み'],
+  [1,'2進数・10進数・16進数を、互いに直せる','binary','2進数・16進数'],
+  [1,'画像と音のデータ量を、単位に気を付けて計算できる','datasize','データ量の計算'],
+  [1,'色や配置を、見る人に伝わるように直す理由を言える','design','情報デザイン'],
+  [2,'AND・OR・NOTを組み合わせた回路の真理値表が書ける','logic','論理回路'],
+  [2,'繰り返しの中の変数の値を、1行ずつ表に書ける','program','プログラム表記'],
+  [2,'配列と条件分岐のあるプログラムの空欄を埋められる','dncl-quiz','穴埋め演習'],
+  [2,'乱数を使ったシミュレーションの結果を読み取れる','simulation','シミュレーション'],
+  [3,'IPアドレス・DNS・プロトコルの役割を説明できる','network','ネットワーク'],
+  [3,'表の選択・射影・結合で、何が残るか答えられる','sql','データベース'],
+  [3,'散布図と相関係数を読み、因果関係と区別できる','dataviz','データの分析'],
+  [3,'回帰直線で予測し、当てはまらない場合も言える','regression','回帰と予測']
+];
+$('can').innerHTML=[[0,1],[2,3]].map(col=>'<div>'+col.map(a=>`<h3>${AREAS[a]}</h3>`+CAN.filter(c=>c[0]===a).map(c=>
+  `<label class="ck"><input type="checkbox" data-can><span>${c[1]} <a href="/${c[2]}/">${c[3]}</a></span></label>`).join('')).join('')+'</div>').join('');
+
+const cans=[...document.querySelectorAll('[data-can]')];
+function tally(){
+  const n=cans.filter(x=>x.checked).length;
+  $('canN').textContent= n===0 ? '印が付かない所だけを復習する' : n===cans.length ? '全部に印が付きました' : cans.length+'項目のうち '+n+'項目に印。残りから3つまで選ぶ';
+}
+$('can').addEventListener('change',tally);
+$('btnPrint').addEventListener('click',()=>window.print());
+$('btnClear').addEventListener('click',()=>{ document.querySelectorAll('#sheet input').forEach(x=>{ x.checked=false; }); tally(); });
+</script>
+</body>
+</html>

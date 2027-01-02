@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共通テスト「情報Ⅰ」自己採点（大問別の得点と復習する教材）｜joholab（情報ラボ）</title>
+<meta name="description" content="大学入学共通テスト「情報Ⅰ」の自己採点ページ。マークした番号を入れると、大問ごとの得点と合計、点を落とした内容と復習に使う教材が分かります。登録は不要、入れた番号は外に送りません。令和8年度 本試験に対応。">
+<link rel="canonical" href="https://joholab.net/selfscore/">
+<meta property="og:title" content="共通テスト「情報Ⅰ」自己採点｜joholab（情報ラボ）">
+<meta property="og:description" content="マークした番号を入れると、大問ごとの得点と、次に使う教材が分かります。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joholab.net/selfscore/">
+<meta property="og:site_name" content="joholab（情報ラボ）">
+<style>  :root{
+    --navy:#2F5496; --ink:#1F3864; --paper:#ffffff;
+    --panel:#F2F5FA; --panel2:#E7ECF5; --muted:#5B6472;
+    --line:#C9D2E0; --ok:#2E7D4F; --ng:#C00000; --gold:#C49A2B;
+    --mono:ui-monospace,"SFMono-Regular",Consolas,"Hiragino Kaku Gothic ProN","Yu Gothic",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+    color:#1c2430; background:var(--paper); line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important;}
+  .wrap{max-width:1060px; margin:0 auto; padding:22px 20px 60px;}
+  header{border-bottom:3px solid var(--navy); padding-bottom:14px; margin-bottom:16px;}
+  .sitenav{margin:0 0 8px; font-size:13px; color:var(--muted);}
+  .sitenav a{color:var(--navy); text-decoration:none;}
+  .sitenav a:hover{text-decoration:underline;}
+  h1{font-size:clamp(22px,3.4vw,30px); color:var(--navy); margin:0 0 6px;}
+  .lead{margin:0; color:var(--muted); font-size:15px;}
+  button{font-family:inherit; touch-action:manipulation;}
+  :focus-visible{outline:3px solid #7FA3E0; outline-offset:2px;}
+
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px;}
+  .panel h2{font-size:19px; margin:0 0 8px; color:var(--ink);}
+  .panel p{margin:0 0 10px; font-size:15px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 20px; border-radius:10px; border:1px solid var(--navy);
+    background:#fff; color:var(--navy); font-size:15px; font-weight:700; cursor:pointer; text-decoration:none;}
+  .btn:hover{background:var(--panel2);}
+  .btn.main{background:var(--navy); color:#fff;}
+  .btn.main:hover{background:#3a63ad;}
+  .btn:disabled{opacity:.45; cursor:default;}
+
+
+
+
+  .m{font-family:var(--mono);}
+  .warn{color:var(--ng); font-size:14px; margin:10px 0 0;}
+
+  .score{display:flex; align-items:baseline; gap:4px 18px; flex-wrap:wrap; margin-bottom:12px;}
+  .score .big{font-size:40px; font-weight:700; color:var(--ink); line-height:1.1; font-family:var(--mono);}
+  .score .big small{font-size:18px; color:var(--muted);}
+  .area{display:grid; grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.6em; gap:4px 12px; align-items:center; padding:8px 0; border-top:1px dashed var(--line); font-size:14.5px;}
+  .area .g{height:14px; border-radius:7px; background:var(--panel2); overflow:hidden;}
+  .area .g i{display:block; height:100%; background:var(--navy);}
+  .area.low .g i{background:var(--gold);}
+  .area .v{text-align:right; font-weight:700; color:var(--ink); white-space:nowrap;}
+  @media (max-width:620px){ .area{grid-template-columns:minmax(0,1fr) auto;} .area .g{grid-row:2; grid-column:1/3;} }
+  .next h3{margin:14px 0 6px; font-size:16px; color:var(--ink);}
+  .next ul{list-style:none; margin:0; padding:0;}
+  .next li{margin-bottom:8px;}
+  .mat{display:block; padding:11px 14px; background:#fff; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:inherit; font-size:14.5px;}
+  .mat:hover{border-color:var(--navy);}
+  .mat b{color:var(--navy); display:block; font-size:15px;}
+  .rv{background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:8px;}
+  .rv summary{cursor:pointer; padding:11px 14px; font-size:15px; font-weight:700; color:var(--ink); min-height:46px;}
+  .rv .in{padding:2px 14px 14px; border-top:1px dashed var(--line);}
+  .rv .in p{margin:10px 0 0; font-size:15px;}
+  .acts{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .tabs button{flex:1 1 150px; min-height:52px; padding:7px 12px; border:1px solid var(--navy); border-radius:10px; background:#fff; color:var(--navy); font-size:15px; font-weight:700; line-height:1.35; cursor:pointer;}
+  .tabs button small{display:block; font-size:12.5px; font-weight:400;}
+  .tabs button[aria-pressed=true]{background:var(--navy); color:#fff;}
+  .panel h3{font-size:16px; margin:18px 0 4px; color:var(--ink);}
+  .panel ul{margin:0 0 14px; padding-left:1.3em; font-size:15px;}
+  .wait{border:2px dashed var(--gold); background:#FFFBF0;}
+  .badge{display:inline-block; margin:0 0 8px !important; padding:2px 12px; border-radius:999px; background:#7a5c0c; color:#fff; font-size:13px !important; font-weight:700;}
+  .big1{margin:16px 0 0;}
+  .big1 h3{display:flex; align-items:baseline; gap:10px; margin:0 0 6px; font-size:16px;}
+  .big1 h3 small{font-size:13px; color:var(--muted); font-weight:400;}
+  .marks{display:grid; grid-template-columns:repeat(auto-fill,minmax(50px,1fr)); gap:6px;}
+  .marks button{display:flex; flex-direction:column; align-items:center; gap:0; min-height:56px; padding:3px 0 4px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--muted); font-size:13px; line-height:1.3; cursor:pointer; scroll-margin:20px 0 240px;}
+  .marks button b{font-family:var(--mono); font-size:21px; line-height:1.25; color:var(--ink); min-height:27px;}
+  .marks button.done{background:#DCE6F6; border-color:#9DB4DC;}
+  .marks button.cur{border-color:var(--navy); box-shadow:0 0 0 2px var(--navy); color:var(--ink);}
+  .pad{position:sticky; bottom:0; z-index:5; margin:16px -10px 0; padding:8px 10px 10px; background:linear-gradient(180deg,#22345a,#1b2c4d); border-radius:12px; color:#dbe4f5;}
+  .pad .now{display:flex; justify-content:space-between; gap:10px; margin:0 2px 6px; font-size:14px;}
+  .pad .now span:first-child{color:#fff; font-weight:700;}
+  .keys{display:grid; grid-template-columns:repeat(6,1fr); gap:6px;}
+  .keys button{min-height:44px; padding:0; border:0; border-radius:8px; background:#fff; color:var(--ink); font-family:var(--mono); font-size:20px; font-weight:700; cursor:pointer;}
+  .keys button:active{background:#C9D8F2;}
+  .keys button.f{background:#3a4f7a; color:#fff; font-family:inherit; font-size:14px;}
+  .keys :focus-visible{outline-color:#fff;}
+  @media (min-width:700px){ .keys{grid-template-columns:repeat(9,1fr);} }
+  .finish{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  .finish .warn{flex-basis:100%; text-align:center;}
+  .area .v small{font-weight:400; color:var(--muted);}
+  .rt{width:100%; border-collapse:collapse; font-size:14.5px; margin-top:8px;}
+  .rt th,.rt td{border-bottom:1px solid var(--line); padding:7px 5px; text-align:center; vertical-align:middle;}
+  .rt th{font-size:12.5px; color:var(--muted); font-weight:700;}
+  .rt th:first-child,.rt td:first-child{text-align:left;}
+  .rt td small{display:block; font-size:12px; color:var(--muted); line-height:1.4;}
+  .rt .m{font-size:16px; letter-spacing:.22em; white-space:nowrap;}
+  .rt .m small{letter-spacing:0;}
+  .rt .x{color:var(--ng); font-weight:700;}
+  .rt tr.ng td{background:#FDF3F2;}
+  .rt tr.half td{background:#FFF8E7;}
+  .mat .lost{float:right; margin-left:10px; color:var(--ng); font-weight:700; font-size:14px;}
+  .next ul{padding:0;}
+  .rt td:last-child{white-space:nowrap;}
+
+  .article{margin-top:38px; padding-top:28px; border-top:1px solid var(--line);}
+  .article h2{font-size:21px; color:var(--ink); margin:28px 0 10px;}
+  .article h2:first-child{margin-top:0;}
+  .article h3{font-size:17px; color:var(--navy); margin:26px 0 6px;}
+  .article p{margin:0 0 14px; font-size:15.5px; line-height:1.9;}
+  .article ul,.article ol{margin:0 0 14px; padding-left:1.3em; font-size:15.5px; line-height:1.9;}
+  .article table{border-collapse:collapse; margin:0 0 16px; font-size:14px; display:block; max-width:100%; overflow-x:auto;}
+  .article th,.article td{border:1px solid var(--line); padding:6px 14px; text-align:left;}
+  .article th{background:var(--panel); color:var(--ink);}
+  .src{font-size:13px !important; color:var(--muted);}
+  .sitefoot{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--muted);}
+  .sitefoot a{color:var(--muted); text-decoration:none;}
+  .sitefoot a:hover{color:var(--navy); text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7076767152814369" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="sitenav"><a href="/">情報ラボ</a> ＞ 共通テスト自己採点</p>
+    <h1>共通テスト「情報Ⅰ」自己採点</h1>
+    <p class="lead">マークした番号を入れると、大問ごとの得点と合計が出ます。点を落とした内容の教材へ、そのまま進めます。</p>
+  </header>
+
+  <noscript><div class="panel"><p>この自己採点を使うには、ブラウザの JavaScript を有効にしてください。</p></div></noscript>
+
+  <div class="tabs" id="tabs" role="group" aria-label="採点する試験"></div>
+
+  <!-- ===== 正解がまだ入っていない年度 ===== -->
+  <section class="panel wait" id="wait" hidden aria-labelledby="wTitle">
+    <p class="badge">正解はまだ入っていません</p>
+    <h2 id="wTitle"></h2>
+    <p>試験は <b id="wDay"></b> です。正解と配点は、大学入試センターがその日の全ての試験が終わった後に発表します。このページでは、発表された正解を確かめてから採点できるようにします。</p>
+    <p>それまでは採点できません。予想の正解や配点は載せていません。</p>
+    <ul>
+      <li>試験中に、自分の答えを問題冊子に書き残しておきましょう。書いていないと、自己採点ができません。</li>
+      <li>入れ方に慣れておきたい人は、令和8年度の問題で試せます。</li>
+    </ul>
+    <div class="acts"><button class="btn main" id="btnTry" type="button">令和8年度で試す</button><a class="btn" href="https://www.dnc.ac.jp/kyotsu/shiken_jouhou/r9/" target="_blank" rel="noopener">大学入試センターのページを見る</a></div>
+  </section>
+
+  <!-- ===== 番号を入れる ===== -->
+  <section class="panel" id="form" hidden aria-labelledby="fTitle">
+    <h2 id="fTitle"></h2>
+    <p class="qnote" id="fNote">欄を選び、下の番号を押します。押すと次の欄へ進みます。答えなかった所は空けたままにします。パソコンでは、キーボードの 0〜9 と a〜f、矢印キーも使えます。</p>
+    <p class="qnote">答えはこの画面の中だけで採点し、外には送りません。ページを閉じたり読み込み直したりすると消えます。</p>
+    <div id="sheet"></div>
+    <div class="pad" id="pad" role="group" aria-label="番号を入れるボタン">
+      <p class="now"><span id="now" role="status"></span><span id="cnt"></span></p>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="finish"><button class="btn main" id="btnMark" type="button">採点する</button><button class="btn" id="btnClear" type="button">全部消す</button>
+      <p class="warn" id="warn" role="status" hidden></p></div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="result" hidden aria-labelledby="rTitle">
+    <div class="panel">
+      <h2 id="rTitle" tabindex="-1"></h2>
+      <div class="score"><span class="big" id="rScore"></span><span id="rBlank"></span></div>
+      <h3>大問ごとの得点</h3>
+      <div id="rBig"></div>
+      <div id="rAreaBox"><h3>分野ごとの得点</h3><div id="rAreas"></div><p class="qnote">分野の分け方は、情報ラボが問題を読んで決めた目安です。大学入試センターの発表ではありません。</p></div>
+      <div class="acts"><button class="btn" id="btnBack" type="button">答えを直す</button><button class="btn" id="btnCopy" type="button">結果を文字でコピー</button></div>
+      <p class="qnote" id="copied" role="status"></p>
+    </div>
+    <div class="panel next" id="nextBox"><h2>次に使う教材</h2><div id="rNext"></div></div>
+    <div class="panel">
+      <h2>答え合わせ</h2>
+      <p class="qnote">点を落とした所がある大問は、初めから開いています。</p>
+      <div id="rReview"></div>
+      <p class="qnote" id="rSrc"></p>
+    </div>
+  </section>
+
+  <section class="article">
+    <h2>この自己採点について</h2>
+    <p>大学入学共通テスト「情報Ⅰ」の答えを、番号だけで採点するページです。大学入試センターが発表した正解と配点に沿って、大問ごとの得点と合計を計算します。計算は全てこの画面の中で行い、入れた番号や得点を外へ送ったり、端末に残したりはしません。問題文は載せていないので、問題は手元の問題冊子か、大学入試センターのウェブサイトで確かめてください。</p>
+    <p>得点を出すだけなら、正解の表を見ながら丸を付けても同じです。このページでは、そこから一歩進めて、「どの内容で点を落としたか」が分かるようにしました。同じ70点でも、プログラムで落とした人とデータの分析で落とした人では、次にする事が違います。</p>
+
+    <h2>使い方</h2>
+    <ol>
+      <li><strong>問題冊子を用意します。</strong>試験中に書き残した自分の答えを、解答記号のア、イ、ウの順に見ていきます。</li>
+      <li><strong>番号を入れます。</strong>欄を選んで番号を押すと、次の欄へ進みます。16進数の問題では、a〜f を使う事もあります。答えなかった所は空けておきます。</li>
+      <li><strong>採点します。</strong>空いている欄があると、1度だけ確認が出ます。本当に答えなかったのなら、もう一度「採点する」を押します。</li>
+      <li><strong>点を落とした所を、問題冊子で見直します。</strong>「答え合わせ」で、自分の答えと正解を並べて確かめられます。写し間違いを見付けたら、「答えを直す」で戻れます。</li>
+    </ol>
+
+    <h2>点の数え方</h2>
+    <p>正解の表には、1つの番号に点が付く所と、いくつかの番号をまとめて点が付く所があります。このページでは、次のように数えます。</p>
+    <table>
+      <tr><th>正解の表の書き方</th><th>数え方</th><th>例（令和8年度）</th></tr>
+      <tr><td>いくつかの解答記号に、配点が1つ</td><td>全て合っている時だけ点が入る</td><td>第1問 カ・キ・ク・ケ（4点）</td></tr>
+      <tr><td>「解答の順序は問わない」</td><td>入れ替わっていても正解にする</td><td>第2問 ア・イ（3点）</td></tr>
+      <tr><td>「解答の順序は問わない」と「各2」</td><td>順序に関係なく、合っている1つごとに2点が入る</td><td>第3問 カ・キ（4点）</td></tr>
+    </table>
+    <p>例えば、令和8年度の第2問 ア・イの正解は「2、4」です。「4、2」と答えても3点が入りますが、「2、3」では片方が合っていても0点です。一方、第3問 カ・キの正解は「1、2」で、「各2」と書かれているので、「2、5」と答えた人にも2点が入ります。自分で計算する時は、この違いで点がずれやすいので気を付けましょう。</p>
+
+    <h2>令和9年度（2027年1月）の予定</h2>
+    <table>
+      <tr><th>1月17日（日）</th><td>「情報Ⅰ」の試験（17:00〜18:00）。正解と配点は、その日の全ての試験が終わった後に発表</td></tr>
+      <tr><th>1月20日（水）</th><td>平均点などの中間発表（予定）</td></tr>
+      <tr><th>1月22日（金）</th><td>得点調整をするかどうかと、段階表示の換算表の発表（予定）</td></tr>
+      <tr><th>2月4日（木）</th><td>平均点などの最終発表（予定）</td></tr>
+    </table>
+    <p>得点調整の対象は、地理歴史・公民・理科の決められた科目の間だけで、「情報Ⅰ」は入っていません。大問の数や配点は年度によって変わる事があるので、令和9年度の分は、発表された表の通りに作ります。</p>
+
+    <h2>結果の見方</h2>
+    <h3>大問ごとの得点</h3>
+    <p>大問ごとの得点は、時間の使い方を振り返る手掛かりになります。最後の大問だけ極端に低いなら、理解が足りなかったのではなく、時間が足りなかったのかもしれません。空けたままの欄が後ろに固まっていないかも見てください。</p>
+    <h3>分野ごとの得点</h3>
+    <p>1つの大問に、いくつもの分野が入っている事があります。そこで、問題の内容を情報Ⅰの4つの分野に分け直した得点も出しています。分け方は情報ラボが決めた目安です。また、年度によって分野ごとの配点は大きく違います。令和8年度では、「情報社会の問題解決」に入れた問題は2点分しかありません。割合だけで得意・不得意を決めず、何点分の中の何点かを見てください。</p>
+    <h3>自己採点と成績は違う事がある</h3>
+    <p>マークが薄かった、欄が1つずれていた、問題冊子への写しを間違えた、という時は、自己採点と実際の成績が違ってきます。迷った答えは、どちらをマークしたのかを思い出して、低い方の点も計算しておくと安心です。「答えを直す」で番号を入れ替えれば、すぐに計算し直せます。</p>
+
+    <!-- teach:start -->
+    <h2>授業で使う時のポイント</h2>
+    <h3>ねらい</h3>
+    <p>過去の問題を解いた後に、得点を大問と分野の2つの見方で捉え、次に学ぶ内容を自分で選べるようにします。</p>
+    <h3>進め方の例（50分を2回）</h3>
+    <ul>
+      <li>1回目：令和8年度の問題を、本番と同じ60分に近い時間で解きます。50分の授業では、第1問から第3問までにするなど、範囲を決めておきます。</li>
+      <li>2回目の導入（10分）：番号を入れて採点し、大問ごとの得点をノートに書きます。解かなかった大問は空けたままで構いません。</li>
+      <li>2回目の展開（30分）：「次に使う教材」から1つ選び、動かして確かめた後、間違えた問題をもう一度解きます。</li>
+      <li>2回目のまとめ（10分）：間違えた理由を「知らなかった」「読み違えた」「時間が足りなかった」に分けて、隣の人に説明します。</li>
+    </ul>
+    <h3>つまずきやすい点</h3>
+    <ul>
+      <li>まとめて点が付く所では、1つ間違えると全て0点になります。「合っているのに点が入らない」という質問には、上の「点の数え方」の表を見せます。</li>
+      <li>結果は保存されず、先生の側に届く仕組みもありません。集めたい時は、「結果を文字でコピー」を使うか、ノートに書かせます。</li>
+      <li>得点を人と比べる場にしないように、見せ合うのは得点ではなく、間違えた理由と直し方にします。</li>
+    </ul>
+    <h3>振り返りの問い</h3>
+    <ul>
+      <li>点を落とした所のうち、あと少し時間があれば取れた問題はどれですか。</li>
+      <li>次に同じ形の問題が出たら、最初に何をしますか。</li>
+    </ul>
+    <!-- teach:end -->
+    <p class="src">出典：大学入試センター「令和8年度 本試験の正解 情報Ⅰ」「令和9年度大学入学者選抜に係る大学入学共通テスト 受験上の注意」「同 実施要項」「令和9年度 大学入学共通テストQ&amp;A」（2027年1月2日確認）。正解の番号と配点は「<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_honsiken_seikai.html" target="_blank" rel="noopener">大学入試センターの正解のページ</a>」を基に情報ラボが入力し、内容の分類を加えた物です。</p>
+  </section>
+
+  <div class="sitefoot">
+    <span>&copy; 2026 情報ラボ</span>
+    <a href="/">ホーム</a>
+    <a href="/curriculum/">カリキュラム対応表</a>
+    <a href="/lessons/">授業の進め方ガイド</a>
+    <a href="/problem/">問題解決の手法</a>
+    <a href="/image/">画像のデジタル化</a>
+    <a href="/sound/">音のデジタル化</a>
+    <a href="/vector/">ラスタとベクタ</a>
+    <a href="/bitop/">画像のビット演算</a>
+    <a href="/color/">色の表し方</a>
+    <a href="/design/">情報デザイン</a>
+    <a href="/html/">HTMLとCSS</a>
+    <a href="/charref/">文字参照を変換しよう</a>
+    <a href="/binary/">2進数・16進数</a>
+    <a href="/numerr/">数の表し方と計算の誤差</a>
+    <a href="/charcode/">文字コード</a>
+    <a href="/bits/">データは全て0と1</a>
+    <a href="/parity/">パリティマジック</a>
+    <a href="/qr/">QRコードとバーコード</a>
+    <a href="/computer/">コンピュータの仕組み</a>
+    <a href="/logic/">論理回路</a>
+    <a href="/sensor/">計測と制御</a>
+    <a href="/algorithm/">アルゴリズム</a>
+    <a href="/program/">プログラム表記を動かす</a>
+    <a href="/dncl-quiz/">プログラム穴埋め演習</a>
+    <a href="/mock/">直前ミニ模試</a>
+    <a href="/examday/">本番の日の1枚</a>
+    <a href="/selfscore/">共通テスト自己採点</a>
+    <a href="/apps/">サンプルアプリ集</a>
+    <a href="/network/">ネットワークの仕組み</a>
+    <a href="/lan/">LAN環境構築シミュレーター</a>
+    <a href="/web/">Webページが表示されるまで</a>
+    <a href="/webapi/">WebAPIを体験しよう</a>
+    <a href="/mail/">電子メールの仕組み</a>
+    <a href="/sysflow/">情報システムとデータの流れ</a>
+    <a href="/server/">負荷分散と冗長化</a>
+    <a href="/sheet/">表計算の仕組み</a>
+    <a href="/sql/">データベースとSQL</a>
+    <a href="/simulation/">シミュレーション</a>
+    <a href="/dataviz/">データの分析</a>
+    <a href="/textmining/">テキストマイニング</a>
+    <a href="/ml/">機械学習</a>
+    <a href="/ai-inside/">AIの中身</a>
+    <a href="/regression/">回帰と予測</a>
+    <a href="/cross/">領域をまたぐ演習</a>
+    <a href="/cluster/">クラスタリング</a>
+    <a href="/stats/">統計的推測</a>
+    <a href="/copyright/">著作権と知的財産</a>
+    <a href="/personal/">個人情報とプライバシー</a>
+    <a href="/password/">パスワードの強さ</a>
+    <a href="/crypto/">暗号の仕組み</a>
+    <a href="/hash/">ハッシュと電子署名</a>
+    <a href="/phishing/">怪しいメールを見分ける</a>
+    <a href="/datasize/">データ量の計算</a>
+    <a href="/compress/">データ圧縮</a>
+    <a href="/jpeg/">JPEGの繰り返し保存</a>
+    <a href="/rfid/">RFID（電子タグ）</a>
+    <a href="/about/">情報ラボについて・運営者情報</a>
+    <a href="/contact/">お問い合わせ</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/updates/">更新履歴</a>
+  </div>
+</div>
+
+<script>
+/* ===== 正解の表 =====
+   大学入試センターの「正解」の表を、上から順に1行ずつ写す。書き方：
+     第1問 20                    … 大問の番号と配点
+     ア,イ | 0,3 | 2 | kioku      … 解答記号 | 正解 | 配点 | 内容（下の TOPICS の名前。後から足してもよい）
+     ア,イ | 2,4 順不同 | 3       … 「解答の順序は問わない」
+     カ,キ | 1,2 順不同 | 4 各2   … 「解答の順序は問わない」で「各2」
+   ready を true にしても、点の合計などが合わない時は採点できないまま（checkKey が止める）。
+   直したら node _tools/check-selfscore.js で確かめる */
+const KEYS=[
+ {id:'r9', name:'令和9年度 本試験', day:'2027年1月17日（日）', ready:false, src:'', text:`
+`},
+ {id:'r8', name:'令和8年度 本試験', day:'2026年1月18日（日）', ready:true, src:'https://www.dnc.ac.jp/kyotsu/kakomondai/r8/r8_honsiken_seikai.html', text:`
+第1問 20
+ア,イ | 0,3 | 2 | kioku
+ウ | 3 | 2 | sec
+エ,オ | e,4 | 2 | hex
+カ,キ,ク,ケ | 9,6,6,9 | 4 | hex
+コ | 0 | 2 | ui
+サ | 3 | 2 | ui
+シ | 5 | 1 | mail
+ス | 2 | 2 | mail
+セ | 2 | 2 | mail
+ソ | 0 | 1 | dns
+第2問 30
+ア,イ | 2,4 順不同 | 3 | sys
+ウ,エ,オ | 4,8,1 | 3 | sys
+カ | 2 | 2 | sys
+キ | 1 | 2 | sys
+ク | 5 | 2 | sys
+ケ | 2 | 3 | sys
+コ | 7 | 1 | bit
+サ | 3 | 1 | bit
+シ | 0 | 3 | bit
+ス | 2 | 3 | tone
+セ,ソ | 3,5 | 2 | bit
+タ | 0 | 3 | bit
+チ | 0 | 2 | bit
+第3問 25
+ア,イ,ウ | 9,2,4 | 3 | queue
+エ | 3 | 1 | queue
+オ | 0 | 1 | queue
+カ,キ | 1,2 順不同 | 4 各2 | array
+ク | 5 | 2 | array
+ケ | 2 | 2 | array
+コ | 2 | 2 | array
+サ | 3 | 2 | loop
+シ | 2 | 2 | loop
+ス | 0 | 2 | loop
+セ | 2 | 2 | loop
+ソ | 5 | 2 | loop
+第4問 25
+ア | 1 | 2 | open
+イ | 3 | 1 | clean
+ウ | 2 | 2 | graph
+エ,オ | 2,5 | 2 | table
+カ | 3 | 2 | table
+キ,ク | 1,4 順不同 | 4 各2 | scat
+ケ | 2 | 2 | box
+コ | 0 | 2 | box
+サ | 3 | 3 | box
+シ | 2 | 3 | reg
+ス | 1 | 2 | reg
+`}
+];
+
+/* ===== 内容と教材：a=分野の番号、m=[ページ, 教材の名前, 開いたら押すタブ] ===== */
+const AREAS=['(1) 情報社会の問題解決','(2) コミュニケーションと情報デザイン','(3) コンピュータとプログラミング','(4) 情報通信ネットワークとデータの活用'];
+const TOPICS={
+  sec:  {a:0, name:'情報セキュリティ', m:['server','負荷分散と冗長化','1台止まったら']},
+  law:  {a:0, name:'著作権・個人情報', m:['copyright','著作権と知的財産','この使い方はOK？']},
+  solve:{a:0, name:'問題解決の手順', m:['problem','問題解決の手法','解決策を比べる']},
+  hex:  {a:1, name:'2進数・16進数', m:['binary','2進数・16進数','2進⇔16進ゲーム']},
+  size: {a:1, name:'データ量の計算', m:['datasize','データ量の計算','画像']},
+  ui:   {a:1, name:'入力画面の設計', m:['design','情報デザイン','伝え方を選ぶ']},
+  bit:  {a:1, name:'画像のビット演算', m:['bitop','画像のビット演算','画素で確かめる']},
+  tone: {a:1, name:'画像の階調', m:['image','画像のデジタル化','画像をデジタル化']},
+  kioku:{a:2, name:'記憶装置', m:['computer','コンピュータの仕組み','記憶の階層']},
+  logic:{a:2, name:'論理回路', m:['logic','論理回路','基本の回路']},
+  queue:{a:2, name:'待ち時間の考え方', m:['simulation','シミュレーション','レジの待ち行列']},
+  sim:  {a:2, name:'シミュレーション', m:['simulation','シミュレーション','乱数とサイコロ']},
+  array:{a:2, name:'配列を使うプログラム', m:['dncl-quiz','プログラムの穴埋め演習','問6 貸出機の待ち時間']},
+  loop: {a:2, name:'繰り返しと条件のプログラム', m:['program','プログラム表記を動かす','プログラムを動かす']},
+  net:  {a:3, name:'ネットワークの仕組み', m:['network','ネットワークの仕組み','IPアドレス']},
+  mail: {a:3, name:'電子メールの仕組み', m:['mail','電子メールの仕組み','届くまでの流れ']},
+  dns:  {a:3, name:'DNS', m:['web','Webページが表示されるまで','DNSで名前を調べる']},
+  sys:  {a:3, name:'情報システムの流れ', m:['sysflow','情報システムとデータの流れ','電子的なやり取り']},
+  db:   {a:3, name:'データベース', m:['sql','データベースとSQL','選択・射影・結合']},
+  open: {a:3, name:'オープンデータ', m:['textmining','テキストマイニング','オープンデータ']},
+  clean:{a:3, name:'データの整え方', m:['textmining','テキストマイニング','データを整える']},
+  graph:{a:3, name:'グラフの選び方', m:['dataviz','データの分析','グラフのわな']},
+  table:{a:3, name:'表の読み取りと計算', m:['sheet','表計算の仕組み','表計算ソフトを動かす']},
+  scat: {a:3, name:'散布図と相関', m:['dataviz','データの分析','散布図と相関']},
+  box:  {a:3, name:'箱ひげ図', m:['dataviz','データの分析','分布を見る']},
+  reg:  {a:3, name:'回帰直線', m:['regression','回帰と予測','予測してみる']}
+};
+
+/* ===== 表を読む・確かめる・採点する（画面に触らない部分） ===== */
+const KANA=[...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'];
+function readKey(text){
+  const bigs=[], bad=[];
+  text.normalize('NFKC').replace(/、/g,',').split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const h=l.match(/^第(\d+)問\s+(\d+)$/);
+    if(h){ bigs.push({no:+h[1],pt:+h[2],units:[]}); return; }
+    const c=l.split('|').map(x=>x.trim()), p=(c[2]||'').match(/^(\d+)(?:\s*各\s*(\d+))?$/);
+    if(!bigs.length||c.length<3||!p){ bad.push('読めない行：'+l); return; }
+    const sp=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+    bigs[bigs.length-1].units.push({k:sp(c[0]), ans:sp(c[1].replace(/順不同/,'').toLowerCase()), any:/順不同/.test(c[1]), pt:+p[1], each:p[2]?+p[2]:0, t:c[3]||''});
+  });
+  return {bigs,bad};
+}
+function checkKey(text){
+  const {bigs,bad}=readKey(text), e=[...bad]; let sum=0;
+  if(!bigs.length) e.push('正解の表が空です');
+  bigs.forEach((b,i)=>{
+    const w='第'+b.no+'問'; if(b.no!==i+1) e.push(w+'：大問の番号が順番になっていません');
+    const k=b.units.flatMap(u=>u.k); k.forEach((x,j)=>{ if(x!==KANA[j]) e.push(w+' '+x+'：解答記号が抜けているか、順番が違います（'+(KANA[j]||'？')+' のはず）'); });
+    b.units.forEach(u=>{ const n=w+' '+u.k.join('');
+      if(u.k.length!==u.ans.length) e.push(n+'：解答記号と正解の数が違います');
+      u.ans.forEach(a=>{ if(!/^[0-9a-f]$/.test(a)) e.push(n+'：正解「'+a+'」は 0〜9、a〜f ではありません'); });
+      if(!u.pt) e.push(n+'：配点が0です');
+      if(u.each&&u.each*u.k.length!==u.pt) e.push(n+'：「各'+u.each+'」と配点'+u.pt+'が合いません');
+      if(u.any&&u.k.length<2) e.push(n+'：1つだけなのに順不同です');
+      if(u.t&&!Object.hasOwn(TOPICS,u.t)) e.push(n+'：内容「'+u.t+'」が TOPICS にありません'); });
+    const s=b.units.reduce((x,u)=>x+u.pt,0); sum+=s; if(s!==b.pt) e.push(w+'：配点の合計が'+s+'点です（'+b.pt+'点のはず）');
+  });
+  if(bigs.length&&sum!==100) e.push('全体の配点が'+sum+'点です（100点のはず）');
+  return e;
+}
+/* 1つの行を採点する。got=点、hit=欄ごとに合っているか */
+function gradeUnit(u,g){
+  let hit;
+  if(u.any){ const rest=u.ans.slice(); hit=g.map(x=>{ const i=rest.indexOf(x); if(i<0) return false; rest.splice(i,1); return true; }); }
+  else hit=g.map((x,i)=>x===u.ans[i]);
+  const n=hit.filter(Boolean).length;
+  return {got:u.each?u.each*n:(n===u.k.length?u.pt:0), hit};
+}
+function grade(bigs,given){
+  let n=0;
+  const big=bigs.map(b=>{ const units=b.units.map(u=>{ const g=u.k.map(()=>given[n++]||''); return {u,g,...gradeUnit(u,g)}; }); return {no:b.no,pt:b.pt,units,got:units.reduce((s,x)=>s+x.got,0)}; });
+  const all=big.flatMap(b=>b.units);
+  return {big, all, total:big.reduce((s,b)=>s+b.got,0), full:big.reduce((s,b)=>s+b.pt,0), blank:all.reduce((s,x)=>s+x.g.filter(v=>!v).length,0)};
+}
+/* LOGIC END */
+
+const $=id=>document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+KEYS.forEach(k=>{ k.open=k.ready&&!checkKey(k.text).length; k.bigs=k.open?readKey(k.text).bigs:[]; k.val=[]; k.pos=0; });
+let K=null, asked=false, last=null;
+
+/* ===== 年度を選ぶ ===== */
+$('tabs').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k.id}" aria-pressed="false">${esc(k.name)}<small>${k.open?'採点できます':'正解の発表待ち'}</small></button>`).join('');
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) choose(b.dataset.k); });
+function choose(id){
+  K=KEYS.find(k=>k.id===id); asked=false; $('warn').hidden=true; $('result').hidden=true;
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===id));
+  $('wait').hidden=K.open; $('form').hidden=!K.open;
+  if(!K.open){ $('wTitle').textContent=K.name+'「情報Ⅰ」'; $('wDay').textContent=K.day; return; }
+  $('fTitle').textContent=K.name+'の答えを入れる';
+  let n=0;
+  $('sheet').innerHTML=K.bigs.map(b=>`<div class="big1"><h3>第${b.no}問 <small>${b.pt}点</small></h3><div class="marks">${b.units.flatMap(u=>u.k).map(k=>`<button type="button" data-n="${n++}" data-l="第${b.no}問 ${k}"><span>${k}</span><b></b></button>`).join('')}</div></div>`).join('');
+  K.cells=[...$('sheet').querySelectorAll('button')]; paint();
+}
+$('btnTry').addEventListener('click',()=>{ choose('r8'); $('tabs').scrollIntoView({block:'start'}); });
+
+/* ===== 番号を入れる ===== */
+$('keys').innerHTML=[...'0123456789abcdef'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('')+'<button type="button" class="f" data-c="del">消す</button><button type="button" class="f" data-c="next">空欄</button>';
+function paint(){
+  K.cells.forEach((b,i)=>{ const v=K.val[i]||''; b.lastChild.textContent=v; b.classList.toggle('done',!!v); b.classList.toggle('cur',i===K.pos);
+    b.setAttribute('aria-label',b.dataset.l+(v?' 答え '+v:' 空き')); });
+  const d=K.val.filter(Boolean).length; $('now').textContent=K.cells[K.pos].dataset.l+' の答え'; $('cnt').textContent=d+' / '+K.cells.length+' 欄';
+}
+/* 選んだ欄が番号のボタンに隠れないように動かす */
+function reveal(){
+  const r=K.cells[K.pos].getBoundingClientRect(), bottom=innerHeight-$('pad').offsetHeight-12;
+  if(r.bottom>bottom) scrollBy(0,r.bottom-bottom+90); else if(r.top<10) scrollBy(0,r.top-60);
+}
+function go(n){ K.pos=Math.max(0,Math.min(K.cells.length-1,n)); paint(); reveal(); }
+function put(c){
+  asked=false; $('warn').hidden=true;
+  if(c==='next'){ K.val[K.pos]=''; go(K.pos+1); return; }
+  if(c==='del'){ if(!K.val[K.pos]&&K.pos>0) K.pos--; K.val[K.pos]=''; go(K.pos); return; }
+  K.val[K.pos]=c; go(K.pos+1);
+}
+$('sheet').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) go(+b.dataset.n); });
+$('keys').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) put(b.dataset.c); });
+document.addEventListener('keydown',e=>{
+  if($('form').hidden||e.ctrlKey||e.metaKey||e.altKey||e.isComposing) return;
+  const on=document.activeElement, free=on===document.body||$('sheet').contains(on)||$('pad').contains(on); if(!free) return;
+  const c=e.key.normalize('NFKC').toLowerCase();
+  const mv={arrowright:1,arrowleft:-1}[c];
+  if(/^[0-9a-f]$/.test(c)) put(c); else if(c==='backspace'||c==='delete') put('del'); else if(mv) go(K.pos+mv); else return;
+  e.preventDefault(); if($('sheet').contains(on)) K.cells[K.pos].focus({preventScroll:true});
+});
+let sure=false;
+$('btnClear').addEventListener('click',()=>{
+  if(!K.val.some(Boolean)) return;
+  if(!sure){ sure=true; $('btnClear').textContent='本当に全部消す'; setTimeout(()=>{ sure=false; $('btnClear').textContent='全部消す'; },4000); return; }
+  sure=false; $('btnClear').textContent='全部消す'; K.val=[]; go(0);
+});
+$('btnMark').addEventListener('click',()=>{
+  const left=K.cells.filter((b,i)=>!K.val[i]);
+  if(left.length&&!asked){
+    asked=true; $('warn').hidden=false;
+    $('warn').textContent= left.length===K.cells.length ? 'まだ番号が入っていません。欄を選んで、番号を押してください。' : '空いている欄が '+left.length+' つあります（'+left.slice(0,5).map(b=>b.dataset.l).join('、')+(left.length>5?' など':'')+'）。このまま採点する時は、もう一度「採点する」を押してください。';
+    if(left.length===K.cells.length) asked=false;
+    return;
+  }
+  show();
+});
+
+/* ===== 結果 ===== */
+function bar(name,got,pt,low){ return `<div class="area${low?' low':''}"><span>${name}</span><span class="g" aria-hidden="true"><i style="width:${got/pt*100}%"></i></span><span class="v">${got}<small> / ${pt}点</small></span></div>`; }
+function show(){
+  const R=last=grade(K.bigs,K.val), lost=x=>x.u.pt-x.got;
+  $('rTitle').textContent=K.name+'「情報Ⅰ」の結果';
+  $('rScore').innerHTML=R.total+'<small> / '+R.full+' 点</small>'; $('rBlank').textContent=R.blank?'空けた欄 '+R.blank+' つ':'';
+  const bl=Math.max(...R.big.map(b=>b.pt-b.got)); $('rBig').innerHTML=R.big.map(b=>bar('第'+b.no+'問',b.got,b.pt,bl>0&&b.pt-b.got===bl)).join('');
+  /* 内容が全ての行に付いている時だけ、分野と教材を出す */
+  const T=R.all.every(x=>x.u.t); $('rAreaBox').hidden=!T; $('nextBox').hidden=!T;
+  if(T){
+    const A=AREAS.map((name,a)=>{ const q=R.all.filter(x=>TOPICS[x.u.t].a===a); return {name,a,q,pt:q.reduce((s,x)=>s+x.u.pt,0),got:q.reduce((s,x)=>s+x.got,0)}; }).filter(x=>x.pt);
+    const al=Math.max(...A.map(x=>x.pt-x.got)); $('rAreas').innerHTML=A.map(x=>bar(x.name,x.got,x.pt,al>0&&x.pt-x.got===al)).join('');
+    const by={}; R.all.forEach(x=>{ if(lost(x)) (by[x.u.t]=by[x.u.t]||{t:x.u.t,n:0}).n+=lost(x); });
+    const W=Object.values(by).sort((x,y)=>y.n-x.n);
+    $('rNext').innerHTML= W.length
+      ? '<p>落とした点の多い内容から順に並べています。上から1つずつ進めましょう。教材は新しい画面で開くので、この結果は残ります。</p><ul>'+W.map(w=>{ const t=TOPICS[w.t], quiz=t.m[0]==='dncl-quiz';
+          return `<li><a class="mat" href="/${t.m[0]}/${quiz?'#q6':''}" target="_blank" rel="noopener"><span class="lost">−${w.n}点</span><b>${esc(t.name)}</b>${esc(t.m[1])}：「${esc(t.m[2])}」${quiz?'を解く':'のタブを押す'}</a></li>`; }).join('')+'</ul>'
+      : '<p>全問正解です。次は、いくつもの分野をつなげて考える問題に進みましょう。</p><ul><li><a class="mat" href="/cross/" target="_blank" rel="noopener"><b>領域をまたぐ演習</b>貸出機の待ち時間と、パンの仕入れを考える</a></li></ul>';
+  }
+  $('rReview').innerHTML=R.big.map(b=>`<details class="rv"${b.got<b.pt?' open':''}><summary>第${b.no}問　${b.got} / ${b.pt}点</summary><div class="in"><table class="rt"><tr><th>解答記号</th><th>自分</th><th>正解</th><th>点</th></tr>`
+    +b.units.map(x=>`<tr class="${x.got===x.u.pt?'':x.got?'half':'ng'}"><td>${x.u.k.join('・')}${x.u.t?`<small>${esc(TOPICS[x.u.t].name)}</small>`:''}</td><td class="m">${x.g.map((v,i)=>x.hit[i]?esc(v):`<span class="x">${v?esc(v):'−'}</span>`).join('')}</td><td class="m">${x.u.ans.join('')}${x.u.any?'<small>順序は問わない</small>':''}</td><td>${x.got} / ${x.u.pt}${x.u.each?`<small>各${x.u.each}点</small>`:''}</td></tr>`).join('')+'</table></div></details>').join('');
+  $('rSrc').innerHTML='正解と配点の出典：<a href="'+esc(K.src)+'" target="_blank" rel="noopener">大学入試センター「'+esc(K.name)+'の正解」</a>';
+  $('copied').textContent=''; $('form').hidden=true; $('result').hidden=false; $('result').scrollIntoView({block:'start'}); $('rTitle').focus({preventScroll:true});
+}
+$('btnBack').addEventListener('click',()=>{ $('result').hidden=true; $('form').hidden=false; asked=false; $('warn').hidden=true; $('form').scrollIntoView({block:'start'}); });
+$('btnCopy').addEventListener('click',async()=>{
+  const s='共通テスト「情報Ⅰ」'+K.name+' 自己採点\n合計 '+last.total+' / '+last.full+'点\n'+last.big.map(b=>'第'+b.no+'問 '+b.got+' / '+b.pt+'点').join('\n');
+  let ok=true; try{ await navigator.clipboard.writeText(s); }catch(_){ const t=document.createElement('textarea'); t.value=s; t.style.cssText='position:fixed;opacity:0'; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); }
+  $('copied').textContent=ok?'コピーしました。メモなどに貼り付けて残せます。':'コピーできませんでした。点をノートに書き写してください。';
+});
+choose(KEYS[0].id);
+</script>
+</body>
+</html>
